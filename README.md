@@ -87,3 +87,26 @@ On the November snapshot, user `32863643` has the highest in-degree centrality (
 | Creating | 5 |
 
 Run `python -B -m unittest discover -s tests -v` to verify with [test_question_labels.py](tests/test_question_labels.py) that every `question_id` appears exactly once with a valid level, verb, supporting phrase, and rationale.
+
+## Build and draw the Bloom’s network
+
+Run these commands from the repository root to regenerate [bloom_edges.csv](results/bloom_edges.csv), render [bloom_network.png](results/bloom_network.png), and run the [Bloom edge tests](tests/test_build_bloom_edges.py).
+
+```sh
+python build_bloom_edges.py data/2026-11-01_to_2026-11-07 results/question_labels.csv results/bloom_edges.csv
+python plot_bloom_network.py results/nodes.csv results/edges.csv results/bloom_edges.csv results/bloom_network.png
+python -B -m unittest discover -s tests -v
+```
+
+[build_bloom_edges.py](build_bloom_edges.py) joins each answer to its question’s Bloom’s level by `question_id` and counts distinct questions per `(answerer_id, asker_id, bloom_level)` triple, applying the same exclusions as [build_edges.py](build_edges.py). Across the full graph, the 48 ordered pairs split into 51 Bloom-level edges (every pair’s level weights sum to its aggregate weight in [edges.csv](results/edges.csv)). All three weight-2 pairs split across two distinct levels: `9407941 → 32863643` (`Understanding` + `Applying`), `25441514 → 32863643` (`Applying` + `Analyzing`), and `32863643 → 33281577` (`Applying` + `Creating`).
+
+| Bloom’s level | Questions (49) | Full-graph edges (51) | Top-20 edges (17) |
+| --- | ---: | ---: | ---: |
+| Remembering | 1 | 0 | 0 |
+| Understanding | 3 | 3 | 2 |
+| Applying | 16 | 16 | 4 |
+| Analyzing | 18 | 19 | 5 |
+| Evaluating | 6 | 7 | 3 |
+| Creating | 5 | 6 | 3 |
+
+[plot_bloom_network.py](plot_bloom_network.py) displays one panel per Bloom’s level using the same 20 users, node positions, node-area convention, and edge-width scale as [network.png](results/network.png). Question counts differ from interaction counts because a question can receive zero interpersonal answers (as with the single `Remembering` question) or answers from multiple users.
