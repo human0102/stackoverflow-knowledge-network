@@ -59,3 +59,16 @@ python plot_network.py results/nodes.csv results/edges.csv results/network.png
 ```
 
 The figure shows the 20 most active users from the full 66-user graph, breaking activity ties by ascending numeric user ID. It retains the 14 arrows whose endpoints are both in that group, including all three weight-2 edges. Node area is proportional to posting activity. Arrows point from answerer to asker, and their width is proportional to the distinct questions answered. Five displayed users have no arrows to others in the displayed group and appear along the bottom.
+
+## Compute network measures
+
+Run these commands from the repository root to regenerate [metrics.csv](results/metrics.csv) offline and run the [metrics test](tests/test_compute_metrics.py).
+
+```sh
+python compute_metrics.py results/nodes.csv results/edges.csv results/metrics.csv
+python -B -m unittest discover -s tests -v
+```
+
+[compute_metrics.py](compute_metrics.py) computes all four measures on the full 66-user, 48-edge directed graph and marks the 20 users shown in [network.png](results/network.png) with `displayed=true`. In-degree and out-degree centrality divide each user's distinct answerers or askers by 65 (`N - 1`). HITS uses the distinct-question edge weights with L1-normalized hub and authority scores.
+
+On the November snapshot, user `32863643` has the highest in-degree centrality (`0.169231`, 11 answerers), out-degree centrality (`0.076923`, 5 askers), and authority score (`0.673104`), yet a hub score of `0.000000` because none of the five askers it answered received answers from the dominant hub cluster. Users `9407941` and `25441514` tie for the highest hub score (`0.143156`) because each answered two distinct questions from `32863643`.
