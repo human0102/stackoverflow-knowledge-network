@@ -72,3 +72,18 @@ python -B -m unittest discover -s tests -v
 [compute_metrics.py](compute_metrics.py) computes all four measures on the full 66-user, 48-edge directed graph and marks the 20 users shown in [network.png](results/network.png) with `displayed=true`. In-degree and out-degree centrality divide each user's distinct answerers or askers by 65 (`N - 1`). HITS uses the distinct-question edge weights with L1-normalized hub and authority scores.
 
 On the November snapshot, user `32863643` has the highest in-degree centrality (`0.169231`, 11 answerers), out-degree centrality (`0.076923`, 5 askers), and authority score (`0.673104`), yet a hub score of `0.000000` because none of the five askers it answered received answers from the dominant hub cluster. Users `9407941` and `25441514` tie for the highest hub score (`0.143156`) because each answered two distinct questions from `32863643`.
+
+## Label questions by Bloom’s taxonomy
+
+[question_labels.csv](results/question_labels.csv) assigns each of the 49 questions in [questions.csv](data/2026-11-01_to_2026-11-07/questions.csv) one level from the [ACM CCECC Bloom’s for Computing](https://ccecc.acm.org/assessment/blooms-for-computing) verb table (`Remembering`, `Understanding`, `Applying`, `Analyzing`, `Evaluating`, or `Creating`), along with the matched verb, supporting phrase from the question text, and decision rationale (including ambiguous cases).
+
+| Bloom’s level | Questions (out of 49) |
+| --- | --- |
+| Remembering | 1 |
+| Understanding | 3 |
+| Applying | 16 |
+| Analyzing | 18 |
+| Evaluating | 6 |
+| Creating | 5 |
+
+Run `python -B -m unittest discover -s tests -v` to verify with [test_question_labels.py](tests/test_question_labels.py) that every `question_id` appears exactly once with a valid level, verb, supporting phrase, and rationale.
