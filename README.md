@@ -25,3 +25,13 @@ python collect.py --tag python --start 2026-11-01 --end 2026-11-07 --output data
 ```
 
 [collect.py](collect.py) pages through tagged questions and retrieves their answers in batches. Checks on the November snapshot confirmed unique post IDs, question dates and tags within scope, nonempty bodies, and a matching question for every answer. Use the November files linked above for all project figures and labels. [Questions endpoint](https://api.stackexchange.com/docs/questions) · [Answers endpoint](https://api.stackexchange.com/docs/answers-on-questions)
+
+## Build the node table
+
+Run the following command from the repository root to regenerate [nodes.csv](results/nodes.csv) offline.
+
+```sh
+python build_nodes.py data/2026-11-01_to_2026-11-07 results/nodes.csv
+```
+
+[build_nodes.py](build_nodes.py) counts each identifiable user's distinct questions and answers, including unanswered questions and self-answers. Their sum determines node activity. Rows are sorted by decreasing activity, with ties broken by ascending numeric user ID. Checking every row against the November source files confirmed 66 nodes and 107 posts (49 questions and 58 answers). User `32863643` has the highest activity, with 11 questions and 12 answers.
