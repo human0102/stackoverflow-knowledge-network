@@ -1,0 +1,13 @@
+{
+  "site": "stackoverflow",
+  "api": "https://api.stackexchange.com/2.3",
+  "tag": "python",
+  "question_start_utc": "2026-11-01",
+  "question_end_utc_inclusive": "2026-11-07",
+  "sort": "creation",
+  "order": "asc",
+  "answer_window": "All available answers to the selected questions at collection time",
+  "collected_utc": "2026-12-01T04:02:32.637346+00:00",
+  "questions": 49,
+  "answers": 58
+}

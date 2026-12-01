@@ -1,0 +1,27 @@
+# Stack Overflow knowledge network
+
+This solo COSC 329 project uses a directed network and Bloom’s taxonomy to study Stack Overflow interactions in the `python` tag during the first week of November 2026.
+
+## Project dataset
+
+The sample includes questions tagged `python` and created November 1–7, 2026, inclusive (UTC), plus answers to those questions available at collection time. Python is used in introductory programming courses, which makes the tag relevant to university students. The seven-day window keeps manual review of every question feasible. The sample represents users of the tag. Their student status is unknown.
+
+The API returned 49 questions and 58 answers from 66 identifiable participants. Of the 49 questions, 40 received at least one answer by collection time. After excluding self-answers and interactions with missing user IDs, the snapshot contains 48 distinct directed answerer-to-asker pairs. Three of those pairs interacted on multiple questions.
+
+| File | Contents |
+| --- | --- |
+| [questions.csv](data/2026-11-01_to_2026-11-07/questions.csv) | One row per question, including unanswered questions, with title, tags, asker ID, and body |
+| [answers.csv](data/2026-11-01_to_2026-11-07/answers.csv) | One row per answer, with answerer ID, question ID, and body. Answers can postdate the question window. |
+| [metadata.json](data/2026-11-01_to_2026-11-07/metadata.json) | API version, tag, sampling dates, retrieval timestamp, sort order, and row counts |
+
+Join the CSVs on `question_id`. Both files include post URLs, available author attribution, and the per-post content license. Post bodies are stored as HTML. The snapshot can be analyzed offline.
+
+## Collect a fresh snapshot
+
+With Python 3.9 or newer, run this from the repository root. The collector uses the standard library and writes to a new directory. The live API can reflect later answers, edits, and deletions.
+
+```sh
+python collect.py --tag python --start 2026-11-01 --end 2026-11-07 --output data/november-rerun
+```
+
+[collect.py](collect.py) pages through tagged questions and retrieves their answers in batches. Checks on the November snapshot confirmed unique post IDs, question dates and tags within scope, nonempty bodies, and a matching question for every answer. Use the November files linked above for all project figures and labels. [Questions endpoint](https://api.stackexchange.com/docs/questions) · [Answers endpoint](https://api.stackexchange.com/docs/answers-on-questions)
