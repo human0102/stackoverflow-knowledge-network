@@ -35,3 +35,16 @@ python build_nodes.py data/2026-11-01_to_2026-11-07 results/nodes.csv
 ```
 
 [build_nodes.py](build_nodes.py) counts each identifiable user's distinct questions and answers, including unanswered questions and self-answers. Their sum determines node activity. Rows are sorted by decreasing activity, with ties broken by ascending numeric user ID. Checking every row against the November source files confirmed 66 nodes and 107 posts (49 questions and 58 answers). User `32863643` has the highest activity, with 11 questions and 12 answers.
+
+## Build the directed edge table
+
+Run these commands from the repository root to regenerate [edges.csv](results/edges.csv) offline and run the [edge table test](tests/test_build_edges.py).
+
+```sh
+python build_edges.py data/2026-11-01_to_2026-11-07 results/edges.csv
+python -B -m unittest discover -s tests -v
+```
+
+[build_edges.py](build_edges.py) joins each answer to its question. An edge points from `answerer_id` to `asker_id`. Its `weight` counts distinct questions answered between that ordered pair. For example, user `25441514` answered questions `80014095` and `80014112` from user `32863643`, giving that edge weight 2.
+
+The November data produces 45 edges with weight 1 and three with weight 2. Seven self-answers were excluded from the edge table. All answers had identifiable endpoints. An independent count from the two source CSVs matched all 48 rows. The test fixture checks repeated answers to one question, reciprocal edges, self-answers, missing users, and an unanswered question.
