@@ -1,0 +1,2005 @@
+question_id,title,tags,user_id,author,author_url,created_utc,url,content_license,body_html
+80013954,"Python 2 vs. Python 3: what does ""not backward compatible"" mean exactly?",python|python-3.x|backwards-compatibility,2645857,cluster1,https://stackoverflow.com/users/2645857/cluster1,2026-11-01T08:03:19+00:00,https://stackoverflow.com/questions/80013954/python-2-vs-python-3-what-does-not-backward-compatible-mean-exactly,CC BY-SA 4.0,"<p>According to <a href=""https://en.wikipedia.org/wiki/Python_%28programming_language%29"" rel=""nofollow noreferrer"">Wikipedia</a>:</p>
+<blockquote>
+<p>Python 3.0 was released on 3 December 2008, and was a major revision and not completely <a href=""https://en.wikipedia.org/wiki/Backward_compatibility"" rel=""nofollow noreferrer"">backward-compatible</a> with earlier versions, with some new semantics and changed syntax.</p>
+</blockquote>
+<p>What does that actually mean?</p>
+<p>Was it just the syntax which has changed, for example: <code>print</code> vs. <code>print()</code>, so that you can get an old Python 2 script running with some modifications?</p>
+<p>Or was there something deeper? Because of the usage of Unicode, etc.</p>
+"
+80013974,Do I need a try/finally clause when calling cv2.VideoCapture.release()?,python|opencv|exception|try-finally,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-01T11:19:39+00:00,https://stackoverflow.com/questions/80013974/do-i-need-a-try-finally-clause-when-calling-cv2-videocapture-release,CC BY-SA 4.0,"<p>I'm learning how to capture video from camera using <code>opencv</code> for Python. The <a href=""https://docs.opencv.org/4.13.0/dd/d43/tutorial_py_video_display.html"" rel=""nofollow noreferrer"">official tutorial</a> provides the following example (modified):</p>
+<pre class=""lang-py prettyprint-override""><code>import cv2 as cv
+
+cap = cv.VideoCapture(0)
+if not cap.isOpened():
+    print(&quot;Cannot open camera&quot;)
+    exit()
+
+while True:
+    # Capture frame-by-frame
+    ret, frame = cap.read()
+
+    # if frame is read correctly ret is True
+    if not ret:
+        print(&quot;Can't receive frame (stream end?). Exiting ...&quot;)
+        break
+
+    # Display the resulting frame
+    cv.imshow('frame', gray)
+    if cv.waitKey(1) == ord('q'):
+        break
+
+# When everything done, release the capture
+cap.release()
+cv.destroyAllWindows()
+</code></pre>
+<p>According to <a href=""https://stackoverflow.com/questions/48213499/whats-the-meaning-of-cv2-videocapture-release"">this question</a>, the final <code>cap.release()</code> call is important because it releases the hardware and software resource. In that case, why is it not wrapped in a try/finally clause?</p>
+<p><a href=""https://stackoverflow.com/a/34680469/32863643"">This answer</a>, which provides a context manager for reading <code>VideoCapture</code>, <em>does</em> use try/finally.</p>
+<p>Considering how many exceptions I get while playing around with <code>opencv</code>, I've missed the final <code>cap.release()</code> call dozens of times already.</p>
+"
+80014004,Looking for a practical example where making a super call in the body of __init__ method of a metaclass makes a difference,python|oop,9602113,ariko stephen,https://stackoverflow.com/users/9602113/ariko-stephen,2026-11-01T13:53:11+00:00,https://stackoverflow.com/questions/80014004/looking-for-a-practical-example-where-making-a-super-call-in-the-body-of-init,CC BY-SA 4.0,"<p>Consider the following class <code>Point</code> and its metaclass <code>PointMeta</code>. What happens if I omit the super call in <code>__init__</code> method of <code>PointMeta</code> class, is there any difference in behavior?</p>
+<pre><code>class PointMeta(type):
+    def __new__(cls, name, bases, attrs):
+        return super().__new__(cls, name, bases, attrs)
+
+    def __init__(self, name, bases, attrs):
+        super().__init__(name, bases, attrs)
+
+        # more logic here
+
+class Point(metaclass=PointMeta):
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+p1 = Point(1, 1)
+</code></pre>
+<p>I have tried it and seem to see no difference. The newly created class returned by <code>__new__</code> method of PointMeta already contains all its attributes, is it still necessary to make the super call in <code>__init__</code>? I have seen large codebases still make the super call, why? Can someone help with an example where making/not making the super call can make a difference?</p>
+"
+80014020,Why does attrs treat a frozen attrs class differently from a frozen attrs field,python|python-attrs,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-01T16:07:41+00:00,https://stackoverflow.com/questions/80014020/why-does-attrs-treat-a-frozen-attrs-class-differently-from-a-frozen-attrs-field,,"<p>I have these two <code>attrs</code> classes:</p>
+<pre class=""lang-py prettyprint-override""><code>import attrs
+
+@attrs.define(frozen=True)
+class FooA:
+    x: int
+
+@attrs.define
+class FooB:
+    x: int = attrs.field(on_setattr=attrs.setters.frozen)
+</code></pre>
+<p>In #1,  the whole class is frozen, whereas in #2 the field is frozen. However, as there is only one field, I expect attrs to treat them both as frozen.</p>
+<p>Since <code>attrs.define</code> has <code>slots=True</code> by default, creating new attributes will fail. And since both have frozen fields, modifying the attribute will fail. So both are effectively immutable.</p>
+<p>In that case, why does <code>attrs</code> allow hashing #1 but not #2?</p>
+<pre class=""lang-py prettyprint-override""><code>print(hash(FooA(1))) # 3264857540732998219
+print(hash(FooB(1))) # TypeError: unhashable type: 'FooB'
+</code></pre>
+"
+80014095,Is there a way to use lazy imports in backwards-compatible code?,python|python-import,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-02T02:14:15+00:00,https://stackoverflow.com/questions/80014095/is-there-a-way-to-use-lazy-imports-in-backwards-compatible-code,CC BY-SA 4.0,"<p>I want to make use of <a href=""https://docs.python.org/3.15/whatsnew/3.15.html#pep-810-explicit-lazy-imports"" rel=""nofollow noreferrer"">lazy imports</a>, which were introduced in Python 3.15. However, I also want the code to be runnable on Python &lt; 3.15, albeit without lazy imports.</p>
+<p>Just running the following code would raise a syntax error on previous Python versions:</p>
+<pre class=""lang-py prettyprint-override""><code>lazy import numpy as np
+</code></pre>
+<p>I tried using a conditional:</p>
+<pre class=""lang-py prettyprint-override""><code>import sys
+if sys.version_info &gt;= (3, 15):
+    lazy import numpy as np
+else:
+    import numpy as np
+</code></pre>
+<p>But it still raises a syntax error on Python 3.14. And it would be ugly anyway to have to write that in every file.</p>
+"
+80014112,Difference between three forms of instantiating a generic class in Python,python|generics|python-typing|instantiation,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-02T04:55:05+00:00,https://stackoverflow.com/questions/80014112/difference-between-three-forms-of-instantiating-a-generic-class-in-python,CC BY-SA 4.0,"<p>I have this generic class in Python 3.12:</p>
+<pre class=""lang-python prettyprint-override""><code>class Box[T]:
+    def __init__(self, val: T):
+        self.val = val
+</code></pre>
+<p>I can instantiate it in 3 ways:</p>
+<pre class=""lang-python prettyprint-override""><code>box: Box[int] = Box(42)
+
+box = Box[int](42)
+
+box = Box(42)
+</code></pre>
+<p>What's the difference?</p>
+<p>Do different type checkers (pyright, pyrefly, etc) interpret them differently?</p>
+<p>How about in legacy Python (&lt;3.12), where the example would be:</p>
+<pre class=""lang-python prettyprint-override""><code>from typing import TypeVar, Generic
+
+T = TypeVar('T')
+
+class Box(Generic[T]):
+    def __init__(self, val: T):
+        self.val = val
+</code></pre>
+"
+80014124,Python API returns 8 and 22 instead of dates and symbols when selecting individual columns,python|select|dolphindb,31884629,Ethan,https://stackoverflow.com/users/31884629/ethan,2026-11-02T05:51:54+00:00,https://stackoverflow.com/questions/80014124/python-api-returns-8-and-22-instead-of-dates-and-symbols-when-selecting-individu,CC BY-SA 4.0,"<p>I query a <a href=""https://docs.dolphindb.com/en/Functions/d/database.html#arguments"" rel=""nofollow noreferrer"">DFS</a> table from Python. <code>select *</code> gives me correct dates and tickers, but as soon as I list the columns, TIME turns into 8 and CODE turns into 22 — the numeric columns are fine.</p>
+<pre><code>raw = session.run(&quot;select TIME,CODE,OPEN from loadTable('dfs://basic_alpha_db', 'alpha191_prepared') limit 5&quot;)
+print(raw)
+
+#    TIME  CODE         OPEN
+# 0     8    22  1123.910034
+# 1     8    22   341.769989
+</code></pre>
+<p>A tiny in-memory table reproduces it, so it's not about the DFS table:</p>
+<pre><code>t = table(2016.01.04 2016.01.05 as TIME, `000001.XSHE`000004.XSHE as CODE, 1.0 2.0 as OPEN)
+</code></pre>
+<p><code>select * from t</code> is fine, <code>select TIME, CODE, OPEN from t</code> gives 8 and 22. What's going on?</p>
+"
+80014144,Why can a parameterized class be instantiated?,python|python-typing|instantiation,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-02T07:42:05+00:00,https://stackoverflow.com/questions/80014144/why-can-a-parameterized-class-be-instantiated,CC BY-SA 4.0,"<p>I have this generic class:</p>
+<pre class=""lang-py prettyprint-override""><code>class Box[T]:
+    def __init__(self, val: T):
+        self.val = val
+</code></pre>
+<p>In Python &lt; 3.12, that would be written:</p>
+<pre class=""lang-py prettyprint-override""><code>from typing import TypeVar, Generic
+
+T = TypeVar('T')
+
+class Box(Generic[T]):
+    def __init__(self, val: T):
+        self.val = val
+</code></pre>
+<p>According to <a href=""https://typing.python.org/en/latest/spec/generics.html#instantiating-generic-classes-and-type-erasure"" rel=""nofollow noreferrer"">the docs</a>, I can instantiate it like this:</p>
+<pre class=""lang-py prettyprint-override""><code>box = Box[int](42)
+</code></pre>
+<p>However, I don't understand <em>why</em> this even works. If I print the type of <code>Box[int]</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>klass = Box[int]
+print(type(klass))
+# &lt;class 'typing._GenericAlias'&gt;
+</code></pre>
+<p>According to <a href=""https://docs.python.org/3/builtins/stdtypes.html#types-genericalias"" rel=""nofollow noreferrer"">the docs</a> and <a href=""https://stackoverflow.com/questions/74412803/what-is-typing-genericalias-in-python-typing"">this Q&amp;A</a>, a generic alias is supposed to represent a <em>type annotation</em> by storing the original type and type args.</p>
+<p>In that case, why can a <code>_GenericAlias</code> object be <em>instantiated</em> like the class it's annotating?</p>
+<p>How does it mimic my original <code>Box()</code> constructor?</p>
+"
+80014172,Moving from legacy docker / uWSGI / Flask to new best practice,python|docker|flask,434223,Jurian Sluiman,https://stackoverflow.com/users/434223/jurian-sluiman,2026-11-02T10:15:20+00:00,https://stackoverflow.com/questions/80014172/moving-from-legacy-docker-uwsgi-flask-to-new-best-practice,CC BY-SA 4.0,"<p>Years ago (2015-2020) I created a few hobby projects. The setup was extremely simple via:</p>
+<ul>
+<li><p>tiangolo/uwsgi-nginx-flask:latest docker image, a slim docker image with a production ready webserver</p>
+</li>
+<li><p>simple requirements from /app/requirements.txt which were installed via pip in the Docker file</p>
+</li>
+<li><p>a prestart.sh which did some flask database migrations if necessary</p>
+</li>
+</ul>
+<p>It was of good performance due to having nginx. I had an ansible script which build the docker image, made a local tarbar with <code>docke save</code>, send it over to my VPS and ran the image at specified domain. With Traefik, I could ran dozens of projects on a single VPS.</p>
+<p>Now I coded a new app and got from one problem into the other, all due to deprecated software. I was using Flask 2.0, uWSGI (which is deprecated) on a Debian bullseye image (also, deprecated). I couldn't even install a sqlite client in the container because every package got a 404 LOL. Can someone give me a few hints into best practices nowadays, which will be maintainable for the next few years? I am not professionally coding anymore but would like to keep as close to my current setup.</p>
+"
+80014179,Making a bar chart with varying values along the y-axis,python|numpy|matplotlib|bar-chart,33269011,Elisa Dahle,https://stackoverflow.com/users/33269011/elisa-dahle,2026-11-02T10:43:35+00:00,https://stackoverflow.com/questions/80014179/making-a-bar-chart-with-varying-values-along-the-y-axis,,"<p>I'm trying to make a bar chart showing pinned/unpinned vortices depending on tilt. Because of this, I want each bar to represent one vortex, and the y-axis to be the tilt. Currently I have this code, but I want the y-axis to have these values: tilt_1 = [0.9,5.1,7.2,8.2,9.5,10.5,11.6,12.4,13.6] instead of the amount of pinned vortexes.</p>
+<pre><code>species = ('I','II','III','IV','V','VI','VII','VIII','IX')
+weight_counts = {
+    &quot;Pinned&quot;: np.array([6,8,8,2,0,2,1,0,1]),
+    &quot;Unpinned&quot;: np.array([3,1,1,7,9,7,8,9,8]),
+}
+width = 0.1
+
+fig, ax = plt.subplots()
+bottom = np.zeros(9)
+
+for boolean, weight_count in weight_counts.items():
+    p = ax.bar(species, weight_count, width, label=boolean, bottom=bottom)
+    bottom += weight_count
+
+ax.legend(loc=&quot;upper right&quot;)
+
+plt.show()
+</code></pre>
+"
+80014209,Should module-level constants in constants.py be annotated with typing.Final,python|constants|python-typing,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-02T13:00:11+00:00,https://stackoverflow.com/questions/80014209/should-module-level-constants-in-constants-py-be-annotated-with-typing-final,CC BY-SA 4.0,"<p>According to <a href=""https://stackoverflow.com/questions/2682745/how-do-i-create-a-constant-in-python"">this Q&amp;A</a>, Python constants are written in uppercase by convention and can be annotated with the <code>Final</code> qualifier.</p>
+<p>From the <a href=""https://docs.python.org/3/library/typing.html#typing.Final"" rel=""nofollow noreferrer"">typing docs</a>:</p>
+<blockquote>
+<h3>typing.Final</h3>
+<p>Special typing construct to indicate final names to type checkers.</p>
+<p>Final names cannot be reassigned in any scope. Final names declared in class scopes cannot be overridden in subclasses.</p>
+</blockquote>
+<p>My project has a <code>constants.py</code> config file containing uppercase constants. Example:</p>
+<pre class=""lang-py prettyprint-override""><code>WIDTH = 100
+HEIGHT = 150
+SPEED = 35
+PIN = 4
+</code></pre>
+<p>Should they be annotated with <code>Final</code>?</p>
+<pre class=""lang-py prettyprint-override""><code>WIDTH: Final = 100
+HEIGHT: Final = 150
+SPEED: Final = 35
+PIN: Final = 4
+</code></pre>
+<p>Does using <code>Final</code> provide any benefit over the uppercase convention?</p>
+"
+80014221,Changing WSGI app makes SQLite file unable to be found,python|docker|sqlite,434223,Jurian Sluiman,https://stackoverflow.com/users/434223/jurian-sluiman,2026-11-02T13:48:49+00:00,https://stackoverflow.com/questions/80014221/changing-wsgi-app-makes-sqlite-file-unable-to-be-found,CC BY-SA 4.0,"<p>I am trying to move from a prepackaged Flask/uWSGI to a custom Docker with Gunicorn. My Dockerfile is changed into:</p>
+<pre class=""lang-none prettyprint-override""><code>FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /app
+
+# RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends \
+#    gcc \
+#    &amp;&amp; rm -rf /var/lib/apt/lists/*
+
+COPY app/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+RUN useradd --create-home appuser &amp;&amp; chown -R appuser /app
+USER appuser
+
+EXPOSE 8000
+CMD [&quot;gunicorn&quot;, &quot;--bind&quot;, &quot;0.0.0.0:8000&quot;, &quot;--workers&quot;, &quot;4&quot;, &quot;--timeout&quot;, &quot;120&quot;, &quot;project3.wsgi:application&quot;]
+</code></pre>
+<p>With a <code>requirements.txt</code> as this:</p>
+<pre class=""lang-none prettyprint-override""><code>Flask==3.1.3
+flask-babel==4.0.0
+Flask-Login==0.6.3
+Flask-Migrate==4.1.0
+Flask-SQLAlchemy==3.1.1
+gunicorn==26.2.0
+</code></pre>
+<p>My app stays 100% the same, I still have SQLAlchemy with this config URI:</p>
+<pre><code>SQLALCHEMY_DATABASE_URI = 'sqlite:///db/app.db'
+</code></pre>
+<p>However my app crashes at DB level with a following Flask</p>
+<blockquote>
+<p>sqlalchemy.exc.OperationalError</p>
+<p>sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file (Background on this error at: <a href=""https://sqlalche.me/e/21/e3q8"" rel=""nofollow noreferrer"">https://sqlalche.me/e/21/e3q8</a>)</p>
+</blockquote>
+<p>The file is still there, owned now by <code>appuser</code> but Flask / SQLite seems it can't find the file. It used to work for years but due to changes I described in <a href=""https://stackoverflow.com/questions/80014172/moving-from-legacy-docker-uwsgi-flask-to-new-best-practice"">Moving from legacy docker / uWSGI / Flask to new best practice</a> I am looking for a new architecture. How can I make Flask find my DB file whilst the only change is the WSGI?</p>
+"
+80014247,"Compare lists in one column to the first n elements of another column in Python Polars lazyframes, where n is dynamically determined from index",python|python-polars,14551676,qtamo,https://stackoverflow.com/users/14551676/qtamo,2026-11-02T15:38:57+00:00,https://stackoverflow.com/questions/80014247/compare-lists-in-one-column-to-the-first-n-elements-of-another-column-in-python,CC BY-SA 4.0,"<p>I'm trying to compare words present within sentences in one column, to the first n words in a wordlist (in another column), and return the words in the sentences that don't exist in that subset of the wordlist (to a new column). The &quot;n&quot; amount should be dynamically determined by the index of the sentence being currently compared.</p>
+<p>More specifically, n should be determined by the index position of the sentence divided by some scaling factor as follows:</p>
+<pre><code>n = index/scaling_factor
+</code></pre>
+<p>Rounded down to the nearest integer, so that it is a valid index position:</p>
+<pre><code>n = math.floor(index/scaling_factor)
+</code></pre>
+<p>In the example code below, the scaling factor fed to the function <code>first_n_elements</code> is 2.</p>
+<p>For example, let's say I have the sentence &quot;I like cheese&quot; at index position 225. Let's say <code>n = index/2 </code>rounded down to the nearest integer, which would be 112.</p>
+<p>Then I compare <code>[&quot;I&quot; , &quot;like&quot;, &quot;cheese&quot;]</code> to words in the wordlist up to position 112. If <code>&quot;cheese&quot;</code> is the only word in the sentence that is not present in the first 112 words (even if it is present later), then it should return <code>[&quot;cheese&quot;]</code> to position 225 on a new column (named <code>difference</code> in the example code below.</p>
+<p>Some code I'm working on:</p>
+<pre><code>import polars as pl
+import re
+import math
+
+#First we define the lazyframe. In my actual code I'm reading it from a massive csv-file.
+c = pl.LazyFrame([
+    pl.Series(&quot;index&quot;, [1,2,3,4,5,6,7,8,9,10], dtype=pl.UInt8),
+    pl.Series(&quot;standardized_sentences&quot;, ['tut mir leid', 'komm schon', 'was ist los', 'oh mein gott', 'alles klar', 
+                                         'keine ahnung', 'vielen dank', 'oh gott', 'ich weiß', 'was ist das'], dtype=pl.String),
+    pl.Series(&quot;standardized_words&quot;, ['ich', 'sie', 'das', 'ist', 'du', 'nicht', 'die', 'und', 'es', 'der'], dtype=pl.String),
+])
+
+# This function return the first n elements of the column defined by col_name as a list.
+# An implementation that doesn't require collecting the lazyframe column would be even better,
+# as it would probably run faster. But this is fine too.
+
+def first_n_elements(c, index, scaling_factor, col_name):
+    n = math.floor(index/scaling_factor)
+    c = c.select(pl.col(col_name).head(n))
+    return c.collect().to_series().to_list()
+
+# Here the query is run
+c = c.with_columns(difference=pl.col(&quot;standardized_sentences&quot;)  # From this column
+    .str.extract_all(r&quot;\w[\w\'\-]+\w|\w+|[^\w\s]+&quot;)  #Extract all words matching this regex as a list
+    .list.set_difference(first_n_elements(c, 20, 2, &quot;standardized_words&quot;)) 
+    #Then compute the difference between the lists in the line above.
+)
+
+print(c.sort(&quot;index&quot;).collect())  #Print for visualization
+</code></pre>
+<p>My main issue is finding syntax that would make it possible to access the index of the sentence being evaluated (instead of the index being fixed to 20 in the code above), and thus determine n dynamically.</p>
+<p>This current code prints this. If I could determine n dynamically with <code>n = index/2</code> , I could keep &quot;ist&quot; in &quot;was ist los&quot;, because &quot;ist&quot; only comes later at the 4th position in the &quot;standardized words&quot; wordlist.</p>
+<pre><code>shape: (10, 4)
+┌───────┬────────────────────────┬────────────────────┬────────────────────────┐
+│ index ┆ standardized_sentences ┆ standardized_words ┆ difference             │
+│ ---   ┆ ---                    ┆ ---                ┆ ---                    │
+│ u8    ┆ str                    ┆ str                ┆ list[str]              │
+╞═══════╪════════════════════════╪════════════════════╪════════════════════════╡
+│ 1     ┆ tut mir leid           ┆ ich                ┆ [&quot;tut&quot;, &quot;mir&quot;, &quot;leid&quot;] │
+│ 2     ┆ komm schon             ┆ sie                ┆ [&quot;komm&quot;, &quot;schon&quot;]      │
+│ 3     ┆ was ist los            ┆ das                ┆ [&quot;was&quot;, &quot;los&quot;]         │
+│ 4     ┆ oh mein gott           ┆ ist                ┆ [&quot;oh&quot;, &quot;mein&quot;, &quot;gott&quot;] │
+│ 5     ┆ alles klar             ┆ du                 ┆ [&quot;alles&quot;, &quot;klar&quot;]      │
+│ 6     ┆ keine ahnung           ┆ nicht              ┆ [&quot;keine&quot;, &quot;ahnung&quot;]    │
+│ 7     ┆ vielen dank            ┆ die                ┆ [&quot;vielen&quot;, &quot;dank&quot;]     │
+│ 8     ┆ oh gott                ┆ und                ┆ [&quot;oh&quot;, &quot;gott&quot;]         │
+│ 9     ┆ ich weiß               ┆ es                 ┆ [&quot;weiß&quot;]               │
+│ 10    ┆ was ist das            ┆ der                ┆ [&quot;was&quot;]                │
+└───────┴────────────────────────┴────────────────────┴────────────────────────┘
+</code></pre>
+"
+80014255,Why does ContextVar return its default value inside run_in_executor() in Python asyncio?,python|python-asyncio|python-contextvars,33264907,questionx,https://stackoverflow.com/users/33264907/questionx,2026-11-02T16:02:33+00:00,https://stackoverflow.com/questions/80014255/why-does-contextvar-return-its-default-value-inside-run-in-executor-in-python,CC BY-SA 4.0,"<p>I'm working on an asynchronous Python application where I use <code>ContextVar</code> to store request-specific information, such as a request ID. This allows me to access the current request ID from different functions without passing it as an argument everywhere.</p>
+<pre class=""lang-py prettyprint-override""><code>import asyncio
+from contextvars import ContextVar
+
+request_id = ContextVar(&quot;request_id&quot;, default=&quot;missing&quot;)
+
+
+def read_request_id():
+    return request_id.get()
+
+
+async def main():
+    token = request_id.set(&quot;request-123&quot;)
+
+    try:
+        print(&quot;Inside async function:&quot;, request_id.get())
+
+        loop = asyncio.get_running_loop()
+
+        result = await loop.run_in_executor(
+            None,
+            read_request_id
+        )
+
+        print(&quot;Inside executor:&quot;, result)
+
+    finally:
+        request_id.reset(token)
+
+
+asyncio.run(main())
+</code></pre>
+<p>The value works correctly inside my asynchronous functions, but when I execute a synchronous function using <code>loop.run_in_executor()</code>, the function receives the default value instead of the value set by the current request:</p>
+<pre class=""lang-none prettyprint-override""><code>Inside async function: request-123
+Inside executor: missing
+</code></pre>
+<p>I want:</p>
+<pre class=""lang-none prettyprint-override""><code>Inside async function: request-123
+Inside executor: request-123
+</code></pre>
+<p>I understand that <code>run_in_executor()</code> executes the function in a separate thread. However, I expected the current execution context to be available to the submitted function, since the <code>ContextVar</code> is already set in the calling asynchronous task.</p>
+<p>I also need to use a preconfigured <code>ThreadPoolExecutor</code> in my actual application, so simply replacing <code>run_in_executor()</code> with <code>asyncio.to_thread()</code> is not necessarily an option.</p>
+<p>What is the correct and thread-safe way to propagate the current <code>Context</code> when submitting a synchronous function through <code>loop.run_in_executor()</code>, particularly when using a custom <code>ThreadPoolExecutor</code>, without manually passing every <code>ContextVar</code> value as an argument?</p>
+"
+80014259,"How to write a generic class that accepts Ellipsis like tuple[int, ...]",python|generics|python-typing,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-02T16:20:01+00:00,https://stackoverflow.com/questions/80014259/how-to-write-a-generic-class-that-accepts-ellipsis-like-tupleint,CC BY-SA 4.0,"<p>As noted in <a href=""https://stackoverflow.com/a/773472/32863643"">this answer</a>'s footnote and <a href=""https://typing.python.org/en/latest/spec/tuples.html#tuple-type-form"" rel=""nofollow noreferrer"">this docs page</a>, Python's builtin <a href=""https://docs.python.org/3/builtins/stdtypes.html#tuple"" rel=""nofollow noreferrer""><code>tuple</code></a> supports <a href=""https://docs.python.org/3/builtins/stdtypes.html#the-ellipsis-object"" rel=""nofollow noreferrer""><code>Ellipsis</code></a> (<code>...</code>) in generic annotations. For example, the following denotes a variable-length homogenous tuple of <code>int</code>s:</p>
+<pre class=""lang-py prettyprint-override""><code>tuple[int, ...]
+</code></pre>
+<p>As explained <a href=""https://typing.python.org/en/latest/spec/callables.html#meaning-of-in-callable"" rel=""nofollow noreferrer"">here</a>, <a href=""https://typing.python.org/en/latest/spec/tuples.html#tuple-type-form"" rel=""nofollow noreferrer""><code>typing.Callable</code></a> supports <code>...</code> too. For example, the following denotes a callable that returns an <code>int</code> without specifying its signature:</p>
+<pre class=""lang-py prettyprint-override""><code>Callable[..., int]
+</code></pre>
+<p>I would like to implement a custom generic class <code>Foo</code> that allows <code>...</code> syntax:</p>
+<pre class=""lang-py prettyprint-override""><code>Foo[int, ...]
+</code></pre>
+<p>Let's say I want <code>Foo</code> to emulate <code>tuple</code> in terms of typing, such that all parameterisations supported by <code>tuple</code> are are also supported by <code>Foo</code>.</p>
+<p>For example, <code>Foo[int, str]</code> should denote a fixed-length sequence of an <code>int</code> then a <code>str</code>, and <code>Foo[int, ...]</code> should denote a variable-length homogeneous sequence of <code>int</code>s.</p>
+<p>I tried this:</p>
+<pre class=""lang-py prettyprint-override""><code>from typing import Generic, TypeVarTuple
+
+Ts = TypeVarTuple(&quot;Ts&quot;)
+
+class Foo(Generic[*Ts]):
+    def __init__(self, *values: *Ts) -&gt; None:
+        ...
+</code></pre>
+<p>It works fine for the following:</p>
+<pre class=""lang-py prettyprint-override""><code>Foo[int](1)
+Foo[int, str](1, 'cabbage')
+</code></pre>
+<p>But the moment I add an ellipsis, Pyright screams <code>&quot;...&quot; is not allowed in this context</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>Foo[int, ...](1, 2, 3, 4, 5) # type error!
+</code></pre>
+<p>How do I use <code>...</code> in a user-defined generic? Is there a native solution, or would I need to write my own <a href=""https://docs.python.org/3/reference/datamodel.html#object.__class_getitem__"" rel=""nofollow noreferrer""><code>__class_getitem__</code></a>?</p>
+"
+80014264,Can ast be used to parse a single line? mode='single' doesn't work on some lines,python|python-ast,669301,NickC,https://stackoverflow.com/users/669301/nickc,2026-11-02T16:36:18+00:00,https://stackoverflow.com/questions/80014264/can-ast-be-used-to-parse-a-single-line-mode-single-doesnt-work-on-some-lines,CC BY-SA 4.0,"<p>Is it possible to use <code>ast</code> to parse a single line so that an <code>ast.Name</code> node can be identified and modified?  At the moment this falls over when there is white-space at the beginning of the line.</p>
+<p>Obviously I could strip this out, modify the AST and then add it back in again but is there a better, more &quot;Pythonic&quot; way of doing this?</p>
+<p>Example2 below shows how <code>ast.parse(..., mode='single')</code> doesn't appear to work correctly, or at least not as expected.  Couldn't find much documentation explaining how it is supposed to work though.</p>
+<pre><code>import ast
+
+line = &quot;   x = 1; # test comment&quot;
+ast_tree = ast.parse(line)
+modi_line = ast.unparse(ast_tree)
+print(modi_line)
+</code></pre>
+<p>Example2:</p>
+<pre><code>import ast
+
+source_code = \
+&quot;&quot;&quot;print(&quot;xyz&quot;)
+x = 1; y = 2
+if True:    # &lt;- ast fails: IndentationError: expected an indented block after 'if' statement
+    x = 2
+&quot;&quot;&quot;
+for line in source_code.splitlines():
+    ast_tree = ast.parse(line, mode='single')
+</code></pre>
+"
+80014319,Why does scikit-image skeletonization produce off-center loops and unwanted branches in thresholded handwritten strokes?,python|handwriting-recognition,33270085,Roman,https://stackoverflow.com/users/33270085/roman,2026-11-02T22:48:03+00:00,https://stackoverflow.com/questions/80014319/why-does-scikit-image-skeletonization-produce-off-center-loops-and-unwanted-bran,CC BY-SA 4.0,"<p>I'm developing a handwriting-to-plotter application. I need to convert scanned handwritten text into one-pixel-wide centerlines and then trace those centerlines into coordinate polylines.</p>
+<p>My problem is that the resulting skeletons are often significantly distorted: curves become jagged, some parts are not centered within the original strokes, and many short unwanted branches appear. This happens with several skeletonization algorithms, not just one.</p>
+<p><strong>What I have tried</strong></p>
+<p>I tested the following approaches:</p>
+<ul>
+<li><p>Otsu and adaptive thresholding.</p>
+</li>
+<li><p>Sauvola thresholding using <code>skimage.filters.threshold_sauvola</code>.</p>
+</li>
+<li><p>Noise removal using <code>remove_small_objects</code>.</p>
+</li>
+<li><p>Morphological closing.</p>
+</li>
+<li><p>Morphological skeletonization using erosion and dilation.</p>
+</li>
+<li><p>Zhang–Suen thinning.</p>
+</li>
+<li><p>Guo–Hall thinning.</p>
+</li>
+<li><p>Lee thinning.</p>
+</li>
+<li><p>Medial axis extraction using <code>skimage.morphology.medial_axis</code>.</p>
+</li>
+</ul>
+<p>The results are still unsatisfactory. Changing the skeletonization algorithm does not consistently solve the distortion.</p>
+<p><strong>Current implementation</strong></p>
+<p>This is the preprocessing and skeletonization code I am currently testing:</p>
+<pre class=""lang-py prettyprint-override""><code>from skimage import io, filters, morphology
+from scipy.ndimage import distance_transform_edt
+import numpy as np
+
+img = io.imread(&quot;input.png&quot;, as_gray=True)
+
+threshold = filters.threshold_sauvola(
+    img,
+    window_size=25,
+    k=0.2
+)
+
+binary = img &lt; threshold
+
+binary = morphology.remove_small_objects(
+    binary,
+    min_size=64
+)
+
+binary = morphology.binary_closing(
+    binary,
+    morphology.disk(1)
+)
+
+skeleton = morphology.skeletonize(binary)
+
+dist, medial = morphology.medial_axis(
+    binary,
+    return_distance=True
+)
+</code></pre>
+<p>I have also tried converting the skeleton into a graph using <code>sknw</code> and <code>networkx</code>, then removing short leaf edges. However, this only addresses some unwanted branches; it does not fix the underlying geometric distortion.</p>
+<p><strong>Expected result</strong></p>
+<p>I want the skeleton to follow the center of the original handwriting strokes as accurately as possible.</p>
+<p>The important requirements are:</p>
+<ul>
+<li><p>Preserve the original shape of handwritten curves.</p>
+</li>
+<li><p>Avoid unnecessary branches and artifacts.</p>
+</li>
+<li><p>Preserve loops, intersections, and connections between strokes.</p>
+</li>
+<li><p>Produce continuous one-pixel-wide centerlines.</p>
+</li>
+<li><p>Avoid excessive smoothing that changes the handwriting geometry.</p>
+</li>
+</ul>
+<p>Error: The resulting skeleton contains geometric distortions. In particular, some loops are visibly off-center, and unwanted short branches appear along otherwise smooth strokes.</p>
+<p>Is the problem caused by the binarized input, the skeletonization algorithm, or the geometry of the strokes themselves?
+<a href=""https://i.sstatic.net/oeoR38A4.jpg"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/oeoR38A4.jpg"" alt=""Marked errors"" /></a></p>
+<div class=""s-table-container""><table class=""s-table"">
+<thead>
+<tr>
+<th style=""text-align: center;"">Input image</th>
+<th style=""text-align: center;"">Output image</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style=""text-align: center;""><a href=""https://i.sstatic.net/ofHzseA4.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/ofHzseA4.png"" alt=""Input image"" /></a></td>
+<td style=""text-align: center;""><a href=""https://i.sstatic.net/3KiQDi1l.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/3KiQDi1l.png"" alt=""Output image"" /></a></td>
+</tr>
+</tbody>
+</table></div>
+"
+80014324,Google OAuth token exchange gives 401 invalid_client after successful consent,python|oauth-2.0|google-oauth,33268340,RKG Enterprises,https://stackoverflow.com/users/33268340/rkg-enterprises,2026-11-02T23:31:19+00:00,https://stackoverflow.com/questions/80014324/google-oauth-token-exchange-gives-401-invalid-client-after-successful-consent,CC BY-SA 4.0,"<p>I'm attempting to connect a local Python application to a Google Workspace mailbox using an internal Web application OAuth client, authorization-code flow with PKCE, and a loopback callback.</p>
+<p>Consent succeeds and the callback receives a code, but <code>POST https://oauth2.googleapis.com/token</code> returns HTTP <code>401</code> with invalid_client.<br />
+This occurs before <code>ID-token</code> verification or refresh-token storage.<br />
+Below is a reduced version of the token request from my application. The command-line prompts replace the application's runtime values and Keychain lookup.</p>
+<p>To use it, the code and PKCE verifier must come from the same fresh authorization transaction, and the client ID, secret, and redirect URI must match that transaction and the registered Web client.</p>
+<pre class=""lang-py prettyprint-override""><code>import http.client
+import json
+import ssl
+from getpass import getpass
+from urllib.parse import urlencode
+
+REDIRECT_URI = &quot;http://127.0.0.1:62428/api/auth/google-mail/callback/&quot;
+
+def exchange_code(code, code_verifier, client_id, client_secret):
+    form = urlencode({
+        &quot;code&quot;: code,
+        &quot;client_id&quot;: client_id,
+        &quot;client_secret&quot;: client_secret,
+        &quot;redirect_uri&quot;: REDIRECT_URI,
+        &quot;grant_type&quot;: &quot;authorization_code&quot;,
+        &quot;code_verifier&quot;: code_verifier,
+    }).encode(&quot;ascii&quot;)
+
+    connection = http.client.HTTPSConnection(
+        &quot;oauth2.googleapis.com&quot;,
+        timeout=10,
+        context=ssl.create_default_context(),
+    )
+    try:
+        connection.request(
+            &quot;POST&quot;,
+            &quot;/token&quot;,
+            body=form,
+            headers={&quot;Content-Type&quot;: &quot;application/x-www-form-urlencoded&quot;},
+        )
+        response = connection.getresponse()
+        body = response.read(32769)
+    finally:
+        connection.close()
+
+    error = None
+    if len(body) &lt;= 32768:
+        try:
+            payload = json.loads(body)
+            if isinstance(payload, dict):
+                error = payload.get(&quot;error&quot;)
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            pass
+
+    return response.status, error
+
+
+if __name__ == &quot;__main__&quot;:
+    status, error = exchange_code(
+        code=getpass(&quot;Fresh authorization code: &quot;),
+        code_verifier=getpass(&quot;PKCE verifier from the same transaction: &quot;),
+        client_id=input(&quot;Web client ID: &quot;).strip(),
+        client_secret=getpass(&quot;Client secret: &quot;),
+    )
+    print({&quot;status&quot;: status, &quot;error&quot;: error})
+</code></pre>
+<p>The expected result is a successful token exchange. The retained result from the live application was:</p>
+<pre class=""lang-none prettyprint-override""><code>HTTP status: 401
+
+OAuth error: invalid_client
+</code></pre>
+<p>The exact <code>error_description</code> was not retained. I have not yet confirmed the same failure using this standalone extraction.</p>
+<p>What I've checked:</p>
+<ul>
+<li><p>The runtime client ID matches the intended Google Cloud Web client.</p>
+</li>
+<li><p>The registered redirect URI matches the application's callback, including the trailing slash.</p>
+</li>
+<li><p>A freshly generated client secret was stored in macOS Keychain and loaded by the application. Replacing the secret did not resolve the live error.</p>
+</li>
+<li><p>The token request uses <code>application/x-www-form-urlencoded</code> with <code>code</code>, <code>client_id</code>, <code>client_secret</code>, <code>redirect_uri</code>, <code>grant_type=authorization_code</code>, and <code>code_verifier</code>.</p>
+</li>
+<li><p>Offline tests with dummy credentials show that the application and diagnostic helper construct identical requests. Special characters survive form encoding correctly.</p>
+</li>
+</ul>
+<p>Those offline tests verify request construction, but do not establish exactly what Google received during the live exchange or whether Google recognizes the stored secret as belonging to this client.</p>
+<p>What is the safest next diagnostic to distinguish a live request problem from a Google OAuth client-configuration problem without exposing credentials or repeatedly rotating secrets?</p>
+"
+80014347,Setattr on frozen slotted dataclass raises FrozenInstanceError in py3.13 but TypeError in py3.12,python|python-dataclasses,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-03T04:27:21+00:00,https://stackoverflow.com/questions/80014347/setattr-on-frozen-slotted-dataclass-raises-frozeninstanceerror-in-py3-13-but-typ,CC BY-SA 4.0,"<p>I have the following code:</p>
+<pre class=""lang-py prettyprint-override""><code>from dataclasses import dataclass
+
+@dataclass(frozen=True, slots=True)
+class Foo:
+    attr1: int
+
+f = Foo(1)
+
+f.attr2 = 42
+</code></pre>
+<p>In Python 3.13+, I get a <code>FrozenInstanceError</code>, as expected:</p>
+<pre class=""lang-none prettyprint-override""><code>Traceback (most recent call last):
+  File &quot;c:\Users\1\Downloads\stackoverflow.py&quot;, line 10, in &lt;module&gt;
+    f.attr2 = 42
+    ^^^^^^^
+  File &quot;&lt;string&gt;&quot;, line 15, in __setattr__
+dataclasses.FrozenInstanceError: cannot assign to field 'attr2'
+</code></pre>
+<p>But in Python &lt; 3.13, I get a strange <code>TypeError</code>:</p>
+<pre class=""lang-none prettyprint-override""><code>Traceback (most recent call last):
+  File &quot;c:\Users\1\Downloads\stackoverflow.py&quot;, line 10, in &lt;module&gt;
+    f.attr2 = 42
+    ^^^^^^^
+  File &quot;&lt;string&gt;&quot;, line 5, in __setattr__
+TypeError: super(type, obj): obj must be an instance or subtype of type
+</code></pre>
+<p>What is the reason for this behaviour?</p>
+<p>How can I work around it in Python &lt; 3.13? E.g. how can I catch the exception raised by <code>f.attr2 = 42</code>?</p>
+<p>Note: I also tested <code>@dataclass</code>es using the following args with no problems:</p>
+<ul>
+<li><code>frozen=True, slots=False</code>: this correctly raises <code>dataclasses.FrozenInstanceError: cannot assign to field 'attr2'</code> on both 3.12 and 3.13.</li>
+<li><code>frozen=False, slots=True</code>: this correctly raises <code>AttributeError: 'Foo' object has no attribute 'attr2'</code> on both versions.</li>
+</ul>
+<p>Note: I've been <a href=""https://stackoverflow.com/questions/76836403/typeerror-when-using-super-in-a-dataclass-with-slots-true"">here</a>, <a href=""https://stackoverflow.com/questions/73268995/typeerror-when-calling-super-in-dataclassslots-true-subclass"">here</a> and <a href=""https://stackoverflow.com/questions/46159210/what-is-the-difference-between-super-and-explicit-supercl-self-with-slots"">here</a>, which ask about calling <code>super()</code> in dataclasses. They exhibit a similar <code>TypeError</code>, but mine happens in <code>__setattr__</code> whereas theirs is in a user-defined method.</p>
+"
+80014414,pygame OOP display,python|oop|pygame,33271742,Austine,https://stackoverflow.com/users/33271742/austine,2026-11-03T11:34:41+00:00,https://stackoverflow.com/questions/80014414/pygame-oop-display,CC BY-SA 4.0,"<p>I'm using <em>OOP</em> to code my <em>pygame</em> visual novel project for school, but i've run into a problem where my code is working but it's not doing what i want it to do, which is to <strong>display a background illustration</strong>. right now the display surface is just a black screen but its supposed to display a file called <em>loveiscruel_illust//backgrounds//titlescreen.jpeg</em>.</p>
+<p>When trying to solve this by myself, i changed some things based on solutions to similar issues that i found, but it wasn't enough to make it work properly, and i'm just stuck. Is there any way i can correct this?.</p>
+<p>code for class:</p>
+<pre><code>class illust:
+    def __init__(self, file):
+        self.file = file
+    def set_file_size(self, file):
+        file = pygame.transform.scale(file,(500,500))
+        return file
+    def draw(self, file):
+        screen.blit(self.file, (0,0))
+        return(file)
+</code></pre>
+<p>part of main code for displaying background image of start page:</p>
+<pre><code>titlescreen = pygame.image.load(&quot;loveiscruel_illust//backgrounds//titlescreen.jpeg&quot;)
+titlescreen_display = illust(file = titlescreen)
+titlescreen_display = titlescreen_display.set_file_size
+titlescreen_display = illust(file = titlescreen_display)
+titlescreen_display.draw
+</code></pre>
+<p><img src=""https://i.sstatic.net/w3qf1TY8.png"" alt=""output"" /></p>
+"
+80014464,Can I use HSV in Tkinter?,python|tkinter|hsv,30253853,Rowan Harris,https://stackoverflow.com/users/30253853/rowan-harris,2026-11-03T16:00:16+00:00,https://stackoverflow.com/questions/80014464/can-i-use-hsv-in-tkinter,CC BY-SA 4.0,"<p>Can I use HSV in tkinter instead of hex? If so, how?</p>
+"
+80014639,How to make a Venn diagram where items of subsets are visible?,python|venn-diagram,32365167,Dragoran21,https://stackoverflow.com/users/32365167/dragoran21,2026-11-04T11:14:10+00:00,https://stackoverflow.com/questions/80014639/how-to-make-a-venn-diagram-where-items-of-subsets-are-visible,CC BY-SA 4.0,"<p>I made a Venn diagram based on the <a href=""https://towardsdatascience.com/professional-venn-diagrams-in-python-638abfff39cc/"" rel=""nofollow noreferrer"">Towards Data Science example</a>, but I was wondering if there was a way to make each item in the sets visible in the circles. For example, how do I make TDS's diagram show which person was in which group?</p>
+<p>Or how to do it in my code?</p>
+<p>Here is also my code, where you can put this chart as data.txt:</p>
+<div class=""s-table-container""><table class=""s-table"">
+<thead>
+<tr>
+<th>Clinical</th>
+<th>Environment</th>
+<th>Food</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>B</td>
+<td>B</td>
+<td>B</td>
+</tr>
+<tr>
+<td>C</td>
+<td>C</td>
+<td>X</td>
+</tr>
+<tr>
+<td>D</td>
+<td>X</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Y</td>
+<td>L</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Z</td>
+<td>R</td>
+</tr>
+</tbody>
+</table></div>
+<pre class=""lang-py prettyprint-override""><code>df=pd.read_csv(data.txt, sep='\t')
+
+
+C=set(df['Clinical'].dropna()) #The columns are not equal lenght in real dataframe
+E=set(df['Environmental'].dropna())
+F=set(df['Food'].dropna())
+
+# Venn diagran subsection
+CE_overlap = C &amp; E
+CF_overlap = C &amp; F
+EF_overlap = E &amp; F
+CEF_overlap = C &amp; E &amp; F
+
+C_rest = C - CE_overlap - CF_overlap
+E_rest = E - CE_overlap - EF_overlap
+F_rest = F - CF_overlap - EF_overlap
+
+CE_only = CE_overlap - CEF_overlap
+CF_only = CF_overlap - CEF_overlap
+EF_only = EF_overlap - CEF_overlap
+
+
+from collections import Counter
+from matplotlib_venn import venn2, venn3
+import matplotlib.pyplot as plt
+
+sets = Counter()
+sets['100'] = len(C_rest) #here is the part I want change
+sets['010'] = len(E_rest) #How to add 
+sets['001'] = len(F_rest)
+sets['110'] = len(CE_only)
+sets['101'] = len(CF_only)
+sets['011'] = len(EF_only)
+sets['111'] = len(CEF_overlap)
+
+labels = ('CLIN', 'ENVI', 'FOOD')
+plt.figure(figsize=(7,7))
+ax = plt.gca()
+venn3(subsets=sets, set_labels=labels, ax=ax,set_colors=
+      ('lightskyblue','forestgreen','orange'),alpha=0.7)
+plt.show()
+</code></pre>
+<p>Thanks.</p>
+"
+80014652,Python SQLModel FastAPI get 1 row with 2 connected table datas,python|sqlalchemy|fastapi|sqlmodel,33227984,xAvareS,https://stackoverflow.com/users/33227984/xavares,2026-11-04T11:57:37+00:00,https://stackoverflow.com/questions/80014652/python-sqlmodel-fastapi-get-1-row-with-2-connected-table-datas,CC BY-SA 4.0,"<p>I have this API which should get <code>one item_1</code> with (connected table to) <code>item_2.id and item_2.title</code>.</p>
+<pre class=""lang-py prettyprint-override""><code>@app.get(&quot;/placeholder/{item_id}&quot;, status_code=200)
+def get_one_item(*, session: Session = Depends(get_session), item_id: UUID):
+    &quot;&quot;&quot;This function (api) gets one specific item_id.&quot;&quot;&quot;
+    specific_item = session.exec(
+        select(Item, Item_2)
+        .where(Item.item_id == item_id)
+        .where(Item.item_2_id == Item_2.item_2_id)
+    ).first()
+    if not specific_item :
+        raise HTTPException(status_code=404, detail=&quot;Deze item bestaat niet.&quot;)
+    return specific_item
+</code></pre>
+<p>When I test this API in FastAPI-Swagger UI, I get the following error:</p>
+<blockquote>
+<p>ValueError: [ValueError('dictionary update sequence element #0 has length 18; 2 is required'), TypeError('vars() argument must have __dict__ attribute')]</p>
+</blockquote>
+<p>I have another API which was returning all items, had the same issue like this but since it was returning <code>.all()</code> instead of <code>.first()</code> fixed it by adding this:</p>
+<pre><code>return [
+        {
+            &quot;item&quot;: vars(item),
+            &quot;item_2&quot;: {&quot;id&quot;: item_2.id,&quot;title&quot;: item_2_title},
+        }
+        for (item, item_2) in items
+]
+</code></pre>
+<p>This code makes nested dictionary in list where I can access <code>item</code> and <code>item_2</code> details that I have specified. How would I make sure that I can get same results without for loop in <code>get_one_item</code> function?</p>
+"
+80014683,"Do proxy credentials containing @ or : need percent-encoding in requests' proxies dict, and is quote(safe="""") correct?",python|python-requests,33087222,VPSTTT,https://stackoverflow.com/users/33087222/vpsttt,2026-11-04T13:52:28+00:00,https://stackoverflow.com/questions/80014683/do-proxy-credentials-containing-or-need-percent-encoding-in-requests-proxie,CC BY-SA 4.0,"<p>I'm sending HTTPS requests through an authenticated HTTP proxy with the Requests library. The password contains <code>@</code> and <code>:</code>, which are reserved characters in a URL's userinfo part.</p>
+<pre class=""lang-py prettyprint-override""><code>import requests
+
+from urllib.parse import quote
+
+user = &quot;user&quot;
+
+password = &quot;p@ss:word&quot;          # example value, contains @ and :
+
+host = &quot;proxy.example.com:8080&quot;
+
+proxy_url = f&quot;http://{quote(user, safe='')}:{quote(password, safe='')}@{host}&quot;
+
+proxies = {
+
+    &quot;http&quot;: proxy_url,
+
+    &quot;https&quot;: proxy_url,
+
+}
+
+r = requests.get(&quot;https://httpbin.org/ip&quot;, proxies=proxies, timeout=10)
+
+print(r.status_code, r.text)
+</code></pre>
+<p>The same URL can also be supplied through the environment instead of the <code>proxies</code> argument:</p>
+<pre class=""lang-bash prettyprint-override""><code>export HTTPS_PROXY='http://user:p%40ss%3Aword@proxy.example.com:8080'
+
+python script.py
+</code></pre>
+<p>My understanding is this:</p>
+<ol>
+<li><p>Without encoding, <code>p@ss:word</code> makes the URL ambiguous, because everything after the last <code>@</code> is read as the host.</p>
+</li>
+<li><p>With <code>quote(password, safe='')</code>, the string becomes <code>p%40ss%3Aword</code>.</p>
+</li>
+<li><p>Requests is supposed to percent-decode the userinfo again before it builds the <code>Proxy-Authorization: Basic ...</code> header for the <code>CONNECT</code> request.</p>
+</li>
+</ol>
+<p>I could not find this stated explicitly in the Requests documentation. I only want to rely on it if it is guaranteed behavior and not an accident of the current implementation.</p>
+<p>When credentials are embedded in a proxy URL passed to Requests (via <code>proxies=</code> or <code>HTTPS_PROXY</code>), does Requests unquote them before sending <code>Proxy-Authorization</code>, and is <code>urllib.parse.quote(value, safe='')</code> the right way to encode them?</p>
+<p>I'm also interested in whether the answer differs between the <code>proxies=</code> argument and the environment variables, since both go through different code paths in <code>Session</code>.</p>
+<p>Environment: Python 3, Requests v2.x, urllib3 v2.x, HTTP proxy that requires Basic authentication.</p>
+"
+80014691,MQTT over multiple threads,python|multithreading|mqtt,18473384,M_G_Shad_Man,https://stackoverflow.com/users/18473384/m-g-shad-man,2026-11-04T14:42:58+00:00,https://stackoverflow.com/questions/80014691/mqtt-over-multiple-threads,CC BY-SA 4.0,"<p>I am trying to create a Python script that, upon receiving a message from an HTTP server, redirects this message to an MQTT broker. I have created the mqtt broker through amqtt, and I am using the same library in this project to run a publisher.</p>
+<pre><code>import asyncio
+import logging
+import time
+import threading
+
+from MessageInterface import MessageInterface,MessageType, HearthBeatMessage
+
+from amqtt.client import MQTTClient
+from amqtt.errors import ClientError, ConnectError
+from amqtt.mqtt.constants import QOS_1, QOS_2, QOS_0
+
+class MQTTNEXSOSClient:
+
+    def item_added(uselessself, client, msg):
+        asyncio.run(client.sendInformation(msg.AgentBaseTopic(), msg.message(), msg.qos))
+
+
+    def __init__(self):
+        self.logger = logging.getLogger(__name__)
+        self.MQTTBrokerAddess = &quot;mqtt://localhost:1883&quot;
+        self.SubscriberActive = True
+        self.messageQueque = []
+        self.threads = (threading.Thread(target=self.checkQueque))
+        self.threads.daemon = True
+        self.threads.start()
+        asyncio.get_event_loop().run_until_complete(self.test())
+
+    def checkQueque(self): 
+        while self.SubscriberActive:
+            time.sleep(1)
+            print(&quot;Hi&quot;)
+            for msg in self.messageQueque:
+                val = str(msg.message()).encode(&quot;utf-8&quot;)
+                &lt;INSERT HERE THE OPTIONS BELOW&gt;
+
+            self.messageQueque.clear()
+
+    async def test(self):
+        print(&quot;Hello 2&quot;)    
+        c = MQTTClient()
+        await c.connect(&quot;mqtt://localhost:1883&quot;)
+        
+    def turnOff(self):
+        self.SubscriberActive = False
+
+
+    def sendMessage(self, messageType, digitaltwin):
+        if messageType == MessageType.heartbeat:
+            msg = HearthBeatMessage(digitaltwin)
+        else:
+            msg = WARAPSMessageInterface(digitaltwin)
+        self.messageQueque.append(msg)
+</code></pre>
+<p>In the code above, I am trying to estabilish a connection to the broker in the test function. when the function is invoked in the init function, there are no problem and the broker register the new client. However, if I try to invoke the same function in the check queque the system stops due to erros independently on the soltion I try.</p>
+<p>If I try the same code:</p>
+<pre><code>asyncio.get_event_loop().run_until_complete(self.test())
+</code></pre>
+<pre><code>Exception has occurred: RuntimeError
+There is no current event loop in thread 'Thread-7 (checkQueque)'.
+  File &quot;C:\Users\mattiagi\OneDrive - KTH\Streaming element\BackEndServer_Python_tentative\file.py&quot;, line 59, in checkQueque
+    asyncio.get_event_loop().run_until_complete(self.test())
+RuntimeError: There is no current event loop in thread 'Thread-7 (checkQueque)'.
+</code></pre>
+<p>If I use the</p>
+<pre><code>asyncio.run(self.test())
+</code></pre>
+<pre><code>Exception has occurred: ConnectError
+Too many failed attempts
+RuntimeError: cannot schedule new futures after interpreter shutdown
+
+During handling of the above exception, another exception occurred:
+
+RuntimeError: cannot schedule new futures after interpreter shutdown
+
+The above exception was the direct cause of the following exception:
+
+  File &quot;C:\Users\mattiagi\OneDrive - KTH\Streaming element\BackEndServer_Python_tentative\file.py&quot;, line 65, in test
+    await c.connect(&quot;mqtt://localhost:1883&quot;)
+  File &quot;C:\Users\mattiagi\OneDrive - KTH\Streaming element\BackEndServer_Python_tentative\file.py&quot;, line 58, in checkQueque
+    asyncio.run(self.test())
+amqtt.errors.ConnectError: Too many failed attempts
+</code></pre>
+<p>If I create the loop and run it with</p>
+<pre><code>loop = asyncio.new_event_loop()
+asyncio.set_event_loop(loop)
+asyncio.run_coroutine_threadsafe(self.test(), loop)
+loop.close()
+</code></pre>
+<pre><code>C:\TPFAPPS\Python\Python310\lib\asyncio\base_events.py:671: RuntimeWarning: coroutine 'MQTTNEXSOSClient.test' was never awaited
+  self._ready.clear()
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+</code></pre>
+<p>If I create the thread:</p>
+<pre><code>threads = (threading.Thread(target=asyncio.run, args=(self.test(),)))
+threads.daemon = True
+threads.start()
+</code></pre>
+<pre><code>
+Exception has occurred: ConnectError
+Too many failed attempts
+RuntimeError: cannot schedule new futures after interpreter shutdown
+
+During handling of the above exception, another exception occurred:
+
+RuntimeError: cannot schedule new futures after interpreter shutdown
+
+The above exception was the direct cause of the following exception:
+
+  File &quot;C:\Users\mattiagi\OneDrive - KTH\Streaming element\BackEndServer_Python_tentative\fil.py&quot;, line 65, in test
+    await c.connect(&quot;mqtt://localhost:1883&quot;)
+amqtt.errors.ConnectError: Too many failed attempts
+</code></pre>
+<p>Has anyone any suggestions? This seems to be a conflict between corutines and threads, but I have no idea of how to solve it.</p>
+<p>thank you</p>
+"
+80014740,Try/except failing to catch exceptions,python|python-3.x|sqlalchemy,1695672,Philip Kearns,https://stackoverflow.com/users/1695672/philip-kearns,2026-11-04T18:43:28+00:00,https://stackoverflow.com/questions/80014740/try-except-failing-to-catch-exceptions,,"<p>This code is an excerpt from a script I wrote:</p>
+<pre class=""lang-py prettyprint-override""><code>import sys
+import sqlalchemy as db
+#import sqlite3,sqlalchemy,sys
+
+DBfile = &quot;/etc/SQLAlchemy1_users.db&quot;
+DBurl = &quot;sqlite:///%s&quot; % DBfile
+# Defining the Engine
+try:
+    engine = db.create_engine(DBurl,echo=True)
+#except (sqlite3.OperationalError,sqlalchemy.exc.OperationalError) as OpenErr:
+except:
+    sys.stderr.write(&quot;ERROR: Cannot open file %s\n&quot; % DBfile)
+else:
+    print(&quot;Database engine created&quot;)
+</code></pre>
+<p>As part of my testing I'm deliberately trying to create a database file in a directory for which I do not have write permissions.  Initially I tried trapping the specific exceptions it was throwing, but that wasn't working so I put a general <code>except</code>.  Unfortunately in both cases the exceptions are still coming through:</p>
+<pre class=""lang-none prettyprint-override""><code>Traceback (most recent call last):
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/engine/base.py&quot;, line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/engine/base.py&quot;, line 3317, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/base.py&quot;, line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/base.py&quot;, line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/base.py&quot;, line 712, in checkout
+    rec = pool._do_get()
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/impl.py&quot;, line 177, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py&quot;, line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/impl.py&quot;, line 175, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/base.py&quot;, line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/base.py&quot;, line 674, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/base.py&quot;, line 900, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py&quot;, line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/base.py&quot;, line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/engine/create.py&quot;, line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/engine/default.py&quot;, line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: unable to open database file
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File &quot;/Volumes/WD2T-docs/docs-shared/Computers/Programming/Web/Prototype/./SQLAlchemy1.py&quot;, line 33, in &lt;module&gt;
+    metadata_obj.create_all(engine)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/sql/schema.py&quot;, line 5931, in create_all
+    bind._run_ddl_visitor(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        ddl.SchemaGenerator, self, checkfirst=checkfirst, tables=tables
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/engine/base.py&quot;, line 3267, in _run_ddl_visitor
+    with self.begin() as conn:
+         ~~~~~~~~~~^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py&quot;, line 141, in __enter__
+    return next(self.gen)
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/engine/base.py&quot;, line 3257, in begin
+    with self.connect() as conn:
+         ~~~~~~~~~~~~^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/engine/base.py&quot;, line 3293, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/engine/base.py&quot;, line 145, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        err, dialect, engine
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/engine/base.py&quot;, line 2448, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/engine/base.py&quot;, line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/engine/base.py&quot;, line 3317, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/base.py&quot;, line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/base.py&quot;, line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/base.py&quot;, line 712, in checkout
+    rec = pool._do_get()
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/impl.py&quot;, line 177, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py&quot;, line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/impl.py&quot;, line 175, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/base.py&quot;, line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/base.py&quot;, line 674, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/base.py&quot;, line 900, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py&quot;, line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/pool/base.py&quot;, line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/engine/create.py&quot;, line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/opt/local/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sqlalchemy/engine/default.py&quot;, line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+</code></pre>
+<p>Why aren't the exceptions being trapped?</p>
+"
+80014764,How to use Ellipsis as function argument default,python|python-typing|pyright,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-04T20:52:53+00:00,https://stackoverflow.com/questions/80014764/how-to-use-ellipsis-as-function-argument-default,CC BY-SA 4.0,"<p>After reading <a href=""https://stackoverflow.com/questions/54405918/python-3-ellipsis-in-function-parameters"">this Q&amp;A</a>, I decided to try using <code>Ellipsis</code> as a function argument default:</p>
+<pre class=""lang-py prettyprint-override""><code>def func(arg: int = ...):
+    print(arg)
+</code></pre>
+<p>However, Pyright complains:</p>
+<pre class=""lang-none prettyprint-override""><code>Expression of type &quot;EllipsisType&quot; cannot be assigned to parameter of type &quot;int&quot;
+  &quot;EllipsisType&quot; is not assignable to &quot;int&quot;
+</code></pre>
+<p>Because <code>...</code> isn't an <code>int</code>. So I tried using a <code>Union</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>def func(arg: int | Ellipsis = ...):
+    print(arg)
+</code></pre>
+<p>Pyright still complains:</p>
+<pre class=""lang-none prettyprint-override""><code>Variable not allowed in type expression
+(variable) Ellipsis: Unknown
+</code></pre>
+<p>It only works if the function body is a literal <code>Ellipsis</code> (not <code>print(arg)</code> or even <code>pass</code>):</p>
+<pre class=""lang-py prettyprint-override""><code>def func(arg: int = ...): # happy pyright!
+    ...
+</code></pre>
+<p>Why does it work here but not anywhere else? How can I make <code>...</code> work in all situations?</p>
+"
+80014774,Is there an equivalent to __import__ but for lazy imports?,python|python-import,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-04T21:48:29+00:00,https://stackoverflow.com/questions/80014774/is-there-an-equivalent-to-import-but-for-lazy-imports,CC BY-SA 4.0,"<p>Since its earliest days, Python allowed dynamically importing modules via <a href=""https://docs.python.org/3/builtins/functions.html#import__"" rel=""nofollow noreferrer""><code>builtins.__import__()</code></a>:</p>
+<pre class=""lang-py prettyprint-override""><code>np = __import__('numpy')
+</code></pre>
+<p>Although this is now discouraged in favour of <a href=""https://docs.python.org/3/library/importlib.html#importlib.import_module"" rel=""nofollow noreferrer""><code>importlib.import_module()</code></a>.</p>
+<p>Python 3.15 introduced <a href=""https://docs.python.org/3.15/reference/simple_stmts.html#lazy"" rel=""nofollow noreferrer"">lazy imports</a>, with new <code>lazy import</code> and <code>lazy from</code> syntax:</p>
+<pre class=""lang-py prettyprint-override""><code>lazy import numpy as np
+</code></pre>
+<p>Is there an equivalent to <code>__import__()</code> or <code>import_module()</code> to dynamically and <em>lazily</em> import modules?</p>
+<p>(I've been <a href=""https://docs.python.org/3/whatsnew/3.15.html#pep-810-explicit-lazy-imports"" rel=""nofollow noreferrer"">here</a> and <a href=""https://docs.python.org/3/whatsnew/3.15.html#pep-810-explicit-lazy-imports"" rel=""nofollow noreferrer"">here</a>, but there's no mention of a dynamic mechanism. And the <a href=""https://docs.python.org/3/builtins/functions.html"" rel=""nofollow noreferrer"">builtin functions page</a> only mentions <code>__import__()</code>.)</p>
+"
+80014777,How can I sum elements of a tensor based on a condition of one out of two values in its index pair into a new tensor using the pytorch package?,python|pytorch|physics-engine,33280062,Jay Reddy,https://stackoverflow.com/users/33280062/jay-reddy,2026-11-04T22:02:58+00:00,https://stackoverflow.com/questions/80014777/how-can-i-sum-elements-of-a-tensor-based-on-a-condition-of-one-out-of-two-values,CC BY-SA 4.0,"<p><strong>Given the following index tensor:</strong></p>
+<p><code>id = ([[0, 1], [0, 2], [1,2]])</code></p>
+<p>that corresponds to the tensor:</p>
+<p><code>val = ([[a, b, c], [e, f, g], [h, i, j]])</code></p>
+<p>such that element [a, b, c] has an index of [0,1], element [e, f, g] has an index of [0, 2], ectara.</p>
+<p>How can I return a tensor where in index representation it is</p>
+<p><code>new_ten_id = ([[[0, 1] + [0, 2]], [[1, 2] + (-[0, 1])], [(-[0, 2]) + (-[1, 2])]])</code></p>
+<p>and the tensor of values would be</p>
+<p><code>new_ten_val = ([[a+e, b+f, c+g], [h-a, i-b, j-c], [-e-h, -f-i, -g-j]]).</code></p>
+<p>-----</p>
+<p><strong>I have tried the following code:</strong></p>
+<pre><code>n_part = 3
+F_sum_empty = torch.zeros(n_part, 3)
+F_sum = torch.scatter_add(F_sum_empty, 1, id[:, 0], val)
+F_sum = torch.scatter_add(F_sum_empty, 1, id[:, 1], -val)
+
+==&gt;
+
+RuntimeError: Index tensor must have the same number of dimensions as self tensor
+</code></pre>
+<p>along with multiple other variations of indexing and troubleshooting with little success. It says the index tensor must have the same number of dimensions as the self tensor, but I need them to stay in this specific shape. I am not sure if I need some other sum function or if it is an inherent issue with how the index, source tensor, and output tensor correlate with each other. I've read through the PyTorch documentation, but it has not been very helpful to me. Maybe I'm missing something obvious? The application is summing forces found from the Lennard-Jones potential in x, y, and z directions of particle pairs to find acceleration. The idea is that it should hopefully scale with higher orders of n.</p>
+"
+80014848,How to build Pip RPM from bootstrap using tarball/wheel?,python|macos|pip|rpm|rpmbuild,16666356,Somya Ranjan Jena,https://stackoverflow.com/users/16666356/somya-ranjan-jena,2026-11-05T07:39:01+00:00,https://stackoverflow.com/questions/80014848/how-to-build-pip-rpm-from-bootstrap-using-tarball-wheel,CC BY-SA 4.0,"<p>I am packaging pip v26.2.2 as an RPM (python311-pip) to be installed inside a custom, isolated prefix.</p>
+<p>The target build environment is a completely clean, offline Docker container that lacks a pre-installed system pip, external package index access, or pre-packaged PEP 517 build backends.</p>
+<p><strong>Environment Reproducer (Dockerfile)</strong></p>
+<p>To illustrate the exact constraints, here is a minimal reproduction of the clean Docker build environment:</p>
+<pre><code>FROM rockylinux:9-minimal
+
+# Setup isolated custom Python 3.11 prefix and minimal build tools
+RUN microdnf install -y rpm-build rpmdevtools dnf-plugins-core \
+    python311 python311-devel python311-setuptools \
+    pyproject-rpm-macros python3-rpm-generators zip unzip &amp;&amp; \
+    microdnf clean all
+
+WORKDIR /build
+</code></pre>
+<p><strong>The Problem &amp; Reference Spec Discrepancies</strong></p>
+<p>While older enterprise RPM specs for Python 3.11 python-pip relied on deprecated legacy setup.py build paths, modern versions have migrated strictly to PEP 517 compliance governed by pyproject.toml (utilizing flit_core as its build backend).</p>
+<p>When examining modern reference implementations—such as CentOS Stream's and AlmaLinux's <a href=""https://gitlab.com/redhat/centos-stream/rpms/python3.14-pip/-/blob/c10s/python3.14-pip.spec?ref_type=heads"" rel=""nofollow noreferrer"">python3.14-pip.spec on c10s</a>—they leverage modern RPM macros (%pyproject_wheel, %pyproject_install, %pyproject_save_files).</p>
+<p>However, adopting these macros inside our strictly isolated offline container introduces a circular bootstrapping dependency:</p>
+<p>Modern build macros and frontends internally invoke pip or build tools (python3-build, python3-installer) to compile packages.</p>
+<p>Because our target custom prefix and buildroot lack a pre-installed system pip or package index access, standard macro execution fails.</p>
+<p>Our build constraints strictly limit us to using only python311-devel, python311-setuptools, pyproject-rpm-macros, python3-rpm-generators, and basic archiving utilities (zip/unzip).</p>
+<p>When attempting to build the <code>pip</code> wheel using:</p>
+<pre><code>%{\__python3} -m flit_core.wheel --outdir dist
+</code></pre>
+<p>It fails because <code>flit_core</code> is not present in the clean environment. However, my build constraints strictly limit me to using only <code>python311-devel</code>, <code>python311-setuptools</code>, <code>pyproject-rpm-macros</code>, <code>python3-rpm-generators</code>, and basic archiving utilities (<code>zip</code>/<code>unzip</code>). I cannot rely on a pre-existing host <code>pip</code> to install build-time dependencies.</p>
+<p>I've tried:</p>
+<ol>
+<li><p><strong>Downloading <code>flit_core</code> as a secondary source (<code>Source1</code>)</strong>: I successfully unpack <code>flit_core</code> alongside <code>pip</code> during <code>%prep</code> and export its <code>src/</code> path to <code>PYTHONPATH</code>.</p>
+</li>
+<li><p><strong>Extracting wheels manually</strong>: I tried building <code>flit_core</code> locally into a staging folder and extracting its <code>.whl</code> archive via Python’s <code>zipfile</code> module to avoid calling <code>pip install</code> (since <code>pip</code> isn't installed yet).</p>
+</li>
+</ol>
+<p>Given this strictly isolated offline container setup and the explicit set of available build dependencies, how can we properly bootstrap and orchestrate flit_core as a local build backend during the rpmbuild %build phase to successfully generate and install the pip wheel into our custom prefix, bridging the gap between legacy specs and modern PEP 517 macro workflows?</p>
+"
+80014856,Python SQLModel FastAPI update existing data,python|sqlalchemy|fastapi|sqlmodel,33227984,xAvareS,https://stackoverflow.com/users/33227984/xavares,2026-11-05T08:38:48+00:00,https://stackoverflow.com/questions/80014856/python-sqlmodel-fastapi-update-existing-data,CC BY-SA 4.0,"<p>I have an API which should update the <code>title</code> of item and it also should check if there is already a record stored in database before update with that new <code>title</code> and  with the same <code>foreign_key_id</code>, but doesnt seem to work.</p>
+<pre><code>@app.patch(
+    &quot;/update_item/{item_id}&quot;,
+    response_model=ItemPublic,
+    status_code=200,
+)
+def update_item(
+    *,
+    session: Session = Depends(get_session),
+    item_id: UUID,
+    item: UpdateItem,
+):
+    &quot;&quot;&quot;This function (api) is to update item.&quot;&quot;&quot;
+    db_item = session.get(Item, item_id)
+    if not db_item :
+        raise HTTPException(
+            status_code=404, detail=&quot;Dit item bestaat niet.&quot;
+        )
+    item_data = item.model_dump(exclude_unset=True)
+    db_item.sqlmodel_update(item_data)
+    check_if_item_exists = session.exec(
+        select(Item)
+        .where(Item.title == item.title)
+        .where(Item.foreign_key_id == item.foreign_key_id)
+    ).first()
+    if check_if_item_exists:
+        raise HTTPException(
+            status_code=409, detail=&quot;Dit item bestaat al.&quot;
+        )
+    session.add(db_item)
+    session.commit()
+    session.refresh(db_item)
+    return db_item
+</code></pre>
+<p>When I try to update a specific <code>item</code> I get greeted with this specific error:</p>
+<pre><code>{
+  &quot;detail&quot;: &quot;Dit item bestaat al.&quot;
+}
+</code></pre>
+<p>I think it compares <code>title</code> to original <code>title</code> instead of the new <code>title</code>.</p>
+<p>My expectation: My expectation is to check if the new <code>title</code> that I provided are already added by <code>foreign_key_id</code>, if yes then he should get <code>Dit item bestaat al.</code> otherwise it should update it. I am trying to prevent updating an item <code>title</code> to already existing <code>item</code> with that <code>title</code> of <code>foreign_key_id</code> but cant figure out what i need to do to solve this.</p>
+"
+80014888,How to narrow down an ast selection to only assignments with a name on the RHS,python|python-ast,669301,NickC,https://stackoverflow.com/users/669301/nickc,2026-11-05T10:55:18+00:00,https://stackoverflow.com/questions/80014888/how-to-narrow-down-an-ast-selection-to-only-assignments-with-a-name-on-the-rhs,CC BY-SA 4.0,"<p>Is there some way I can narrow down this method of selecting from the <code>ast</code> tree only the <code>Assign/value/Name/id</code> nodes so that they can be modified? At the moment the <code>print(&quot;xyz&quot;)</code> node is also being identified.  I want to modify <code>CONSTn</code> to the appropriate value from const_dir{}.</p>
+<p><code>Text.py</code>:</p>
+<pre><code>print(&quot;xyz&quot;)
+const_dir = {&quot;CONST1&quot;: &quot;a&quot;, &quot;CONST2&quot;: &quot;b&quot;, &quot;CONST3&quot;: &quot;c&quot;}
+x = CONST1
+y = CONST2
+z = CONST3
+</code></pre>
+<p>Full AST dump for info:</p>
+<pre><code>Module(
+    body=[
+        Expr(
+            value=Call(
+                func=Name(id='print'),
+                args=[
+                    Constant(value='xyz')])),
+        Assign(
+            targets=[
+                Name(id='const_dir', ctx=Store())],
+            value=Dict(
+                keys=[
+                    Constant(value='CONST1'),
+                    Constant(value='CONST2'),
+                    Constant(value='CONST3')],
+                values=[
+                    Constant(value='a'),
+                    Constant(value='b'),
+                    Constant(value='c')])),
+        Assign(
+            targets=[
+                Name(id='x', ctx=Store())],
+            value=Name(id='CONST1')),
+        Assign(
+            targets=[
+                Name(id='y', ctx=Store())],
+            value=Name(id='CONST2')),
+        Assign(
+            targets=[
+                Name(id='z', ctx=Store())],
+            value=Name(id='CONST3'))])
+</code></pre>
+<p><code>Main.py</code>:</p>
+<pre><code>import ast
+
+class ReplaceConstants(ast.NodeTransformer):
+    def generic_visit(self, node):
+        super().generic_visit(node)  # Added this line
+        if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
+            print(f&quot;{node.id=}, {node.ctx=} &lt;- *********************&quot;)
+            # modify node here
+        return node
+
+def replace_constants(line: str):
+    ast_tree = ast.parse(line, type_comments=True)
+    # modify ast_tree here
+    oReplaceConstants = ReplaceConstants()
+    oReplaceConstants.visit(ast_tree)
+    modi_ast = ast.unparse(ast_tree)
+    return modi_ast
+
+with open(&quot;Test.py&quot;, mode=&quot;r&quot;) as f:
+    source_code = f.read()
+
+for line in source_code.splitlines():
+    modi_source = replace_constants(line)
+    print(f&quot;{modi_source=}&quot;)
+
+exit()
+</code></pre>
+<p>A further example of what the file being parsed might look like:</p>
+<pre><code>#DEF CONST1 'a', CONST2 'b'
+#DEF CONST3 True
+bee = CONST2
+#UNDEF CONST2
+noBee = CONST2
+if True:
+    x = CONST1
+</code></pre>
+"
+80014919,Why my API returns null into my website rather than returning the task?,python|fastapi,33240346,Shehab Helmi,https://stackoverflow.com/users/33240346/shehab-helmi,2026-11-05T12:35:10+00:00,https://stackoverflow.com/questions/80014919/why-my-api-returns-null-into-my-website-rather-than-returning-the-task,,"<p>When I run this code and go to /todo/2 endpoint the website returns 'null'.</p>
+<p>Here is the code:</p>
+<pre class=""lang-py prettyprint-override""><code>
+
+tasks = [
+    {&quot;task_id&quot;:1 , &quot;task_name&quot;:&quot;Study&quot;},
+    {&quot;task_id&quot;:2 , &quot;task_name&quot;:&quot;Code&quot;},
+    {&quot;task_id&quot;:3 , &quot;task_name&quot;:&quot;Play&quot;},
+]
+
+@app.get(&quot;/todo/{taskId}&quot;)
+def getTask(taskId):
+   for task in tasks:
+        if task['task_id'] == taskId:
+           return task
+
+        else:
+            continue
+</code></pre>
+<p>I tried to fix if statements and test to put taskId = 1 or 2 or 3 but it did not work. and i tried this code without an api syntax and it worked like this code</p>
+<pre class=""lang-py prettyprint-override""><code>
+
+tasks = [
+    {&quot;task_id&quot;:1 , &quot;task_name&quot;:&quot;Study&quot;},
+    {&quot;task_id&quot;:2 , &quot;task_name&quot;:&quot;Code&quot;},
+    {&quot;task_id&quot;:3 , &quot;task_name&quot;:&quot;Play&quot;},
+]
+
+def gettask(taskId):
+    for task in tasks:
+        if task['task_id'] == taskId:
+            return task
+
+        else :
+            continue
+
+print(gettask(2))
+
+</code></pre>
+"
+80014991,Handling cache invalidation while a shared in-flight task is still running,python|caching|concurrency|python-asyncio,20315075,Faheem,https://stackoverflow.com/users/20315075/faheem,2026-11-05T21:37:39+00:00,https://stackoverflow.com/questions/80014991/handling-cache-invalidation-while-a-shared-in-flight-task-is-still-running,CC BY-SA 4.0,"<p>I'm experimenting with an async cache where multiple callers requesting the same key share one running task.</p>
+<p>Most things seem to work fine, but I'm not sure how to handle it when a key gets invalidated before the original fetch has finished.</p>
+<p>Here's a simplified version of what I'm working with:</p>
+<pre><code>import asyncio
+
+cache = {}
+pending = {}
+versions = {}
+
+async def fetch(key, version):
+    await asyncio.sleep(1 if version == 0 else 0.2)
+    return f&quot;{key}-v{version}&quot;
+
+async def get_data(key):
+    version = versions.get(key, 0)
+
+    if key in cache:
+        return cache[key]
+
+    if key not in pending:
+        pending[key] = asyncio.create_task(fetch(key, version))
+
+    task = pending[key]
+
+    try:
+        result = await task
+        cache[key] = result
+        return result
+    finally:
+        pending.pop(key, None)
+
+async def invalidate(key):
+    cache.pop(key, None)
+    versions[key] = versions.get(key, 0) + 1
+
+async def main():
+    first = asyncio.create_task(get_data(&quot;user-1&quot;))
+
+    await asyncio.sleep(0.1)
+    await invalidate(&quot;user-1&quot;)
+
+    second = asyncio.create_task(get_data(&quot;user-1&quot;))
+
+    results = await asyncio.gather(first, second)
+
+    print(results)
+    print(cache)
+
+asyncio.run(main())
+</code></pre>
+<p>What I'm not sure about is what should happen when the second request comes in after invalidation but the first fetch is still running.</p>
+<p>Should the second request wait for the existing task, or should it start a new fetch using the updated version?</p>
+<p>If both requests are allowed to run independently, how do I prevent the older task from writing stale data into the cache when it eventually finishes?</p>
+<p>Also, can the finally block cause problems when multiple callers are sharing the same task, particularly if one caller finishes before another?</p>
+<p>What's the best way to handle this without introducing race conditions?</p>
+"
+80014992,How do I prompt for a file without uploading it in HTML,python|html,5749128,AlexHomeBrew,https://stackoverflow.com/users/5749128/alexhomebrew,2026-11-05T21:39:45+00:00,https://stackoverflow.com/questions/80014992/how-do-i-prompt-for-a-file-without-uploading-it-in-html,CC BY-SA 4.0,"<p>I have some legacy HTML code (actually created by a Python script) that I am maintaining that prompts the user to enter various fields in a table. Then, upon Submit, those fields are written to a MongoDB database. One of the fields is a file name.</p>
+<p>The file name entry field uses an <code>input type=&quot;file&quot;</code>. When the data (file name) is pulled from the form, the file starts uploading. I don't need the file, just the file name. Some of the files selected are many gigabytes long and with a slow server connection, cause the page to hang for several minutes until finished.</p>
+<p>How do I prompt for a file without automatically uploading it?</p>
+<p>Note: I would rather not rewrite the Python script to use more modern widgets as that would take more time than I am allocated.</p>
+<pre><code>Content-type: text/html\n\n
+&lt;html&gt;
+&lt;p/&gt;&lt;h1&gt;Edit Entry&lt;/h1&gt;&lt;p/&gt;
+&lt;text&gt;&lt;b&gt;Log Entry&lt;/b&gt; - str(entryNumber) &lt;/text&gt;
+&lt;p/&gt;
+&lt;form name=&quot;input&quot; enctype=&quot;multipart/form-data&quot; action=&quot;/writeUpdateEntry.py&quot; method=&quot;post&quot;&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;Ch&lt;/th&gt;&lt;th&gt;Source&lt;/th&gt;&lt;th&gt;Comment&lt;/th&gt;&lt;th&gt;File&lt;/th&gt;&lt;th&gt;Change File&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ch1&lt;/td&gt;
+&lt;td&gt;&lt;input type=&quot;text&quot; size=&quot;20&quot; name=&quot;source1&quot; value=&quot;source1A&quot; /&gt;&lt;/td&gt;
+&lt;td&gt;&lt;input type=&quot;text&quot; size=&quot;50&quot; name=&quot;comment1&quot; value=&quot;comment1A&quot; /&gt;&lt;/td&gt;
+&lt;td&gt;cdfName1&lt;/td&gt;
+
+&lt;td&gt;&lt;input type=&quot;file&quot; name=&quot;cdfNew1&quot; /&gt;&lt;/td&gt;
+
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ch2&lt;/td&gt;
+&lt;td&gt;&lt;input type=&quot;text&quot; size=&quot;20&quot; name=&quot;source2&quot; value=&quot;source2A&quot; /&gt;&lt;/td&gt;
+&lt;td&gt;&lt;input type=&quot;text&quot; size=&quot;50&quot; name=&quot;comment2&quot; value=&quot;comment2A&quot; /&gt;&lt;/td&gt;
+&lt;td&gt;cdfName2&lt;/td&gt;
+
+&lt;td&gt;&lt;input type=&quot;file&quot; name=&quot;cdfNew2&quot; /&gt;&lt;/td&gt;
+
+&lt;/tr&gt;
+&lt;/table&gt;
+&lt;br&gt;
+&lt;table&gt;&lt;tr&gt;
+&lt;td&gt;&lt;input type=&quot;submit&quot; value=&quot;Update&quot; /&gt;&lt;/td&gt;
+&lt;/tr&gt;&lt;/table&gt;
+&lt;/form&gt;
+&lt;/html&gt;
+</code></pre>
+"
+80015000,How can I check whether a lazy import has executed in Python 3.15 without triggering it?,python|python-import|lazy-loading,33281577,Daniel Sodkiewicz,https://stackoverflow.com/users/33281577/daniel-sodkiewicz,2026-11-05T22:25:29+00:00,https://stackoverflow.com/questions/80015000/how-can-i-check-whether-a-lazy-import-has-executed-in-python-3-15-without-trigge,CC BY-SA 4.0,"<p>I'm testing Python 3.15's new <a href=""https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-lazy-imports"" rel=""nofollow noreferrer"">lazy imports</a> feature.</p>
+<p>I have a module called <code>example.py</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>print(&quot;Module executed&quot;)
+
+value = 42
+</code></pre>
+<p>And this code in <code>main.py</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>lazy import example
+
+print(&quot;Checking module&quot;)
+
+print(hasattr(example, &quot;value&quot;))
+print(example.value)
+</code></pre>
+<p>I want to check whether the module has already been executed, without causing it to execute.</p>
+<p>The problem is that <code>hasattr()</code> accesses the module's attributes, which appears to trigger the lazy import.</p>
+<p>I also considered checking <code>sys.modules</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>import sys
+
+lazy import example
+
+print(&quot;example&quot; in sys.modules)
+</code></pre>
+<p>But I'm not sure whether this is a reliable way of doing it.</p>
+<p>Is there a supported way in Python 3.15 to check whether a lazily-imported module has already been executed, without triggering its execution?</p>
+"
+80015022,Cannot auto import Django classes in VS Code despite changing package index depth,python|django|vs-code,19191756,IgorArnaut,https://stackoverflow.com/users/19191756/igorarnaut,2026-11-06T00:41:10+00:00,https://stackoverflow.com/questions/80015022/cannot-auto-import-django-classes-in-vs-code-despite-changing-package-index-dept,CC BY-SA 4.0,"<p>I installed Python 3.13 in <code>C:/_dev/</code> folder.</p>
+<p>I have created a Python virtual environment in another folder and installed Django, then I generated a Django project and an application.</p>
+<p>I wanted to make a custom <code>User</code> model. When I typed <code>class CustomUser(AbstractBaseUser)</code>, <code>AbstractBaseUser</code> was not suggested and imported. When I pressed <kbd>Ctrl</kbd>+<kbd>.</kbd> on <code>AbstractBaseUser</code> nothing was suggested too.</p>
+<pre class=""lang-py prettyprint-override""><code>from django.db import models
+
+# Create your models here.
+class CustomUser(AbstractBaseUser): // from django.contrib.auth.models import AbstractBaseUser
+    pass
+</code></pre>
+<p>I changed package index depths both in workspace and user settings.</p>
+<pre class=""lang-json prettyprint-override""><code>&quot;python.analysis.packageIndexDepths&quot;: [{ &quot;name&quot;: &quot;django&quot;, &quot;depth&quot;: 5 }]
+</code></pre>
+<p>Nothing was still suggested.</p>
+<p>How do I solve the problem? I also tried restarting VS Code, but that didn't work.</p>
+"
+80015028,Numba not speeding up python code looping over all pixels,python|performance|numba,30940525,Python4Life,https://stackoverflow.com/users/30940525/python4life,2026-11-06T01:45:27+00:00,https://stackoverflow.com/questions/80015028/numba-not-speeding-up-python-code-looping-over-all-pixels,CC BY-SA 4.0,"<p>I am trying to make a pixel-based simulation, and am having some performance issues. I thought I could use numbas JIT-compilation to speed it up, but when I run the code it runs ~14% slower.</p>
+<p>This is the code:</p>
+<pre class=""lang-py prettyprint-override""><code>@jit(nopython=True)
+def update(pixels):
+    new_pixels = [1 for _ in range(grid_size[0]*grid_size[1])]
+
+    for y in range(grid_size[1]):
+        for x in range(grid_size[0]):
+            pixel = pixels[x + y*grid_size[0]]
+
+            u = pixels[x + (y-1)*grid_size[0]] if y-1 &gt;= 0 else 0
+            d = pixels[x + (y+1)*grid_size[0]] if y+1 &lt; grid_size[1] else 0
+
+            if pixel in [1, 4, 9]: # if pixel is air, smoke or steam
+                if u == 2: # if up is gravel
+                    new_pixels[x + y*grid_size[0]] = 2
+                elif u == 3: # if up is sand
+                    new_pixels[x + y*grid_size[0]] = 3
+
+                else:
+                    new_pixels[x + y*grid_size[0]] = pixel
+
+            elif pixel == 2: # if pixel is gravel
+                if d in [1, 4, 9]: # if down is air, smoke or steam
+                    new_pixels[x + y*grid_size[0]] = d
+
+                else:
+                    new_pixels[x + y*grid_size[0]] = pixel
+
+            elif pixel == 3: # if pixel is sand
+                if d in [1, 4, 9]: # if down is air, smoke or steam
+                    new_pixels[x + y*grid_size[0]] = d
+
+                else:
+                    new_pixels[x + y*grid_size[0]] = pixel
+
+            else:
+                new_pixels[x + y*grid_size[0]] = pixel
+
+    return new_pixels
+</code></pre>
+<p>This code is not complete, and I will add many more substances with much more complex functionality, but I thought that JIT-compilation would help here.</p>
+<p>I also tried to make it run in parallel, but the diagnostics said it didn't find a source:</p>
+<pre class=""lang-none prettyprint-override""><code> Parallel Accelerator Optimizing:  Function update, 
+/home/me/my_dir/simulation.py (62)  
+================================================================================
+No source available
+--------------------------------- Fusing loops ---------------------------------
+Attempting fusion of parallel loops (combines loops with similar properties)...
+----------------------------- Before Optimisation ------------------------------
+--------------------------------------------------------------------------------
+------------------------------ After Optimisation ------------------------------
+Parallel structure is already optimal.
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+ 
+---------------------------Loop invariant code motion---------------------------
+Allocation hoisting:
+No allocation hoisting found
+
+Instruction hoisting:
+No instruction hoisting found
+--------------------------------------------------------------------------------
+</code></pre>
+<p>What is happening here?</p>
+"
+80015095,Why does Milvus query() fail with VECTOR_FLOAT when sorting by an integer ID?,python|database|milvus,31995031,Derya Coşkun,https://stackoverflow.com/users/31995031/derya-co%c5%9fkun,2026-11-06T09:34:31+00:00,https://stackoverflow.com/questions/80015095/why-does-milvus-query-fail-with-vector-float-when-sorting-by-an-integer-id,CC BY-SA 4.0,"<p>I'm using PyMilvus to retrieve IDs and their stored vectors, ordered by the integer primary key. The vector is only included in <code>output_fields</code>; It is not a sorting key.</p>
+<p>My environment is:</p>
+<ul>
+<li><p>Milvus server build: <code>3.0-20260810-e2820e273c</code></p>
+</li>
+<li><p>PyMilvus: <code>3.0.1rc48</code></p>
+</li>
+<li><p>Cluster deployment with Woodpecker</p>
+</li>
+</ul>
+<p>Here is a minimal example using a collection with an <code>INT64</code> primary key and a four-dimensional <code>FLOAT_VECTOR</code> field:</p>
+<pre><code>import uuid
+from pymilvus import DataType, MilvusClient
+
+client = MilvusClient(uri=&quot;http://localhost:19530&quot;)
+name = &quot;ordered_vectors_&quot; + uuid.uuid4().hex[:12]
+
+schema = client.create_schema(
+    auto_id=False,
+    enable_dynamic_field=False,
+)
+schema.add_field(&quot;id&quot;, DataType.INT64, is_primary=True)
+schema.add_field(&quot;vector&quot;, DataType.FLOAT_VECTOR, dim=4)
+
+indexes = client.prepare_index_params()
+indexes.add_index(
+    field_name=&quot;vector&quot;,
+    index_name=&quot;vector_index&quot;,
+    index_type=&quot;AUTOINDEX&quot;,
+    metric_type=&quot;L2&quot;,
+)
+
+client.create_collection(
+    collection_name=name,
+    schema=schema,
+    index_params=indexes,
+    consistency_level=&quot;Strong&quot;,
+)
+
+client.insert(
+    collection_name=name,
+    data=[
+        {&quot;id&quot;: i, &quot;vector&quot;: [float(i), 0.0, 0.0, 0.0]}
+        for i in range(10)
+    ],
+)
+client.load_collection(name)
+
+query_args = {
+    &quot;collection_name&quot;: name,
+    &quot;filter&quot;: &quot;id &gt;= 0&quot;,
+    &quot;limit&quot;: 10,
+    &quot;consistency_level&quot;: &quot;Strong&quot;,
+}
+
+# This works: return IDs sorted by ID.
+ids_only = client.query(
+    **query_args,
+    output_fields=[&quot;id&quot;],
+    order_by_fields=[&quot;id:asc&quot;],
+)
+assert [row[&quot;id&quot;] for row in ids_only] == list(range(10))
+
+# This also works: return IDs and vectors without ordering.
+with_vectors = client.query(
+    **query_args,
+    output_fields=[&quot;id&quot;, &quot;vector&quot;],
+)
+assert len(with_vectors) == 10
+assert all(&quot;vector&quot; in row for row in with_vectors)
+
+# This fails: return IDs and vectors, sorted by ID.
+result = client.query(
+    **query_args,
+    output_fields=[&quot;id&quot;, &quot;vector&quot;],
+    order_by_fields=[&quot;id:asc&quot;],
+)
+</code></pre>
+<p>The final call raises Milvus error code <code>2000</code>, with this message excerpt:</p>
+<pre><code>Operator::GetOutput failed for [Operator:Project Operator]
+unsupported data type VECTOR_FLOAT
+</code></pre>
+<p>I expected ten rows ordered by <code>id</code> from <code>0</code> to <code>9</code>, each containing its stored vector. For this two-field schema, using <code>output_fields=[&quot;*&quot;]</code> produces the same error.</p>
+<p>Why does adding the vector to <code>output_fields</code> cause this query to fail when <code>order_by_fields</code> contains only the integer primary key?</p>
+"
+80015139,Python SQLModel FastAPI get unique values from database,python|sqlalchemy|fastapi|sqlmodel,33227984,xAvareS,https://stackoverflow.com/users/33227984/xavares,2026-11-06T12:50:43+00:00,https://stackoverflow.com/questions/80015139/python-sqlmodel-fastapi-get-unique-values-from-database,CC BY-SA 4.0,"<p>I have this an API which should get all unique <code>titles</code> with <code>limit</code> of 5.</p>
+<pre><code>@app.get(
+    &quot;/placeholder/{item_title}&quot;, response_model=list[ItemPublic]
+)
+def suggest_item(
+    *, session: Session = Depends(get_session), item_title: str
+):
+    item_interests = session.exec(
+        select(Item)
+        .distinct()
+        .where(col(Item.title).ilike(f&quot;%{item_title}%&quot;))
+        .limit(5)
+    ).all()
+    return item_interests
+</code></pre>
+<p>I should actually be getting all unique <code>title</code>s that are stored in database based on what user types, however I can't make <code>.distinct()</code> work. I have tested this API and it returns duplicate <code>title</code>s.  Where does my code go wrong?</p>
+"
+80015150,Unable to make a direction checker loop,python|for-loop|if-statement|tkinter|while-loop,32384703,Aval Karif,https://stackoverflow.com/users/32384703/aval-karif,2026-11-06T13:48:37+00:00,https://stackoverflow.com/questions/80015150/unable-to-make-a-direction-checker-loop,,"<p>I'm currently coding an elevator system. Everything works normally except, well, the movement ability of the lift. I made a checking if-else before the <code>w.mainloop</code> line, but I'm pretty sure unless you have a for loop or while loop, it'll not work. The problem is if I add a while loop, the GUI won't appear.</p>
+<pre class=""lang-py prettyprint-override""><code># Prequisites
+import time
+from time import sleep
+import tkinter as tk
+from tkinter import *
+
+wh = 1080 # Window
+ww = 1920
+nx = 50 # Number
+fx = 300 # Floor
+fw = 400
+n =15 # Floor number
+fh=int((wh-370)/n)
+fy=wh-355
+bx=20
+by=7
+
+w = Tk()
+w.geometry(f&quot;{ww}x{wh}&quot;)
+w.title(&quot;Simple Lift Program&quot;)
+w.configure(bg=&quot;black&quot;)
+
+c = Canvas(w,width=fw,height=wh-355)
+c.configure(bg=&quot;grey&quot;)
+c.place(x=0, y=0)
+
+co=0 # Counter for loop to prevent mismatch
+cs=[1] # 0 is placeholder
+di=&quot;IDLE&quot; # Direction of lift
+cf=1 # Current floor
+pf=cf # Previous floor, used as minus reference
+
+def bp(floor):# Button action
+    global di
+    if ((di==&quot;IDLE&quot; or (di==&quot;ASCENDING&quot; and int(floor)&gt;cf) or (di==&quot;DESCENDING&quot; and int(floor)&lt;cf)) and (int(floor)&gt;0 and int(floor)&lt;=n) and (int(floor) not in cs)):
+        cs.append(int(floor))
+        print(di)
+        print(cs)
+    else:
+        time.sleep(0.001) 
+    if(di==&quot;IDLE&quot;): # Lift mover from IDLE position
+        if(cf&gt;cs[0]):
+            di=&quot;DESCENDING&quot;
+        else:
+            di=&quot;ASCENDING&quot;
+
+gb=ww-(ww-fx-fw)
+sbc=0 # Make sure every line is 2 numbers only
+
+fo=Frame(w, height=wh, width=bx) # Frame for odd numbers
+fe=Frame(w, height=wh, width=bx) # Frame for even numbers
+
+fe.place(x=(gb+100), rely=.5, anchor=&quot;center&quot;) # Frame Placers
+if(n%2==0):
+    fo.place(x=gb, rely=.5, anchor=&quot;c&quot;)
+else:
+    fo.place(x=gb, rely=.465, anchor=&quot;c&quot;)
+
+for j in range(1, (n+1)): # Button Placers
+    if((j%2)==0):
+        sbc+=1
+        button = Button(fe, text=j, command=lambda f=j:bp(f), width=bx, height=by-7)
+    else:
+        button = Button(fo, text=j, command=lambda f=j:bp(f), width=bx, height=by-7)
+    button.pack()
+co=1
+mar=100
+for i in range(1, (n+1)): # Floor creator
+    fye=fy-fh
+    c.create_rectangle(mar+nx, fy, fx, fye, fill=&quot;#fff1bd&quot;)
+    c.create_rectangle(mar, fy, mar+nx, fye, fill=&quot;white&quot;)
+    c.create_text(mar+int(nx/2), ((fy+fye)/2), text=co)
+    fy-=fh
+    co+=1
+lc = (mar+nx+fx)/2
+li = c.create_rectangle(lc-20, wh-355-fh, lc+20, wh-355, fill=&quot;blue&quot;)
+
+if(di==&quot;IDLE&quot; and cs): # Lift mover from IDLE position
+    if(cf&gt;cs[0]):
+        di=&quot;DESCENDING&quot;
+    else:
+        di=&quot;ASCENDING&quot;
+elif(di==&quot;ASCENDING&quot;):
+    cf+=1
+elif(di==&quot;DESCENDING&quot;):
+    cf-=1
+
+w.mainloop()
+</code></pre>
+"
+80015170,Benchmarking Python Decorator Overhead,python|benchmarking,12014156,conmak,https://stackoverflow.com/users/12014156/conmak,2026-11-06T14:51:19+00:00,https://stackoverflow.com/questions/80015170/benchmarking-python-decorator-overhead,CC BY-SA 4.0,"<p>I am working on the project Type Enforced which is a framework for enforcing python type hints using a decorator. I am trying to benchmark this project vs other fast frameworks like Beartype. Essentially, the overhead for initializing a function is far greater than the overhead of adding the decorator.</p>
+<p>In this sense, I have been taking the differential of execution time between the decorated function time and the undecorated function time averages.</p>
+<p>Now, these differential measurements are falling at about 10 ns for Type Enforced vs about 200 ns for Beartype on basic validations like:</p>
+<pre><code>def my_fn_vanilla(a:int):
+    pass
+
+@type_enforced.Enforcer
+def my_fn_te(a:int):
+    pass
+
+@beartype
+def my_fn_bt(a:int):
+    pass
+</code></pre>
+<p>Essentially, I run each of these functions n times and take the average time of running them. I then subtract the average of n runs for:</p>
+<pre><code>te_diff = avg_time_my_fn_te - avg_time_my_fn_vanilla
+bt_diff = avg_time_my_fn_bt - avg_time_my_fn_vanilla
+</code></pre>
+<p>Such that I can compare the additional apples to apples on added overhead since just running the vanilla function takes about 5000 ns while the added overhead for type_enforced and beartype are about 10 ns and 200 ns respectively.</p>
+<p>These timings are pretty stable at smaller and larger sizes of timing samples and across system architectures (relative to processor and memory yada yada - but still relative on orders of magnitude).</p>
+<p>My concern stems from the fact that we are measuring python in terms of 20 clock cycles of differential. Assuming there are no bug in the code or measurements, is this something that can be trusted?</p>
+<p>I am looking for some holes in the methodology that I should be checking for and potential edge cases I may be missing. Are there documented other ways that this can be measured / benchmarked / tested?</p>
+<p>Related to a previous post: <a href=""https://codereview.stackexchange.com/questions/302938/benchmarking-type-hint-validation-in-python/302948#302948"">https://codereview.stackexchange.com/questions/302938/benchmarking-type-hint-validation-in-python/302948#302948</a> . Note that recent speedups in the framework are driving this new thread of questions.</p>
+"
+80015187,Where to add the --enable-native-access=ALL-UNNAMED?,python|java|android|android-sdk-tools,5424095,Trigan,https://stackoverflow.com/users/5424095/trigan,2026-11-06T15:58:59+00:00,https://stackoverflow.com/questions/80015187/where-to-add-the-enable-native-access-all-unnamed,CC BY-SA 4.0,"<p>I was upgrading some code that helps changing an HTML project to an APK. All is working, but I keep getting the following warning:</p>
+<pre class=""lang-none prettyprint-override""><code>WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/home/user/.android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+</code></pre>
+<p>The code has the following steps :</p>
+<pre class=""lang-python prettyprint-override""><code>subprocess.run([
+            TOOLS[&quot;aapt2&quot;], &quot;compile&quot;,
+            &quot;--dir&quot;, self.res_dir,
+            &quot;-o&quot;, compiled_res_zip
+        ], check=True, stdout=subprocess.DEVNULL)
+subprocess.run([
+            TOOLS[&quot;aapt2&quot;], &quot;link&quot;,
+            &quot;-I&quot;, TOOLS[&quot;android_jar&quot;],
+            &quot;--manifest&quot;, os.path.join(self.build_dir, &quot;AndroidManifest.xml&quot;),
+            &quot;-o&quot;, os.path.join(self.build_dir, &quot;temp_link.apk&quot;),
+            &quot;--java&quot;, os.path.join(self.build_dir, &quot;gen&quot;),
+            compiled_res_zip,
+            &quot;--auto-add-overlay&quot;
+        ], check=True, stdout=subprocess.DEVNULL)
+subprocess.run([
+            &quot;javac&quot;, &quot;--release&quot;, JAVA_VERSION,
+            &quot;-sourcepath&quot;, TOOLS[&quot;android_jar&quot;],
+            &quot;-classpath&quot;, TOOLS[&quot;android_jar&quot;],
+            &quot;-J--enable-native-access=ALL-UNNAMED&quot;, # &lt;-- test it there
+            os.path.join(self.src_dir, &quot;MainActivity.java&quot;),
+            r_java
+        ], check=True)
+subprocess.run([
+            TOOLS[&quot;d8&quot;], &quot;--output&quot;, self.build_dir,
+            &quot;--lib&quot;, TOOLS[&quot;android_jar&quot;],
+            *class_files
+        ], check=True)
+subprocess.run([
+            TOOLS[&quot;aapt2&quot;], &quot;link&quot;,
+            &quot;-I&quot;, TOOLS[&quot;android_jar&quot;],
+            &quot;--manifest&quot;, os.path.join(self.build_dir, &quot;AndroidManifest.xml&quot;),
+            &quot;-o&quot;, unaligned_apk,
+            &quot;-A&quot;, self.assets_dir,
+            compiled_res_zip,
+            &quot;--auto-add-overlay&quot;
+        ], check=True, stdout=subprocess.DEVNULL)
+subprocess.run([
+            TOOLS[&quot;apksigner&quot;], &quot;sign&quot;,
+            &quot;--ks&quot;, self.keystore_path,
+            &quot;--ks-pass&quot;, &quot;pass:android&quot;,
+            &quot;--out&quot;, final_apk,
+            unaligned_apk
+        ], check=True, stdout=subprocess.DEVNULL)
+</code></pre>
+<p>As you can see, I have try to add it in the 'javac' call with its '-J' option (-J&lt;flag&gt; : Pass &lt;flag&gt; directly to the runtime system), but I keep getting the same warning.</p>
+<p>I tried to add it as-is (without the -J prefix) and to other calls, but I either get the same warning or they outright say that they don’t know this flag.</p>
+<p>Am I missing something? Are there some steps missing?</p>
+"
+80015253,How can I serialize a Python 3.15 sentinel value to JSON and restore its identity?,python|json|serialization,33281577,Daniel Sodkiewicz,https://stackoverflow.com/users/33281577/daniel-sodkiewicz,2026-11-07T00:04:55+00:00,https://stackoverflow.com/questions/80015253/how-can-i-serialize-a-python-3-15-sentinel-value-to-json-and-restore-its-identit,CC BY-SA 4.0,"<p>I'm testing the new <code>sentinel</code> type in Python 3.15.</p>
+<p>I want to use a sentinel to distinguish a missing value from <code>None</code>.</p>
+<p>Here is my code:</p>
+<pre class=""lang-py prettyprint-override""><code>import json
+
+MISSING = sentinel(&quot;MISSING&quot;)
+
+data = {
+    &quot;name&quot;: &quot;John&quot;,
+    &quot;age&quot;: MISSING
+}
+
+print(json.dumps(data))
+</code></pre>
+<p>This raises a <code>TypeError</code> because the sentinel is not JSON serializable.</p>
+<p>I also tried converting it to a string:</p>
+<pre class=""lang-py prettyprint-override""><code>data[&quot;age&quot;] = str(MISSING)
+
+encoded = json.dumps(data)
+decoded = json.loads(encoded)
+
+print(decoded[&quot;age&quot;] is MISSING)
+</code></pre>
+<p>But this returns <code>False</code>.</p>
+<p>Is there a simple way to serialize a sentinel to JSON and restore it as the original sentinel object when decoding, while keeping it different from ordinary strings?</p>
+"
+80015255,How do I write a string to a file or socket in Python?,python,2320773,deb2014,https://stackoverflow.com/users/2320773/deb2014,2026-11-07T00:20:02+00:00,https://stackoverflow.com/questions/80015255/how-do-i-write-a-string-to-a-file-or-socket-in-python,CC BY-SA 4.0,"<p>I want to make a one time pad in Python. This example I found on Stack Overflow:</p>
+<pre class=""lang-py prettyprint-override""><code>def encrypt(pad, secret):
+    return ''.join([chr(ord(c) ^ ord(secret[i])) for i, c in enumerate(pad[:len(secret)])])
+</code></pre>
+<p>I need to write the cipher (what the above function returns) either to a file or TCP/IP connection. When I tried to write the cipher to a file, I got:</p>
+<blockquote>
+<p>UnicodeEncodeError: 'charmap' codec can't encode characters in position 6-7: character maps to &lt;undefined&gt;</p>
+</blockquote>
+<p>How do I write the cipher to a file or socket with <code>socket.sendall(...)</code>?</p>
+<p><strong>EDIT</strong></p>
+<p>I try to use this :</p>
+<pre class=""lang-py prettyprint-override""><code>def one_time_pad_encode(message: str, key: bytes) -&gt; bytes:
+    return bytes(p ^ s for p, s in zip(message.encode()[: len(key)], key))
+
+
+def one_time_pad_decode(cipher: bytes, key: bytes) -&gt; str:
+    return bytes(p ^ s for p, s in zip(cipher, key)).decode()
+</code></pre>
+<p>from below answer.</p>
+<p>I use then the code</p>
+<pre class=""lang-py prettyprint-override""><code>import secrets, random, string
+
+msg = &quot;Hello World !&quot;
+key = secrets.token_bytes(len(msg)) # First key
+key = ''.join(random.choices(string.ascii_letters + string.digits, k= len(msg))).encode() # Second key
+
+print(msg)
+print(key)
+
+cipher = one_time_pad_encode(msg, key)
+print(cipher)
+msg2 = one_time_pad_decode(cipher, key)
+print(msg2)
+</code></pre>
+<p>This works correctly, however if I use for example :</p>
+<pre class=""lang-py prettyprint-override""><code>msg = &quot;Hello World !é&quot;
+</code></pre>
+<p>I get the error</p>
+<blockquote>
+<p>UnicodeDecodeError 'utf-8' codec can't decode byte 0xc3 in position 13: unexpected end of data</p>
+</blockquote>
+<p>with either first ot second key generation type.</p>
+<p>Furthermore, if I try :</p>
+<pre class=""lang-py prettyprint-override""><code>msg = &quot;Hello World !ée&quot;
+</code></pre>
+<p>It works again with either firt or second key generation type. However, the message returned by the decode function is Hello World :é , it lacks the last character !</p>
+<p>There is something I do not understand with Unicode Character, if there are accentuated characters in the message, or special character &quot;€&quot;, the returned message is truncated, e.g. for <code>&quot;Hello World ééààà !{}]e&quot;</code> I am returned <code>&quot;Hello World ééààà&quot;</code> .</p>
+<p>Could you help me in making the above code more robust with respect to unicode characters ?</p>
+<p><strong>Solution</strong></p>
+<p>Core functions :</p>
+<pre class=""lang-py prettyprint-override""><code>def one_time_pad_encode(message: bytes, key: bytes) -&gt; bytes:
+    return bytes(p ^ s for p, s in zip(message[: len(key)], key))
+
+
+def one_time_pad_decode(cipher: bytes, key: bytes) -&gt; bytes:
+    return bytes(p ^ s for p, s in zip(cipher, key))
+</code></pre>
+<p>Test :</p>
+<pre class=""lang-py prettyprint-override""><code>import secrets
+
+msg = &quot;Hello World ! Héhé €€&quot;
+bmsg = msg.encode(&quot;utf-8&quot;)
+key = secrets.token_bytes(len(bmsg))
+
+
+print(msg)
+print(bmsg)
+print(key)
+
+cipher = one_time_pad_encode(bmsg, key)
+print(cipher)
+bmsg2 = one_time_pad_decode(cipher, key)
+msg2 = bmsg2.decode(&quot;utf-8&quot;)
+print(msg2)
+</code></pre>
+<p>which results into :</p>
+<pre class=""lang-none prettyprint-override""><code>Hello World ! Héhé €€
+b'Hello World ! H\xc3\xa9h\xc3\xa9 \xe2\x82\xac\xe2\x82\xac'
+b'-\x80\x9b|\xe0\xf1\x1d\x1d\xd9m\xe0\xd8j\xf8+R\xb7\xd1\x1b\x0c\xb4\xf6\xa0\x02&quot;\xfd\xb0'
+b'e\xe5\xf7\x10\x8f\xd1Jr\xab\x01\x84\xf8K\xd8c\x91\x1e\xb9\xd8\xa5\x94\x14&quot;\xae\xc0\x7f\x1c'
+Hello World ! Héhé €€
+</code></pre>
+"
+80015329,Adding an extra line changes the lazy import object entirely,python|python-import,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-07T12:09:52+00:00,https://stackoverflow.com/questions/80015329/adding-an-extra-line-changes-the-lazy-import-object-entirely,CC BY-SA 4.0,"<p>I ran this on Python 3.15:</p>
+<pre class=""lang-py prettyprint-override""><code>&gt;&gt;&gt; lazy import json
+&gt;&gt;&gt; type(globals()['json'])
+&lt;class 'lazy_import'&gt;
+</code></pre>
+<p>I also ran this:</p>
+<pre class=""lang-py prettyprint-override""><code>&gt;&gt;&gt; lazy import json
+&gt;&gt;&gt; _ = globals()['json']
+&gt;&gt;&gt; type(_)
+&lt;class 'module'&gt;
+</code></pre>
+<p>Why did the output mysteriously change? What caused the lazy import to reify?</p>
+<p>How can I properly store a reference to the <code>lazy_import</code> object without it reifying?</p>
+"
+80015401,Unable to install Tkinter on CachyOS,python|tkinter|cachyos,30986317,LostgamerFJ,https://stackoverflow.com/users/30986317/lostgamerfj,2026-11-07T21:10:44+00:00,https://stackoverflow.com/questions/80015401/unable-to-install-tkinter-on-cachyos,,"<p>I recently switched to CachyOS from Windows and wanted to run a script which uses pyautogui. But when I do, I get this error:</p>
+<pre><code>Exception has occurred: SystemExit
+NOTE: You must install tkinter on Linux to use MouseInfo. Run the following: sudo apt-get install python3-tk python3-dev
+ImportError: libtk8.6.so: cannot open shared object file: No such file or directory
+
+During handling of the above exception, another exception occurred:
+
+  File &quot;/home/MYUSER/Dokumente/Programme/Python/Skripte/spin_mouse.py&quot;, line 14, in &lt;module&gt;
+    import pyautogui
+SystemExit: NOTE: You must install tkinter on Linux to use MouseInfo. Run the following: sudo apt-get install python3-tk python3-dev
+</code></pre>
+<p>However, when I try to install tkinter through pacman, the package can't be found. I tried to install &quot;python-tkinter-gl&quot; from Shelly but the error is still the same. I can't run the command the error tells me to, because I don't have apt (the command is not found). I also can't find the packages python3-tk and python3-dev.</p>
+"
+80015408,t-string HTML renderer ignores `:.2f` and escapes nested templates as raw text,python|python-3.14|python-template-strings,33266188,Muhammad Raham Saleem,https://stackoverflow.com/users/33266188/muhammad-raham-saleem,2026-11-07T22:13:06+00:00,https://stackoverflow.com/questions/80015408/t-string-html-renderer-ignores-2f-and-escapes-nested-templates-as-raw-text,CC BY-SA 4.0,"<p>I’m switching my HTML helpers from f-strings to t-strings so user input gets escaped automatically. Escaping works, but number formatting is gone. When I put one template inside another, the inner template comes out as an escaped object dump instead of HTML.</p>
+<pre class=""lang-py prettyprint-override""><code>from string.templatelib import Template, Interpolation
+import html
+
+def render(template: Template) -&gt; str:
+    parts = []
+    for item in template:
+        if isinstance(item, Interpolation):
+            parts.append(html.escape(str(item.value)))
+        else:
+            parts.append(item)
+    return &quot;&quot;.join(parts)
+
+name = &quot;&lt;b&gt;Rahum&lt;/b&gt;&quot;
+price = 19.999
+
+row = t&quot;&lt;td&gt;{name}&lt;/td&gt;&lt;td&gt;${price:.2f}&lt;/td&gt;&quot;
+page = t&quot;&lt;tr&gt;{row}&lt;/tr&gt;&quot;
+
+print(render(row))
+print(render(page))
+</code></pre>
+<p><strong>What I expected:</strong></p>
+<pre class=""lang-xml prettyprint-override""><code>&lt;td&gt;&amp;lt;b&amp;gt;Rahum&amp;lt;/b&amp;gt;&lt;/td&gt;&lt;td&gt;$20.00&lt;/td&gt;
+&lt;tr&gt;&lt;td&gt;&amp;lt;b&amp;gt;Rahum&amp;lt;/b&amp;gt;&lt;/td&gt;&lt;td&gt;$20.00&lt;/td&gt;&lt;/tr&gt;
+</code></pre>
+<p><strong>What happened instead</strong> (Python 3.14.6):</p>
+<pre class=""lang-xml prettyprint-override""><code>&lt;td&gt;&amp;lt;b&amp;gt;Rahum&amp;lt;/b&amp;gt;&lt;/td&gt;&lt;td&gt;$19.999&lt;/td&gt;
+&lt;tr&gt;Template(strings=(&amp;#x27;&amp;lt;td&amp;gt;&amp;#x27;, &amp;#x27;&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;$&amp;#x27;, &amp;#x27;&amp;lt;/td&amp;gt;&amp;#x27;), interpolations=(Interpolation(&amp;#x27;&amp;lt;b&amp;gt;Rahum&amp;lt;/b&amp;gt;&amp;#x27;, &amp;#x27;name&amp;#x27;, None, &amp;#x27;&amp;#x27;), Interpolation(19.999, &amp;#x27;price&amp;#x27;, None, &amp;#x27;.2f&amp;#x27;)))&lt;/tr&gt;
+</code></pre>
+<p><strong>Questions:</strong></p>
+<ol>
+<li>Why is <code>:.2f</code> ignored? With an f-string, the same code prints <code>$20.00</code>.</li>
+<li>Why does the nested <code>row</code> template turn into a <code>Template(...)</code> repr instead of rendering?</li>
+<li>How should <code>render</code> handle format specs, <code>!r</code>/<code>!s</code> conversions, and nested templates without double-escaping the inner HTML?</li>
+</ol>
+<p><strong>Related question:</strong> <a href=""https://stackoverflow.com/a/79738738"">This answer about t-string logging</a> shows how to apply conversions and format specifications, but does not address nested HTML templates or double escaping.</p>
+"
+80015414,`except` doesn’t catch my custom exception raised inside `InterpreterPoolExecutor` (Python 3.14),python|exception|concurrent.futures|python-3.14|python-subinterpreters,33266188,Muhammad Raham Saleem,https://stackoverflow.com/users/33266188/muhammad-raham-saleem,2026-11-07T23:58:06+00:00,https://stackoverflow.com/questions/80015414/except-doesn-t-catch-my-custom-exception-raised-inside-interpreterpoolexecuto,CC BY-SA 4.0,"<p>I swapped <code>ThreadPoolExecutor</code> for the new <code>InterpreterPoolExecutor</code> to get real parallelism for CPU-bound work. With the thread pool, my <code>except BadInput</code> catches bad items and skips them. With the interpreter pool, the same exception goes straight past the <code>except</code> and kills the script. The traceback even names the class <code>&lt;fake __main__&gt;.BadInput</code>.</p>
+<pre class=""lang-py prettyprint-override""><code>from concurrent.futures import InterpreterPoolExecutor
+
+class BadInput(Exception):
+    pass
+
+def check(n):
+    if n == 3:
+        raise BadInput(f&quot;bad value: {n}&quot;)
+    return n * 2
+
+if __name__ == &quot;__main__&quot;:
+    with InterpreterPoolExecutor(max_workers=2) as pool:
+        try:
+            print(list(pool.map(check, range(5))))
+        except BadInput as e:
+            print(&quot;skipping bad input:&quot;, e)
+</code></pre>
+<p><strong>What I expected</strong> (this is what <code>ThreadPoolExecutor</code> prints):</p>
+<pre class=""lang-none prettyprint-override""><code>skipping bad input: bad value: 3
+</code></pre>
+<p><strong>What happened instead</strong> (Python 3.14.6, internal frames trimmed):</p>
+<pre class=""lang-none prettyprint-override""><code>exception is not shareable:
+Traceback (most recent call last):
+  File &quot;.../concurrent/futures/interpreter.py&quot;, line 11, in do_call
+    return func(*args, **kwargs)
+  File &quot;pipeline.py&quot;, line 8, in check
+    raise BadInput(f&quot;bad value: {n}&quot;)
+&lt;fake __main__&gt;.BadInput: bad value: 3
+Traceback (most recent call last):
+  File &quot;pipeline.py&quot;, line 14, in &lt;module&gt;
+    print(list(pool.map(check, range(5))))
+  ...
+  File &quot;.../concurrent/interpreters/__init__.py&quot;, line 222, in _call
+    raise ExecutionFailed(excinfo)
+concurrent.interpreters.ExecutionFailed: &lt;fake __main__&gt;.BadInput: bad value: 3
+
+Uncaught in the interpreter:
+
+Traceback (most recent call last):
+  File &quot;.../concurrent/futures/interpreter.py&quot;, line 11, in do_call
+    return func(*args, **kwargs)
+  File &quot;pipeline.py&quot;, line 8, in check
+    raise BadInput(f&quot;bad value: {n}&quot;)
+&lt;fake __main__&gt;.BadInput: bad value: 3
+</code></pre>
+<p><strong>Questions:</strong></p>
+<ol>
+<li>What is <code>&lt;fake __main__&gt;</code>, and why isn’t it the same <code>BadInput</code> class I defined?</li>
+<li>Why does the pool raise <code>ExecutionFailed</code> instead of my exception, and what does “exception is not shareable” mean?</li>
+<li>What’s the right way to catch specific exceptions from tasks in an <code>InterpreterPoolExecutor</code>?</li>
+</ol>
+"

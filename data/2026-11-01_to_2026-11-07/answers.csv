@@ -1,0 +1,2202 @@
+answer_id,question_id,user_id,author,author_url,created_utc,url,content_license,body_html
+80013957,80013954,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-01T08:44:18+00:00,https://stackoverflow.com/a/80013957,CC BY-SA 4.0,"<p>What is backwards compatibility?</p>
+<p><a href=""https://en.wikipedia.org/wiki/Backward_compatibility"" rel=""nofollow noreferrer"">Wikipedia</a> notes that:</p>
+<blockquote>
+<p>In <a href=""https://en.wikipedia.org/wiki/Telecommunications"" rel=""nofollow noreferrer"" title=""Telecommunications"">telecommunications</a> and <a href=""https://en.wikipedia.org/wiki/Computing"" rel=""nofollow noreferrer"" title=""Computing"">computing</a>, <strong>backward compatibility</strong> (or <strong>backwards compatibility</strong>) is a property of an <a href=""https://en.wikipedia.org/wiki/Operating_system"" rel=""nofollow noreferrer"" title=""Operating system"">operating system</a>, software, real-world product, or <a href=""https://en.wikipedia.org/wiki/Technology"" rel=""nofollow noreferrer"" title=""Technology"">technology</a> that allows for <a href=""https://en.wikipedia.org/wiki/Interoperability"" rel=""nofollow noreferrer"" title=""Interoperability"">interoperability</a> with an older <a href=""https://en.wikipedia.org/wiki/Legacy_system"" rel=""nofollow noreferrer"" title=""Legacy system"">legacy system</a>, or with <a href=""https://en.wikipedia.org/wiki/Input/output"" rel=""nofollow noreferrer"" title=""Input/output"">input</a> designed for such a system.</p>
+<p>Modifying a system in a way that does not allow backward compatibility is sometimes called &quot;<a href=""https://en.wiktionary.org/wiki/breaking%20change"" rel=""nofollow noreferrer"" title=""wikt:breaking change"">breaking</a>&quot; backward compatibility. [...]</p>
+</blockquote>
+<p>Applying this definition to Python, it means that the Python 3.x series <em>&quot;<strong>breaks backward compatibility</strong>&quot;</em> with the 2.x series because Python 2 programs <em>cannot run as intended</em> on Python 3*.*</p>
+<p><a href=""https://en.wikipedia.org/wiki/Guido_van_Rossum"" rel=""nofollow noreferrer"">Guido</a> (our BDFL) sums it up nicely in <a href=""https://peps.python.org/pep-3000"" rel=""nofollow noreferrer"">PEP 3000</a> as:</p>
+<blockquote>
+<p><strong>There is no requirement that Python 2.6 code will run unmodified on Python 3.0.</strong> Not even a subset. (Of course there will be a <em>tiny</em> subset, but it will be missing major functionality.)</p>
+</blockquote>
+<p>It's helpful to discuss two &quot;types&quot; of incompatibility:</p>
+<ul>
+<li><p>Syntax incompatibility: Python 2 code may not even <em>parse correctly</em> in Python 3, leading to syntax errors. E.g. <code>print</code> being a function rather than a statement in Python 3, as you correctly mention.</p>
+</li>
+<li><p>Semantic incompatibility: Python 2 code may parse and execute on Python 3, but may lead to <em>different behaviour</em> because of changes to the interpreter and standard library.</p>
+</li>
+</ul>
+<blockquote>
+<p>What changed? Was it just the syntax? Or was there something deeper?</p>
+</blockquote>
+<p>From the <a href=""https://www.python.org/download/releases/3.0"" rel=""nofollow noreferrer"">Python 3.0 release page</a>:</p>
+<blockquote>
+<p>The language is mostly the same, but many details, especially how built-in objects like dictionaries and strings work, have changed considerably, and a lot of deprecated features have finally been removed. Also, the standard library has been reorganized in a few prominent places.</p>
+</blockquote>
+<p>To understand the full changes to the language, <a href=""https://docs.python.org/3.13/whatsnew/3.0.html"" rel=""nofollow noreferrer"">What's New In Python 3.0</a> (written by Guido himself) is a good starting point. The document lists &quot;common stumbling blocks&quot; for Python 2.5 users when transitioning to Python 3.0.</p>
+<blockquote>
+<p>Because of the usage of Unicode, etc.</p>
+</blockquote>
+<p>As you correctly allude to, Python 3 completely redesigns how text, data and Unicode are handled. From <a href=""https://docs.python.org/3.13/whatsnew/3.0.html#text-vs-data-instead-of-unicode-vs-8-bit"" rel=""nofollow noreferrer"">the relevant section</a>, the following now apply starting from Python 3:</p>
+<ul>
+<li><p><code>str</code> now means Unicode text; <code>bytes</code> is for binary data.</p>
+</li>
+<li><p><code>str</code> and <code>bytes</code> can't be mixed.</p>
+</li>
+<li><p>You can't use <code>u&quot;...&quot;</code> literals for Unicode text. However, you must use <code>b&quot;...&quot;</code> literals for binary data.</p>
+</li>
+<li><p>etc...</p>
+</li>
+</ul>
+<p>(As @wjandrea mentioned, <code>u&quot;...&quot;</code> literals for Unicode were re-introduced in 3.3.)</p>
+<blockquote>
+<p>Can you get an old Python2-script running with some modifications?</p>
+</blockquote>
+<p>Yes, it is possible to port a Python 2 script to Python 3. There used to be an official guide for this; it is now archived and can be read <a href=""https://docs.python.org/3.10/howto/pyporting.html"" rel=""nofollow noreferrer"">here</a>. A brief version of it is also included at <a href=""https://docs.python.org/3.13/whatsnew/3.0.html#porting-to-python-3-0"" rel=""nofollow noreferrer"">the bottom</a> of the What's New document. The Python Wiki has a <a href=""https://wiki.python.org/python/py3/PortingPythonToPy3k.html"" rel=""nofollow noreferrer"">legacy guide</a>. For porting C extension modules, look <a href=""https://docs.python.org/3.13/howto/cporting.html"" rel=""nofollow noreferrer"">here</a>.</p>
+<p>In the past, people had to choose to either:</p>
+<ul>
+<li><p>migrate their codebase one-way to Python 3 and never look back; or</p>
+</li>
+<li><p>make it run on <em>both</em> Python 2 <em>and</em> Python 3 at the same time (dual compatibility).</p>
+</li>
+</ul>
+<p>The consensus today is that the latter option is no longer feasible or desired. Not only is it <em>exhausting</em> to maintain, but Python 2 itself has been completely obsolete for years, and we expect that everyone has moved on to the 3.x line.</p>
+<p>In the past, <a href=""https://docs.python.org/3.12/library/2to3.html"" rel=""nofollow noreferrer""><code>2to3</code></a> was the standard tool for option 1, and <a href=""https://six.readthedocs.io/"" rel=""nofollow noreferrer""><code>six</code></a> (fun fact: it's named this because <code>2*3==6</code>) for option 2. These are now obsolete. Modern tools include <code>fissix</code>, <code>modernize</code> and <code>pyupgrade</code>.</p>
+"
+80013982,80013974,2823719,Booboo,https://stackoverflow.com/users/2823719/booboo,2026-11-01T12:14:21+00:00,https://stackoverflow.com/a/80013982,CC BY-SA 4.0,"<p>Note that the <code>try/finally</code> you see in that <a href=""https://stackoverflow.com/questions/48213499/whats-the-meaning-of-cv2-videocapture-release"">answer</a> is part of the implementation of a <em>context manager</em> that will automatically call <code>release</code> for you:</p>
+<pre class=""lang-py prettyprint-override""><code>from contextlib import contextmanager
+
+@contextmanager
+def VideoCapture(*args, **kwargs):
+    cap = cv2.VideoCapture(*args, **kwargs)
+    try:
+        yield cap
+    finally:
+        cap.release()
+
+# Its usage would be, for example:
+
+with VideoCapture(0) as cap:
+    ... # Do something with cap
+</code></pre>
+<p>When the above <code>with</code> block terminates, either normally or due to an exception, <code>cap.release()</code> will be called. If you are not using the above context manager, you <em>could</em> use your own explicitly coded <code>try/finally</code> blocks to ensure that the video capture is released at the earliest possible time, i.e. when you are through with it. For example:</p>
+<pre class=""lang-py prettyprint-override""><code>cap = cv.VideoCapture(0)
+try:
+    ... # Do something with cap
+finally:
+    cap.release()
+</code></pre>
+<p>But what will happen if you never explicitly call <code>release()</code>, either by using the context manager or your own <code>try/finally</code> blocks? <a href=""https://docs.opencv.org/5.0/main_modules/classcv_1_1VideoCapture.html#release"" rel=""nofollow noreferrer"">The documentation for <code>release()</code></a> states in part:</p>
+<blockquote>
+<p>The method is automatically called by subsequent VideoCapture::open and by VideoCapture destructor.</p>
+</blockquote>
+<p>C++ destructors should be called on objects if their construction has been completed even in the presence of exceptions. So, <code>release()</code> should be called when your program terminates.</p>
+"
+80014009,80014004,9602113,ariko stephen,https://stackoverflow.com/users/9602113/ariko-stephen,2026-11-01T14:55:55+00:00,https://stackoverflow.com/a/80014009,CC BY-SA 4.0,"<p>Making the super call makes a difference when a metaclass subclasses another metaclass</p>
+<pre><code>class MetaA(type):
+    def __init__(cls, name, bases, namespace):
+        super().__init__(name, bases, namespace)
+        cls.initialized_by_meta_a = True
+
+
+class MetaB(MetaA):
+    def __init__(cls, name, bases, namespace):
+        super().__init__(name, bases, namespace)
+        cls.initialized_by_meta_b = True
+
+
+class C(metaclass=MetaB):
+    pass
+
+
+print(C.initialized_by_meta_a)  # True
+print(C.initialized_by_meta_b)  # True
+</code></pre>
+"
+80014013,80014004,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-01T15:20:27+00:00,https://stackoverflow.com/a/80014013,CC BY-SA 4.0,"<p>In <code>PointMeta</code>, when you write <code>super().__init__(name, bases, attrs)</code>, Python walks up the MRO and calls <code>type.__init__(name, bases, attrs)</code>.</p>
+<p>The question is then whether <code>type.__init__()</code> is a no-op. The <a href=""https://docs.python.org/3/reference/datamodel.html#metaclasses"" rel=""nofollow noreferrer"">metaclass section</a> of the Python data model talks a bit about <code>type.__new__()</code>, but I couldn't find anything about <code>type.__init__()</code>.</p>
+<p>So, I dug into the CPython source, and found the following in <a href=""https://github.com/python/cpython/blob/main/Objects/typeobject.c#L4110"" rel=""nofollow noreferrer""><code>Object/typeobject.c#4110</code></a>:</p>
+<pre class=""lang-cpp prettyprint-override""><code>static int
+type_init(PyObject *cls, PyObject *args, PyObject *kwds)
+{
+    assert(args != NULL &amp;&amp; PyTuple_Check(args));
+    assert(kwds == NULL || PyDict_Check(kwds));
+
+    if (kwds != NULL &amp;&amp; PyTuple_GET_SIZE(args) == 1 &amp;&amp;
+        PyDict_GET_SIZE(kwds) != 0) {
+        PyErr_SetString(PyExc_TypeError,
+                        &quot;type.__init__() takes no keyword arguments&quot;);
+        return -1;
+    }
+
+    if ((PyTuple_GET_SIZE(args) != 1 &amp;&amp; PyTuple_GET_SIZE(args) != 3)) {
+        PyErr_SetString(PyExc_TypeError,
+                        &quot;type.__init__() takes 1 or 3 arguments&quot;);
+        return -1;
+    }
+
+    return 0;
+}
+</code></pre>
+<p>The method just checks <code>args</code> and <code>kwds</code> then returns <code>0</code>. So your code can omit <code>super().__init__()</code>, e.g.:</p>
+<pre class=""lang-py prettyprint-override""><code>class PointMeta(type):
+    def __init__(self, name, bases, attrs):
+        # logic here
+        ...
+
+class Point(metaclass=PointMeta):
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+p1 = Point(1, 1)
+</code></pre>
+<p>I've also omitted <code>__new__()</code> because there's no need to override it if you're just calling the default implementation.</p>
+"
+80014027,80014020,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-01T16:28:53+00:00,https://stackoverflow.com/a/80014027,CC BY-SA 4.0,"<p>Turns out, <code>attrs</code> only generates a <code>__hash__</code> method automatically if the whole class has <code>frozen=True</code>. In <code>FooB</code> only the field <code>x</code> is frozen, so <code>attrs</code> considers the class mutable and doesn't generate <code>__hash__</code>.</p>
+<p>The best solution is to just use <code>FooA</code>. However, you can also force <code>attrs</code> to generate a hash by setting <code>unsafe_hash=True</code>. I.e.:</p>
+<pre class=""lang-py prettyprint-override""><code>import attrs
+
+@attrs.define(frozen=True)
+class FooA:
+    x: int
+
+@attrs.define(unsafe_hash=True)
+class FooB:
+    x: int = attrs.field(on_setattr=attrs.setters.frozen)
+
+print(hash(FooA(1))) # works
+print(hash(FooB(1))) # works
+</code></pre>
+<p>Note that it's called &quot;unsafe&quot; hash for a reason. From <code>attrs</code> <a href=""https://www.attrs.org/en/stable/hashing.html"" rel=""nofollow noreferrer"">hashing docs</a>:</p>
+<blockquote>
+<p>The overarching theme is to never set the <code>@attrs.define(unsafe_hash=X)</code> parameter yourself. [...]</p>
+<p>Setting <code>unsafe_hash</code> yourself can have unexpected consequences so we recommend to tinker with it only if you know exactly what you’re doing.</p>
+</blockquote>
+<hr />
+<p>I also discovered that #2 isn't fully immutable, contrary to what I thought.</p>
+<p>I tested creating, modifying and deleting attributes on both classes:</p>
+<pre class=""lang-py prettyprint-override""><code>import attrs
+
+@attrs.define(frozen=True)
+class FooA:
+    x: int
+
+@attrs.define
+class FooB:
+    x: int = attrs.field(on_setattr=attrs.setters.frozen)
+
+for foo in FooA(1), FooB(1):
+    try: foo.y = 1
+    except AttributeError: print(f&quot;Can't create attr for {foo}&quot;)
+
+    try: foo.x = 2
+    except AttributeError: print(f&quot;Can't modify attr for {foo}&quot;)
+
+    try: del foo.x
+    except AttributeError: print(f&quot;Can't delete attr for {foo}&quot;)
+
+    print()
+</code></pre>
+<p>Resulting in:</p>
+<pre class=""lang-none prettyprint-override""><code>Can't create attr for FooA(x=1)
+Can't modify attr for FooA(x=1)
+Can't delete attr for FooA(x=1)
+
+Can't create attr for FooB(x=1)
+Can't modify attr for FooB(x=1)
+</code></pre>
+<p>Since <code>Can't delete attr for ...</code> is printed for <code>FooA</code> but not <code>FooB</code>, this shows that the <code>FooB</code> actually allows deleting the existing attribute, making it not-so-frozen.</p>
+<p>While <code>attrs.field</code>s support an <code>on_setattr</code> hook, they don't support <code>on_delattr</code>, meaning there's no way to prevent attribute deletion.</p>
+"
+80014097,80014095,25441514,Anerdw,https://stackoverflow.com/users/25441514/anerdw,2026-11-02T02:23:33+00:00,https://stackoverflow.com/a/80014097,CC BY-SA 4.0,"<p>The implementers anticipated this exact scenario :). If you place module names in a top-level <code>__lazy_modules__</code> container, they'll be lazy-imported on 3.15+ and eager-imported on earlier versions:</p>
+<pre class=""lang-py prettyprint-override""><code>__lazy_modules__ = [&quot;numpy&quot;]
+
+import numpy as np
+</code></pre>
+<p>A fuller description of <a href=""https://docs.python.org/3.15/reference/simple_stmts.html#compatibility-via-lazy-modules"" rel=""nofollow noreferrer""><code>__lazy_modules__</code></a> is available in the docs.</p>
+"
+80014132,80014112,2501279,Guru Stron,https://stackoverflow.com/users/2501279/guru-stron,2026-11-02T06:52:01+00:00,https://stackoverflow.com/a/80014132,CC BY-SA 4.0,"<p>Basically all three should do the same here due to the <a href=""https://en.wikipedia.org/wiki/Type_inference"" rel=""nofollow noreferrer"">type inference</a>, i.e. is the automatic detection of the type of an expression, in this case the type of the generic argument.</p>
+<p>Basically copying from <a href=""https://typing.python.org/en/latest/reference/generics.html"" rel=""nofollow noreferrer"">the docs</a>:</p>
+<blockquote>
+<p>When creating instances of generic classes, the type argument can usually be inferred. In cases where you explicitly specify the type argument, the construction of the instance will be type checked correspondingly.</p>
+</blockquote>
+<blockquote>
+<pre class=""lang-py prettyprint-override""><code>class Box(Generic[T]):
+   def __init__(self, content: T) -&gt; None:
+       self.content = content
+
+Box(1)       # OK, inferred type is Box[int]
+Box[int](1)  # Also OK
+Box[int]('some string')  # error: Argument 1 to &quot;Box&quot; has incompatible type &quot;str&quot;; expected &quot;int&quot;
+</code></pre>
+</blockquote>
+<p>But note that there possibly can be cases when type is not inferred the way you want to, so you can force the needed one with the type annotation (i.e. the first and second option in your question)</p>
+<p>See also the <a href=""https://typing.python.org/en/latest/spec/generics.html#instantiating-generic-classes-and-type-erasure"" rel=""nofollow noreferrer"">Instantiating generic classes and type erasure</a> section of the docs too.</p>
+"
+80014135,80014112,25441514,Anerdw,https://stackoverflow.com/users/25441514/anerdw,2026-11-02T07:03:43+00:00,https://stackoverflow.com/a/80014135,CC BY-SA 4.0,"<p>Versions 1 and 2 are basically identical; you explicitly declare the parameterization, and the type checker respects it (unless it's an assignability error). Version 3 asks the type checker to infer the type. This is usually fine (and IMO the best option), but sometimes the type checker will infer something too narrow or wide for your use case. If that happens, you'll have to fall back to explicit specification.</p>
+<p>Type inference is largely unspecified, so exact behavior varies by checker. For example, Pyright, but not Pyrefly, ty check, or mypy, infers <code>lst</code> in the following sample as <code>list[Unknown]</code>, so you'd have to parameterize:</p>
+<pre class=""lang-py prettyprint-override""><code>lst = []
+
+for i in range(100):
+    lst.append(i)
+
+reveal_type(lst)
+</code></pre>
+"
+80014140,80014124,9160073,Varniks,https://stackoverflow.com/users/9160073/varniks,2026-11-02T07:23:34+00:00,https://stackoverflow.com/a/80014140,CC BY-SA 4.0,"<p>Use  _&quot;column_name&quot;</p>
+<pre><code>raw = session.run(&quot;&quot;&quot; select _&quot;TIME&quot;, _&quot;CODE&quot;, OPEN from loadTable('dfs://basic_alpha_db', 'alpha191_prepared') limit 5 &quot;&quot;&quot;)
+</code></pre>
+"
+80014141,80014124,2342356,S.Michaelides,https://stackoverflow.com/users/2342356/s-michaelides,2026-11-02T07:33:54+00:00,https://stackoverflow.com/a/80014141,CC BY-SA 4.0,"<p>To fix it, write the column names as <code>_&quot;TIME&quot;</code> and <code>_&quot;CODE&quot;</code>, or rename those columns.</p>
+<pre><code>raw = session.run(&quot;&quot;&quot;select _&quot;TIME&quot;, _&quot;CODE&quot;, OPEN from loadTable('dfs://basic_alpha_db', 'alpha191_prepared') limit 5&quot;&quot;&quot;)
+</code></pre>
+<p>Your database is DolphinDB, and it already uses <code>TIME</code> and <code>CODE</code> as names for its own data types. <code>TIME</code> is type 8 and <code>CODE</code> is type 22. When you write <code>select TIME, CODE</code>, it reads them as its own words and not as your columns, so every row shows 8 and 22. <code>OPEN</code> isn't one of its words, so that column comes out fine. <code>select *</code> works because you never type the names.</p>
+<p><code>_&quot;TIME&quot;</code> tells the database you mean your column called TIME. The one answer on the page says to do this but doesn't explain why. Renaming the columns (to <code>trade_time</code> and <code>ticker</code> for example) is the cleaner fix, so you never hit this again.</p>
+"
+80014145,80014144,9407941,dROOOze,https://stackoverflow.com/users/9407941/droooze,2026-11-02T07:59:25+00:00,https://stackoverflow.com/a/80014145,CC BY-SA 4.0,"<p>It works because they took great lengths to make it work for situations where people didn't want to use a type annotation (i.e. for people who didn't want to do <code>box: Box[int] = Box(42)</code>).</p>
+<hr />
+<p>As you may know, the syntax <code>x(*a, **k)</code> implicitly calls <code>type(x).__call__(x, *a, **k)</code>. This is how any class is instantiated and how any function is called. So in your example, <code>Box[int](42)</code> unravels into <code>typing._GenericAlias.__call__(Box[int], 42)</code>. Then this is a matter of looking up the definition of <a href=""https://github.com/python/cpython/blob/67683da0ec8368c302569ff87af30fa1da2f873b/Lib/typing.py#L1283-L1294"" rel=""noreferrer""><code>typing._GenericAlias.__call__</code></a>:</p>
+<pre class=""lang-py prettyprint-override""><code>    def __call__(self, *args, **kwargs):
+        if not self._inst:
+            raise TypeError(f&quot;Type {self._name} cannot be instantiated; &quot;
+                            f&quot;use {self.__origin__.__name__}() instead&quot;)
+        result = self.__origin__(*args, **kwargs)
+        try:
+            result.__orig_class__ = self
+        # Some objects raise TypeError (or something even more exotic)
+        # if you try to set attributes on them; we guard against that here
+        except Exception:
+            pass
+        return result
+</code></pre>
+<p>So, this delegates to <code>self.__origin__(...)</code>. <code>.__origin__</code> is <code>Box</code> (you can confirm by <code>assert Box[int].__origin__ is Box</code>). So this is how <code>Box[int](42)</code> works at runtime: The generic alias stores the original class in <code>__origin__</code> then calls it.</p>
+"
+80014222,80014209,10008173,David Maze,https://stackoverflow.com/users/10008173/david-maze,2026-11-02T13:50:19+00:00,https://stackoverflow.com/a/80014222,CC BY-SA 4.0,"<p>The <a href=""https://typing.python.org/en/latest/spec/qualifiers.html#uppercase-final"" rel=""nofollow noreferrer"">technical documentation for <code>Final</code></a> has no mention that type checkers should automatically infer <code>UPPERCASE_NAMES</code> as <code>Final</code>.  While most of the examples use screaming-snake-case constants, there's no a specific hint or rule that these names are automatically considered <code>Final</code>.</p>
+<p>That means that declaring these names as <code>Final</code> is probably a best practice.  I'd typically include a full type declaration here.</p>
+<pre class=""lang-py prettyprint-override""><code>from typing import Final
+WIDTH: Final[int] = 100
+</code></pre>
+<p>For two popular type checkers:</p>
+<ul>
+<li><p><strong>Pyright</strong> contains a <code>reportConstantRedefinition</code> <a href=""https://microsoft.github.io/pyright/#/configuration?id=type-check-diagnostics-settings"" rel=""nofollow noreferrer"">diagnostic rule</a> which would effectively have this behavior, but it's not enabled by default (unless you're using Pyright's strict mode which enables most errors).</p>
+</li>
+<li><p><strong>mypy</strong> has a notion of <a href=""https://mypy.readthedocs.io/en/stable/final_attrs.html"" rel=""nofollow noreferrer"">final names</a> but this just restates the rules for <code>Final[T]</code> and <code>@final</code>.  It doesn't appear to have a configuration option to enable this behavior.</p>
+</li>
+</ul>
+<p>If I just write a trivial Python file</p>
+<pre class=""lang-py prettyprint-override""><code>X = 1
+X = 2
+</code></pre>
+<p>mypy doesn't complain, and pyright doesn't complain either unless I add a configuration file enabling either strict mode or the specific rule.  If I annotate <code>X: Final = 1</code> (even without a specific type) then both complain.</p>
+"
+80014261,80014179,13001674,jon_21612461246,https://stackoverflow.com/users/13001674/jon-21612461246,2026-11-02T16:28:02+00:00,https://stackoverflow.com/a/80014261,CC BY-SA 4.0,"<p>Not sure I completely understand you, but if you are interested in having the bar heights be determined by tilt_1, and the 'stacked' aspect of the bars determined by the % of 'Pinned', this may be what you are after:</p>
+<pre class=""lang-py prettyprint-override""><code>import matplotlib.pyplot as plt
+import numpy as np
+
+species = ('I','II','III','IV','V','VI','VII','VIII','IX')
+weight_counts = {
+    &quot;Pinned&quot;: np.array([6,8,8,2,0,2,1,0,1]),
+    &quot;Unpinned&quot;: np.array([3,1,1,7,9,7,8,9,8]),
+}
+tilt_1 = [0.9,5.1,7.2,8.2,9.5,10.5,11.6,12.4,13.6]
+tilt_2 = tilt_1 * (weight_counts[&quot;Unpinned&quot;]/9)
+width = 0.1
+
+fig, ax = plt.subplots()
+
+ax.bar(species, tilt_1-tilt_2, width, label='Pinned', bottom=0)
+ax.bar(species, tilt_2, width, label='Unpinned', bottom=tilt_1-tilt_2)
+
+
+ax.legend(loc=&quot;upper left&quot;)
+
+plt.show()
+</code></pre>
+<p><a href=""https://i.sstatic.net/LCbvqQdr.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/LCbvqQdr.png"" alt=""enter image description here"" /></a></p>
+<p>But I would recommend another way to visualize (pick whichever colormap works best for you):</p>
+<pre><code>import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.cm import ScalarMappable
+
+species = ('I','II','III','IV','V','VI','VII','VIII','IX')
+weight_counts = {
+    &quot;Pinned&quot;: np.array([6,8,8,2,0,2,1,0,1]),
+    &quot;Unpinned&quot;: np.array([3,1,1,7,9,7,8,9,8]),
+}
+tilt_1 = [0.9,5.1,7.2,8.2,9.5,10.5,11.6,12.4,13.6]
+width = 0.1
+
+unpinned_perc = (weight_counts[&quot;Unpinned&quot;]/9)*100
+
+cmap = plt.get_cmap(&quot;OrRd&quot;)
+
+# Get colors for each percentage
+norm = plt.Normalize(np.min(unpinned_perc), np.max(unpinned_perc))
+colors = cmap(norm(unpinned_perc))
+
+fig, ax = plt.subplots()
+ax.bar(species, tilt_1, width, label='Pinned',color=colors, edgecolor='black')
+
+fig.colorbar(ScalarMappable(cmap=cmap, norm=norm),ax=ax,label = 'Unpinned (%)')
+plt.show()
+</code></pre>
+<p><a href=""https://i.sstatic.net/889aBTKZ.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/889aBTKZ.png"" alt=""enter image description here"" /></a></p>
+"
+80014265,80014255,674039,wim,https://stackoverflow.com/users/674039/wim,2026-11-02T16:43:20+00:00,https://stackoverflow.com/a/80014265,CC BY-SA 4.0,"<p>To try to answer the &quot;why&quot; part: it doesn't propagate context here because <a href=""https://docs.python.org/3/library/asyncio-eventloop.html#asyncio.loop.run_in_executor"" rel=""nofollow noreferrer""><code>run_in_executor</code></a> (Python 3.4) significantly predates <a href=""https://docs.python.org/3/library/contextvars.html"" rel=""nofollow noreferrer""><code>contextvars</code></a> (Python 3.7), so it knows nothing about context. The high-level API for automatically copying context was added later in <a href=""https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread"" rel=""nofollow noreferrer""><code>asyncio.to_thread</code></a>.</p>
+<p>Since you want to use a preconfigured <code>ThreadPoolExecutor</code> and the lower-level API, you'll have to copy context explicitly. But you don't have to manually pass every context var as an argument, you can <a href=""https://docs.python.org/3/library/contextvars.html#contextvars.copy_context"" rel=""nofollow noreferrer"">copy the context</a> for <code>run_in_executor</code>.</p>
+<p>This is similar to the example shown in <a href=""https://peps.python.org/pep-0567/#offloading-execution-to-other-threads"" rel=""nofollow noreferrer"">PEP 567 - Context Variables</a>, <em>Offloading execution to other threads</em>, in your existing code it may look something like this:</p>
+<pre><code>result = await loop.run_in_executor(
+    None,
+    contextvars.copy_context().run,
+    read_request_id
+)
+</code></pre>
+"
+80014331,80014209,8431111,J_H,https://stackoverflow.com/users/8431111/j-h,2026-11-03T01:14:11+00:00,https://stackoverflow.com/a/80014331,CC BY-SA 4.0,"<blockquote>
+<p>Should they be annotated with Final?</p>
+</blockquote>
+<p>No, as it needlessly impairs readability.
+Or at least, probably not; it is a per-project decision.
+Often a software project's CI/CD will want to
+implement a global &quot;ALL_CAPS is immutable&quot; rule,
+without need of auditing &quot;did we Final annotate each CONSTANT?&quot;.
+The ALL CAPS already told developers our intent;
+there shouldn't be a need to say the same thing twice twice.</p>
+<blockquote>
+<p>Does using Final provide any benefit ...</p>
+</blockquote>
+<p>(I will assume we're talking about FOO_BAR: Final, rather
+than foo_bar: Final.)</p>
+<p>Having a global project rule that we won't reassign a CONSTANT
+is often a good thing, and is well worth enforcing.
+But some projects implement algorithms and calculations from
+math textbooks, and choose to use variables like X (denoting a
+matrix, different from scalar x) in order to closely match the cited author.
+In which case we invoke the PEP 8 rule that a foolish consistency can be the
+<a href=""https://peps.python.org/pep-0008/#a-foolish-consistency-is-the-hobgoblin-of-little-minds"" rel=""nofollow noreferrer"">hobgoblin</a>
+of little minds.
+We should &quot;<em>know when to be inconsistent – sometimes style guide recommendations just aren’t applicable</em>&quot;.
+Math heavy source may well want to use Final annotations,
+when uppercase immutable constants and math variables are mixed together.</p>
+<p>Many projects make it easy for team members to run (part of)
+the CI/CD pipeline on their laptop, before a git commit or a push,
+perhaps using a script or a
+<a href=""https://just.systems/man/en"" rel=""nofollow noreferrer"">just</a> shortcut command.
+Projects I work on tend to support targets
+like <code>make install lint test</code>.
+Here is example output from one of them:</p>
+<pre class=""lang-none prettyprint-override""><code>% make lint
+
+black . &amp;&amp; ruff check --preview --fix
+All done! ✨ 🍰 ✨
+37 files left unchanged.
+All checks passed!
+
+isort .
+Skipped 5 files
+
+ty check
+All checks passed!
+
+unset PYTHONPATH &amp;&amp; pyrefly check --summary=none .
+
+mypy --strict --warn-unreachable --ignore-missing-imports --no-namespace-packages .
+Success: no issues found in 37 source files
+
+pyright .
+0 errors, 0 warnings, 0 informations
+</code></pre>
+<p>In <code>pyproject.toml</code> I include</p>
+<pre class=""lang-none prettyprint-override""><code>[tool.pyright]
+reportConstantRedefinition = &quot;error&quot;
+</code></pre>
+<p>which flags re-assignment of any CONSTANT
+with a diagnostic like 'error: &quot;X&quot; is constant (because it is uppercase)
+and cannot be redefined (reportConstantRedefinition)'.</p>
+<p>Of course, not every development project has the same needs; YMMV.</p>
+"
+80014348,80014347,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-03T04:37:11+00:00,https://stackoverflow.com/a/80014348,CC BY-SA 4.0,"<p>After a bit of digging, I found <a href=""https://github.com/python/cpython/issues/90055"" rel=""nofollow noreferrer"">CPython issue #90055</a> (migrated from <a href=""https://bugs.python.org/issue45897"" rel=""nofollow noreferrer"">BPO #45897</a>), which reports this exact bug:</p>
+<blockquote>
+<p>When making a dataclass with slots=True and frozen=True, assigning to an invalid attribute raises a TypeError rather than a FrozenInstanceError:</p>
+<pre class=""lang-none prettyprint-override""><code>&gt;&gt;&gt; from dataclasses import dataclass
+&gt;&gt;&gt; @dataclass(frozen=True, slots=True)
+... class Vector:
+...     x: float
+...     y: float
+...     z: float
+...
+&gt;&gt;&gt; v = Vector(1, 2, 3)
+&gt;&gt;&gt; v.a = 4
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+  File &quot;&lt;string&gt;&quot;, line 5, in __setattr__
+TypeError: super(type, obj): obj must be an instance or subtype of type
+</code></pre>
+</blockquote>
+<p>The reason, as mentioned by @AlexWaygood, is:</p>
+<blockquote>
+<p>This looks to be due to the fact that <code>slots=True</code> leads to the creation of an entirely new class (see line 1102), meaning that in the <code>super(cls, self)</code> calls in lines 611 and 618 (in the <code>_frozen_get_del_attr</code> function, responsible for generating <code>__setattr__</code> and <code>__delattr__</code> methods), <code>self</code> is no longer an instance of <code>cls</code>.</p>
+</blockquote>
+<p>The issue was later closed. However, the bug was re-raised as <a href=""https://github.com/python/cpython/issues/105936"" rel=""nofollow noreferrer"">CPython #105936</a>, and has been fixed by <a href=""https://github.com/python/cpython/pull/144021"" rel=""nofollow noreferrer"">PR #144021</a>. It has been backported to 3.14 and 3.13.</p>
+<p>@sndrtj mentions a workaround for Python &lt; 3.13:</p>
+<blockquote>
+<p>As a workaround, setting <code>__slots__</code> manually gives the normal, expected exception.</p>
+<p>E.g.</p>
+<pre class=""lang-py prettyprint-override""><code>@dataclasses.dataclass(frozen=True)
+class Point:
+    __slots__ = (&quot;x&quot;, &quot;y&quot;)
+    x: int
+    y: int
+
+point = Point(x=1, y=1)
+
+point.z = 1
+</code></pre>
+<p>raises <code>dataclasses.FrozenInstanceError: cannot assign to field 'z'</code> instead of <code>TypeError: super(type, obj): obj (instance of Point) is not an instance or subtype of type (Point).</code></p>
+</blockquote>
+"
+80014349,80014347,674039,wim,https://stackoverflow.com/users/674039/wim,2026-11-03T04:38:22+00:00,https://stackoverflow.com/a/80014349,CC BY-SA 4.0,"<p>It is a bug, but it <a href=""https://github.com/python/cpython/issues/90055#issuecomment-1267345835"" rel=""nofollow noreferrer"">won't be fixed</a> in Python 3.12. The cause is also explained in a comment there (<a href=""https://github.com/python/cpython/issues/90055#issuecomment-1093938726"" rel=""nofollow noreferrer"">ref</a>). As a workaround, set slots manually, which will raise the expected error in Python 3.12 too:</p>
+<pre><code>@dataclass(frozen=True)
+class Foo:
+    __slots__ = (&quot;attr1&quot;,)
+    attr1: int
+
+f = Foo(1)
+
+f.attr2 = 42
+# dataclasses.FrozenInstanceError: cannot assign to field 'attr2'
+</code></pre>
+<p>If you can't change the dataclass, you could also just handle multiple error types for a cross-compatible code:</p>
+<pre><code>try:
+    ...
+except (FrozenInstanceError, TypeError):
+    ...
+</code></pre>
+"
+80014473,80014464,108205,jsbueno,https://stackoverflow.com/users/108205/jsbueno,2026-11-03T16:55:44+00:00,https://stackoverflow.com/a/80014473,CC BY-SA 4.0,"<p>Not directly, but you can convert your HSV color values to a value acceptable by tkinter by using Python's stdlib <code>colorsys.rgb_to_hsv</code> call.</p>
+<p>The thing is that colorsys always use color components in the range 0.0-1.0,  so you have to normalize your call, and convert it to a proper hex-string after it is done, by multiplying each component by 255 and formatting it to hexadecimal.</p>
+<p>The expression is:</p>
+<pre><code>import colorsys
+color = &quot;#&quot; + &quot;&quot;.join(f&quot;{int(255 * c):02x}&quot; for c in colorsys.hsv_to_rgb(HUE, SAT, VAL))
+</code></pre>
+<p>And then you can use this result as a color in tkinter calls.</p>
+<p>(To recap what is taking place there: <code>hsv_to_rgb</code> returns the RGB components as a tuple, the inline for transforms each component by formatting its value multiplied by 255, converted to integer <code>int(255 * c)</code>, as a 2-digit hexadecimal string (the <code>:02x</code> format code inside brackets, inside a f-string), and the <code>.join</code> call glues all three together.</p>
+"
+80014517,80014247,32897964,concerned_citizen,https://stackoverflow.com/users/32897964/concerned-citizen,2026-11-03T23:07:20+00:00,https://stackoverflow.com/a/80014517,CC BY-SA 4.0,"<p>I think that collecting the column into a dataframe actually makes it impossible to do what you need to do here. You can only pull the current index out as an expression (Expr), and I think that means you're stuck doing everything with expressions, so no collecting. (Also I fixed a small typo in the working solution below. I think I pasted it in wrong.)</p>
+<p>The current index can be found in <code>p.col(&quot;index&quot;)</code>, since you put it there. You'll have to make sure it's there and starts at 1 when you read in from the CSV, but I'm assuming you've already done that.</p>
+<p>The best strategy I could think of in order to handle everything with Expr, which I think is supposed to be fastest, is to implode the standardized_words column into a list of all the words. Then you can just take the first (current index) values from the list.</p>
+<pre><code>#n = pl.col(&quot;index&quot;)//scaling_factor
+c = c.with_columns(difference = pl.col(&quot;standardized_sentences&quot;)
+    .str.extract_all(r&quot;\w[\w\'\-]+\w|\w+|[^\w\s]+&quot;)
+    .list.set_difference(pl.col(&quot;standardized_words&quot;).implode()
+    .list.head(pl.col(&quot;index&quot;)//scaling_factor))
+)
+</code></pre>
+<p>I know very little about Polars, this is based on me reading the documentation and figuring out how to apply my Pandas knowledge. It definitely works and you don't need <code>collect()</code>.</p>
+"
+80014529,80014414,1832058,furas,https://stackoverflow.com/users/1832058/furas,2026-11-04T00:19:14+00:00,https://stackoverflow.com/a/80014529,CC BY-SA 4.0,"<p>You have two problems in <code>draw()</code> and in <code>set_file_size()</code></p>
+<ol>
+<li><p>you have to use <code>()</code> to execute functions</p>
+</li>
+<li><p>your functions expect parameter <code>file</code></p>
+</li>
+</ol>
+<p>So it could be like this</p>
+<pre><code>titlescreen = pygame.image.load(&quot;loveiscruel_illust//backgrounds//titlescreen.jpeg&quot;)
+
+titlescreen_display = illust(file=titlescreen)
+titlescreen_display = titlescreen_display.set_file_size(file=titlescreen_display)
+titlescreen_display.draw(file=titlescreen_display)
+</code></pre>
+<p>but it is looks strange - you should use <code>self.file</code> without using parameter <code>file</code></p>
+<p>Eventually you could send <code>screen</code> as parameter</p>
+<pre><code>class Illust:
+    def __init__(self, file):
+        self.file = file
+
+    def set_file_size(self):
+        self.file = pygame.transform.scale(self.file, (500, 500))
+
+    def draw(self, screen): 
+        screen.blit(self.file, (0, 0))
+</code></pre>
+<p>and later</p>
+<pre><code>titlescreen = pygame.image.load(&quot;loveiscruel_illust/backgrounds/titlescreen.jpeg&quot;)
+
+titlescreen_display = Illust(file=titlescreen)
+titlescreen_display.set_file_size()
+titlescreen_display.draw(screen)
+</code></pre>
+<p>You may also use <code>size</code> as parameter</p>
+<pre><code>    def set_file_size(self, size):
+        self.file = pygame.transform.scale(self.file, size)
+</code></pre>
+<p>and later</p>
+<pre><code>titlescreen_display = Illust(file=titlescreen)
+titlescreen_display.set_file_size( (500, 500) )
+titlescreen_display.draw(screen)
+</code></pre>
+<hr />
+<p>By the way: There is good rule to use <code>UpperCaseNames</code> for classes because it allows to recongnize class in code - so I used <code>class Illust</code></p>
+<p>More: <a href=""https://www.python.org/dev/peps/pep-0008/"" rel=""nofollow noreferrer"">PEP 8 – Style Guide for Python Code</a></p>
+<hr />
+<p>You could even move more code to <code>__init__</code></p>
+<pre><code>class Illust:
+    def __init__(self, filename):
+        self.file = pygame.image.load(filename)
+        self.file = pygame.transform.scale(self.file, (500, 500))
+
+    def draw(self, screen): 
+        screen.blit(self.file, (0,0))
+</code></pre>
+<p>and later</p>
+<pre><code>titlescreen_display = Illust(&quot;loveiscruel_illust/backgrounds/titlescreen.jpeg&quot;)
+
+titlescreen_display.draw(screen)
+</code></pre>
+"
+80014540,80014259,33030275,Toni Adreal,https://stackoverflow.com/users/33030275/toni-adreal,2026-11-04T02:10:29+00:00,https://stackoverflow.com/a/80014540,CC BY-SA 4.0,"<p>I ran into this same thing, and the short answer is you can't copy tuple's trick for your own class. The <code>...</code> in <code>tuple[int, ...]</code> is special cased by the checkers, it isn't a general feature of generics.</p>
+<p>I tried the obvious version first, a <code>TypeVarTuple</code> generic, and it looks like it works at runtime. <code>HomogeneousTuple[int, ...]</code> builds fine. But both checkers I tried reject it when they actually check it. Pyright says <code>... is not allowed in this context</code>, and mypy says <code>Unexpected ...</code>.</p>
+<p>And the <code>TypeVarTuple</code> version doesn't give you the rejection you want anyway. <code>HomogeneousTuple[int, str]</code> and <code>HomogeneousTuple[int, int]</code> both pass the checker without a complaint, so nothing is enforcing that the arguments are all one type.</p>
+<p>What does work is moving the <code>...</code> back to where it belongs, on a real tuple inside the class:</p>
+<pre class=""lang-py prettyprint-override""><code>from typing import Generic, TypeVar
+
+T = TypeVar(&quot;T&quot;)
+
+class Homogeneous(Generic[T]):
+    def __init__(self, items: tuple[T, ...]) -&gt; None:
+        self.items = items
+</code></pre>
+<p>Then you write <code>Homogeneous[int]</code> instead of <code>Homogeneous[int, ...]</code>, and the checker does the enforcing for you. A <code>Homogeneous[int]</code> built from <code>(1, 2, 3)</code> is fine, and one built from <code>(&quot;a&quot;,)</code> gets flagged. You lose the <code>...</code> spelling, but you get the actual guarantee, which is the part that matters.</p>
+"
+80014556,80014144,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-04T04:11:08+00:00,https://stackoverflow.com/a/80014556,CC BY-SA 4.0,"<p>Moving away from user-defined generics and into the general concept of parameterised classes, another thing I noticed was that a parameterised builtin type <em>can</em> be instantiated, while its now-deprecated <code>typing</code> counterpart <em>can't</em>:</p>
+<pre class=""lang-py prettyprint-override""><code>&gt;&gt;&gt; from typing import List
+&gt;&gt;&gt; list[int]((42,)) # builtins.list
+[42]
+&gt;&gt;&gt; List[int]((42,)) # typing.List
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+  File &quot;C:\Program Files\Python310\lib\typing.py&quot;, line 955, in __call__
+    raise TypeError(f&quot;Type {self._name} cannot be instantiated; &quot;
+TypeError: Type List cannot be instantiated; use list() instead
+</code></pre>
+<p>As noted in my question, <code>List[int]</code> is of type <code>typing._GenericAlias</code>. From the <code>_BaseGenericAlias.__call__</code> definition quoted in <a href=""https://stackoverflow.com/a/80014145/32863643"">@dROOOze's excellent answer</a>, we can see there is a <code>_inst</code> attribute that blocks instantiation when falsy:</p>
+<pre class=""lang-py prettyprint-override""><code>    def __call__(self, *args, **kwargs):
+        if not self._inst:
+            raise TypeError(f&quot;Type {self._name} cannot be instantiated; &quot;
+                            f&quot;use {self.__origin__.__name__}() instead&quot;)
+</code></pre>
+<p>Note: that same logic is used for <code>List</code> (without the subscription), because <code>type(List)</code> is <code>typing._SpecialGenericAlias</code>, and <code>_SpecialGenericAlias.__call__</code> routes back up to <code>_BaseGenericAlias.__call__</code>.</p>
+<p>By inspection, we see that <code>_inst</code> is <code>False</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>&gt;&gt;&gt; List[int]._inst
+False
+&gt;&gt;&gt; List._inst
+False
+</code></pre>
+<p>Which is why we can't instantiate <code>List[int]</code> or <code>List</code>. This is <a href=""https://peps.python.org/pep-0585/#disallowing-instantiation-of-parameterized-types"" rel=""nofollow noreferrer"">by design</a>, since the aliases were only meant for type hinting.</p>
+<p>If we want to commit a double crime in Python, we can actually make <code>List</code> (and its subscripts) both instantiable <em>and</em> subscriptable. This would be useful on Python &lt; 3.9 where <code>builtins.list</code> <em>can't</em> be subscripted:</p>
+<pre class=""lang-py prettyprint-override""><code>from typing import List
+List._inst = True
+
+my_list1: List[int] = List((42,))
+
+my_list2 = List[int]((42,))
+</code></pre>
+<p>We've now hacked <code>List</code> so that the instantiations <code>List()</code> and <code>List[int]()</code> both work at runtime. However, they fail on type checkers, raising <code>Type &quot;List&quot; cannot be instantiated, use &quot;list&quot; instead</code> on Pyright, because the type checker doesn't understand <code>_inst = True</code>. The <code>List[int]</code> annotation itself isn't affecting by the hack, and works normally at runtime and on the type checker.</p>
+<p>Note: if you're wondering why setting <code>_inst</code> on <code>List</code> is enough to make <code>List[int](...)</code> valid, it's because <code>List.__getitem__</code> returns a <code>_GenericAlias</code> (not a <code>_SpecialGenericAlias</code>) that has a copy of the parameters including <code>_inst</code>. Relevant snippet:</p>
+<pre class=""lang-py prettyprint-override""><code>class _SpecialGenericAlias(_NotIterable, _BaseGenericAlias, _root=True):
+    &lt;snip&gt;
+    @_tp_cache
+    def __getitem__(self, params):
+        &lt;snip&gt;
+        return self.copy_with(params)
+
+    def copy_with(self, params):
+        return _GenericAlias(self.__origin__, params,
+                             name=self._name, inst=self._inst)
+</code></pre>
+<p>(Obviously, this is all an experiment; <em>never</em> do this in actual code.)</p>
+<p>On the other hand, <code>list[int]</code> (lowercase 'list') is of type <code>types.GenericAlias</code>. This is explained in the docstring of <code>typing._GenericAlias</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>class _GenericAlias(_BaseGenericAlias, _root=True):
+    &lt;snip&gt;&quot;&quot;&quot;
+    Objects which are instances of this class include:
+    * Parameterized container types, e.g. `Tuple[int]`, `List[int]`.
+     * Note that native container types, e.g. `tuple`, `list`, use
+       `types.GenericAlias` instead.
+</code></pre>
+<p><code>types.GenericAlias</code> isn't a Python class. It mysteriously points back to <code>list[int]</code> itself:</p>
+<pre class=""lang-py prettyprint-override""><code># Lib/types.py
+GenericAlias = type(list[int])
+</code></pre>
+<p>Which means it's implemented in C, e.g. in <a href=""https://github.com/python/cpython/blob/main/Objects/genericaliasobject.c"" rel=""nofollow noreferrer"">genericaliasobject.c</a>. This makes parameterising the builtin <code>list</code> very fast, and also means we can't hack it (e.g. modify <code>_inst</code>). As to what goes on exactly in the parameterisation, or why the result is instantiable, well, the answer is probably lurking somewhere in the interpreter.</p>
+"
+80014605,80014259,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-04T09:00:20+00:00,https://stackoverflow.com/a/80014605,CC BY-SA 4.0,"<h3><strong>No</strong></h3>
+<p>As suggested by @jonrsharpe and @toniadreal, the type checker treats <code>builtins.tuple</code> and <code>typing.Tuple</code> as <strong>special cases</strong>. It will not consider user-defined types at all, so my goal is impossible.</p>
+<h3>Proof</h3>
+<p>I'm using code from <a href=""https://github.com/python/mypy"" rel=""nofollow noreferrer"">mypy</a>, the reference Python type checker. Looking in <a href=""https://github.com/python/mypy/blob/master/mypy/typeanal.py#L626"" rel=""nofollow noreferrer"">typeanal.py</a>, I find <a href=""https://github.com/python/mypy/blob/master/mypy/typeanal.py#L189"" rel=""nofollow noreferrer""><code>TypeAnalyser.try_analyze_special_unbound_type()</code></a>. From the docstring, its purpose is to &quot;Bind special type that is recognized through magic name such as <code>typing.Any</code>&quot;. So already, this method is for handling types with special semantics that can't be represented as ordinary generics.</p>
+<p>Inside, we find this condition (truncated):</p>
+<pre class=""lang-py prettyprint-override""><code>        elif fullname in TUPLE_NAMES:
+            &lt;snip&gt;
+            if len(t.args) == 2 and isinstance(t.args[1], EllipsisType):
+                # Tuple[T, ...] (uniform, variable-length tuple)
+                instance = self.named_type(&quot;builtins.tuple&quot;, [self.anal_type(t.args[0])])
+                instance.line = t.line
+                return instance
+            return self.tuple_type(
+                self.anal_array(t.args, allow_unpack=True), line=t.line, column=t.column
+            )
+</code></pre>
+<p>where <code>TUPLE_NAMES</code> is defined as:</p>
+<pre class=""lang-py prettyprint-override""><code>TUPLE_NAMES: Final = (&quot;builtins.tuple&quot;, &quot;typing.Tuple&quot;)
+</code></pre>
+<p>Since the <code>fullname</code>s of user-defined classes aren't <code>TUPLE_NAMES</code>, they will be skipped by mypy and won't be analysed by this branch. (See <a href=""https://github.com/python/mypy/blob/master/mypy/typeanal.py#L308"" rel=""nofollow noreferrer""><code>visit_unbound_type_nonoptional()</code></a> for the full control flow, including the call to <code>try_analyze_special_unbound_type()</code>.)</p>
+<h3>Other <code>...</code> special cases</h3>
+<p>Aside from <code>tuple[T, ...]</code> and <code>Tuple[T, ...]</code>, the above method also handles <code>Callable[..., R]</code>:</p>
+<pre><code>        elif fullname == &quot;typing.Callable&quot;:
+            return self.analyze_callable_type(t)
+</code></pre>
+<p>In <code>analyze_callable_type()</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>        elif len(t.args) == 2:
+            &lt;snip&gt;
+            elif isinstance(callable_args, EllipsisType):
+                # Callable[..., RET] (with literal ellipsis; accept arbitrary arguments)
+                ret = callable_with_ellipsis(
+                    AnyType(TypeOfAny.explicit), ret_type=ret_type, fallback=fallback
+                )
+</code></pre>
+<p>According to <a href=""https://stackoverflow.com/a/74894129/32863643"">this answer</a>, support for <code>...</code> in <code>Concatenate</code> was introduced in Python 3.11. Mypy now supports <code>Concatenate[T, &lt;optional_more_T&gt;, ...]</code> (literal ellipsis) in <a href=""https://github.com/python/mypy/blob/master/mypy/typeanal.py#L590"" rel=""nofollow noreferrer""><code>apply_concatenate_operator()</code></a>:</p>
+<pre><code>        # Last argument has to be ParamSpec or Ellipsis.
+        ps = self.anal_type(t.args[-1], allow_param_spec=True, allow_ellipsis=True)
+        if not isinstance(ps, (ParamSpecType, Parameters)):
+            if isinstance(ps, UnboundType) and self.allow_unbound_tvars:
+                sym = self.lookup_qualified(ps.name, t)
+                if sym is not None and isinstance(sym.node, ParamSpecExpr):
+                    return ps
+            self.api.fail(
+                &quot;The last parameter to Concatenate needs to be a ParamSpec&quot;,
+                t,
+                code=codes.VALID_TYPE,
+            )
+            return AnyType(TypeOfAny.from_error)
+        elif isinstance(ps, ParamSpecType) and ps.prefix.arg_types:
+            self.api.fail(&quot;Nested Concatenates are invalid&quot;, t, code=codes.VALID_TYPE)
+</code></pre>
+<h3>Alternatives</h3>
+<p>As @dROOOZe suggested, I can use <a href=""https://typing.python.org/en/latest/spec/tuples.html#unpacked-tuple-form"" rel=""nofollow noreferrer"">unpacked tuple form</a> to represent an unbounded variadic homogeneous sequence of types:</p>
+<pre class=""lang-py prettyprint-override""><code>from typing import Generic, TypeVarTuple
+
+Ts = TypeVarTuple(&quot;Ts&quot;)
+
+class Foo(Generic[*Ts]):
+    def __init__(self, *values: *Ts) -&gt; None:
+        ...
+
+Foo[*tuple[int, ...]](1, 2, 3, 4, 5) # valid
+Foo[*tuple[int, ...]]((1, 2, 3, 4, '5')) # invalid
+</code></pre>
+<p>Note that since <code>Foo</code> is meant to mimic <code>tuple</code>, the constructor should take an iterable, not separate <code>*values</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>class Foo(Generic[*Ts]):
+    def __init__(self, values: tuple[*Ts], /) -&gt; None:
+        ...
+</code></pre>
+"
+80014660,80014652,1900692,Suresh Kamrushi,https://stackoverflow.com/users/1900692/suresh-kamrushi,2026-11-04T12:08:48+00:00,https://stackoverflow.com/a/80014660,CC BY-SA 4.0,"<p>try converting the tuple to a dictionary before returning:</p>
+<pre><code>job, company = specific_job
+
+return {
+    &quot;job&quot;: job.model_dump(),
+    &quot;company&quot;: {
+        &quot;company_id&quot;: company.company_id,
+        &quot;title&quot;: company.title
+    }
+}
+</code></pre>
+"
+80014747,80014740,1128593,David Jones,https://stackoverflow.com/users/1128593/david-jones,2026-11-04T19:27:22+00:00,https://stackoverflow.com/a/80014747,CC BY-SA 4.0,"<p>According to the SqlAlchemy documentation, the <strong><a href=""https://docs.sqlalchemy.org/en/21/core/connections.html#sqlalchemy.engine.Engine"" rel=""nofollow noreferrer"" title=""sqlalchemy.engine.Engine""><code>Engine</code></a></strong> and its underlying <strong><a href=""https://docs.sqlalchemy.org/en/21/core/pooling.html#sqlalchemy.pool.Pool"" rel=""nofollow noreferrer"" title=""sqlalchemy.pool.Pool""><code>Pool</code></a></strong> do <strong>not</strong> establish the first actual DBAPI connection until the <strong><a href=""https://docs.sqlalchemy.org/en/21/core/connections.html#sqlalchemy.engine.Engine.connect"" rel=""nofollow noreferrer"" title=""sqlalchemy.engine.Engine.connect""><code>Engine.connect()</code></a></strong> or <strong><a href=""https://docs.sqlalchemy.org/en/21/core/connections.html#sqlalchemy.engine.Engine.begin"" rel=""nofollow noreferrer"" title=""sqlalchemy.engine.Engine.begin""><code>Engine.begin()</code></a></strong> methods are called. Either of these methods may also be invoked by other SQLAlchemy <strong><a href=""https://docs.sqlalchemy.org/en/21/core/connections.html#sqlalchemy.engine.Engine"" rel=""nofollow noreferrer"" title=""sqlalchemy.engine.Engine""><code>Engine</code></a></strong> dependent objects such as the ORM <strong><a href=""https://docs.sqlalchemy.org/en/21/orm/session_api.html#sqlalchemy.orm.Session"" rel=""nofollow noreferrer"" title=""sqlalchemy.orm.Session""><code>Session</code></a></strong> object when they first require database connectivity. In this way, <strong><a href=""https://docs.sqlalchemy.org/en/21/core/connections.html#sqlalchemy.engine.Engine"" rel=""nofollow noreferrer"" title=""sqlalchemy.engine.Engine""><code>Engine</code></a></strong> and <strong><a href=""https://docs.sqlalchemy.org/en/21/core/pooling.html#sqlalchemy.pool.Pool"" rel=""nofollow noreferrer"" title=""sqlalchemy.pool.Pool""><code>Pool</code></a></strong> can be said to have a <em>lazy initialization</em> behavior.</p>
+<p>I suggest you add <code>engine.connect()</code> inside the <code>try</code> block.</p>
+"
+80014757,80014683,674039,wim,https://stackoverflow.com/users/674039/wim,2026-11-04T19:54:29+00:00,https://stackoverflow.com/a/80014757,CC BY-SA 4.0,"<p>Your understanding is correct.</p>
+<p>If the user/pass may contain <a href=""https://datatracker.ietf.org/doc/html/rfc3986.html#section-2.2"" rel=""nofollow noreferrer"">reserved characters</a> then they must be escaped, and your approach using <a href=""https://docs.python.org/3/library/urllib.parse.html#urllib.parse.quote"" rel=""nofollow noreferrer""><code>urllib.parse.quote</code></a> for encoding the authentication part of the URL is correct.</p>
+<p>The Requests library doesn't document that <a href=""https://docs.python.org/3/library/urllib.parse.html#urllib.parse.unquote"" rel=""nofollow noreferrer""><code>unquote</code></a> will be used, but it has been that way for more than 10 years. It was added in <a href=""https://github.com/psf/requests/pull/1768"" rel=""nofollow noreferrer""><em>Unencode usernames and passwords taken from URLs #1768</em></a> without a doc mention in 2013. That's unlikely to change, I'd call the behavior <em>completely reliable</em>. A pull-request to add some note to the doc would probably be appreciated by the maintainers (specifically, that stdlib <code>urllib.parse.unquote</code> is used and not <code>unquote_plus</code> for example).</p>
+<p><strong>This is by no means an &quot;accident of the current implementation&quot;, it is an intentional and tested behavior</strong>. For evidence, see <a href=""https://github.com/psf/requests/blob/v2.34.2/tests/test_utils.py#L448-L473"" rel=""nofollow noreferrer""><code>test_utils.py:test_get_auth_from_url</code></a> where some cases of unquoting of %-encoded user/pass are explicitly tested.</p>
+"
+80014771,80014764,3001761,jonrsharpe,https://stackoverflow.com/users/3001761/jonrsharpe,2026-11-04T21:38:10+00:00,https://stackoverflow.com/a/80014771,CC BY-SA 4.0,"<p>Your working example:</p>
+<pre><code>def func(arg: int = ...):
+    ...
+</code></pre>
+<p>is a <strong>type-only construct</strong><sup>1</sup>; it's function <em>stub</em>, as you'd get in a type stubs file (<code>*.pyi</code>) or for e.g. an <a href=""https://docs.python.org/3/library/typing.html#typing.overload"" rel=""nofollow noreferrer"">overload</a> definition. As <a href=""https://mypy.readthedocs.io/en/stable/stubs.html#stub-file-syntax"" rel=""nofollow noreferrer"">the mypy docs</a> explain:</p>
+<blockquote>
+<p>Stub files are written in normal Python syntax, but generally leaving out runtime logic like variable initializers, function bodies, and default arguments.</p>
+<p>If it is not possible to completely leave out some piece of runtime logic, the recommended convention is to replace or elide them with ellipsis expressions (<code>...</code>).</p>
+</blockquote>
+<p>You can't entirely leave out the existence of a default value, as a function defined as e.g.:</p>
+<pre><code>def foo(bar: int | None): ...
+</code></pre>
+<p>cannot be called in all of the same ways that:</p>
+<pre><code>def foo(bar: int | None = None): ...
+</code></pre>
+<p>can, but from the type checking perspective the actual <em>value</em> of the default argument is completely irrelevant to the caller.</p>
+<hr />
+<p>However, from the description it seems like you're trying to write the runtime code, <strong>not</strong> just the type stubs. Therefore you have to have an actual value for the default, and it was already recommended by the time <a href=""https://peps.python.org/pep-0484/#union-types"" rel=""nofollow noreferrer"">PEP-484</a> was finalised that the default value's type was explicitly annotated rather than implicitly extending the annotation:</p>
+<blockquote>
+<p>A past version of this PEP allowed type checkers to assume an optional type when the default value is <code>None</code>, as in this code:</p>
+<pre><code>def handle_employee(e: Employee = None): ...
+</code></pre>
+<p>This would have been treated as equivalent to:</p>
+<pre><code>def handle_employee(e: Optional[Employee] = None) -&gt; None: ...
+</code></pre>
+<p>This is no longer the recommended behavior. Type checkers should move towards requiring the optional type to be made explicit.</p>
+</blockquote>
+<p>So if you want to have the default value be a literal ellipsis, rather than using that to communicate the existence of a default value from a typing perspective, you need to include that in the annotation. Including <code>...</code>/<code>Ellipsis</code> doesn't make sense, though, in the same way that you wouldn't annotate a string default with the value of the string - you annotate it with the <em>type</em> of the value. As of Python 3.10, this type can be found <a href=""https://docs.python.org/3/library/types.html#types.EllipsisType"" rel=""nofollow noreferrer"">in <code>types</code></a>:</p>
+<pre><code>from types import EllipsisType
+
+
+def func(arg: int | EllipsisType = ...):
+    if arg is ...:
+       arg = 0
+    # etc.
+</code></pre>
+<p><a href=""https://mypy-play.net/?gist=5740f84b0e97e7e0a112ca17934e20fd"" rel=""nofollow noreferrer"">Mypy playground</a></p>
+<p>As <a href=""https://stackoverflow.com/questions/80014764/how-to-use-ellipsis-as-function-argument-default/80014771?noredirect=1#comment141204406_80014771"">pointed out</a> in the comments, this allows calling with the ellipsis explicitly:</p>
+<pre><code>func()
+func(123)
+func(...)
+</code></pre>
+<p>To exclude the third as a valid option would require defining overloads and, as type checkers tend not to allow only a single overload, that would have to look like:</p>
+<pre><code>from types import EllipsisType
+from typing import overload
+
+
+@overload
+def func(): ...
+@overload
+def func(arg: int): ...
+def func(arg: int | EllipsisType = ...):
+    if arg is ...:
+       arg = 0
+    # etc.
+</code></pre>
+<hr />
+<p><sup>1</sup> <em>Or, rather, its only purpose is to communicate a type definition. If in a <code>.py</code> file this function <strong>does</strong> actually exist at runtime, having an ellipsis as the default argument and returning <code>None</code>. Overload definitions get <a href=""https://stackoverflow.com/q/53734399/3001761""><em>shadowed</em></a> by the undecorated implementation following them, so generally aren't accessible.</em></p>
+"
+80014783,80014774,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-04T23:11:39+00:00,https://stackoverflow.com/a/80014783,CC BY-SA 4.0,"<p>The answer is mentioned in <a href=""https://peps.python.org/pep-0810/#lazy-import-mechanism"" rel=""nofollow noreferrer"">this section</a> of PEP 810:</p>
+<blockquote>
+<p>When an import is lazy, <code>__lazy_import__</code> is called instead of <code>__import__</code>. <code>__lazy_import__</code> has the same function signature as <code>__import__</code>. It adds the module name to <code>sys.lazy_modules</code>, a set of fully-qualified module names which have been lazily imported at some point (primarily for diagnostics and introspection), and returns a <code>types.LazyImportType</code> object for the module.</p>
+</blockquote>
+<p>So we can use:</p>
+<pre class=""lang-py prettyprint-override""><code>np = __lazy_import__('numpy')
+</code></pre>
+<p>Typeshed has updated its <code>builtins.pyi</code> to include <code>__lazy_import__</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>if sys.version_info &gt;= (3, 15):
+    def __lazy_import__(
+        name: str,
+        globals: Mapping[str, object] | None = None,
+        locals: Mapping[str, object] | None = None,
+        fromlist: Sequence[str] | None = (),
+        level: int = 0,
+    ) -&gt; Any: ...
+</code></pre>
+<p>But for some reason, the return type is <code>Any</code>, not <code>types.LazyImportType</code>.</p>
+<p>The <a href=""https://docs.python.org/3/library/importlib.html"" rel=""nofollow noreferrer""><code>importlib</code></a> docs doesn't mention <code>__lazy_import__</code>, but it provides an example for how to implement it:</p>
+<pre class=""lang-py prettyprint-override""><code>import importlib.util
+import sys
+def lazy_import(name):
+    spec = importlib.util.find_spec(name)
+    loader = importlib.util.LazyLoader(spec.loader)
+    spec.loader = loader
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    loader.exec_module(module)
+    return module
+
+lazy_typing = lazy_import(&quot;typing&quot;)
+#lazy_typing is a real module object,
+#but it is not loaded in memory yet.
+lazy_typing.TYPE_CHECKING # False
+</code></pre>
+<p>The <a href=""https://docs.python.org/3/builtins/functions.html"" rel=""nofollow noreferrer"">builtin functions docs</a> doesn't list <code>__lazy_import__</code> either. My guess is that the docs are still being updated for Python 3.15.</p>
+"
+80014786,80014764,9407941,dROOOze,https://stackoverflow.com/users/9407941/droooze,2026-11-04T23:22:55+00:00,https://stackoverflow.com/a/80014786,CC BY-SA 4.0,"<p><code>...</code> as a function argument default is allowed if the type-checker thinks the function looks like a type stub.</p>
+<p>In practice, what &quot;looks like a type stub&quot; is not defined in the typing specifications; <a href=""https://typing.python.org/en/latest/spec/callables.html#default-argument-values"" rel=""nofollow noreferrer"">only examples are given</a>:</p>
+<blockquote>
+<p>Examples include function definitions in stub files or methods within a protocol or abstract base class. In such cases, the default value may be given as an ellipsis.</p>
+</blockquote>
+<p>(The above description doesn't look quite right; both protocols and ABCs are allowed to have default method implementations, and I would definitely not expect <code>...</code> to be allowed as argument defaults in such cases.)</p>
+<p>We know that <code>.pyi</code> files are defined to only have type stubs (some type-checkers will lint if functions in <code>.pyi</code>s have non-trivial function bodies). In <code>.py</code> files, however, each type-checker will implement some kind of heuristic to detect whether a function looks like a type-stub. I would expect <code>...</code> being allowed to work across all type-checkers though, if at least of this is true:</p>
+<ul>
+<li>If the body of a function is a plain <code>...</code></li>
+<li>If the function definition is decorated by <code>@typing.overload</code></li>
+</ul>
+<hr />
+<p>Although you <em>can</em>, I suggest not forcing your way trying to make <code>...</code> work for non-type-stub function argument defaults. Use the traditional sentinel <code>None</code> or the new <code>builtins.sentinel</code> construct (Python 3.15+, available as <a href=""https://typing-extensions.readthedocs.io/en/latest/index.html#typing_extensions.sentinel"" rel=""nofollow noreferrer""><code>typing_extensions.sentinel</code></a> for older Python versions).</p>
+"
+80014797,80014319,32897964,concerned_citizen,https://stackoverflow.com/users/32897964/concerned-citizen,2026-11-05T01:36:49+00:00,https://stackoverflow.com/a/80014797,CC BY-SA 4.0,"<p>I'm not sure if I can solve this for you entirely, but I can at least see that you need to pull out the binary closing operation.</p>
+<p>Look:</p>
+<p><a href=""https://i.sstatic.net/Lh3jiOmd.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/Lh3jiOmd.png"" alt=""plot showing different stages of image processing"" title=""image processing stages"" /></a></p>
+<p><a href=""https://i.sstatic.net/bZPeDZMU.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/bZPeDZMU.png"" alt=""enter image description here"" /></a></p>
+<p>Your extra operations cause you to lose essential information. The result without them is better. (Unless you don't want those dots? But def cut the closing.)</p>
+<p>As opposed to doing a closing, you might want to just write code that replaces diagonal connections with 0s, like replacing [[1,0],[0,1]] with [[0,0],[0,0]]. It's more obviously the <em>exact</em> thing you wanna do. You can do this in numpy. There's undoubtedly a much easier way in skimage or matlab, but I can't find it, so, here's your proof of concept.</p>
+<p>Code:</p>
+<pre><code>import numpy as np
+
+diagonal_locations = np.where((binary[1:, 1:] &amp; binary[:-1, :-1] &amp; 
+                                (~binary[:-1, 1:]) &amp; (~binary[1:, :-1]))
+                             | ((~binary[1:, 1:]) &amp; (~binary[:-1, :-1]) &amp;
+                                 (binary[:-1, 1:]) &amp; (binary[1:, :-1]))
+                              , 1, 0)
+to_fill = np.nonzero(diagonal_locations)
+binary[np.concat((to_fill[0], (to_fill[0] + 1), (to_fill[0]), (to_fill[0] + 1))),
+    np.concat((to_fill[1], (to_fill[1] + 1),  (to_fill[1] + 1),to_fill[1] ))] = 0
+</code></pre>
+<p>The correct binary, and the resulting skeleton:</p>
+<p><a href=""https://i.sstatic.net/oGG0XqA4.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/oGG0XqA4.png"" alt=""enter image description here"" /></a></p>
+<p>No solution will be perfect. I recommend trying to find a way to quantify how good the results are overall, rather than over-tuning for one specific scribble.</p>
+<p>Edit: you can detect the origin locations of arbitrary shapes using scipy.ndimage <a href=""https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.binary_hit_or_miss.html#scipy.ndimage.binary_hit_or_miss"" rel=""nofollow noreferrer"">binary_hit_or_miss</a>. If you set origin to center and then dilate based on the shape, you can make a mask which can filter the original image. It would also be possible, though more annoying, to replace any shape with any other shape of the same dimensions.</p>
+"
+80014849,80014221,33278619,LastMileOps,https://stackoverflow.com/users/33278619/lastmileops,2026-11-05T08:02:12+00:00,https://stackoverflow.com/a/80014849,CC BY-SA 4.0,"<p>Check the <strong>resolved database filename</strong> first. With Flask-SQLAlchemy 3.1.1, your URI:</p>
+<pre class=""lang-py prettyprint-override""><code>SQLALCHEMY_DATABASE_URI = &quot;sqlite:///db/app.db&quot;
+</code></pre>
+<p>is relative to <code>app.instance_path</code>, so it refers to <code>&lt;app.instance_path&gt;/db/app.db</code>. <code>WORKDIR /app</code> does not make that URI resolve to <code>/app/db/app.db</code>.</p>
+<p>This is the version change furas pointed out in the comments: <a href=""https://flask-sqlalchemy.palletsprojects.com/en/stable/changes/#version-3-0-0"" rel=""nofollow noreferrer"">Flask-SQLAlchemy 3.0 changed relative SQLite paths from <code>app.root_path</code> to <code>app.instance_path</code></a>.</p>
+<p>After your existing extension initialization, inspect the path without opening a database connection (assuming the extension object is named <code>db</code>):</p>
+<pre class=""lang-py prettyprint-override""><code>with app.app_context():
+    print(&quot;instance_path:&quot;, app.instance_path)
+    print(&quot;database:&quot;, db.engine.url.database)
+</code></pre>
+<p>Your comment says the existing file is <code>/app/db/app.db</code>. If the printed filename is different, point the configuration at that existing file explicitly:</p>
+<pre class=""lang-py prettyprint-override""><code>app.config[&quot;SQLALCHEMY_DATABASE_URI&quot;] = &quot;sqlite:////app/db/app.db&quot;
+</code></pre>
+<p>Set this <strong>before</strong> your existing <code>SQLAlchemy(app)</code> or <code>db.init_app(app)</code> call. Configuration is read during initialization. The fourth slash makes this an absolute Linux path; see the <a href=""https://flask-sqlalchemy.palletsprojects.com/en/stable/config/#connection-url-format"" rel=""nofollow noreferrer"">connection URL documentation</a>.</p>
+<p>Verify that resolved path before running migrations or creating tables, so you continue using the existing database. If it already resolves to <code>/app/db/app.db</code>, the relative-path change does not explain the error: check the running container's mount and directory permissions. The non-root user needs access through the parent directories, and SQLite may need to create journal/WAL files beside the database, so ownership of the database file alone is not sufficient.</p>
+"
+80014870,80014856,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-05T09:39:44+00:00,https://stackoverflow.com/a/80014870,CC BY-SA 4.0,"<p>You're updating the item <em>before</em> checking if it exists. Should be the other way round:</p>
+<pre class=""lang-py prettyprint-override""><code>if check_if_item_exists: raise HTTPException(...)
+# only update if validation above passed:
+db_item.sqlmodel_update(item_data)
+</code></pre>
+<p>Note that this actually isn't an issue here, because the changes aren't committed to the database. But it's cleaner to validate (and maybe fail) first, <em>then</em> modify the item.</p>
+<p>Also, your existence-check includes the very item you're updating. E.g. if you have an item whose title is &quot;Banana&quot; and someone tries to update it with the <em>same title</em> &quot;Banana&quot; again, your query finds the current item itself and incorrectly marks it as a duplicate, leading to <code>&quot;Dit item bestaat al.&quot;</code>. To fix, exclude the current item's <code>id</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>select(Item)
+.where(Item.title == item_data['title']) # check new title
+.where(Item.foreign_key_id == db_item.foreign_key_id) # check current foreign key
+.where(Item.id != item_id) # exclude current item
+</code></pre>
+<p>Pedantic changes: <code>item.title</code> -&gt; <code>item_data['title']</code> to be consistent with the checks below, and <code>item.foreign_key_id</code> -&gt; <code>db_item.foreign_key_id</code> because the requested <code>item</code> shouldn't update <code>foreign_key_id</code> anyway (see below), meaning <code>foreign_key_id</code> is <code>None</code>.</p>
+<p>You say that this endpoint is supposed to update the <code>title</code>. So enforce that <code>title</code> actually exists in <code>item_data</code>, otherwise raise <code>400 Bad Request</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>if 'title' not in item_data:
+    raise HTTPException(status_code=400, detail=&quot;The title field is required&quot;)
+</code></pre>
+<p>Is this endpoint meant to update <em>only</em> <code>title</code>? What if someone tries to update another field like <code>foreign_key_id</code>? I'm assuming you don't want that, because you said &quot;update with that new <code>title</code> and with the <em>same</em> <code>foreign_key_id</code>&quot;, in which case you should enforce it:</p>
+<pre class=""lang-py prettyprint-override""><code>if set(item_data.keys()) != {'title'}:
+    raise HTTPException(status_code=400, detail='Only the title field can be updated')
+</code></pre>
+<p>Code with the above suggestions added:</p>
+<pre class=""lang-py prettyprint-override""><code>@app.patch(
+    &quot;/update_item/{item_id}&quot;,
+    response_model=ItemPublic,
+    status_code=200,
+)
+def update_item(
+    *,
+    session: Session = Depends(get_session),
+    item_id: UUID,
+    item: UpdateItem,
+):
+    &quot;&quot;&quot;This function (api) is to update item.&quot;&quot;&quot;
+    db_item = session.get(Item, item_id)
+    if not db_item:
+        raise HTTPException(
+            status_code=404, detail=&quot;Dit item bestaat niet.&quot;
+        )
+
+    # validate requested item field changes
+    item_data = item.model_dump(exclude_unset=True)
+    if 'title' not in item_data:
+        raise HTTPException(
+            status_code=400, detail=&quot;The title field is required&quot;
+        )
+    if set(item_data.keys()) != {'title'}:
+        raise HTTPException(
+            status_code=400,
+            detail='Only the title field can be updated'
+        )
+
+    # ensure another item with same title
+    # doesnt exist in same foreign key
+    item_exists = session.exec(
+        select(Item)
+        .where(Item.title == item_data['title'])
+        .where(Item.foreign_key_id == db_item.foreign_key_id)
+        .where(Item.id != item_id)
+    ).first()
+    if item_exists:
+        raise HTTPException(
+            status_code=409, detail=&quot;Dit item bestaat al.&quot;
+        )
+
+    # update title
+    db_item.title = item_data['title']
+
+    session.add(db_item)
+    session.commit()
+    session.refresh(db_item)
+    return db_item
+</code></pre>
+<p>I've changed the name <code>check_if_item_exists</code> to <code>item_exists</code> as the former suggests a function when it's actually a state. Also, <code>db_item.sqlmodel_update(item_data)</code> can be reduced to a simple <code>db_item.title</code> assignment, as only the <code>title</code> field is being updated. Note that you should replace the english error messages with their Dutch equivalents.</p>
+"
+80014908,80014888,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-05T11:57:54+00:00,https://stackoverflow.com/a/80014908,CC BY-SA 4.0,"<p>You're using this condition to identify the <code>Const2Change</code> node:</p>
+<pre class=""lang-py prettyprint-override""><code>        if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
+            print(f&quot;{node.id=}, {node.ctx=} &lt;- *********************&quot;)
+</code></pre>
+<p>But both <code>print</code> and <code>Const2Change</code> are <code>Name</code>s with <code>Load</code> context, meaning <code>print</code> is identified too (<code>&quot;xyz&quot;</code> isn't because it's a <code>Constant</code>):</p>
+<pre class=""lang-none prettyprint-override""><code>node.id='print', node.ctx=&lt;ast.Load object at 0x000001BB8C48D750&gt; &lt;- *********************
+node.id='Const2Change', node.ctx=&lt;ast.Load object at 0x000001BB8C48D750&gt; &lt;- *********************
+</code></pre>
+<p>So you need to narrow it further. The whole point of using <code>NodeTransformer</code> is that you can visit <em>particular</em> <code>Node</code> types and (unlike <code>NodeVisiter</code>) <em>modify</em> them. e.g. you can override <code>visit_Name()</code> for <code>Name</code>s or <code>visit_Assign()</code> for <code>Assign</code>s, which are much more targeted than <code>generic_visit()</code>.</p>
+<p>You mentioned you want to &quot;[select] from the <code>ast</code> tree only the <code>x = Const2Change</code> node&quot;, but I'll assume slightly broader problem of selecting any right-hand side appearance of <code>Const2Change</code> in an <code>Assign</code>ment. You can tweak my solution to your exact requirements.</p>
+<p>Firstly, we use <code>visit_Assign()</code> to narrow down to assignments. Then, we check whether the <code>value</code> is the exact <code>Name</code> &quot;Const2Change&quot; (we ignore <code>targets</code>, i.e. the left-hand side). Finally, we replace it (with <code>12345</code>), which is what you haven't done yet in your code.</p>
+<pre class=""lang-py prettyprint-override""><code>class ReplaceConstants(ast.NodeTransformer):
+    def visit_Assign(self, node):
+        if isinstance(node.value, ast.Name)\
+           and node.value.id == 'Const2Change':
+            #Found Const2Change
+            node.value = ast.Constant(value=12345)
+        return self.generic_visit(node) #continue visiting all child nodes recursively (best practice)
+</code></pre>
+<p>In your call to <code>replace_constants()</code> you pass the source code line by line. Not sure why you did that, as <code>ast</code> is able to parse any valid source code string. Also, it's best practice to record the AST returned by <code>transformer.visit(ast)</code>, even though it modifies the AST in-place <sup>1</sup>. So instead of:</p>
+<pre class=""lang-py prettyprint-override""><code>def replace_constants(source: str):
+    ast_tree = ast.parse(source, type_comments=True)
+
+    oReplaceConstants = ReplaceConstants()
+    oReplaceConstants.visit(ast_tree)
+
+    modi_ast = ast.unparse(ast_tree)
+    return modi_ast
+</code></pre>
+<p>Use:</p>
+<pre class=""lang-py prettyprint-override""><code>def replace_constants(source: str):
+    ast_tree = ast.parse(source, type_comments=True)
+
+    transformer = ReplaceConstants()
+    modi_ast = transformer.visit(ast_tree)
+
+    ast.fix_missing_locations(modi_ast)
+
+    modi_source = ast.unparse(modi_ast)
+    return modi_source
+</code></pre>
+<p>Where <a href=""https://docs.python.org/3/library/ast.html#ast.fix_missing_locations"" rel=""nofollow noreferrer""><code>ast.fix_missing_locations()</code></a> is best practice for recursively fixing code line/column numbers in-place. I've also changed the variable names a bit to be more accurate. Testing your example:</p>
+<pre class=""lang-py prettyprint-override""><code>source = &quot;&quot;&quot;
+print(&quot;xyz&quot;)
+x = Const2Change
+&quot;&quot;&quot;.strip()
+
+print(replace_constants(source))
+</code></pre>
+<p>We get:</p>
+<pre class=""lang-py prettyprint-override""><code>print('xyz')
+x = 12345
+</code></pre>
+<p>So the constant assignment is successfully replaced. To give one other input, I tested the assignment in a function:</p>
+<pre class=""lang-py prettyprint-override""><code>source = &quot;&quot;&quot;
+def my_function():
+    x = Const2Change
+    y = 100
+    return x + y
+&quot;&quot;&quot;.strip()
+
+print(replace_constants(source))
+</code></pre>
+<p>Again I got the correct output:</p>
+<pre class=""lang-py prettyprint-override""><code>def my_function():
+    x = 12345
+    y = 100
+    return x + y
+</code></pre>
+<p><sup>1</sup> See <a href=""https://docs.python.org/3/library/ast.html#ast.NodeTransformer"" rel=""nofollow noreferrer""><code>ast.NodeTransformer</code></a>:</p>
+<blockquote>
+<p>Usually you use the transformer like this:</p>
+<pre class=""lang-py prettyprint-override""><code>node = YourTransformer().visit(node)
+</code></pre>
+</blockquote>
+"
+80014922,80014919,328193,David,https://stackoverflow.com/users/328193/david,2026-11-05T13:06:48+00:00,https://stackoverflow.com/a/80014922,CC BY-SA 4.0,"<p>By default, path parameters in FastAPI are strings.  So the comparison is essentially:</p>
+<pre><code>if 1 == &quot;1&quot;:
+</code></pre>
+<p>Which is <code>False</code> in Python.  And is why your alternate test works as you expect, because you're explicitly passing a numeric value without any framework middleware interpreting it.</p>
+<p>You can annotate the parameter as an <code>int</code>:</p>
+<pre><code>def getTask(taskId: int):
+</code></pre>
+<p>Alternatively, if for any reason you wouldn't use type annotations, you can also convert the value to an <code>int</code> manually:</p>
+<pre><code>def getTask(taskId):
+    taskId = int(taskId)
+</code></pre>
+"
+80014945,80014652,19187871,Rehmat Qadeer,https://stackoverflow.com/users/19187871/rehmat-qadeer,2026-11-05T15:02:28+00:00,https://stackoverflow.com/a/80014945,CC BY-SA 4.0,"<p>You can use the same approach as your <code>.all()</code> example but unpack the tuple returned by <code>.first()</code>:</p>
+<pre><code>specific_item = session.exec(
+    select(Item, Item_2)
+    .where(Item.item_id == item_id)
+    .where(Item.item_2_id == Item_2.item_2_id)
+).first()
+
+if specific_item is None:
+    raise HTTPException(status_code=404, detail=&quot;Item does not exist.&quot;)
+
+item, item_2 = specific_item
+
+return {
+    &quot;item&quot;: item.model_dump(),
+    &quot;item_2&quot;: {
+        &quot;id&quot;: item_2.id,
+        &quot;title&quot;: item_2.title
+    }
+}
+</code></pre>
+<p>The important difference is:</p>
+<ul>
+<li><p><code>.all()</code> returns a list of tuples so you need a loop to process each result.</p>
+</li>
+<li><p><code>.first()</code> returns a single tuple (or <code>None</code>) so you can unpack it directly.</p>
+</li>
+</ul>
+<p>also since you're using SQLModel prefer <code>model_dump()</code> over <code>vars()</code> for serialization.</p>
+"
+80014995,80014991,10008173,David Maze,https://stackoverflow.com/users/10008173/david-maze,2026-11-05T22:08:15+00:00,https://stackoverflow.com/a/80014995,CC BY-SA 4.0,"<p>You can use the version as a part of your key and your data, which helps disambiguate things.</p>
+<p>Before worrying about the <code>invalidate()</code> case, I'd first look at the case where there are multiple <code>fetch()</code>es in parallel.  You <code>await</code> the same Task multiple times, <a href=""https://stackoverflow.com/questions/71970942/can-i-await-the-same-task-multiple-times-in-python"">which is fine</a>.  But after the Task finishes, on every caller, you update the cache and remove the Task from the <code>pending</code> list.  You probably need to do that just once when the Task finishes, and I might put it inside the <code>fetch()</code> body or in a wrapper.</p>
+<pre class=""lang-py prettyprint-override""><code>type Result = str
+
+async def fetch_task(key: str, version: int) -&gt; Result:
+  try:
+    result = await fetch(key, version)
+    cache[key] = result
+    return result
+  finally:
+    pending.pop(key, None)
+
+if key not in pending:
+  pending[key] = asyncio.create_task(fetch_task(key, version))
+</code></pre>
+<p>If you do <code>invalidate()</code>, you almost certainly want the second call to refetch, though this is a semantic question for your application.</p>
+<pre class=""lang-py prettyprint-override""><code>task1 = await get_data(&quot;user-1&quot;)
+# notice that something has changed
+await invalidate(&quot;user-1&quot;)
+task2 = await get_data(&quot;user-1&quot;)
+# you probably expect these to always be different
+print(await task1)
+print(await task2)
+</code></pre>
+<p>The thing to be careful of, though, is that you don't want the first <code>fetch()</code> completion to delete the <code>pending</code> record of the second <code>fetch()</code> call.  I'd embed the version in the keys of the <code>pending</code> list, which avoid this problem.  You can attempt to <code>cancel()</code> the old task but there aren't a lot of guarantees around it.</p>
+<pre class=""lang-py prettyprint-override""><code>pending: dict[tuple[str, int], Task[Result]] = {}
+
+async def do_fetch(key: str, version: int) -&gt; Result:
+  pending_key = (key, version)
+  if pending_key not in pending:
+    pending[pending_key] = asyncio.create_task(fetch_task(key, version))
+  return await pending[pending_key]
+
+async def fetch_task(key: str, version: int) -&gt; Result:
+  ...
+  pending.pop((key, version), None)
+</code></pre>
+<p>The other thing you can do is to include the version number in the cached values.  Then when a task completes, you can compare the version number you have to what's in the cache, and skip storing it if it's older.</p>
+<pre class=""lang-py prettyprint-override""><code>cache: dict[str, tuple[int, Result]] = {}
+
+async def fetch_task(key: str, version: int) -&gt; Result:
+  result = await fetch(key, version)
+  # cache may have changed during that `await`
+  # someone else may have stored a newer version
+  # we cannot be interrupted if we do not ourselves `await`
+  if key not in cache or version &gt; cache[key][0]:
+    cache[key] = (version, result)
+  return result
+
+async def get_data(key: str) -&gt; Result:
+  if key in cache:
+    return cache[key][1]
+  ...
+</code></pre>
+<p></p>
+"
+80015001,80014992,2823719,Booboo,https://stackoverflow.com/users/2823719/booboo,2026-11-05T22:33:01+00:00,https://stackoverflow.com/a/80015001,CC BY-SA 4.0,"<p>You can accomplish what you want with JavaScript. After the user selects a file, an event handler captures the filename and stores it in a hidden form element and then assigns an empty string to the file element's value. This results in an empty string being sent up for the <code>&lt;input type=&quot;file&quot; name=&quot;file&quot;&gt;</code> element below. See <a href=""https://stackoverflow.com/questions/1703228/how-can-i-clear-an-html-file-input-with-javascript"">this post</a> on how to clear a file input element.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta name=viewport content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;/style&gt;
+&lt;title&gt;Test&lt;/title&gt;
+&lt;body&gt;
+&lt;form name=&quot;form&quot;&gt;
+  &lt;input type=&quot;hidden&quot; name=&quot;fileName&quot; value=&quot;&quot;&gt;
+  &lt;input type=&quot;file&quot; name=&quot;file&quot;&gt;
+  &lt;input type=&quot;submit&quot; name=&quot;submit&quot;&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;script&gt;
+document.form.file.addEventListener('change', function(event) {
+    document.form.fileName.value = event.target.files[0].name;
+    document.form.file.value = &quot;&quot;;
+});
+&lt;/script&gt;
+&lt;/html&gt;
+</code></pre>
+"
+80015002,80015000,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-05T22:33:52+00:00,https://stackoverflow.com/a/80015002,CC BY-SA 4.0,"<p>Yes, checking <a href=""https://docs.python.org/3/library/sys.html#sys.modules"" rel=""nofollow noreferrer""><code>sys.modules</code></a> is the correct way to check whether a lazy import has been executed (aka &quot;reified&quot; <sup>1</sup>) in Python 3.15+.</p>
+<p>The docs use it too - see this modified example from <a href=""https://peps.python.org/pep-0810/#semantics"" rel=""nofollow noreferrer"">PEP 810</a>, also found in <a href=""https://docs.python.org/3.15/reference/simple_stmts.html#lazy"" rel=""nofollow noreferrer"">the <code>import</code> statement docs</a>:</p>
+<pre class=""lang-py prettyprint-override""><code>import sys
+
+print('json' in sys.modules) # False - json module not yet imported
+
+lazy import json
+
+print('json' in sys.modules) # False - json module not yet loaded
+
+# First use triggers loading
+result = json.dumps({&quot;hello&quot;: &quot;world&quot;})
+
+print('json' in sys.modules) # True - now loaded
+</code></pre>
+<p>An example with <code>lazy from ... import</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>import sys
+
+lazy from json import dumps, loads
+
+print('json' in sys.modules) # False - module not loaded yet
+
+# First use of 'dumps' triggers loading json and reifies ONLY 'dumps'
+result = dumps({&quot;hello&quot;: &quot;world&quot;})
+
+print('json' in sys.modules) # True - module now loaded
+
+# Accessing 'loads' now reifies it (json already loaded, no re-import)
+data = loads(result)
+</code></pre>
+<p>An example with <a href=""https://stackoverflow.com/questions/80014095/is-there-a-way-to-use-lazy-imports-in-backwards-compatible-code""><code>__lazy_modules__</code></a>:</p>
+<pre class=""lang-py prettyprint-override""><code>__lazy_modules__ = [&quot;json&quot;]
+
+import sys
+
+import json
+
+print('json' in sys.modules) # False
+
+result = json.dumps({&quot;hello&quot;: &quot;world&quot;})
+
+print('json' in sys.modules) # True
+</code></pre>
+<p>You don't even need to write <code>json.dumps()</code>  - simply typing <code>json</code> will trigger reification, as shown below.</p>
+<h2>Mechanism</h2>
+<p>From <a href=""https://peps.python.org/pep-0810/"" rel=""nofollow noreferrer"">PEP 810</a> (emphasis mine):</p>
+<blockquote>
+<p>When an import is lazy, <code>__lazy_import__</code> is called instead of <code>__import__</code>. [...] It <strong>adds the module name to <code>sys.lazy_modules</code></strong>, a set of fully-qualified module names which have been lazily imported at some point [...]</p>
+<p><strong>Lazy module objects do not appear in <code>sys.modules</code>, they’re just listed in the <code>sys.lazy_modules</code> set.</strong> Under normal operation lazy objects should only end up stored in global variables, and <strong>the common ways to access those variables (regular variable access, module attributes) will resolve lazy imports (reify)</strong> and replace them when they’re accessed. [...]</p>
+<p><strong>When a lazy object is used, it needs to be reified.</strong> This means resolving the import at that point in the program and replacing the lazy object with the concrete one. [...]</p>
+<p><strong>When the module is reified, it’s removed from <code>sys.lazy_modules</code></strong> (even if there are still other unreified lazy references to it).</p>
+</blockquote>
+<p>To summarize, the lazily imported module is initially present in <code>sys.lazy_modules</code>, then moved over to <code>sys.modules</code> once it has been reified.</p>
+<p>According to <a href=""https://docs.python.org/3/library/sys.html#sys.lazy_modules"" rel=""nofollow noreferrer"">the docs</a>, the newly added <code>sys.lazy_modules</code> is:</p>
+<blockquote>
+<p>A <a href=""https://docs.python.org/3/builtins/stdtypes.html#set"" rel=""nofollow noreferrer"" title=""set""><code>set</code></a> of fully qualified module name strings that have been lazily imported in the current interpreter but not yet loaded. When a lazily imported module is accessed for the first time, its name is typically removed from this set.</p>
+</blockquote>
+<p>Here's a demonstration using <code>sys.lazy_modules</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>import sys
+
+# module not yet imported
+assert 'json' not in sys.lazy_modules
+assert 'json' not in sys.modules
+
+lazy import json
+
+# module lazily imported but unreified
+assert 'json' in sys.lazy_modules
+assert 'json' not in sys.modules
+
+json # simply accessing the module triggers reification
+
+# module now reified
+assert 'json' not in sys.lazy_modules
+assert 'json' in sys.modules
+</code></pre>
+<p>And here's a clean way to check the state of a module:</p>
+<pre class=""lang-py prettyprint-override""><code>import sys
+
+def check(module: str):
+    if module in sys.modules:
+        print(&quot;Module fully loaded&quot;)
+    elif module in sys.lazy_modules:
+        print(&quot;Module lazily imported but not loaded&quot;)
+    else:
+        print(&quot;Module not imported&quot;)
+</code></pre>
+<h2>Don'ts</h2>
+<p>Prodding a lazy import is like poking a sleeping dragon <sup>2</sup> - <em>any</em> interaction with the module could trigger reification, when all you're trying to do is check it.</p>
+<p>As mentioned, <strong>even typing the name of the module</strong> (or accessing an attribute, etc, which is an extension of that) <strong>will reify it</strong>. <em>(Workaround below.)</em> <a href=""https://peps.python.org/pep-0810/#reification"" rel=""nofollow noreferrer"">PEP 810</a>:</p>
+<blockquote>
+<p>Accessing a lazy object (from a <strong>global variable</strong> or a <strong>module attribute</strong>) reifies the object.</p>
+</blockquote>
+<p><em>Therefore:</em></p>
+<p><strong>Don't use <code>hasattr()</code></strong>:</p>
+<pre class=""lang-py prettyprint-override""><code># this is WRONG
+
+lazy import json
+
+assert not hasattr(json, &quot;loads&quot;) # &lt;- immediately raises AssertionError, as this is the actual trigger
+
+json # trigger
+
+assert hasattr(json, &quot;loads&quot;)
+</code></pre>
+<p><strong>Don't use <code>type()</code></strong>:</p>
+<pre class=""lang-py prettyprint-override""><code># this is WRONG
+
+from types import LazyImportType, ModuleType
+
+lazy import json
+
+assert type(json) is LazyImportType # &lt;- immediately raises AssertionError, as this is the actual trigger
+
+json # trigger
+
+assert type(json) is ModuleType
+</code></pre>
+<p>If you want to inspect the actual lazy import object without it blowing up in your face, read this from PEP (continuation of previous quote):</p>
+<blockquote>
+<p>However, calling <code>globals()</code> or accessing a module’s <code>__dict__</code> does <strong>not</strong> trigger reification – they return the module’s dictionary, and accessing lazy objects through that dictionary still returns lazy proxy objects that need to be manually reified upon use. A lazy object can be resolved explicitly by calling the <code>resolve</code> method. Calling <code>dir()</code> at the global scope will not reify the globals, nor will calling <code>dir(mod)</code> (through special-casing in <code>mod.__dir__</code>.) Other, more indirect ways of accessing arbitrary globals (e.g. inspecting <code>frame.f_globals</code>) also do <strong>not</strong> reify all the objects.</p>
+<p>Example using <code>globals()</code> and <code>__dict__</code>:</p>
+<pre class=""lang-py prettyprint-override""><code># my_module.py
+import sys
+lazy import json
+
+# Calling globals() does NOT trigger reification
+g = globals()
+print('json' in sys.modules)  # False - still lazy
+print(type(g['json']))  # &lt;class 'LazyImport'&gt;
+
+# Accessing __dict__ also does NOT trigger reification
+d = __dict__
+print(type(d['json']))  # &lt;class 'LazyImport'&gt;
+
+# Explicitly reify using the resolve() method
+resolved = g['json'].resolve()
+print(type(resolved))  # &lt;class 'module'&gt;
+print('json' in sys.modules)  # True - now loaded
+</code></pre>
+</blockquote>
+<p>So my previous &quot;don't&quot; could be adjusted to:</p>
+<pre class=""lang-py prettyprint-override""><code>from types import LazyImportType, ModuleType
+
+lazy import json
+
+assert type(globals()['json']) is LazyImportType
+
+json # trigger
+
+assert type(globals()['json']) is ModuleType
+</code></pre>
+<p>That's another way of checking whether a lazy import has been reified.</p>
+<p><sup>1</sup> At time of writing, the term &quot;reified&quot; isn't in the <a href=""https://docs.python.org/3/glossary.html"" rel=""nofollow noreferrer"">Python glossary</a>. Nor is &quot;lazy import&quot;.</p>
+<p><sup>2</sup> In quantum physics, you cannot observe a particle without interacting with it. Before measuring it, the particle exists in a superposition of states (a &quot;wave function&quot;), but the moment you measure it, it collapses to single reality. See also the mysterious <a href=""https://en.wikipedia.org/wiki/Double-slit_experiment"" rel=""nofollow noreferrer"">double slit experiment</a>. Consider it to be the same with lazy imports. So, put on your quantum gloves before handling an unreified import.</p>
+"
+80015004,80014992,7203016,K. A. Buhr,https://stackoverflow.com/users/7203016/k-a-buhr,2026-11-05T22:42:09+00:00,https://stackoverflow.com/a/80015004,CC BY-SA 4.0,"<p>I'm assuming you want to use the <code>type=&quot;file&quot;</code> behavior of letting a user select a file on the local filesystem, but you only want the filename to be sent, not the file contents, right?</p>
+<p>If this is true, you <em>might</em> be able to simply replace the <code>enctype=&quot;multipart/form-data&quot;</code> with <code>enctype=&quot;application/x-www-form-urlencoded&quot;</code>. This relies on the Python <code>writeUpdateEntry.py</code> script being sophisticated enough to handle both <code>enctype</code>s which is likely true if the script is using some reasonable form-handling middleware but might not be the case if the script is parsing the POST request from scratch.</p>
+<p>The reason this <em>could</em> work is that default Browser submission behavior for <code>multipart/form-data</code> is to upload the file contents, but default submission behavior for <code>application/x-www-form-urlencoded</code> is to send only the base name of the file.  (Note that you don't get a full path, but modern browsers never allow a remote page to retrieve the full path, not even via JavaScript.  The best you'll get is something like <code>C:\fakepath\basename_of_file.txt</code>.)</p>
+<p>For example, if the following form is submitted with &quot;hello.txt&quot; as the file being uploaded:</p>
+<pre><code>&lt;DOCTYPE !html&gt;
+&lt;form name=&quot;input&quot; enctype=&quot;application/x-www-form-urlencoded&quot; action=&quot;/writeUpdateEntry.py&quot; method=&quot;post&quot;&gt;
+  &lt;input type=&quot;text&quot; size=&quot;20&quot; name=&quot;source1&quot; value=&quot;source1A&quot;/&gt;
+  &lt;input type=&quot;file&quot; name=&quot;cdfNew1&quot;/&gt;
+  &lt;input type=&quot;submit&quot; value=&quot;Update&quot;/&gt;
+&lt;/form&gt;
+</code></pre>
+<p>the body of the POST request will be:</p>
+<pre><code>source1=source1A&amp;cdfNew1=hello.txt
+</code></pre>
+<p>which will be parsed by any proper form handling middleware as setting <code>source1</code> to the string <code>source1A</code> and <code>cdfNew1</code> to the string <code>hello.txt</code>.</p>
+<p>Note that <em>some</em> change to the <code>writeUpdateEntry.py</code> script is probably going to be necessary, because the script is expecting to access the <code>cdfNew1</code> element as a file object and retrieve its name, but it'll now be a plain old string object where you want to retrieve its value.   The details will depend on the form middleware.</p>
+"
+80015032,80015028,8431111,J_H,https://stackoverflow.com/users/8431111/j-h,2026-11-06T02:07:59+00:00,https://stackoverflow.com/a/80015032,CC BY-SA 4.0,"<h1>creating and disposing of a <code>list</code></h1>
+<p>You repeatedly test <code>if pixel in [1, 4, 9]:</code> within a tight loop.
+If you use <a href=""https://docs.python.org/3/library/dis.html"" rel=""nofollow noreferrer"">dis.dis()</a>
+to view the interpreter byte code, you'll notice that we keep
+calling the <code>list</code> constructor.</p>
+<p>If you instead test <code>if pixel in (1, 4, 9):</code> using an immutable
+<code>tuple</code>, we can keep referring to a constant object in the byte code.</p>
+<p>But the best approach would be to assign <code>atmospheric = {1, 4, 9}</code>
+before the nested loops, and then ask <code>if pixel in atmospheric:</code></p>
+<p>If you post any additional questions on this topic,
+please be sure to include
+<a href=""https://docs.python.org/3/library/profiling.tracing.html#module-profiling.tracing"" rel=""nofollow noreferrer"">profiling</a>
+output.
+Then we'll know where the <em>actual</em> hot spots are,
+instead of making guesses about that.</p>
+<h1>deref</h1>
+<p>We examine <code>grid_size[0]</code> quite a lot.
+It's worth caching in a scalar temp variable.
+And maybe even <code>y * grid_size[0]</code>, as well.</p>
+<h1>border</h1>
+<p>We do a lot of bounds checking.</p>
+<pre><code>            u = ... if y-1 &gt;= 0 else 0
+            d = ... if y+1 &lt; grid_size[1] else 0
+</code></pre>
+<p>You want to avoid walking off the edge of valid data, that's cool.</p>
+<p>But what if it was OK to consume values that are just &quot;one past&quot; the limit?</p>
+<pre><code>    new_pixels = [1 for _ in range(grid_size[0] * grid_size[1])]
+</code></pre>
+<p>Call that a vector of size M × N.
+Prefer to size it as (M+2) × (N+2), initially set to all zeros.
+And then fill in the middle M × N cells with ones.
+Now you don't need a conditional at all, to produce a zero when we're past the edge.</p>
+<h1>array</h1>
+<p>You're using a <code>list</code>, which is a bunch of pointers to <code>int</code> objects.
+Prefer to <code>import array from array</code>, so you can dispense with all
+that pointer chasing.</p>
+<h1>numpy</h1>
+<p>Having converted to a proper 2-D array,
+you'll be in a much better position to make
+<a href=""https://pypi.org/project/numpy"" rel=""nofollow noreferrer"">numpy</a>
+part of the mix.
+Often we can push python <code>for</code> loops down into the
+<a href=""https://en.wikipedia.org/wiki/Basic_Linear_Algebra_Subprograms"" rel=""nofollow noreferrer"">BLAS</a>,
+which is vectorized compiled code.
+For example, we might interrogate the entire matrix for <code>GRAVEL</code>
+and conditionally change some cells,
+and then repeat for <code>SAND</code>.
+Even if you can't push <em>all</em> of the processing down into numpy,
+it might be enough to identify the &quot;small&quot; number of gravel
+cells adjacent to another cell type,
+and then have a (slow) python loop process each of those coordinates.</p>
+<p>Oh, and please define manifest constants for those cell types.</p>
+"
+80015112,80014991,5378816,VPfB,https://stackoverflow.com/users/5378816/vpfb,2026-11-06T11:04:45+00:00,https://stackoverflow.com/a/80015112,CC BY-SA 4.0,"<p>Maintaining versions is not needed. Following code holds in the cache either the value or the task fetching it.</p>
+<p>The only little bit tricky part is the cancellation handling. We can swallow the exception and continue only if we know for sure it was sent from our code (i.e. from <code>invalidate()</code>). In all other cases the asyncio contract must be obeyed and the exception re-raised.</p>
+<pre><code>import asyncio
+
+# assuming an asyncio.Task object cannot be a valid value
+cache = {}      # dict[key, value|fetching_task]
+
+cnt = 0 
+async def fetch(key):
+    global cnt 
+
+    cnt += 1
+    await asyncio.sleep(1)
+    return f&quot;{key}-{cnt}&quot;
+
+async def get_data(key):
+    while True:
+        if key not in cache:
+            # case 1: we have nothing -&gt; let's create a task
+            task = cache[key] = asyncio.create_task(fetch(key))
+        else:
+            cached = cache[key]
+            if not isinstance(cached, asyncio.Task):
+                # case 2: we have a value
+                return cached
+            # case 3: we already have a fetching task
+            task = cached
+
+        try:
+            value = cache[key] = await task
+            return value
+        except asyncio.CancelledError:
+            if cache[key] is task:
+                # NOT invalidated -&gt; really cancelled
+                raise
+        
+async def invalidate(key):
+    value = cache.pop(key, None)
+    if value is not None and isinstance(value, asyncio.Task):
+        value.cancel()
+</code></pre>
+"
+80015149,80015139,33250230,Ladislav Pazdera,https://stackoverflow.com/users/33250230/ladislav-pazdera,2026-11-06T13:41:55+00:00,https://stackoverflow.com/a/80015149,CC BY-SA 4.0,"<p>Instead of selecting the whole <code>Item</code>, select just the title column. You can then return the titles as dictionaries (or wrap them in a lightweight model) so FastAPI can validate them against <code>list[ItemPublic]</code>.</p>
+<pre><code>@app.get(
+    &quot;/placeholder/{item_title}&quot;, response_model=list[ItemPublic]
+)
+def suggest_item(
+    *, session: Session = Depends(get_session), item_title: str
+):
+    # Select ONLY the title column, with DISTINCT
+    titles = session.exec(
+        select(Item.title)
+        .where(Item.title.ilike(f&quot;%{item_title}%&quot;))
+        .distinct()
+        .limit(5)
+    ).all()
+
+    # Map the raw title strings to dicts matching ItemPublic
+    return [{&quot;title&quot;: title} for title in titles]
+</code></pre>
+"
+80015173,80014255,108205,jsbueno,https://stackoverflow.com/users/108205/jsbueno,2026-11-06T14:57:03+00:00,https://stackoverflow.com/a/80015173,CC BY-SA 4.0,"<p>Contextvars don't preserve context when you switch to a different thread.</p>
+<p>That is a surprising part of the implementation - but it is just how it works: each thread will see a ContextVar with its default value.</p>
+<p>In  Python 3.14, they created the flag <code>sys.flags.thread_inherit_context</code> which changes this behavior: but you have to set it to have calls into threads preseving the context from outside.   <a href=""https://discuss.python.org/t/enabling-thread-inherit-context-and-context-aware-warnings-by-default-on-both-builds/108205"" rel=""nofollow noreferrer"">In Python 3.16 this will be the default</a>, and it will work as expected</p>
+<p>Meanwhile, since current behavior breaks the semantics of why we need ContextVars in first place, I've added the functionality to my <a href=""https://github.com/jsbueno/extracontext"" rel=""nofollow noreferrer"">extracontext</a> (Name in Pypi is <code>python-extracontext</code>) package to preserve the values across threads. (the main idea of the package was to have friendlies contextvars instead of 'get/set' calls and also, at some point, it backported the functionality to Python versions not having Contextvars)</p>
+<p>So, reusing your example, with two different runs in Python 3.15 - each run uses the default, implicit, ThreadPoolExecutor, and extracontext.ContextPreservingExecutor in turns.</p>
+<p>(I just changed your example to do two concurrent tasks, so we can verify isolation)</p>
+<pre><code>import asyncio, time
+from contextvars import ContextVar
+
+from extracontext import ContextPreservingExecutor
+
+
+request_id = ContextVar(&quot;request_id&quot;, default=&quot;missing&quot;)
+
+
+def read_request_id():
+    time.sleep(0.2)
+    return request_id.get()
+
+
+async def main(ExecutorCLS=None, info=&quot;&quot;):
+    executor = None if not ExecutorCLS else ExecutorCLS()
+    loop = asyncio.get_running_loop()
+
+    token = request_id.set(&quot;request-123&quot;)
+
+    try:
+        print(f&quot;{info} Inside async function:&quot;, request_id.get())
+
+        t1 = loop.run_in_executor(executor, read_request_id)
+        await asyncio.sleep(0.1)
+        request_id.set(&quot;request-456&quot;)
+        t2 = loop.run_in_executor(executor, read_request_id)
+
+        r1, r2 = await asyncio.gather(t1, t2)
+
+        print(f&quot;{info} Inside executor: {r1}, {r2}&quot;)
+
+    finally:
+        request_id.reset(token)
+
+
+asyncio.run(main(None, &quot;native executor&quot;))
+print()
+asyncio.run(main(ContextPreservingExecutor, &quot;extracontext.ContextPreservingExecutor&quot;))
+</code></pre>
+<p>results:</p>
+<pre><code>(env315) localhost:tmp01 gwidion$ python ectx.py 
+native executor Inside async function: request-123
+native executor Inside executor: missing, missing
+
+extracontext.ContextPreservingExecutor Inside async function: request-123
+extracontext.ContextPreservingExecutor Inside executor: request-123, request-456
+(env315) localhost:tmp01 gwidion$ PYTHON_THREAD_INHERIT_CONTEXT=1 python ectx.py 
+native executor Inside async function: request-123
+native executor Inside executor: request-123, request-456
+
+extracontext.ContextPreservingExecutor Inside async function: request-123
+extracontext.ContextPreservingExecutor Inside executor: request-123, request-456
+
+</code></pre>
+"
+80015202,80014888,4518341,wjandrea,https://stackoverflow.com/users/4518341/wjandrea,2026-11-06T18:23:25+00:00,https://stackoverflow.com/a/80015202,CC BY-SA 4.0,"<p><em>Firstly, I'm going to ignore the &quot;further example&quot; you just added, and I see no reason to parse line-by-line here, so I'm not going to do that.</em></p>
+<h2><code>Assign.value</code></h2>
+<p>Instead of <code>generic_visit</code>, you can target assignments via <code>visit_Assign</code>.</p>
+<p>To check the name on the RHS, you look at the <code>node.value</code>, where <code>node</code> is an <a href=""https://docs.python.org/3/library/ast.html#ast.Assign"" rel=""nofollow noreferrer""><code>Assign</code></a>.</p>
+<p>Replacement using <code>const_dir</code> (dict) is an interesting problem, but it's secondary so I'll cover it below.</p>
+<pre><code>import ast
+
+class ReplaceConstants(ast.NodeTransformer):
+    def __init__(self, constants: dict[str, ast.expr]):
+        self.constants = constants
+
+    def visit_Assign(self, node: ast.Assign) -&gt; ast.Assign:
+        match node.value:
+            case ast.Name(id=name):
+                node.value = self.constants[name]
+        return node
+
+# Note: I slimmed down this function
+def replace_constants(node: ast.AST) -&gt; None:
+    const_dir = get_const_dir(node)
+    # print(f'TESTING: {const_dir = }')
+    replacer = ReplaceConstants(const_dir)
+    replacer.visit(node)
+
+tree = ast.parse(source_code)
+# print('Before:', ast.dump(tree, indent=4))  # For reference
+replace_constants(tree)
+# print('After:', ast.dump(tree, indent=4))  # For reference
+new_source = ast.unparse(tree)
+print(new_source)
+</code></pre>
+<h3><code>const_dir</code></h3>
+<p>I considered naively evaluating the node that defines <code>const_dir</code>, but I'm leery about if any of its values could contain unsecure user input, so I opted to go through the AST instead. In this code, its keys must be strings.</p>
+<pre><code>class _FindConstDir(ast.NodeVisitor):
+    def visit_Assign(self, node: ast.Assign) -&gt; None:
+        match node.targets:
+            case [ast.Name(id='const_dir')]:
+                ast_d: ast.Dict = node.value
+                k: ast.Constant
+                const_dir = {
+                    k.value: v
+                    for k,v in zip(ast_d.keys, ast_d.values)
+                }
+                raise StopIteration(const_dir)
+
+def get_const_dir(node: ast.AST) -&gt; dict[str, ast.expr]:
+    finder = _FindConstDir()
+    try:
+        finder.visit(node)
+    except StopIteration as exc:
+        # Success!
+        return exc.value
+    else:
+        raise ValueError('const_dir not found')
+</code></pre>
+<p>I'm not sure what the intended way to make a <code>NodeVisitor</code> stop walking is, so I'm using <code>raise StopIteration</code> here. It could probably be implemented better but this works fine as a proof of concept.</p>
+<h3>Output</h3>
+<pre><code>print('xyz')
+const_dir = {'CONST1': 'a', 'CONST2': 'b', 'CONST3': 'c'}
+x = 'a'
+y = 'b'
+z = 'c'
+</code></pre>
+"
+80015205,80015028,32897964,concerned_citizen,https://stackoverflow.com/users/32897964/concerned-citizen,2026-11-06T18:34:21+00:00,https://stackoverflow.com/a/80015205,CC BY-SA 4.0,"<p>The five-minute numbas guide includes a <a href=""https://numba.readthedocs.io/en/stable/user/5minguide.html#how-to-measure-the-performance-of-numba"" rel=""nofollow noreferrer"">section</a> on measuring numba performance.  It explains how to properly account for compile time versus execution time. The compile time is *probably* the source of your slowdown, and might be worth it if you plan to run this function a lot of times. You should also read the full guide, only takes five minutes! (... Maybe ten, realistically.) I think it'll give you all the info you need to make an informed choice here.</p>
+<p>The suggestions in the other answer are a good starting point for further optimization. Numpy with the padded 2D array feels nice and clean. Using that strat, you could write all this code using a couple of wheres. (Although it's <em>possible</em> that if your grid is small, numpy's not worth it, due to a similar issue with overhead.)</p>
+"
+80015333,80015329,15888601,FLAK-ZOSO,https://stackoverflow.com/users/15888601/flak-zoso,2026-11-07T12:21:41+00:00,https://stackoverflow.com/a/80015333,CC BY-SA 4.0,"<p>The <code>json</code> module does not get loaded until you actually reference it; now, you are legitimately asking why it is considered referenced in the below case but not in the above one.</p>
+<pre class=""lang-py prettyprint-override""><code>_ = globals()['json']
+</code></pre>
+<p>This is an assignment: the module was assigned to the <code>_</code> variable, thus requiring it to be loaded <em>from that variable</em> through regular resolution <strong>at the following line</strong>.</p>
+<pre class=""lang-py prettyprint-override""><code>type(_)
+</code></pre>
+<p>The same does not happen when you just request its <code>type</code> from <code>globals</code> (or <code>sys.modules</code> from what I can get from <a href=""https://peps.python.org/pep-0810/"" rel=""nofollow noreferrer"">PEP 810</a>).</p>
+<hr />
+<p>Edit: without calling <code>type</code>, or <code>print</code> or doing anything that requires loading the symbol for the matter, this would not need to happen and the <em>laziness</em> of that loading would save you considerable compute resources as per the aim of said feature. The loading happens at that line, nowhere earlier.</p>
+<p>The answer did not mean to imply anything else before <a href=""https://stackoverflow.com/revisions/80015333/3"">this edit</a> either, but just to be clearer.</p>
+"
+80015350,80015253,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-07T14:25:08+00:00,https://stackoverflow.com/a/80015350,CC BY-SA 4.0,"<p>JSON doesn't have a <code>sentinel</code> type. It only has <code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>, <code>object</code> and <code>array</code>. This is why <code>sentinel</code> isn't natively serializable.</p>
+<blockquote>
+<p>Is there a simple way to serialize a sentinel to JSON and restore it as the original sentinel object when decoding, while keeping it different from ordinary strings?</p>
+</blockquote>
+<p>Yes. You can just define a &quot;magic&quot; object, which you treat equivalent to a <code>sentinel</code>. Example:</p>
+<pre class=""lang-py prettyprint-override""><code>import json
+
+MISSING = sentinel(&quot;MISSING&quot;)
+
+MAGIC_OBJECT = {&quot;__SENTINEL__&quot;: &quot;__SENTINEL__&quot;}
+
+def json_default(obj):
+    if obj is MISSING:
+        return MAGIC_OBJECT # replace sentinel with MAGIC_OBJECT
+    raise TypeError(f&quot;Object of type {type(obj).__name__} is not JSON serializable&quot;)
+
+def json_object_hook(obj):
+    if obj == MAGIC_OBJECT:
+        return MISSING # replace MAGIC_OBJECT with sentinel
+    return obj
+</code></pre>
+<p>Use it like this:</p>
+<pre class=""lang-py prettyprint-override""><code>data = {
+    &quot;name&quot;: &quot;John&quot;,
+    &quot;age&quot;: MISSING
+}
+
+encoded = json.dumps(data, default=json_default)
+# {&quot;name&quot;: &quot;John&quot;, &quot;age&quot;: {&quot;__SENTINEL__&quot;: &quot;__SENTINEL__&quot;}}
+
+decoded = json.loads(encoded, object_hook=json_object_hook)
+# {'name': 'John', 'age': MISSING}
+
+assert decoded[&quot;age&quot;] is MISSING # True
+</code></pre>
+<p>What happens is, we replace all Python <code>MISSING</code>s with JSON <code>MAGIC_OBJECT</code>s. Then when decoding, we do the opposite.</p>
+<p>I use a JSON <em>object</em> because it's easier to hook into when decoding (via <code>object_hook</code>) than, say, strings. (Obviously, the <code>MAGIC_OBJECT</code> is arbitrary. It does has to be unique so you don't accidentally create the same object without meaning it to be decoded into a <code>sentinel</code>.)</p>
+<p>If you have multiple <code>sentinel</code>s that you want to [de]serialise, you can create a mapping of sentinel names to sentinel objects. Let's say we have:</p>
+<pre class=""lang-py prettyprint-override""><code>FOO = sentinel(&quot;FOO&quot;)
+BAR = sentinel(&quot;BAR&quot;)
+BAZ = sentinel(&quot;BAZ&quot;)
+</code></pre>
+<p>We can make a map:</p>
+<pre class=""lang-py prettyprint-override""><code>SENTINEL_MAP = {
+    s.__name__: s for s in (FOO, BAR, BAZ)
+}
+</code></pre>
+<p>Then, we update our encoders/decoders to choose from our map:</p>
+<pre class=""lang-py prettyprint-override""><code>MAGIC_STRING = &quot;__SENTINEL__&quot;
+
+def json_default(obj):
+    if isinstance(obj, sentinel):
+        if obj in SENTINEL_MAP.values():
+            return {MAGIC_STRING: obj.__name__} # replace sentinel with matching magic object
+        # obj is a sentinel, but it's not in our mapping
+        raise TypeError(f&quot;Sentinel with name '{obj.__name__}' not found in SENTINEL_MAP&quot;)
+    raise TypeError(f&quot;Object of type {type(obj).__name__} is not JSON serializable&quot;)
+
+def json_object_hook(obj):
+    if obj.keys() == {MAGIC_STRING}: # object key must be MAGIC_STRING
+        name = obj[MAGIC_STRING]
+        if name in SENTINEL_MAP:
+            return SENTINEL_MAP[name] # replace magic object with matching sentinel
+        # obj is magic object, but it doesn't match any sentinel in our mapping
+        raise TypeError(f&quot;Sentinel with name '{name}' not found in SENTINEL_MAP&quot;)
+    return obj
+</code></pre>
+<p>We can use it like this:</p>
+<pre class=""lang-py prettyprint-override""><code>data = {
+    &quot;name&quot;: FOO,
+    &quot;age&quot;: BAR,
+    &quot;gender&quot;: BAZ
+}
+
+encoded = json.dumps(data, default=json_default)
+# {
+#   &quot;name&quot;: {&quot;__SENTINEL__&quot;: &quot;FOO&quot;},
+#   &quot;age&quot;: {&quot;__SENTINEL__&quot;: &quot;BAR&quot;},
+#   &quot;gender&quot;: {&quot;__SENTINEL__&quot;: &quot;BAZ&quot;}
+# }
+
+decoded = json.loads(encoded, object_hook=json_object_hook)
+# {'name': FOO, 'age': BAR, 'gender': BAZ}
+
+assert decoded[&quot;name&quot;] is FOO
+assert decoded[&quot;age&quot;] is BAR
+assert decoded[&quot;gender&quot;] is BAZ
+</code></pre>
+<p>Here, instead of using a fixed arbitrary object <code>{&quot;__SENTINEL__&quot;: &quot;__SENTINEL__&quot;}</code>, we fix the key as <code>&quot;__SENTINEL__&quot;</code> (<code>MAGIC_STRING</code>) but set the <em>value</em> to the <em>name</em> of whatever sentinel we're encoding.</p>
+<p>Note that whatever &quot;magic&quot; JSON representation of Python's <code>sentinel</code> you choose, it will only be a convention in your own program/project. As far as I know, there's no recognised standard for how <code>sentinel</code>s should be serialised, since there isn't a corresponding data type in JSON.</p>
+"
+80015372,80015028,33249361,Arlo,https://stackoverflow.com/users/33249361/arlo,2026-11-07T17:24:48+00:00,https://stackoverflow.com/a/80015372,CC BY-SA 4.0,"<p>If <code>pixels</code> is a Python list, <a href=""https://numba.readthedocs.io/en/stable/reference/pysupported.html#list-reflection"" rel=""nofollow noreferrer"">converting its elements on every call</a> can cost more than compiling this loop saves. Returning a Python list also requires conversion back to Python objects. Keep the simulation state in NumPy arrays between frames.</p>
+<p>There is also a substantial improvement available inside the compiled loop. Load both neighbours unconditionally and combine the comparisons with <code>&amp;</code> and <code>|</code>. This lets the compiler generate vector comparisons and blends instead of branching repeatedly for individual pixels.</p>
+<p>For example:</p>
+<pre class=""lang-py prettyprint-override""><code>import numpy as np
+from numba import int64, njit, prange
+
+def _update(pixels, output):
+    height, width = pixels.shape
+    for row in prange(height):
+        y = int64(row)
+        above_y = y - 1 if y &gt; 0 else y
+        below_y = y + 1 if y + 1 &lt; height else y
+        for x in range(width):
+            p = pixels[y, x]
+            above = pixels[above_y, x]
+            below = pixels[below_y, x]
+
+            incoming = ((p == 1) | (p == 4) | (p == 9)) &amp; ((above == 2) | (above == 3))
+            outgoing = ((p == 2) | (p == 3)) &amp; ((below == 1) | (below == 4) | (below == 9))
+            value = above if incoming else p
+            output[y, x] = below if outgoing else value
+
+update_into = njit(_update)
+update_into_parallel = njit(parallel=True)(_update)
+</code></pre>
+<p>Initialize the two buffers once:</p>
+<pre class=""lang-py prettyprint-override""><code>width, height = grid_size
+pixels = np.ascontiguousarray(pixels, dtype=np.uint8).reshape(height, width)
+scratch = np.empty_like(pixels)
+update_into(pixels, scratch)  # Compile before timing.
+</code></pre>
+<p>Then, for each frame:</p>
+<pre class=""lang-py prettyprint-override""><code>update_into(pixels, scratch)
+pixels, scratch = scratch, pixels
+</code></pre>
+<p>Use <code>uint8</code> only if material IDs fit in 0–255; use <code>int64</code> otherwise. Both buffers must have the same shape and dtype and must not overlap. If other code needs the original flat layout, <code>pixels.ravel()</code> gives a view of this contiguous array.</p>
+<p>The <code>&amp;</code> and <code>|</code> above operate on Boolean comparisons and are intentional. Every output cell is assigned, and all reads use the previous frame. At the top or bottom boundary, using the cell's own row for the missing neighbour gives the same result as your zero sentinel: a cell cannot be both light (1, 4, 9) and heavy (2, 3).</p>
+<p>For a synthetic 512×512 grid containing uniformly random IDs from 0 to 9, the timings were:</p>
+<div class=""s-table-container""><table class=""s-table"">
+<thead>
+<tr>
+<th>Implementation</th>
+<th style=""text-align: right;"">Time per update</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Posted function, ordinary Python with lists</td>
+<td style=""text-align: right;"">99.17 ms</td>
+</tr>
+<tr>
+<td>Posted function, Numba with lists</td>
+<td style=""text-align: right;"">240.21 ms</td>
+</tr>
+<tr>
+<td>Posted loop, NumPy int64 input and output</td>
+<td style=""text-align: right;"">1.625 ms</td>
+</tr>
+<tr>
+<td>Previous conditional loop, reused uint8 buffers</td>
+<td style=""text-align: right;"">1.173 ms</td>
+</tr>
+<tr>
+<td>Code above, reused int64 buffers, serial</td>
+<td style=""text-align: right;"">0.207 ms</td>
+</tr>
+<tr>
+<td>Code above, reused uint8 buffers, serial</td>
+<td style=""text-align: right;"">0.0234 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are medians of nine interleaved warmed batches on a Ryzen 5 3400G, with Python 3.12.3, NumPy 1.26.4 and Numba 0.68.1. Compilation and rendering are excluded. The first three versions allocate their output on each call; the buffered versions allocate it once. The new uint8 loop is about 50 times faster than the previous buffered uint8 loop on this input, and its generated code contains AVX2 byte comparisons and blends.</p>
+<p>An independent swap-based check matched all 16,777,216 possible uint8 three-cell columns, including the boundary results. A further 400 successive frames matched the posted Python function exactly. Signed integer extremes and strided arrays were also checked.</p>
+<p>Start with the serial <code>update_into</code>. In this benchmark, four threads took 0.0376 ms, so they were slower than the serial version. <code>prange</code> behaves as <code>range</code> in the serial specialization; the <code>int64</code> cast keeps the row arithmetic signed in the parallel specialization.</p>
+<p>Finally, “No source available” does not mean that JIT compilation failed. The <a href=""https://github.com/numba/numba/blob/main/numba/parfors/parfor.py"" rel=""nofollow noreferrer"">diagnostic code</a> also prints that message when no parallel loops were found.</p>
+"
+80015403,80015329,1431750,aneroid,https://stackoverflow.com/users/1431750/aneroid,2026-11-07T21:12:22+00:00,https://stackoverflow.com/a/80015403,CC BY-SA 4.0,"<p>Any implication that &quot;once <code>globals()['json']</code> is <em>assigned</em>, it gets loaded&quot; is <strong>not true</strong>.</p>
+<p>Referring to the <a href=""https://docs.python.org/3.15/reference/simple_stmts.html#lazy"" rel=""nofollow noreferrer"">docs for Lazy imports</a> and <a href=""https://peps.python.org/pep-0810/#reification"" rel=""nofollow noreferrer"">PEP 810 on Reification</a>, the examples use <code>print('json' in sys.modules)</code> with the <code>True</code>/<code>False</code> result to test if the module is loaded, so I'll do the same here.</p>
+<p>Follow along with the steps below, done in <strong>Python 3.15</strong>, where I keep checking &quot;module in globals&quot;. Take note of:</p>
+<ol>
+<li><code>type(globals()['json'])</code> does NOT load the module; same as in your question</li>
+<li><code>m = globals()['json']</code> also does NOT load the module</li>
+<li>The very <strong>last</strong> <code>type(m)</code> is what appears to load the module</li>
+<li>Even just referencing <code>m</code> or re-assigning <code>m</code> to another vriable triggers the load; demonstrated in the additional examples below.</li>
+</ol>
+<pre class=""lang-py prettyprint-override""><code>&gt;&gt;&gt; import sys
+&gt;&gt;&gt; print(sys.version)
+3.15.2 (main, Nov  5 2026, 19:26:30) [GCC 15.2.0]
+&gt;&gt;&gt;
+&gt;&gt;&gt; lazy import json
+&gt;&gt;&gt; 'json' in sys.modules  # keep this in mind for other examples below
+False
+&gt;&gt;&gt;
+&gt;&gt;&gt; globals()['json']  # also this one
+&lt;lazy_import 'json'&gt;
+&gt;&gt;&gt; 'json' in sys.modules
+False
+&gt;&gt;&gt;
+&gt;&gt;&gt; type(globals()['json'])  # this does NOT load the module, same as your question
+&lt;class 'lazy_import'&gt;
+&gt;&gt;&gt; 'json' in sys.modules
+False
+&gt;&gt;&gt;
+&gt;&gt;&gt; m = globals()['json']  # this does NOT load the module, see next
+&gt;&gt;&gt; 'json' in sys.modules
+False
+&gt;&gt;&gt;
+&gt;&gt;&gt; type(m)  # this DOES load the module, see next
+&lt;class 'module'&gt;
+&gt;&gt;&gt; 'json' in sys.modules
+True
+&gt;&gt;&gt;
+</code></pre>
+<p>The real question would be why <code>type(globals()['json'])</code> does NOT load the module but <code>type(m)</code> does. My <em>guess</em> would be that in <code>type(globals()['json'])</code>, <code>type</code> immediately gets/recieves what it is checking so it doesn't trigger reification (does not load).</p>
+<p>But in <code>type(m)</code>, <code>type</code> doesn't know what the variable <code>m</code> references until it checks what <code>m</code> points to, and <strong>looking up or de-refencing that variable triggers the reification (loading)</strong>. I'd wouldn't be surprised if this behaviour is considered a bug that gets resolved in a future patch.</p>
+<p>Notes:</p>
+<ul>
+<li>I ran this on Docker <code>python:3.15-alpine</code> (3.15.2)</li>
+<li>In Python, it's strange to talk about &quot;referencing&quot;, &quot;de-referencing&quot;, and &quot;points to&quot; but it hard to talk explain without it.
+<ul>
+<li>Python doesn't have the typical pass-by-value vs pass-by-reference mechanics.</li>
+<li>It's pass-by-name or rather &quot;pass-by-object-reference&quot; which really means pass-by-mutability or -immutability.</li>
+</ul>
+</li>
+<li>The example above mangles &quot;loading&quot; vs &quot;reification&quot; - the module is loaded, it's members are reified. And not all members need to be reified at the same time but the module is loaded the first time it's used.</li>
+</ul>
+<p>Here's another example which shows the module being loaded even it wasn't <em>accessed directly</em>, just the variable which references it</p>
+<pre class=""lang-py prettyprint-override""><code>&gt;&gt;&gt; import sys
+&gt;&gt;&gt; lazy import json
+&gt;&gt;&gt;
+&gt;&gt;&gt; m = globals()['json']
+&gt;&gt;&gt; 'json' in sys.modules
+False
+&gt;&gt;&gt;
+&gt;&gt;&gt; m  # just putting the name of the variable LOADS the module it references
+&lt;module 'json' from '/usr/local/lib/python3.15/json/__init__.py'&gt;
+&gt;&gt;&gt; 'json' in sys.modules
+True
+&gt;&gt;&gt;
+</code></pre>
+<p>And since merely <em>referencing the variable</em> <code>m</code>, which <em>references</em> the lazy module, loads the module, so does assigning it to another variable:</p>
+<pre class=""lang-py prettyprint-override""><code>&gt;&gt;&gt; import sys
+&gt;&gt;&gt; lazy import json
+&gt;&gt;&gt;
+&gt;&gt;&gt; m = globals()['json']
+&gt;&gt;&gt; 'json' in sys.modules
+False
+&gt;&gt;&gt;
+&gt;&gt;&gt; n = m
+&gt;&gt;&gt; 'json' in sys.modules
+True
+&gt;&gt;&gt;
+</code></pre>
+<p>Another one showing that the variable referencing the lazy module via <code>globals()</code> <em>can</em> be used as the module, so it's not a &quot;special case&quot;:</p>
+<pre class=""lang-py prettyprint-override""><code>&gt;&gt;&gt; import sys
+&gt;&gt;&gt; lazy import json
+&gt;&gt;&gt;
+&gt;&gt;&gt; m = globals()['json']
+&gt;&gt;&gt; 'json' in sys.modules
+False
+&gt;&gt;&gt;
+&gt;&gt;&gt; m.loads('{&quot;a&quot;: 1}')  # using the module via variable works and DOES load it
+{'a': 1}
+&gt;&gt;&gt; 'json' in sys.modules
+True
+&gt;&gt;&gt;
+</code></pre>
+"
+80015409,80015408,235698,Mark Tolonen,https://stackoverflow.com/users/235698/mark-tolonen,2026-11-07T22:38:21+00:00,https://stackoverflow.com/a/80015409,CC BY-SA 4.0,"<blockquote>
+<ol>
+<li>Why is :.2f ignored? With an f-string, the same code prints $20.00.</li>
+</ol>
+</blockquote>
+<p>The <code>item.format_spec</code> was ignored.  Apply it with <code>str.format</code>.</p>
+<blockquote>
+<ol start=""2"">
+<li>Why does the nested row template turn into a Template(...) repr instead of rendering?</li>
+</ol>
+</blockquote>
+<p>Call <code>render</code> on the nested template and don't escape it again.</p>
+<blockquote>
+<ol start=""3"">
+<li>How should render handle format specs, !r/!s conversions, and nested templates without double-escaping the inner HTML?</li>
+</ol>
+</blockquote>
+<p>Use <code>string.templatelib.convert</code> to apply <code>!</code> conversions.</p>
+<p>Fixed code:</p>
+<pre class=""lang-py prettyprint-override""><code>from string.templatelib import Template, Interpolation, convert
+import html
+
+def render(template: Template) -&gt; str:
+    parts = []
+    for item in template:
+        if isinstance(item, Interpolation):
+            if isinstance(item.value, Template):  # render the template
+                value = render(item.value)
+                parts.append(value)               # don't escape again
+            else:
+                # apply conversion then format_spec
+                parts.append(html.escape(format(convert(item.value, item.conversion), item.format_spec)))
+        else:
+            parts.append(item)
+    return &quot;&quot;.join(parts)
+
+name = &quot;&lt;b&gt;Rahum&lt;/b&gt;&quot;
+price = 19.999
+
+row = t&quot;&lt;td&gt;{name}&lt;/td&gt;&lt;td&gt;${price:.2f}&lt;/td&gt;&quot;
+page = t&quot;&lt;tr&gt;{row}&lt;/tr&gt;&quot;
+
+print(render(row))
+print(render(page))
+
+# Added a non-ASCII character and !a:20 applied
+# to demonstrate conversions.
+name = &quot;&lt;b&gt;Ráhum&lt;/b&gt;&quot;
+row = t&quot;&lt;td&gt;{name!a:20}&lt;/td&gt;&lt;td&gt;${price:.2f}&lt;/td&gt;&quot;
+page = t&quot;&lt;tr&gt;{row}&lt;/tr&gt;&quot;
+
+print(render(row))
+print(render(page))
+</code></pre>
+<p>Output:</p>
+<pre class=""lang-html prettyprint-override""><code>&lt;td&gt;&amp;lt;b&amp;gt;Rahum&amp;lt;/b&amp;gt;&lt;/td&gt;&lt;td&gt;$20.00&lt;/td&gt;
+&lt;tr&gt;&lt;td&gt;&amp;lt;b&amp;gt;Rahum&amp;lt;/b&amp;gt;&lt;/td&gt;&lt;td&gt;$20.00&lt;/td&gt;&lt;/tr&gt;
+&lt;td&gt;&amp;#x27;&amp;lt;b&amp;gt;R\xe1hum&amp;lt;/b&amp;gt;&amp;#x27;   &lt;/td&gt;&lt;td&gt;$20.00&lt;/td&gt;
+&lt;tr&gt;&lt;td&gt;&amp;#x27;&amp;lt;b&amp;gt;R\xe1hum&amp;lt;/b&amp;gt;&amp;#x27;   &lt;/td&gt;&lt;td&gt;$20.00&lt;/td&gt;&lt;/tr&gt;
+</code></pre>
+"
+80015426,80015170,8431111,J_H,https://stackoverflow.com/users/8431111/j-h,2026-11-08T03:19:34+00:00,https://stackoverflow.com/a/80015426,CC BY-SA 4.0,"<p>Disclaimer: I have used <a href=""https://pypi.org/project/beartype"" rel=""nofollow noreferrer"">beartype</a>
+in cases where the static type checkers were being a bit obtuse
+with their diagnostics and not leading me to a solution as quickly
+as beartype could. I <em>have</em> heard of Type Enforced but have not yet
+had cause to use it in anger.</p>
+<p>That said, I absolutely welcome such efforts.
+It's a big tent -- the more the merrier.</p>
+<blockquote>
+<p>10 ns ... vs about 200 ns</p>
+</blockquote>
+<p>Cool, 20x is a lot. Carl Sagan asserts that
+extraordinary claims demand extraordinary evidence.
+Now I'm not saying that 20x is as astonishing as a
+BigFoot sighting. I'm certainly willing to believe it.
+But it seems like it's worth describing some context,
+that there's a different set of guarantees being made,
+or we found work that can be deferred, something along those lines,
+so folks can better understand the elapsed time comparison.
+More specifically, citing a benchmark URL would be quite welcome.</p>
+<p>Also, I encourage you to post a PyPI URL when you
+mention the project, as
+<a href=""https://pypi.org/project/TypeEnforcer"" rel=""nofollow noreferrer"">TypeEnforcer</a>
+(last release 2023) seems to be <em>very</em> different from
+<a href=""https://pypi.org/project/type-enforced"" rel=""nofollow noreferrer"">type-enforced</a>
+(last release of 2.13.1 was two weeks ago
+in October 2026).</p>
+<blockquote>
+<p>looking for some holes in the methodology ...</p>
+<p>Are there documented other ways ...</p>
+</blockquote>
+<p>Here are my favorite benchmarking measures:</p>
+<ul>
+<li>P99</li>
+<li>average</li>
+<li>median</li>
+<li>min</li>
+</ul>
+<p>In many cases calling code has
+<a href=""https://en.wikipedia.org/wiki/Service-level_agreement"" rel=""nofollow noreferrer"">SLA</a>s
+to meet, including 95th or 99th percentile latency, in seconds.
+The delays stack.
+Warming the cache with a few preliminary calls
+before a production run is perfectly acceptable.</p>
+<p>After some warmup calls, measuring &quot;average&quot;
+time is appropriate for predicting bulk throughput:
+observed calls per second.
+On a (non-realtime) multiuser system, this measure
+is susceptible to various cross-traffic noise sources.
+Unrelated activity, like manipulating a scroll bar,
+can affect the benchmark measurement.</p>
+<p>What's nice about &quot;median&quot; is it is a robust statistic,
+unlikely to be affected by outlier observations like
+those that were occasionally slowed down by GUI interactions.
+Publishing <a href=""https://en.wikipedia.org/wiki/Interquartile_range"" rel=""nofollow noreferrer"">IQR</a>
+stats like P25 and P75 can also shed light on the underlying
+distribution, and on how skewed it is.</p>
+<p>And now we come to <code>min()</code>.
+Let me introduce you to David Mills, father of the
+<a href=""https://en.wikipedia.org/wiki/Network_Time_Protocol"" rel=""nofollow noreferrer"">Network Time Protocol</a>.
+Look at the time on your phone.
+(A.) it is correct, and
+(B.) GPS told your phone what to say, mediated by the cell phone network.
+Now look at the time on your computer.
+It is correct, because NTP told it what to say.
+There's a lot to like about the protocol:
+it is simple to configure, and it is robust against
+ill effects like misconfiguration and bad actors.
+But the central genius of the protocol is that it
+uses min() to measure fundamental physical constants
+like serialization delay at a given bandwidth,
+and speed-of-light delay due to geographic distance.
+The idea is that random buffer occupancy is hard to
+get a handle on, but physical constants don't change
+and can eventually be observed and recorded,
+when queues are near zero length.
+So too for a pre-emptive computing system such as linux
+where min() describes time for the algorithm,
+without outside slow-downs such as window scrolling events.
+In any benchmark it is important to report
+the minimum observed latency.
+When it significantly differs from the P25 or P50 median
+measurements, it is important to describe <em>why</em> such a
+distribution would exist in the system-under-test.</p>
+"
+80015754,80015414,33030275,Toni Adreal,https://stackoverflow.com/users/33030275/toni-adreal,2026-11-10T02:32:46+00:00,https://stackoverflow.com/a/80015754,CC BY-SA 4.0,"<p>The other answer nails the shareability part, but there is a second bug hiding in your snippet, and it means the ThreadPoolExecutor version never printed what you expected either.</p>
+<p>Your <code>try</code> is in the wrong place. With <code>pool.map</code>, the exception surfaces when the <code>for</code> loop pulls the next result, and that happens at the <code>for</code> line itself, outside your <code>try</code> block. The <code>try</code> around <code>print</code> only guards the printing, it never sees the exception. I ran your exact code with <code>ThreadPoolExecutor</code> and it died the same way, an uncaught <code>BadInput</code> after printing <code>got 2</code> and <code>got 4</code>. So the <code>except</code> was never going to fire in either executor.</p>
+<p>Fixing it takes both parts. The exception and the task have to live in a normal importable module, like the other answer says, or the worker's copy is a different class under <code>&lt;fake __main__&gt;</code>. And the <code>try</code> has to wrap the loop itself:</p>
+<pre class=""lang-py prettyprint-override""><code># tasks.py
+class BadInput(Exception):
+    pass
+
+def check(n):
+    if n == 3:
+        raise BadInput(f&quot;bad value: {n}&quot;)
+    return n * 2
+</code></pre>
+<pre class=""lang-py prettyprint-override""><code>from concurrent.futures import InterpreterPoolExecutor
+from tasks import BadInput, check
+
+if __name__ == &quot;__main__&quot;:
+    with InterpreterPoolExecutor(max_workers=2) as pool:
+        try:
+            for result in pool.map(check, [1, 2, 3, 4]):
+                print(&quot;got&quot;, result)
+        except BadInput as e:
+            print(&quot;skipping bad input:&quot;, e)
+</code></pre>
+<p>That prints <code>got 2</code>, <code>got 4</code>, then <code>skipping bad input: bad value: 3</code>. One thing to know, the exception still stops the loop, so <code>n=4</code> never gets printed. If you want to skip bad items and keep going, submit each item separately and catch per future instead:</p>
+<pre class=""lang-py prettyprint-override""><code>from concurrent.futures import InterpreterPoolExecutor, as_completed
+from tasks import BadInput, check
+
+if __name__ == &quot;__main__&quot;:
+    with InterpreterPoolExecutor(max_workers=2) as pool:
+        futs = [pool.submit(check, n) for n in [1, 2, 3, 4]]
+        for fut in as_completed(futs):
+            try:
+                print(&quot;got&quot;, fut.result())
+            except BadInput as e:
+                print(&quot;skipping bad input:&quot;, e)
+</code></pre>
+<p>That one prints all three good results plus the skip message. I ran both of these on 3.14.10, the module version catches <code>BadInput</code> as itself, no <code>ExecutionFailed</code> anywhere.</p>
+"
+80016424,80014991,1781526,Keshav Sharma,https://stackoverflow.com/users/1781526/keshav-sharma,2026-11-13T07:31:51+00:00,https://stackoverflow.com/a/80016424,CC BY-SA 4.0,"<p>The invalidation has to win. If a fetch is in flight when the key is invalidated, its result is stale the moment it arrives — storing it puts back the value you just deleted.</p>
+<p>The standard fix is a version (epoch) check: capture the key's version when the fetch starts, and store the result only if the version is unchanged when it completes. The waiters sharing that fetch must also re-check after it completes, rather than trusting the awaited value — otherwise they receive a value that was invalidated while they waited.</p>
+<p>Concretely, in an asyncio single-flight cache: keep a dict of in-flight tasks and a per-key version counter. <code>invalidate()</code> bumps the version, drops the cached value, and removes the in-flight entry — but does not cancel the task, since cancelling raises into the waiters sharing it and can abort a fetch with side effects. The fetcher stores only on version match; waiters loop and re-check.</p>
+<p>I wrote this up with a runnable demo showing the stale result being discarded and a fresh fetch running instead: <a href=""https://reads.fyi/learn/async-cache-invalidation"" rel=""nofollow noreferrer"">https://reads.fyi/learn/async-cache-invalidation</a></p>
+"
+80016702,80015022,17465211,styse011,https://stackoverflow.com/users/17465211/styse011,2026-11-14T22:56:23+00:00,https://stackoverflow.com/a/80016702,CC BY-SA 4.0,"<p>Try adding <code>&quot;includeAllSymbols&quot;: true</code> to your <code>python.analysis.packageIndexDepths</code> setting:</p>
+<pre><code>&quot;python.analysis.packageIndexDepths&quot;: [
+    {
+        &quot;name&quot;: &quot;django&quot;,
+        &quot;depth&quot;: 4,
+        &quot;includeAllSymbols&quot;: true
+    }
+],
+&quot;python.analysis.autoImportCompletions&quot;: true
+</code></pre>
+<p>Then restart the Python Language Server using <code>Python: Restart Language Server</code> from the Command Palette.</p>
+<p>This should enable Pylance to index Django symbols that are not explicitly exported.</p>
+"
+80016826,80014777,19344463,Fred Bill,https://stackoverflow.com/users/19344463/fred-bill,2026-11-15T13:46:46+00:00,https://stackoverflow.com/a/80016826,CC BY-SA 4.0,"<p>You need to <a href=""https://docs.pytorch.org/docs/2.15/generated/torch.Tensor.expand_as.html"" rel=""nofollow noreferrer""><code>expand</code></a> the <code>id</code> tensor to match the shape, or use <a href=""https://docs.pytorch.org/docs/2.15/generated/torch.Tensor.index_add_.html"" rel=""nofollow noreferrer""><code>Tensor.index_add_</code></a> instead:</p>
+<pre class=""lang-py prettyprint-override""><code>import torch
+
+id = torch.tensor([[0, 1], [0, 2], [1, 2]])
+val = torch.tensor([[1, 2, 3], [4, 5, 6], [7, 8, 9]], dtype=torch.float32)
+
+# Option 1
+n_part = 3
+F_sum = torch.zeros(n_part, 3)
+F_sum.scatter_add_(0, id[:, 0].unsqueeze(1).expand_as(val), val)
+F_sum.scatter_add_(0, id[:, 1].unsqueeze(1).expand_as(val), -val)
+print(F_sum)
+
+# Option 2
+n_part = 3
+F_sum = torch.zeros(n_part, 3)
+F_sum.index_add_(0, id[:, 0], val)
+F_sum.index_add_(0, id[:, 1], -val)
+print(F_sum)
+
+s = &quot;[[a+e, b+f, c+g], [h-a, i-b, j-c], [-e-h, -f-i, -g-j]]&quot;
+for i, c in enumerate(&quot;abcefghij&quot;, 1):
+    s = s.replace(c, str(i))
+print(torch.tensor(eval(s), dtype=torch.float32))
+</code></pre>
+<p>Output:</p>
+<pre class=""lang-none prettyprint-override""><code>tensor([[  5.,   7.,   9.],
+        [  6.,   6.,   6.],
+        [-11., -13., -15.]])
+tensor([[  5.,   7.,   9.],
+        [  6.,   6.,   6.],
+        [-11., -13., -15.]])
+tensor([[  5.,   7.,   9.],
+        [  6.,   6.,   6.],
+        [-11., -13., -15.]])
+</code></pre>
+"
+80017315,80014172,5426649,Mariku Kimoto,https://stackoverflow.com/users/5426649/mariku-kimoto,2026-11-18T02:04:00+00:00,https://stackoverflow.com/a/80017315,CC BY-SA 4.0,"<p><a href=""https://www.stablebuild.com"" rel=""nofollow noreferrer"">StableBuild</a> may be what you need if you want to try to resurrect old Python applications.</p>
+<p>StableBuild keeps historical snapshots of software repositories, so that you can build older software as it was in the past.</p>
+<p>I don't know what exact stack you're running, but for example the following <code>Dockerfile</code> would build.</p>
+<pre><code>ARG SB_API_KEY
+FROM ${SB_API_KEY}.dockermirror.stablebuild.com/python:3.9.23-slim-bullseye
+ARG SB_API_KEY
+ARG APT_PIN_DATE=2026-11-17T04:40:01Z
+
+COPY sb-apt.sh /opt/sb-apt.sh
+RUN bash /opt/sb-apt.sh load-apt-sources debian &amp;&amp; \
+    apt-get update &amp;&amp; apt-get install -y sqlite3
+
+RUN pip install --no-cache-dir \
+    -i https://${SB_API_KEY}.pypimirror.stablebuild.com/2023-09-21/ \
+    Flask==2.0.1
+</code></pre>
+<p>Then you can build using your API key as input:</p>
+<pre><code>docker build --build-arg SB_API_KEY=my-api-key .
+</code></pre>
+<p>You can change the docker image or the <code>APT_PIN_DATE</code> to a date at which your software could still build from Debian repositories. You can also change the PyPI pin date (set to <code>2023-09-21</code> in my example).</p>
+<p><code>sb-apt.sh</code> can be downloaded on the 'Debian repository' tab in the StableBuild dashboard (where you can get your API key).</p>
+<p>You should still make sure that you're not running vulnerable software on the public internet.</p>
+<p>From then, you can change the pin dates and try to upgrade the dependencies as you move to a more modern stack, without breaking everything in the mean time. StableBuild has a community tier. You just need an account to get an API key and start using StableBuild's cache to resurrect older software.</p>
+<p>Disclosure: I work on StableBuild.</p>
+"
+80018301,80015329,32863643,JadenV15,https://stackoverflow.com/users/32863643/jadenv15,2026-11-23T16:18:37+00:00,https://stackoverflow.com/a/80018301,CC BY-SA 4.0,"<p>From <a href=""https://peps.python.org/pep-0810/#reification"" rel=""nofollow noreferrer"">the docs</a>:</p>
+<blockquote>
+<p>Accessing a lazy object (from a global variable or a module attribute) reifies the object.</p>
+<p>However, calling <code>globals()</code> or accessing a module’s <code>__dict__</code> does <strong>not</strong> trigger reification – they return the module’s dictionary, and accessing lazy objects through that dictionary still returns lazy proxy objects that need to be manually reified upon use. A lazy object can be resolved explicitly by calling the <code>resolve</code> method. Calling <code>dir()</code> at the global scope will not reify the globals, nor will calling <code>dir(mod)</code> (through special-casing in <code>mod.__dir__</code>.) Other, more indirect ways of accessing arbitrary globals (e.g. inspecting <code>frame.f_globals</code>) also do <strong>not</strong> reify all the objects.</p>
+</blockquote>
+<p>Specific mechanism is discussed in <a href=""https://peps.python.org/pep-0810/#bytecode-and-adaptive-specialization"" rel=""nofollow noreferrer"">Bytecode</a>:</p>
+<blockquote>
+<p>Lazy imports are implemented through modifications to four bytecode instructions: <code>IMPORT_NAME</code>, <code>IMPORT_FROM</code>, <code>LOAD_GLOBAL</code>, and <code>LOAD_NAME</code>. [...]</p>
+<p>When a lazy object is accessed, it must be reified. The <code>LOAD_GLOBAL</code> instruction (used in function scopes) and <code>LOAD_NAME</code> instruction (used at module and class level) both check whether the object being loaded is a lazy import. If so, they call <code>_PyImport_LoadLazyImportTstate()</code> to perform the actual import and store the module in <code>sys.modules</code>.</p>
+</blockquote>
+<p>To see the difference between my two code samples, we can use the trusty <a href=""https://docs.python.org/3/library/dis.html"" rel=""nofollow noreferrer""><code>dis</code></a>:</p>
+<pre class=""lang-py prettyprint-override""><code>import dis
+
+dis.dis(&quot;&quot;&quot;
+lazy import json        # line 1
+type(globals()['json']) # line 2
+&quot;&quot;&quot;.strip())
+
+print('-----------------------')
+
+dis.dis(&quot;&quot;&quot;
+lazy import json        # line 1
+_ = globals()['json']   # line 2
+type(_)                 # line 3
+&quot;&quot;&quot;.strip())
+</code></pre>
+<p>Output:</p>
+<pre class=""lang-none prettyprint-override""><code>  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_COMMON_CONSTANT     7 (None)
+              IMPORT_NAME              1 (json + lazy)
+              STORE_NAME               0 (json)
+
+  2           LOAD_NAME                1 (type)
+              PUSH_NULL
+              LOAD_NAME                2 (globals)
+              PUSH_NULL
+              CALL                     0
+              LOAD_CONST               1 ('json')
+              BINARY_OP               26 ([])
+              CALL                     1
+              POP_TOP
+              LOAD_COMMON_CONSTANT     7 (None)
+              RETURN_VALUE
+-----------------------
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_COMMON_CONSTANT     7 (None)
+              IMPORT_NAME              1 (json + lazy)
+              STORE_NAME               0 (json)
+
+  2           LOAD_NAME                1 (globals)
+              PUSH_NULL
+              CALL                     0
+              LOAD_CONST               1 ('json')
+              BINARY_OP               26 ([])
+              STORE_NAME               2 (_)
+
+  3           LOAD_NAME                3 (type)
+              PUSH_NULL
+              LOAD_NAME                2 (_)
+              CALL                     1
+              POP_TOP
+              LOAD_COMMON_CONSTANT     7 (None)
+              RETURN_VALUE
+</code></pre>
+<p>We want to look for <code>LOAD_NAME (json)</code> / <code>LOAD_GLOBAL (json)</code>. Notice how in both samples, lines 1 &amp; 2 don't have it.</p>
+<p>But then in Line 3, we see:</p>
+<pre class=""lang-none prettyprint-override""><code>              LOAD_NAME                2 (_)
+</code></pre>
+<p><em>This</em> is what triggers the reification of <code>json</code>.</p>
+<blockquote>
+<p>How can I properly store a reference to the <code>lazy_import</code> object without it reifying?</p>
+</blockquote>
+<p>You can't. To correct the wording: there is no problem in <em>storing</em> a reference, but there is in <em>accessing</em> it, which is the whole point of having one. If you store <code>x = globals()['json']</code> then the next time you write <code>x</code>, Python will <code>LOAD_NAME</code> and reify <code>json</code>.</p>
+<p>You should either call <code>globals()['json']</code> every time you want access (or store <code>g = globals()</code> then do <code>g['json']</code>), <em>or</em> store it in a container such as a tuple. Which, interestingly, does <em>not</em> trigger reification:</p>
+<pre class=""lang-py prettyprint-override""><code>Python 3.15.0rc2 (tags/v3.15.0rc2:435c9e5, Sep  1 2026, 09:47:24) [MSC v.1951 64 bit (AMD64)] on win32
+Type &quot;help&quot;, &quot;copyright&quot;, &quot;credits&quot; or &quot;license&quot; for more information.
+&gt;&gt;&gt; import sys
+&gt;&gt;&gt; def check(): return 'json' in sys.modules
+...
+&gt;&gt;&gt; lazy import json
+&gt;&gt;&gt; check()
+False
+&gt;&gt;&gt; x = (globals()['json'],)
+&gt;&gt;&gt; check()
+False
+&gt;&gt;&gt; x
+(&lt;lazy_import 'json'&gt;,)
+&gt;&gt;&gt; check()
+False
+&gt;&gt;&gt; x[0]
+&lt;lazy_import 'json'&gt;
+&gt;&gt;&gt; check()
+False
+&gt;&gt;&gt; y = x[0]
+&gt;&gt;&gt; check()
+False
+&gt;&gt;&gt; y
+&lt;module 'json' from 'C:\\Program Files\\Python315\\Lib\\json\\__init__.py'&gt;
+&gt;&gt;&gt; check()
+True
+</code></pre>
+"
+80019244,80014324,33345656,Valentyn Vihandt,https://stackoverflow.com/users/33345656/valentyn-vihandt,2026-11-28T20:04:38+00:00,https://stackoverflow.com/a/80019244,CC BY-SA 4.0,"<p>You can separate &quot;my request is wrong&quot; from &quot;Google doesn't accept this client/secret pair&quot; without a fresh authorization and without rotating anything again. The token endpoint authenticates the client before it looks at the code. So send the same request, built by your real code path, but with a deliberately bogus code:</p>
+<p>- 400 invalid_grant: the client_id and secret are accepted. Your problem is in the code, verifier or redirect_uri of the live exchange.</p>
+<p>- 401 invalid_client: Google does not accept this client_id/secret pair, whatever the code is. It is a credentials or configuration problem, not a flow problem.</p>
+<p>Do that once with the value loaded from Keychain and once with the secret pasted straight from the console. If only the Keychain one fails, the stored value is not what you think it is. Compare a hash instead of the secret itself: print the length and the first 8 hex chars of sha256 of both values.</p>
+<p>Things that commonly turn out to be the cause of a 401 here:</p>
+<p>1. Whitespace or a newline in the stored secret. getpass and shell pastes love adding a trailing newline. Strip it and check the length.</p>
+<p>2. A masked secret. The console only shows the full secret at creation time. If you copied the shortened &quot;****abcd&quot; display, it is stored happily and fails every time.</p>
+<p>3. The client_id belongs to a different client or project than the secret, easy to do when you have a Web and a Desktop client side by side.</p>
+<p>4. A just-created secret can take a few minutes to become valid. Rotating again while you test makes this worse, because you never wait long enough to know.</p>
+<p>Also log the full JSON body of the 401 (error_description). &quot;Unauthorized&quot; points to the secret, &quot;The OAuth client was not found&quot; points to the client_id or the project.</p>
+"
