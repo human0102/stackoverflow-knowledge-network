@@ -1,8 +1,9 @@
-"""Plot how Bloom's taxonomy levels shifted across Nov 1-7 samples from 2021 to 2026."""
+"""Plot how Bloom's taxonomy levels shifted across full-November cohorts from 2021 to 2026."""
 
 import argparse
 import csv
 import json
+import math
 from collections import Counter
 from pathlib import Path
 
@@ -34,55 +35,47 @@ def load_counts(labels_path):
     return len(rows), counts
 
 
-def load_weekly_total(metadata_path):
+def load_window_total(metadata_path):
     meta = json.loads(metadata_path.read_text(encoding="utf-8"))
-    return meta.get("weekly_total_surviving", meta.get("questions"))
+    return meta.get("window_total_surviving", meta.get("weekly_total_surviving", meta.get("questions")))
+
+
+def wilson_ci_pct(k, n, z=1.96):
+    """Return (lower_err, upper_err) in percentage points for a 95% Wilson confidence interval."""
+    if n == 0:
+        return 0.0, 0.0
+    p = k / n
+    denom = 1.0 + z * z / n
+    center = (p + z * z / (2.0 * n)) / denom
+    half = (z * math.sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n)) / denom
+    low = max(0.0, center - half) * 100.0
+    high = min(1.0, center + half) * 100.0
+    pct = p * 100.0
+    return pct - low, high - pct
 
 
 def draw_bloom_trend(output_path):
     root = Path(".")
     cohorts = [
         (
-            "2021",
-            root / "results" / "question_labels_2021.csv",
-            root / "data" / "2021-11-01_to_2021-11-07_sample" / "metadata.json",
-        ),
-        (
-            "2022",
-            root / "results" / "question_labels_2022.csv",
-            root / "data" / "2022-11-01_to_2022-11-07_sample" / "metadata.json",
-        ),
-        (
-            "2023",
-            root / "results" / "question_labels_2023.csv",
-            root / "data" / "2023-11-01_to_2023-11-07_sample" / "metadata.json",
-        ),
-        (
-            "2024",
-            root / "results" / "question_labels_2024.csv",
-            root / "data" / "2024-11-01_to_2024-11-07_sample" / "metadata.json",
-        ),
-        (
-            "2025",
-            root / "results" / "question_labels_2025.csv",
-            root / "data" / "2025-11-01_to_2025-11-07_sample" / "metadata.json",
-        ),
-        (
-            "2026",
-            root / "results" / "question_labels.csv",
-            root / "data" / "2026-11-01_to_2026-11-07" / "metadata.json",
-        ),
+            str(year),
+            root / "results" / f"question_labels_{year}_nov.csv",
+            root / "data" / f"{year}-11_sample" / "metadata.json",
+        )
+        for year in range(2021, 2027)
     ]
 
     bar_labels = []
     short_labels = []
+    sample_sizes = []
     per_level_pct = {level: [] for level in BLOOM_LEVELS}
     per_level_cnt = {level: [] for level in BLOOM_LEVELS}
 
     for year, label_path, meta_path in cohorts:
         n_rows, counts = load_counts(label_path)
-        weekly_total = load_weekly_total(meta_path)
-        bar_labels.append(f"Nov {year}\n({weekly_total:,})")
+        window_total = load_window_total(meta_path)
+        sample_sizes.append(n_rows)
+        bar_labels.append(f"Nov {year}\n({window_total:,})")
         short_labels.append(f"Nov\n{year}")
         for level in BLOOM_LEVELS:
             cnt = counts[level]
@@ -91,6 +84,7 @@ def draw_bloom_trend(output_path):
 
     n_years = len(cohorts)
     x_pos = list(range(n_years))
+    total_labeled = sum(sample_sizes)
 
     figure, (ax_stack, ax_shift) = plt.subplots(
         1, 2, figsize=(15.4, 7.3), gridspec_kw={"width_ratios": [1.18, 1.02]}
@@ -101,16 +95,16 @@ def draw_bloom_trend(output_path):
     figure.text(
         0.055,
         0.93,
-        "Shift in Bloom’s cognitive levels on Stack Overflow (python tag, 2021–2026)",
-        fontsize=18.8,
+        "Shift in Bloom’s cognitive levels on Stack Overflow (python tag, Nov 2021–2026)",
+        fontsize=18.2,
         weight="bold",
         color=DARK_TEXT,
     )
     figure.text(
         0.055,
         0.882,
-        "Matched Nov 1–7 cohorts (n=49 questions/year; 7/day in 2021–2025, all 49 in 2026)  ·  Total surviving weekly count in parentheses",
-        fontsize=10.8,
+        f"Full-November cohorts (n={total_labeled} labeled: 5/day in 2021–2025, all 152 in 2026)  ·  Total surviving monthly count in parentheses",
+        fontsize=10.6,
         color=SUBTLE_TEXT,
     )
 
@@ -120,7 +114,6 @@ def draw_bloom_trend(output_path):
 
     for level in BLOOM_LEVELS:
         vals = per_level_pct[level]
-        cnts = per_level_cnt[level]
         ax_stack.bar(
             x_pos,
             vals,
@@ -131,8 +124,8 @@ def draw_bloom_trend(output_path):
             linewidth=1.1,
             label=level,
         )
-        for i, (val, cnt) in enumerate(zip(vals, cnts)):
-            if val >= 8.0:
+        for i, val in enumerate(vals):
+            if val >= 7.5:
                 text_color = "white" if level != "Analyzing" else DARK_TEXT
                 ax_stack.text(
                     x_pos[i],
@@ -185,17 +178,17 @@ def draw_bloom_trend(output_path):
         title_fontsize=9.1,
     )
 
-    # --- Right panel: Key cognitive-shift trajectories ---
-    applying_pct = per_level_pct["Applying"]
-    analyzing_pct = per_level_pct["Analyzing"]
-    top2_pct = [e + c for e, c in zip(per_level_pct["Evaluating"], per_level_pct["Creating"])]
-    lower2_pct = [r + u for r, u in zip(per_level_pct["Remembering"], per_level_pct["Understanding"])]
+    # --- Right panel: Key cognitive-shift trajectories with 95% Wilson error bars ---
+    applying_cnt = per_level_cnt["Applying"]
+    analyzing_cnt = per_level_cnt["Analyzing"]
+    top2_cnt = [e + c for e, c in zip(per_level_cnt["Evaluating"], per_level_cnt["Creating"])]
+    lower2_cnt = [r + u for r, u in zip(per_level_cnt["Remembering"], per_level_cnt["Understanding"])]
 
     series = [
-        ("Applying (how-to coding)", applying_pct, "#0891b2", "o", 2.5),
-        ("Analyzing (debugging / comparing)", analyzing_pct, "#d97706", "s", 2.4),
-        ("Evaluating + Creating (judgment & design)", top2_pct, "#9333ea", "D", 2.7),
-        ("Remembering + Understanding", lower2_pct, "#64748b", "^", 1.8),
+        ("Analyzing (debugging / comparing)", analyzing_cnt, "#d97706", "s", 2.4),
+        ("Applying (how-to coding)", applying_cnt, "#0891b2", "o", 2.5),
+        ("Evaluating + Creating (judgment & design)", top2_cnt, "#9333ea", "D", 2.6),
+        ("Remembering + Understanding", lower2_cnt, "#64748b", "^", 1.8),
     ]
 
     ax_shift.axvline(1.5, color="#64748b", linestyle="--", linewidth=1.2, alpha=0.85)
@@ -211,46 +204,53 @@ def draw_bloom_trend(output_path):
         bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.2},
     )
 
-    for label, vals, color, marker, lw in series:
-        ax_shift.plot(
+    for label, cnts, color, marker, lw in series:
+        vals = [100.0 * k / n for k, n in zip(cnts, sample_sizes)]
+        cis = [wilson_ci_pct(k, n) for k, n in zip(cnts, sample_sizes)]
+        yerr_low = [c[0] for c in cis]
+        yerr_high = [c[1] for c in cis]
+
+        ax_shift.errorbar(
             x_pos,
             vals,
+            yerr=[yerr_low, yerr_high],
             color=color,
             marker=marker,
             linewidth=lw,
-            markersize=6.8,
+            markersize=6.4,
+            capsize=3.0,
+            elinewidth=1.0,
+            alpha=0.92,
             label=label,
             zorder=4,
         )
-        # Annotate start (2021), peak/inflection (2025), and end (2026) cleanly without crowding
-        for i in (0, 2, 4, 5):
+        for i in (0, 1, 4, 5):
             val = vals[i]
-            y_off = 2.6
-            if label.startswith("Analyzing") and i in (0, 2):
-                y_off = -3.8
-            elif label.startswith("Applying") and i in (4, 5):
-                y_off = -3.8
-            elif label.startswith("Remembering"):
-                y_off = -3.8
-            elif label.startswith("Evaluating") and i == 0:
-                y_off = 3.0
+            if label.startswith("Analyzing"):
+                y_off = -(yerr_low[i] + 2.6) if i == 1 else yerr_high[i] + 2.2
+            elif label.startswith("Applying"):
+                y_off = -(yerr_low[i] + 2.6) if i == 0 else yerr_high[i] + 2.2
+            elif label.startswith("Evaluating"):
+                y_off = -(yerr_low[i] + 2.6) if i in (0, 1, 4) else yerr_high[i] + 2.0
+            else:
+                continue
             ax_shift.text(
                 x_pos[i],
                 val + y_off,
                 f"{val:.0f}%",
                 ha="center",
                 va="center",
-                fontsize=8.2,
+                fontsize=8.0,
                 weight="bold",
                 color=color,
                 zorder=5,
             )
 
-    ax_shift.set_title("B. Routine coding falls while judgment & design rise", fontsize=12, weight="bold", color=DARK_TEXT, loc="left", pad=22)
+    ax_shift.set_title("B. Routine coding falls while debugging & design rise (95% CI)", fontsize=11.6, weight="bold", color=DARK_TEXT, loc="left", pad=22)
     ax_shift.set_xticks(x_pos)
     ax_shift.set_xticklabels(short_labels, fontsize=9.2, color=DARK_TEXT)
     ax_shift.set_xlim(-0.35, n_years - 0.65)
-    ax_shift.set_ylim(0, 74)
+    ax_shift.set_ylim(0, 76)
     ax_shift.set_yticks([0, 10, 20, 30, 40, 50, 60])
     ax_shift.set_yticklabels(["0%", "10%", "20%", "30%", "40%", "50%", "60%"], fontsize=9, color=SUBTLE_TEXT)
     ax_shift.spines["top"].set_visible(False)
@@ -259,13 +259,13 @@ def draw_bloom_trend(output_path):
     ax_shift.spines["bottom"].set_color("#cbd5e1")
     ax_shift.grid(axis="y", linestyle=":", alpha=0.5, color="#cbd5e1")
     ax_shift.set_axisbelow(True)
-    ax_shift.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#e2e8f0", fontsize=8.3)
+    ax_shift.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#e2e8f0", fontsize=8.1)
 
     figure.text(
         0.5,
         0.025,
-        "Note: Surviving weekly totals returned by the Stack Exchange API on Dec 1, 2026 (4,393 → 4,396 → 1,520 → 601 → 149 → 49). "
-        "All six cohorts (n=294 total) were labeled with the same ACM CCECC Bloom’s rubric.",
+        "Note: Surviving monthly totals from the Stack Exchange API on Dec 1, 2026 (19,865 → 18,628 → 6,648 → 2,498 → 624 → 152). "
+        "Error bars show 95% Wilson confidence intervals.",
         ha="center",
         fontsize=8.6,
         color=SUBTLE_TEXT,
@@ -274,7 +274,7 @@ def draw_bloom_trend(output_path):
     output_path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(output_path, dpi=180)
     plt.close(figure)
-    print(f"Saved 6-year Bloom trend figure to {output_path}")
+    print(f"Saved 6-year full-November Bloom trend figure to {output_path}")
 
 
 if __name__ == "__main__":
