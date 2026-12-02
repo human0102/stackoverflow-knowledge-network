@@ -1,0 +1,11 @@
+{
+  "site": "stackoverflow",
+  "api": "https://api.stackexchange.com/2.3",
+  "tag": "python",
+  "question_start_utc": "2021-11-01",
+  "question_end_utc_inclusive": "2021-11-07",
+  "sampling_rule": "First 7 questions per UTC day (sort=creation, order=asc) across Nov 1-7",
+  "weekly_total_surviving": 4393,
+  "collected_utc": "2026-12-02T01:38:23.563906+00:00",
+  "questions_sampled": 49
+}

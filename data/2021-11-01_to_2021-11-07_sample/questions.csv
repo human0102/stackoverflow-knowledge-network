@@ -1,0 +1,2104 @@
+question_id,title,tags,user_id,author,author_url,created_utc,url,content_license,body_html
+69791524,Python: Add JPG images to popup in folium,python|folium,12243798,TLC,https://stackoverflow.com/users/12243798/tlc,2021-11-01T00:07:17+00:00,https://stackoverflow.com/questions/69791524/python-add-jpg-images-to-popup-in-folium,CC BY-SA 4.0,"<p>I am trying to add jpg images to marker popups on a map using folium. So far I have a program that will scan a folder of images and plot their location on a map in chronological order. I have read some of the other threads on here and I have attempted to implement the code however those deal with singular images and not a folder of them.</p>
+<p>I need to be able preview all the jpg images in the folder on each marker on the map.</p>
+<p>When i run the code i am met with this error: FileNotFoundError: [Errno 2] No such file or directory: 'IMG_0097.jpg'</p>
+<p>Any help is appreciated, thank you.</p>
+<pre><code>import os, exif, folium, base64
+
+def convert_lat(coordinates, ref):
+    latCoords = coordinates[0] + coordinates[1] / 60 + coordinates[2] / 3600
+    if ref == 'W' or ref == 'S':
+        latCoords = -latCoords
+    return latCoords
+filename=[]
+coordList=[]
+map = folium.Map(location=[51.50197125069916, -0.14000860301423912], zoom_start = 16)
+
+from exif import Image
+with os.scandir('gps/') as entries:
+    for entry in entries:   
+        filename= [i.name for i in entries if not i.name.startswith('.')]
+        sortedList = sorted(filename, key=lambda x: int(x.split(&quot;_&quot;)[1].split(&quot;.&quot;)[0]))
+        for c in range(len(sortedList)):
+            img_path = ('gps/'+sortedList[c])           
+            with open (img_path, 'rb') as src:
+                img = Image(src)            
+                if img.has_exif:
+                    latCoords = (convert_lat(img.gps_latitude, img.gps_latitude_ref))
+                    longCoords = (convert_lat(img.gps_longitude, img.gps_longitude_ref))
+                    coord = [latCoords, longCoords]
+                    coordList.append(coord)
+                else:
+                    print (src.name,'has no EXIF information')
+
+count=0
+for c in range(len(coordList)):
+    popmsg = &quot;Count is &quot;+str(count+1)
+    if count==0:
+        fileimg=(sortedList[c])
+        encoded = base64.b64encode(open(sortedList[c], 'rb').read())
+        html= '&lt;img src=&quot;data:image/jpg;base64,{}&quot;&gt;'.format
+        resolution, width, height = 75, 50, 25
+        iframe = IFrame(html(encoded), width=(width*resolution)+20, height=(height*resolution)+20)
+        popup = folium.Popup(iframe, max_width=1000)
+        folium.Marker(coordList[c],popup=popup,icon=folium.Icon(icon='home',prefix='glyphicon')).add_to(map)
+    elif count==(len(coordList)-1):
+        folium.Marker(coordList[c],popup=popmsg,icon=folium.Icon(icon='flag',prefix='glyphicon')).add_to(map)
+    else:
+        folium.Marker(coordList[c],popup=popmsg,icon=folium.Icon(icon='asterisk',prefix='glyphicon')).add_to(map)
+    count+= 1
+        
+        
+
+
+folium.PolyLine(coordList, color =&quot; red&quot;, weight=2.5, opacity=1).add_to(map)```
+
+
+</code></pre>
+"
+69791533,raise RuntimeError(f'Cannot parse version {FULLVERSION}') in install MKL with numpy from WSL,python|numpy|intel-mkl,12280396,AlphaF20,https://stackoverflow.com/users/12280396/alphaf20,2021-11-01T00:08:48+00:00,https://stackoverflow.com/questions/69791533/raise-runtimeerrorfcannot-parse-version-fullversion-in-install-mkl-with-nu,CC BY-SA 4.0,"<p>I tried to link MKL with numpy in Windows subsystem Linux
+<a href=""https://www.intel.com/content/www/us/en/developer/articles/technical/build-numpy-with-mkl-and-icc.html"" rel=""nofollow noreferrer"">https://www.intel.com/content/www/us/en/developer/articles/technical/build-numpy-with-mkl-and-icc.html</a></p>
+<p>In step 4, I modified <code>site.cfg</code>, <code>numpy/distutils/intelccompiler.py</code>, and <code>/numpy /distutil /fcompiler /intel.py</code>,</p>
+<p>in <code>python setup.py config --compiler=intelem build_clib --compiler=intelem build_ext --compiler=intelem install</code></p>
+<p>I got</p>
+<pre><code>Traceback (most recent call last):
+ File &quot;setup.py&quot;, line 60, in &lt;module&gt;
+   raise RuntimeError(f'Cannot parse version {FULLVERSION}')
+RuntimeError: Cannot parse version 0+unknow
+</code></pre>
+<p>Do I have to install <code>ifort</code> to use <code>numpy</code> with <code>MKL</code>? How to solve the above error message?</p>
+"
+69791553,"Making a ""ranking"" from points with lambda function",python,17292693,Kumokomari,https://stackoverflow.com/users/17292693/kumokomari,2021-11-01T00:14:09+00:00,https://stackoverflow.com/questions/69791553/making-a-ranking-from-points-with-lambda-function,CC BY-SA 4.0,"<p>Let's say I have two lists</p>
+<pre><code>future_ranking = [3, 6, 9, 6]
+games_played  = [1, 3, 3, 2]
+</code></pre>
+<p>Now my goal is to convert this into a ranking of indexes
+<code>[2, 3, 1, 0]</code>
+This would be the expected output.
+Problem is, I did my cool lambda function okay?</p>
+<pre><code>my_cool_lambda = sorted(range(len(future_ranking)), key = lambda x: future_ranking[x], reverse = True)
+</code></pre>
+<p>And at first I was like, damn, everything is going super fine! I'm totally gonna be a programmer one day. Until I realized that my cool lambda function, when two scores are the same, it gives the higher spot to whatever index comes first, and that's not what I want.
+The higher spot in case of a tie in points should be given to the index that played less games.</p>
+<p>So the output I get is</p>
+<pre><code>[2, 1, 3, 0]
+</code></pre>
+<p>And the output i want is</p>
+<pre><code>[2, 3, 1, 0]
+</code></pre>
+<p>Does anyone knows how can I fix this? I know it's not like cool to ask &quot;hey can you basically do this for me?&quot; but I have no clue rn and I swear I tried a lot.</p>
+"
+69791573,"Keep certain Values from JSON obj, deeper in their structure",python|json|amazon-web-services,17203168,BruceDeorum,https://stackoverflow.com/users/17203168/brucedeorum,2021-11-01T00:21:10+00:00,https://stackoverflow.com/questions/69791573/keep-certain-values-from-json-obj-deeper-in-their-structure,CC BY-SA 4.0,"<p>I am using Python in AWS services.</p>
+<p>I have this large JSON object:</p>
+<pre><code>{'TextDetections': [{'DetectedText': 'AR', 'Type': 'LINE', 'Id': 0, 'Confidence': 100.0, 'Geometry': {'BoundingBox': {'Width': 0.08533523976802826, 'Height': 0.0377860888838768, 'Left': 0.46759268641471863, 'Top': 0.32694804668426514}, 'Polygon': [{'X': 0.46759268641471863, 'Y': 0.32784122228622437}, {'X': 0.5520487427711487, 'Y': 0.32694804668426514}, {'X': 0.5529279112815857, 'Y': 0.3638409674167633}, {'X': 0.468471884727478, 'Y': 0.36473414301872253}]}}, {'DetectedText': '6946435055', 'Type': 'LINE', 'Id': 1, 'Confidence': 100.0, 'Geometry': {'BoundingBox': {'Width': 0.12299089878797531, 'Height': 0.030796218663454056, 'Left': 0.46372532844543457, 'Top': 0.44261065125465393}, 'Polygon': [{'X': 0.46621620655059814, 'Y': 0.44261065125465393}, {'X': 0.5867162346839905, 'Y': 0.44781556725502014}, {'X': 0.5842253565788269, 'Y': 0.4734068810939789}, {'X': 0.46372532844543457, 'Y': 0.4682019352912903}]}}, {'DetectedText': 'AR', 'Type': 'WORD', 'Id': 2, 'ParentId': 0, 'Confidence': 100.0, 'Geometry': {'BoundingBox': {'Width': 0.0833367109298706, 'Height': 0.03677643463015556, 'Left': 0.46846845746040344, 'Top': 0.3278319537639618}, 'Polygon': [{'X': 0.46846845746040344, 'Y': 0.3278319537639618}, {'X': 0.5518018007278442, 'Y': 0.3270817697048187}, {'X': 0.5529279112815857, 'Y': 0.3638409674167633}, {'X': 0.46846845746040344, 'Y': 0.36459115147590637}]}}, {'DetectedText': '6946435055', 'Type': 'WORD', 'Id': 3, 'ParentId': 1, 'Confidence': 100.0, 'Geometry': {'BoundingBox': {'Width': 0.12060987204313278, 'Height': 0.025729140266776085, 'Left': 0.46621620655059814, 'Top': 0.44261065125465393}, 'Polygon': [{'X': 0.46621620655059814, 'Y': 0.44261065125465393}, {'X': 0.5867117047309875, 'Y': 0.4478619694709778}, {'X': 0.5833333134651184, 'Y': 0.4733683466911316}, {'X': 0.46396395564079285, 'Y': 0.46811702847480774}]}}], 'TextModelVersion': '3.0', 'ResponseMetadata': {'RequestId': 'a58ba81f-1b35-437e-a926-64dcdc2d7fbf', 'HTTPStatusCode': 200, 'HTTPHeaders': {'x-amzn-requestid': 'a58ba81f-1b35-437e-a926-64dcdc2d7fbf', 'content-type': 'application/x-amz-json-1.1', 'content-length': '1708', 'date': 'Tue, 26 Oct 2021 19:05:38 GMT'}, 'RetryAttempts': 0}}
+</code></pre>
+<p>I have already isolated the detected text info:</p>
+<pre><code>for item in response['TextDetections']:
+print(text['DetectedText'])
+</code></pre>
+<p>and I can also go further by assigning the other objects of the main item:</p>
+<pre><code>text = item['DetectedText']
+type = item['Type']
+conf = item['Confidence']
+</code></pre>
+<p>etc.</p>
+<p>My question is: how do I isolate the item within the item within, i.e. in deeper levels?
+To be more specific, I would like to do something like:</p>
+<pre><code>left = item[&quot;DetectedText&quot;:{&quot;Geometry&quot;:{&quot;BoundingBox&quot;:{&quot;Left&quot;}}}]
+</code></pre>
+<p>this does not seem to work, no matter in how many ways I tried to syntax it.</p>
+"
+69791575,Check if every element in 2D numpy array is in set,python|numpy|set|where-clause,1154981,chenjesu,https://stackoverflow.com/users/1154981/chenjesu,2021-11-01T00:21:13+00:00,https://stackoverflow.com/questions/69791575/check-if-every-element-in-2d-numpy-array-is-in-set,CC BY-SA 4.0,"<p>I want to efficiently check, for every element in a numpy array, whether that element is present in a set.  For example:</p>
+<pre><code>segmask = np.array([[1,2,3,4]])
+numbers = {2,4}
+check_if_in_set(numbers, segmask)
+</code></pre>
+<p>should return</p>
+<pre><code>[[False  True False  True]]
+</code></pre>
+<p>or similar.</p>
+"
+69791596,"Unexpected outcome, manipulating string on Python",python|for-loop,14145634,izzypt,https://stackoverflow.com/users/14145634/izzypt,2021-11-01T00:25:31+00:00,https://stackoverflow.com/questions/69791596/unexpected-outcome-manipulating-string-on-python,CC BY-SA 4.0,"<p>I am writing some code in Python, trying to clean a string all to lower case without special characters.</p>
+<pre><code>string_salada_russa = '    !!   LeTRas PeqUEnAS &amp;    GraNdeS'
+
+clean_string = string_salada_russa.lower().strip()
+
+
+print(clean_string)
+
+i = 0
+
+for c in clean_string:
+  if(c.isalpha() == False and c != &quot; &quot;):
+    clean_string = clean_string.replace(c, &quot;&quot;).strip()
+
+
+print(clean_string)
+
+for c in clean_string:
+  if(i &gt;= 1 and i &lt;= len(clean_string)-1):
+    if(clean_string[i] == &quot; &quot; and clean_string[i-1] == &quot; &quot; and clean_string[i+1] == &quot; &quot;):
+      clean_string = clean_string.replace(clean_string[i], &quot;&quot;)
+  i += 1
+
+
+  
+print(clean_string)
+
+</code></pre>
+<p>Expected outcome would be:</p>
+<pre><code>#original string
+'    !!   LeTRas PeqUEnAS &amp;    GraNdeS'
+
+#expected
+'letras pequenas grandes'
+
+#actual outcome
+'letraspequenasgrandes'
+</code></pre>
+<p>I am trying to remove the extra spaces, however unsucessfully. I end up removing ALL spaces.</p>
+<p>Could anyone help me figure it out? What is wrong in my code?</p>
+"
+69791611,Images Don't Display After Making Layered Webpage,python|html|image|loading-image,16310296,Matthew Van Ginneken,https://stackoverflow.com/users/16310296/matthew-van-ginneken,2021-11-01T00:28:55+00:00,https://stackoverflow.com/questions/69791611/images-dont-display-after-making-layered-webpage,CC BY-SA 4.0,"<p>I am using python, html, jinja, java script ect. to build a webapp on a raspberry pi powered device. So far when I put images on my webpages everything works fine. However when I create a &quot;layered&quot; webpage that is using a variable to differentiate between user profile files, it breaks my local image references which wont load and instead display their tag. Using online images for the image source works perfectly fine however.</p>
+<p>Not Working Code(Python):</p>
+<pre><code>@app.route('/adminPortal/&lt;user_id&gt;', methods=['GET', 'POST'])
+def adminPortal(user_id):
+    print('Admin Portal')
+    ...
+</code></pre>
+<p>Working Code(Python):</p>
+<pre><code>@app.route('/adminPortal', methods=['GET', 'POST'])
+def adminPortal():
+    print('Admin Portal')
+</code></pre>
+<p>Unchanged HTML:</p>
+<pre><code>&lt;img src=&quot;{{ 'static/oldLady.jpg' }}&quot; alt=&quot;Profile Pic Of User&quot; height=200px&gt; &lt;span style=&quot;display:inline-block; width: 50px;&quot;&gt;&lt;/span&gt;
+&lt;img src=&quot;{{'static/' + avatar + '.png'}}&quot; alt=&quot;Picture of Avatar&quot; height=200px&gt; &lt;br&gt;
+&lt;img src=&quot;https://api.time.com/wp-content/uploads/2021/06/Pills.jpg&quot; alt=&quot;Picture of Avatar&quot; height=200px&gt; &lt;br&gt;
+&lt;img src=&quot;{{'static/Amy.png?' + time}}&quot; width=&quot;240&quot; usemap=&quot;#amymap&quot; class=&quot;unselectclass&quot;&gt;
+</code></pre>
+<p>So far I have not been able to find any success how I reference the photos, and I don't know how to create the same webpage infrastructure in any other manner than the &quot;layered&quot; system I have set up.</p>
+"
+69804013,Pandas - If items in a column equal then append items from another column,python|pandas|dataframe,12497802,Phil Shutler,https://stackoverflow.com/users/12497802/phil-shutler,2021-11-02T00:01:40+00:00,https://stackoverflow.com/questions/69804013/pandas-if-items-in-a-column-equal-then-append-items-from-another-column,CC BY-SA 4.0,"<p>I'm having trouble figuring out a workflow to identify items in a dataframe column that are equal to one another and then if that condition is true, create a new column where the items are appended.</p>
+<p>For example, I want to see if the first item in the &quot;name&quot; column, in this example &quot;Chimney&quot;, duplicates in the column and if it does then take those duplicating rows and append paths from the path column.</p>
+<p>I've tried using iloc with an IF condition but was only able to evaluate the first set of matches based on the index. Also tried looking into the <a href=""https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html"" rel=""nofollow noreferrer"">.duplicated</a> function but had no luck appending items in a separate column once duplicates were found.</p>
+<pre><code>dict = {'name':[&quot;Chimney&quot;, &quot;Chimney&quot;, &quot;Columbia&quot;, &quot;Washington&quot;,&quot;Washington&quot;,&quot;Washington&quot;],
+        'Path': [&quot;Path1&quot;, &quot;Path2&quot;, &quot;Path3&quot;, &quot;Path 4&quot;, &quot;Path 5&quot;, &quot;Path 6&quot;]}
+
+df = pd.DataFrame(dict)
+
+ 
+    name        Path
+0   Chimney     Path1
+1   Chimney     Path2
+2   Columbia    Path3
+3   Washington  Path4
+4   Washington  Path5
+5   Washington  Path6
+</code></pre>
+<p>What I am looking for:</p>
+<pre><code>    name        Append_Path
+0   Chimney     Path1, Path2
+2   Columbia    Path3
+3   Washington  Path4, Path5, Path6
+</code></pre>
+<p>The code below is what I thought was on the right track but now feel that this logic won't accomplish what I am trying to do.</p>
+<pre><code>n = 0
+
+for i in df[&quot;name&quot;]:
+    n += 1
+
+    if df[&quot;name&quot;].iloc[n] == df[&quot;name&quot;].iloc[n+1]:
+        df[&quot;Append_Path&quot;] = df[&quot;Path&quot;].iloc[n] + &quot;, &quot; + df[&quot;Path&quot;].iloc[n+1]
+    else:
+        pass
+</code></pre>
+<p>Any Help on this is greatly appreciated.</p>
+"
+69804035,Iterating through a JSON object using a FOR loop,python|json|for-loop,16611025,Ryan Cramer,https://stackoverflow.com/users/16611025/ryan-cramer,2021-11-02T00:05:03+00:00,https://stackoverflow.com/questions/69804035/iterating-through-a-json-object-using-a-for-loop,CC BY-SA 4.0,"<p>I'm currently in a data analytics boot camp, and have had a TON of information thrown at me in the span of 6 weeks. Working in python, and juypter notebooks. I'm having some issues running a FOR loop on a JSON object. Specifically looking to pull the 6 'full_name' out of each different 'padid' in the json, and print them in order. I just can't seem to get my poor tired brain to wrap around what syntax i need to get it to run. Any advice or insight would be hugely helpful!</p>
+<pre><code>import requests
+import json
+
+url = &quot;https://api.spacexdata.com/v2/launchpads&quot;
+
+space = requests.get(url)
+
+spacex= space.json()
+spacex
+
+[{'padid': 5,
+  'id': 'vafb_slc_3w',
+  'name': 'VAFB SLC 3W',
+  'full_name': 'Vandenberg Air Force Base Space Launch Complex 3W',
+  'status': 'retired',
+  'location': {'name': 'Vandenberg Air Force Base',
+   'region': 'California',
+   'latitude': 34.6440904,
+   'longitude': -120.5931438},
+  'vehicles_launched': ['Falcon 1'],
+  'attempted_launches': 0,
+  'successful_launches': 0,
+  'wikipedia': 'https://en.wikipedia.org/wiki/Vandenberg_AFB_Space_Launch_Complex_3',
+  'details': 'SpaceX original west coast launch pad for Falcon 1. Performed a static fire but was never used for a launch and abandoned due to scheduling conflicts.'},
+ {'padid': 2,
+  'id': 'ccafs_slc_40',
+  'name': 'CCAFS SLC 40',
+  'full_name': 'Cape Canaveral Air Force Station Space Launch Complex 40',
+  'status': 'active',
+  'location': {'name': 'Cape Canaveral',
+   'region': 'Florida',
+   'latitude': 28.5618571,
+   'longitude': -80.577366},
+  'vehicles_launched': ['Falcon 9'],
+  'attempted_launches': 61,
+  'successful_launches': 59,
+  'wikipedia': 'https://en.wikipedia.org/wiki/Cape_Canaveral_Air_Force_Station_Space_Launch_Complex_40',
+  'details': 'SpaceX primary Falcon 9 launch pad, where all east coast Falcon 9s launched prior to the AMOS-6 anomaly. Initially used to launch Titan rockets for Lockheed Martin. Back online since CRS-13 on 2017-12-15.'},
+ {'padid': 8,
+  'id': 'stls',
+  'name': 'STLS',
+  'full_name': 'SpaceX South Texas Launch Site',
+  'status': 'under construction',
+  'location': {'name': 'Boca Chica Village',
+   'region': 'Texas',
+   'latitude': 25.9972641,
+   'longitude': -97.1560845},
+  'vehicles_launched': ['Falcon 9'],
+  'attempted_launches': 0,
+  'successful_launches': 0,
+  'wikipedia': 'https://en.wikipedia.org/wiki/SpaceX_South_Texas_Launch_Site',
+  'details': 'SpaceX new launch site currently under construction to help keep up with the Falcon 9 and Heavy manifests. Expected to be completed in late 2018. Initially will be limited to 12 flights per year, and only GTO launches.'},
+ {'padid': 1,
+  'id': 'kwajalein_atoll',
+  'name': 'Kwajalein Atoll',
+  'full_name': 'Kwajalein Atoll Omelek Island',
+  'status': 'retired',
+  'location': {'name': 'Omelek Island',
+   'region': 'Marshall Islands',
+   'latitude': 9.0477206,
+   'longitude': 167.7431292},
+  'vehicles_launched': ['Falcon 1'],
+  'attempted_launches': 5,
+  'successful_launches': 2,
+  'wikipedia': 'https://en.wikipedia.org/wiki/Omelek_Island',
+  'details': 'SpaceX original launch site, where all of the Falcon 1 launches occured. Abandoned as SpaceX decided against upgrading the pad to support Falcon 9.'},
+ {'padid': 6,
+  'id': 'vafb_slc_4e',
+  'name': 'VAFB SLC 4E',
+  'full_name': 'Vandenberg Air Force Base Space Launch Complex 4E',
+  'status': 'active',
+  'location': {'name': 'Vandenberg Air Force Base',
+   'region': 'California',
+   'latitude': 34.632093,
+   'longitude': -120.610829},
+  'vehicles_launched': ['Falcon 9'],
+  'attempted_launches': 16,
+  'successful_launches': 16,
+  'wikipedia': 'https://en.wikipedia.org/wiki/Vandenberg_AFB_Space_Launch_Complex_4',
+  'details': 'SpaceX primary west coast launch pad for polar orbits and sun synchronous orbits, primarily used for Iridium. Also intended to be capable of launching Falcon Heavy.'},
+ {'padid': 4,
+  'id': 'ksc_lc_39a',
+  'name': 'KSC LC 39A',
+  'full_name': 'Kennedy Space Center Historic Launch Complex 39A',
+  'status': 'active',
+  'location': {'name': 'Cape Canaveral',
+   'region': 'Florida',
+   'latitude': 28.6080585,
+   'longitude': -80.6039558},
+  'vehicles_launched': ['Falcon 9', 'Falcon Heavy'],
+  'attempted_launches': 27,
+  'successful_launches': 26,
+  'wikipedia': 'https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39#Launch_Complex_39A',
+  'details': 'NASA historic launch pad that launched most of the Saturn V and Space Shuttle missions. Initially for Falcon Heavy launches, it is now launching all of SpaceX east coast missions due to the damage from the AMOS-6 anomaly. After SLC-40 repairs are complete, it will be upgraded to support Falcon Heavy, a process which will take about two months. In the future it will launch commercial crew missions and the Interplanetary Transport System.'}]
+</code></pre>
+"
+69804044,how to sum or join the values of 2 or more different dictionaries,python|dictionary,14145634,izzypt,https://stackoverflow.com/users/14145634/izzypt,2021-11-02T00:06:41+00:00,https://stackoverflow.com/questions/69804044/how-to-sum-or-join-the-values-of-2-or-more-different-dictionaries,CC BY-SA 4.0,"<p>I want to know how to sum or join the value from 2 dicts in the following code.</p>
+<pre><code>
+#Read JSON file and assign it to the variable.
+sentimentos = pd.read_json('/content/sample_data/words_sentiment.json')
+
+#convert the variable into a dictionary.
+sentiment_dict = sentimentos.to_dict('dict')
+
+#funcao get_sentiment gets 2 arguments.
+#1) A list of string/substring
+#2) A dictionary with a value for each word.
+#3) For each string it verifies if it exists on the dictionary.
+
+def get_sentiment(token, words_sentiment):
+  for word in token:
+    if (word in words_sentiment):
+      print(words_sentiment[word])
+    else:
+      print(&quot;Sorry. We couldn't find that word.&quot;)
+
+
+get_sentiment([&quot;im&quot;, &quot;mad&quot;, &quot;as&quot;, &quot;hell&quot;], sentiment_dict)
+
+</code></pre>
+<p>the outcome is :</p>
+<pre><code>Sorry. We couldn't find that word.
+{'anger': 1, 'anticipation': 0, 'disgust': 1, 'fear': 1, 'joy': 0, 'negative': 1, 'positive': 0, 'sadness': 1, 'surprise': 0, 'trust': 0}
+Sorry. We couldn't find that word.
+{'anger': 1, 'anticipation': 0, 'disgust': 1, 'fear': 1, 'joy': 0, 'negative': 1, 'positive': 0, 'sadness': 1, 'surprise': 0, 'trust': 0}
+
+</code></pre>
+<p>I want to know how I can sum those values I got and return this at the end of the function :</p>
+<pre><code>{'anger': 2, 'anticipation': 0, 'disgust': 2, 'fear': 2, 'joy': 0, 'negative': 2, 'positive': 0, 'sadness': 2, 'surprise': 0, 'trust': 0}
+</code></pre>
+"
+69804053,Python: apply a range to wildcard when filtering or searching a str list (need to add any str list item that doesn't have a 10-digit number to a list),python|pandas|search|filepath|glob,13722998,cowboykevin05,https://stackoverflow.com/users/13722998/cowboykevin05,2021-11-02T00:08:50+00:00,https://stackoverflow.com/questions/69804053/python-apply-a-range-to-wildcard-when-filtering-or-searching-a-str-list-need-t,CC BY-SA 4.0,"<p>If I have a list of Windows file paths (strings), how would I search for all list objects that have a consecutive 10-digit number in the file path --to add to a list?</p>
+<p>Is there a way to define a range of wildcard characters and search or apply a filter?</p>
+<p>example:</p>
+<p>from this list:</p>
+<pre><code>('C:\Users\ Documents\1H_1P_42497372610000\Kirkbride A1P_42497586550009\Well History.tif',
+'C:\Users\ Documents\TEMPORARY\WISE\30497372610000\Kirkbride _42478972610009\ Drilling\Proposals.pdf',
+'C:\Users\ Documents\Well History\Drilling\Proposals\Cement\Pilot hole KO plug\ Test Results.txt')
+</code></pre>
+<p>this would be my new list (or dataframe):</p>
+<pre><code>('C:\Users\ Documents\1H_1P_42497372610000\Kirkbride A1P_42497586550009\Well History.tif',
+'C:\Users\ Documents\TEMPORARY\WISE\30497372610000\Kirkbride _42478972610009\ Drilling\Proposals.pdf')
+</code></pre>
+<p>I attempted a few tries with the glob() function and tried to piece together a filter with conditions where I defined a variable <code>'x' = ('1', '2', '3' . . .)</code> and filtered items where <code>'x'+'x'+'x'+'x'+'x'+'x'+'x'+'x'+'x'+'x'</code> didn't occur. I just couldn't come close to piecing together anything that made sense, or that wasn't searching for integers (which won't work).</p>
+<p>Help me! Please and thank you!</p>
+"
+69804058,Django for loop to display all objects in database,python|html|mysql|django|sqlite,16962308,Jack Ciafardo,https://stackoverflow.com/users/16962308/jack-ciafardo,2021-11-02T00:09:36+00:00,https://stackoverflow.com/questions/69804058/django-for-loop-to-display-all-objects-in-database,CC BY-SA 4.0,"<pre><code>def homepage(response):
+    data = Project_types.objects.all()
+    return render(response, 'main/homepage.html',{'projects':data})
+
+
+def hacks(response):
+    return render(response, 'main/hacks.html', {})
+
+def games(response):
+    return render(response, 'main/games.html', {})
+</code></pre>
+<p>All I need to know is how to iterate through each object in the variable &quot;data&quot; in html. I want it displayed in the most simple way possible !</p>
+"
+69804064,Read a CSV File and create new csv and columns,python|csv,17304216,DairyKidd,https://stackoverflow.com/users/17304216/dairykidd,2021-11-02T00:11:13+00:00,https://stackoverflow.com/questions/69804064/read-a-csv-file-and-create-new-csv-and-columns,CC BY-SA 4.0,"<pre><code>Mathew Jim    60
+Gerry Hagger  61
+Sam Page      23
+Azli Muzan    52
+David Agor    32
+James Paine   40
+Mike Gregor   63
+Howard Jack   56
+</code></pre>
+<p>I have this data in CSV file with names and age in one column and would like a python script that will separate the names from the age, create a new CSV with the heights of the individuals classified as short, medium and tall.</p>
+<pre><code>Height  Classification
+&lt;5      short
+5-6     medium
+6&gt;      tall
+</code></pre>
+<p>Will like two column headings of Names and Classification.</p>
+"
+69804068,Convert C++ for loop to python,python|c++|for-loop|while-loop,15020913,jkhslegg,https://stackoverflow.com/users/15020913/jkhslegg,2021-11-02T00:12:14+00:00,https://stackoverflow.com/questions/69804068/convert-c-for-loop-to-python,,"<p>I am new to python. So, I converted C++ for loop to python. Please check if I have done it correctly. If not, then please inform me how to do it. If I am correct, then please inform me if there's any better and optimized way to do it.</p>
+<p>C++ Code:</p>
+<pre><code>void printunorderedPairs(int[] array) {
+    for (int i=0; i&lt;array.length;i++){
+        for (int j=i+1; j&lt;array.length;j++){
+            System.out.println(array[i] + &quot;,&quot; + array[j]);
+        }
+    }
+}
+</code></pre>
+<p>My Python Code:</p>
+<pre><code>i=0
+while i&lt;len(array):
+     j=i+1
+     while j&lt;len(array):
+         print(array[1],arr[2])
+         j=j+1
+     i=i+1
+</code></pre>
+"
+69818227,Web Scraping yelp review rating Python,python|web-scraping,17314050,Hongteng Wang,https://stackoverflow.com/users/17314050/hongteng-wang,2021-11-03T00:00:17+00:00,https://stackoverflow.com/questions/69818227/web-scraping-yelp-review-rating-python,CC BY-SA 4.0,"<pre><code>rating=[] 
+
+for i in range(0,10):
+    
+    url = &quot;https://www.yelp.com/biz/snow-show-flushing?osq=ice%20cream%20shop&amp;start=&quot;+str(10*i)
+
+    ourUrl = urllib.request.urlopen(url)
+    
+    
+    soup = BeautifulSoup(ourUrl,'html.parser')
+    for r in soup.find_all('span',{'class':&quot;display--inline__373c0__1gaV4 border-color--default__373c0__1yxBb&quot;})[1:]:  
+        per_rating = r.div.get('aria-label')
+        rating.append(per_rating)
+</code></pre>
+<p>Try to get ratings for each page. Should have only 58 ratings in total, but it includes the rating from the &quot;you might also consider&quot;.</p>
+<p>How to fix it.</p>
+"
+69818243,FPX element in the new Stripe PaymentElement is not configuring in the frontend,python|reactjs|django|stripe-payments|payment-gateway,16701879,Nandita,https://stackoverflow.com/users/16701879/nandita,2021-11-03T00:03:17+00:00,https://stackoverflow.com/questions/69818243/fpx-element-in-the-new-stripe-paymentelement-is-not-configuring-in-the-frontend,CC BY-SA 4.0,"<p>Has anyone tried to use the new PaymentElement in Stripe?
+According to the documentation, the payment_method_types need to be configured in the server side and the client side will automatically configure it after retrieving the client_secret . I've followed all the steps in the documentation and all other payment methods I've selected are working but the client side will not configure FPX</p>
+<p>Here's a screenshot of the output. As you can see, it's configuring card payment, grabpay and alipay but it isn't configuring fpx payment:
+<a href=""https://i.sstatic.net/8pOc3.png"" rel=""nofollow noreferrer"">Screenshot of Output</a></p>
+<p>Reference to Stripe Documentation that I'm following: <a href=""https://stripe.com/docs/payments/accept-a-payment?platform=web&amp;ui=elements"" rel=""nofollow noreferrer"">https://stripe.com/docs/payments/accept-a-payment?platform=web&amp;ui=elements</a></p>
+<p><strong>Backend view -Django</strong></p>
+<pre><code># stripe payment key
+stripe.api_key = 'sk_test_&lt;&lt;SECRET_KEY&gt;&gt;'
+
+@api_view(['POST'])
+def test_payment(request):
+
+data = request.data
+amount = int(float(data['amount']) * 100)
+intent = stripe.PaymentIntent.create(
+    amount=amount,
+    currency='myr',
+    payment_method_types=['card', 'fpx', 'grabpay', 'alipay', ],
+)
+return Response(status=status.HTTP_200_OK, data=intent)
+</code></pre>
+<p><strong>placeorder.js</strong></p>
+<pre><code> import React, {useState, useEffect} from 'react'
+ import axios from 'axios'
+
+ //UI components
+ import Message from '../components/Message'
+ import Loader from '../components/Loader'
+
+
+ //---------- STRIPE PAYMENT COMPONENTS -------------//
+ import {Elements} from '@stripe/react-stripe-js'
+ import {loadStripe} from &quot;@stripe/stripe-js/pure&quot;
+ import CheckoutForm from &quot;../components/CheckoutForm&quot;
+
+ //dev-based publishable key
+ const stripePromise = loadStripe('pk_test_&lt;&lt;PUBLISHABLE_KEY');
+
+
+ const PlaceOrder = () =&gt; {
+
+ /* .
+    .
+    bunch of other code 
+    .
+    .
+   -----*/
+
+  const [amount, setAmount] = useState(0)
+  let [clientSecret, setClientSecret] = useState('')
+
+ useEffect(()=&gt; {
+    if(cart.totalPrice &gt; 0) {
+        setAmount(cart.totalPrice )
+    }
+    //get client_secret
+    
+    (async () =&gt; {
+        if(amount&gt;0 &amp;&amp; clientSecret === ''){
+            //fetch client secret
+            const response = await axios.post('/api/orders/payment/test-payment/', 
+                                            {'amount':amount}
+                                        )                       
+           // set client secret
+            const cs = await response.data.client_secret
+            setClientSecret(cs)  
+            setStripeLoading(false)  
+        }    
+    })()
+
+    if(!stripeLoading){
+        setOptions({
+            clientSecret: clientSecret,
+            appearance : {
+                theme: 'stripe'
+            }
+        })
+        console.log(&quot;options2:&quot;, options)
+    }
+
+},[amount, cart.totalPrice, stripeLoading])
+
+return (
+&lt;&gt;
+  {(options === '') 
+      ? &lt;Loader/&gt;
+      : &lt;Elements stripe={stripePromise} options={options} &gt;
+          &lt;CheckoutForm amount={amount} method={paymentMethod}/&gt;
+        &lt;/Elements&gt;
+  }                                               
+    &lt;/&gt;)}
+export default PlaceOrder
+</code></pre>
+<p><strong>Checkout.js</strong></p>
+<pre><code>import React, {useState, useEffect} from 'react'
+
+//stripe componetns
+import {useStripe, useElements, PaymentElement} from '@stripe/react-stripe-js';
+
+//UI elements
+import {Form, Button, Row, Col} from 'react-bootstrap'
+import Message from './Message'
+import Loader from './Loader'
+
+const CheckoutForm = ({amount, method}) =&gt; {
+
+    const [error, setError] = useState('')
+    const [email, setEmail] = useState('');
+
+    const stripe = useStripe()
+    const elements = useElements()
+const handleSubmit = async (e) =&gt; {
+        //prevent default submission and page refresh
+        e.preventDefault();
+
+         if (!stripe || !elements) {
+            // Stripe.js has not yet loaded.
+            setError(&quot;Stripe or Stripe elements have not loaded yet&quot;)
+            return;
+            }
+
+        const {error} = await stripe.confirmPayment({
+        //`Elements` instance that was used to create the Payment Element
+        elements,
+        confirmParams: {
+            return_url: '/placeorder',
+        },
+
+         if (error) {
+             setError(&quot;Error: Something went wrong&quot;)
+         }
+
+    });
+
+return (
+        &lt;Form onSubmit={handleSubmit} className=&quot;stripe-form&quot;&gt;
+            {/* display error message */}
+            {error &amp;&amp; &lt;Message variant=&quot;danger&quot;&gt;{error}&lt;/Message&gt;} 
+
+            &lt;PaymentElement id=&quot;payment-element&quot;/&gt;
+            &lt;div className=&quot;d-grid&quot;&gt;
+                 &lt;Button type=&quot;submit&quot; variant=&quot;primary&quot; className=&quot;my-3 mt-4&quot; disabled={!stripe}&gt;
+                     Submit Payment
+                 &lt;/Button&gt;
+            &lt;/div&gt;            
+         &lt;/Form&gt;
+         )
+        }
+
+   export default CheckoutForm
+</code></pre>
+<p>PS. I haven't yet configured stripe to accept payments yet. I'm still trying to figure out why it won't configure FPXPayments in the PaymentElement in the frontend.</p>
+<p>Thanks in advance!</p>
+"
+69818266,How do you convert a string percent to a float decimal?,python|string|finance|yahoo-finance,16952316,2nd half Sports,https://stackoverflow.com/users/16952316/2nd-half-sports,2021-11-03T00:07:27+00:00,https://stackoverflow.com/questions/69818266/how-do-you-convert-a-string-percent-to-a-float-decimal,CC BY-SA 4.0,"<p>How do you convert a string percent to a float decimal?
+I wrote this code and when I run it I just get back errors like
+&quot;cannot convert the series to &lt;class 'int'&gt;&quot;
+and
+&quot;TypeError: unsupported operand type(s) for /: 'str' and 'int'&quot;
+the problematic line seems to be &quot;sigma = chain[&quot;calls&quot;]['Implied Volatility']&quot; because I think the Implied Volatility is a string and because its a string I can't do mathematical operations with it.
+here's my code:</p>
+<pre><code>from yahoo_fin import options
+from yahoo_fin import stock_info as si
+import numpy as np
+from scipy.stats import norm
+
+stock = input(&quot;Enter stock symbol: Ex:QQQ &quot;) #this is the stock ticker
+expiry = input(&quot;Enter option expiration: Ex:11/05/2021 &quot;) # date of expiry
+
+options.get_options_chain(stock)
+chain = options.get_options_chain(stock,expiry)
+
+si.get_live_price(stock)
+chain[&quot;calls&quot;]
+
+r = .025 #risk free interest rate
+S = si.get_live_price(stock) #current price of the underlying stock
+K = chain[&quot;calls&quot;].Strike #the strike price of the option
+t = float(input(&quot;time until expiry in days  = &quot;)) #days until expiry
+T = t/365 #years until expiry
+s = chain[&quot;calls&quot;]['Implied Volatility'] 
+sigma = chain[&quot;calls&quot;]['Implied Volatility'] #the Implied Volatility
+print(sigma)
+
+def blackScholes(r, S, K, T, sigma): #using the Black-Scholes formula
+    &quot;Calculate BS option price for a call/put&quot;
+    d1 = (np.log(S/K)+(r+sigma**2/2)*T)/(sigma*np.sqrt(T))
+    d2 = d1 - sigma*np.sqrt(T)
+    try:
+            price = S*norm.cdf(d1, 0, 1) - K*np.exp(-r*T)*norm.cdf(d2, 0, 1) 
+            #print(&quot;Option Delta is: &quot;,norm.cdf(d1, 0, 1))
+            return price
+    except:
+        print(&quot;Please confirm all option parameters above!!!&quot;)
+print(&quot;Option Value is: &quot;, round(blackScholes(r, S, K, T, sigma),2))
+</code></pre>
+"
+69818272,Getting minimum latitude of centroid geometries in a folder using Arcpy,python|arcpy,5338445,puredata,https://stackoverflow.com/users/5338445/puredata,2021-11-03T00:08:56+00:00,https://stackoverflow.com/questions/69818272/getting-minimum-latitude-of-centroid-geometries-in-a-folder-using-arcpy,CC BY-SA 4.0,"<p>My goal is to print names of feature classes and corresponding minimum latitude of centroids of geometry for all shape files in a folder. In total I have 5 shapefiles and I'm trying to loop through them.</p>
+<pre><code>import arcpy
+arcpy.env.overwriteOutput = True
+
+arcpy.env.workspace = r&quot;C:\Users\username\dataset_folder&quot;
+
+for z in arcpy.ListFeatureClasses():
+    print(z)
+</code></pre>
+<p>I am able to print the names of these shapefiles but don't know how to get minimum latitude of centroids of geometry. What arcpy tool should I use to get these minimum latitude of centroids of geometries?</p>
+"
+69818304,Pygame clamp_ip() is not keeping my rectangle on screen,python|pygame,16603716,Vorbeker,https://stackoverflow.com/users/16603716/vorbeker,2021-11-03T00:15:21+00:00,https://stackoverflow.com/questions/69818304/pygame-clamp-ip-is-not-keeping-my-rectangle-on-screen,CC BY-SA 4.0,"<p>I have been trying to make a rectangle in pygame that can rotate at player command and then move forward/ backward according to that angle. I have been trying to contain this rectangle inside my screen with clamp_ip(), however, the rectangle still moves freely. Here is my code.</p>
+<pre><code>import pygame
+import random
+import math
+
+
+def main():
+    pygame.init()
+    screen_width = 1000
+    screen_height = 500
+    screen = pygame.display.set_mode((screen_width, screen_height))
+    screen_rect = screen.get_rect()
+    clock = pygame.time.Clock()
+    white = (255, 255, 255)
+    black = (0, 0, 0)
+    tank_width = 50
+    tank_height = 100
+    x1 = 0
+    y1 = 0
+    angle = 0
+    dt = 0
+    game = True
+
+    surface = pygame.Surface((tank_width, tank_height))
+    surface.set_colorkey((white))
+    surface.fill((white))
+    rect = surface.get_rect(center=(screen_rect.center))
+    tank = pygame.draw.rect(
+        surface, pygame.Color(black), (0, 0, tank_width, tank_height)
+    )
+
+    while game == True:
+
+        events = pygame.event.get()
+        for e in events:
+            if e.type == pygame.QUIT:
+                game = False
+
+        pressed = pygame.key.get_pressed()
+        if pressed[pygame.K_RIGHT]:
+            angle -= 1
+        if pressed[pygame.K_LEFT]:
+            angle += 1
+        if pressed[pygame.K_UP]:
+            x1 = x1 - (5 * math.sin(angle * (math.pi / 180)))
+            y1 = y1 - (5 * math.cos(angle * (math.pi / 180)))
+        if pressed[pygame.K_DOWN]:
+            x1 = x1 + (5 * math.sin(angle * (math.pi / 180)))
+            y1 = y1 + (5 * math.cos(angle * (math.pi / 180)))
+
+        rotated = pygame.transform.rotate(surface, angle)
+        rect = rotated.get_rect(center=rect.center)
+
+        rect.clamp_ip(screen_rect)
+
+        screen.fill(pygame.Color(white))
+        screen.blit(rotated, (x1, y1))
+        pygame.display.update()
+        dt = clock.tick(60)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<p>Thank you</p>
+"
+69818323,How can I return the selected ID from the view it always returns id 1 to Flask route,python|sqlite|flask|jinja2,17302330,Guy60,https://stackoverflow.com/users/17302330/guy60,2021-11-03T00:18:36+00:00,https://stackoverflow.com/questions/69818323/how-can-i-return-the-selected-id-from-the-view-it-always-returns-id-1-to-flask-r,CC BY-SA 4.0,"<p>I have a table that is the result of a Sqlite3 search and it is displayed in a view disp.html. It displays the record ID and the meta-data for each record in the database.  When I select the record id from the table it should display the detailed data for the selected record ID. But what is happening is that regardless of the record ID selected I always get the first ID returned to the route.</p>
+<p>How do I get the view to return the selected ID to the route?</p>
+<p>disp.html</p>
+<pre><code>{% extends &quot;layout.html&quot; %}
+
+{% block maindisplay %}
+    &lt;form action=&quot;/display&quot; method=&quot;post&quot;&gt;
+        &lt;table class=&quot;table table-striped table-sm&quot;&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;
+                    &lt;th&gt;Data ID&lt;/th&gt;
+                    &lt;th&gt;Data One&lt;/th&gt;
+                    &lt;th&gt;Data Two&lt;/th&gt;
+                    &lt;th&gt;Data Three&lt;/th&gt;
+                    &lt;th&gt;Data Four&lt;/th&gt;
+                    &lt;th&gt;Data Five&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                {% for data in display_data %}
+                    &lt;tr&gt;
+                        &lt;td&gt;&lt;input type=&quot;hidden&quot; name=&quot;pid&quot; value='{{ data[&quot;ID&quot;] }}'&gt;&lt;button btn class=&quot;formatButton&quot;&gt;{{ data[&quot;IDo&quot;] }}&lt;/button&gt;&lt;/td&gt;
+                        &lt;td&gt;{{ data[&quot;one&quot;] }}&lt;/td&gt;
+                        &lt;td&gt;{{ data[&quot;two&quot;] }}&lt;/td&gt;
+                        &lt;td&gt;{{ data[&quot;three&quot;] }}&lt;/td&gt;
+                        &lt;td&gt;{{ data[&quot;four&quot;] }}&lt;/td&gt;
+                        &lt;td&gt;{{ data[&quot;five&quot;] }}&lt;/td&gt;
+                    &lt;/tr&gt;
+                {% endfor %}
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/form&gt;
+{% endblock %}
+</code></pre>
+<p>Output of the view</p>
+<pre><code>ID    Data One    Data Two    Data Three    Data Four    Data Five
+1     One1        Two1        Three1        Four1        Five1
+2     One2        Two2        Three2        Four2        Five2
+3     One3        Two3        Three3        Four3        Five3
+</code></pre>
+<p>Route</p>
+<pre><code>@app.route(&quot;/display&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
+def list_data():
+    if request.method == &quot;POST&quot;:
+        dataZero=request.form.get(&quot;pid&quot;)
+        ...
+        return render_template(&quot;pdisplay.html&quot;, dataZero=dataZero)
+</code></pre>
+"
+69818355,Empty response using Speech-to-Text API on WAV file,python|google-speech-api|google-cloud-speech,3478754,Ramon Zuniga,https://stackoverflow.com/users/3478754/ramon-zuniga,2021-11-03T00:23:46+00:00,https://stackoverflow.com/questions/69818355/empty-response-using-speech-to-text-api-on-wav-file,CC BY-SA 4.0,"<p>I have a WAV file generated from a stream using WebRTC. The sample demo <a href=""https://cloud.google.com/speech-to-text"" rel=""nofollow noreferrer"">here</a> is able to transcribe it with results but my code is failing to do so as I'm getting an empty response. Here's my config:</p>
+<pre><code>​audio = speech.RecognitionAudio(content=content)
+
+config = speech.RecognitionConfig(
+    encoding=speech.RecognitionConfig.AudioEncoding.OGG_OPUS,
+    sample_rate_hertz=48000,
+    language_code=&quot;es-US&quot;,
+    audio_channel_count=2,
+    enable_separate_recognition_per_channel=True,
+    use_enhanced=True,
+    model=&quot;command_and_search&quot;
+)
+</code></pre>
+<p><a href=""https://www.dropbox.com/s/iyeunt0c1xuuubd/hola.wav?dl=0"" rel=""nofollow noreferrer"">Download audio</a></p>
+"
+69833099,AWS CDK python bundle with dependencies in requirements.txt,python|python-3.x|aws-cdk,311420,Raymond Chenon,https://stackoverflow.com/users/311420/raymond-chenon,2021-11-04T00:03:07+00:00,https://stackoverflow.com/questions/69833099/aws-cdk-python-bundle-with-dependencies-in-requirements-txt,CC BY-SA 4.0,"<p>I have been playing with the simple examples in <a href=""https://github.com/aws-samples/aws-cdk-examples/tree/master/python"" rel=""noreferrer"">https://github.com/aws-samples/aws-cdk-examples/tree/master/python</a> , all projects starting by lambda-*</p>
+<p>However, I haven't seen one example where the aws-lambda handler imports libraries. These libraries are defined in <code>requirements.txt</code></p>
+<ol>
+<li>how can AWS lambda imports their own  <code>requirements.txt</code></li>
+<li>if the dependencies cannot be imported. I package them into .zip file .</li>
+</ol>
+<p>However the existing methods don't take a .zip  . See this proposal <a href=""https://github.com/aws/aws-cdk/issues/6294"" rel=""noreferrer"">https://github.com/aws/aws-cdk/issues/6294</a></p>
+<p>The project structure is like this:</p>
+<pre><code>project/
+
+|
+|-- lambda/
+|-- lambda/handler.py
+|-- lambda/module1.py
+|-- lambda/module2.py
+|-- lambda/requirements.txt
+|
+|-- stack/ias_stack.py # define the Infrastructure as code
+|
+|-- app.py # call &quot;ias_stack&quot; module
+| 
+|-- requirements.txt
+</code></pre>
+<p>I want to deploy tht code + dependencies inside the folder &quot;lambda/&quot;</p>
+<p><strong>How can you import dependencies in your Python AWS-Lambda using CDK ?</strong></p>
+<p>This must be possible.
+I've already packaged a JVM code base into .zip . Terraform pushes this .zip into the AWS lambda.</p>
+<h1>Searching</h1>
+<p>After search , I am not the only one facing the issue
+<a href=""https://stackoverflow.com/questions/58855739/how-to-install-external-modules-in-a-python-lambda-function-created-by-aws-cdk"">How to install external modules in a Python Lambda Function created by AWS CDK?</a></p>
+<p>I solved by creating a Lambda Layer. I will post an all inclusive solution.</p>
+"
+69833116,Generate a Pandas Dataframe with python hypothesis library where one row is dependant on another,python|pandas|python-hypothesis,17323374,Jeff Harrison,https://stackoverflow.com/users/17323374/jeff-harrison,2021-11-04T00:06:53+00:00,https://stackoverflow.com/questions/69833116/generate-a-pandas-dataframe-with-python-hypothesis-library-where-one-row-is-depe,CC BY-SA 4.0,"<p>I'm trying to use hypothesis to generate pandas dataframes where some column values are dependant on other column values. So far, I haven't been able to 'link' two columns.</p>
+<p>This code snippet:</p>
+<pre class=""lang-py prettyprint-override""><code>from hypothesis import strategies as st
+from hypothesis.extra.pandas import data_frames , column, range_indexes
+
+def create_dataframe():
+    id1 = st.integers().map(lambda x: x)
+    id2 = st.shared(id1).map(lambda x: x * 2)
+    df = data_frames(index = range_indexes(min_size=10, max_size=100), columns=[
+        column(name='id1',  elements=id1, unique=True),
+        column(name='id2', elements=id2),
+    ])
+    return df
+</code></pre>
+<p>Produces a dataframe with a static second column:</p>
+<pre><code>            id1  program_id
+0   1.170000e+02       110.0
+1   3.600000e+01       110.0
+2   2.876100e+04       110.0
+3  -1.157600e+04       110.0
+4   5.300000e+01       110.0
+5   2.782100e+04       110.0
+6   1.334500e+04       110.0
+7  -3.100000e+01       110.0
+</code></pre>
+"
+69833121,create permutation variable importance after using train instead of fit,python,17318381,Joy,https://stackoverflow.com/users/17318381/joy,2021-11-04T00:07:46+00:00,https://stackoverflow.com/questions/69833121/create-permutation-variable-importance-after-using-train-instead-of-fit,CC BY-SA 4.0,"<p>I tried to use this permutation code:</p>
+<pre><code>perm_importance = permutation_importance(model, x_test, y_test, random_state=7)
+</code></pre>
+<p>Error seen:</p>
+<pre><code>&quot;TypeError: estimator should be an estimator implementing 'fit' method&quot;
+</code></pre>
+<p><strong>The question:</strong><br>
+Is there a way to create permutation variable importance after using xgb.train instead of xgb.fit?</p>
+"
+69833122,Set membership for all elements of A in B,python|set,651174,David542,https://stackoverflow.com/users/651174/david542,2021-11-04T00:07:52+00:00,https://stackoverflow.com/questions/69833122/set-membership-for-all-elements-of-a-in-b,CC BY-SA 4.0,"<p>Let's say I have two sets:</p>
+<pre><code>&gt;&gt;&gt; a={'a','b','c','d'}
+&gt;&gt;&gt; b={'a','d'}
+</code></pre>
+<p>Is there a standard operator that tells me if all elements of <code>b</code> are contained in <code>a</code>? Currently I am doing it via:</p>
+<pre><code>&gt;&gt;&gt; b==a&amp;b
+True
+</code></pre>
+"
+69833133,Multiconditional average of values of columns of a categorical variable,python|pandas,7428676,IronMaiden,https://stackoverflow.com/users/7428676/ironmaiden,2021-11-04T00:10:15+00:00,https://stackoverflow.com/questions/69833133/multiconditional-average-of-values-of-columns-of-a-categorical-variable,CC BY-SA 4.0,"<p>I have a data frame that looks like this</p>
+<pre><code>DRUG READING1 READING2 READING3 TEMPERATURE
+A     1          2        3       12
+A     1          2        3       12
+A     2          2        1       14
+A     2          3        3       16
+B     8          9        7       12 
+B     8          8        8       14
+B     8          9        9       14
+B     9          8        7       16 
+C     12         11       12      12
+C     11         11       11      12
+C     12         11       11      14 
+C     12         11       11      14
+C     11         12       12      14
+C     11         12       11      16 
+C     11         12       12      16 
+D     20         21       21      12  
+</code></pre>
+<p>Now I want to replace the values of a particular Drug 'C' with the average values of the readings belonging to the particular temperature for the final outcome to be something like this</p>
+<pre><code>DRUG READING1 READING2 READING3  TEMPERATURE
+A     1          2        3           12
+A     1          2        3           12
+A     2          2        1           14
+A     2          3        3           16
+B     8          9        7           12 
+B     8          8        8           14
+B     8          9        9           14
+B     9          8        7           16 
+C     11.5       11       11.5        12
+C     11.5       11       11.5        12
+C     11.7       11.3     11.3        14 
+C     11.7       11.3     11.3        14
+C     11.7       11.3     11.3        14
+C     11         12       11          16 
+D     20         21       21          12  
+</code></pre>
+<p>or other way to see this is:</p>
+<pre><code>DRUG READING1 READING2 READING3  TEMPERATURE
+A     1          2        3           12
+A     1          2        3           12
+A     2          2        1           14
+A     2          3        3           16
+B     8          9        7           12 
+B     8          8        8           14
+B     8          9        9           14
+B     9          8        7           16 
+C     11.5       11       11.5        12
+C     11.7       11.3     11.3        14 
+C     11         12       11          16 
+D     20         21       21          12  
+</code></pre>
+"
+69833134,Can't get code to work with new window button - Tkinter,python|tkinter,17323230,RhyOverHeaven,https://stackoverflow.com/users/17323230/rhyoverheaven,2021-11-04T00:10:16+00:00,https://stackoverflow.com/questions/69833134/cant-get-code-to-work-with-new-window-button-tkinter,CC BY-SA 4.0,"<p>I'm new to Python and Tkinter and am trying to make a window, that has a button, which when pressed, opens code for a Calculator in a new window, I have the calculator code ready and it works on its own, but when I copied it and tried to get it to work with the new window, it just opens an empty window.</p>
+<p>The open new window code was made from this tutorial: <a href=""https://www.geeksforgeeks.org/open-a-new-window-with-a-button-in-python-tkinter/"" rel=""nofollow noreferrer"">Open a new Window with a button in Python-Tkinter</a>.</p>
+<p>The calculator was made from FreeCodeCamp.org's tkinter course, it had a lot of code that included <code>e.get</code>, thinking this was the problem I changed it to <code>newWindow</code>.</p>
+<pre><code>from tkinter import *
+from tkinter.ttk import *
+ 
+master = Tk()
+ 
+master.geometry(&quot;200x200&quot;)
+ 
+ 
+def openNewWindow():
+    global newWindow
+    newWindow = Toplevel(master)
+    newWindow.title(&quot;New Window&quot;)
+    newWindow = Entry(width=35, borderwidth=5)
+    newWindow.grid(row=0, column=0, columnspan=3, padx=10, pady=10)
+    
+    def button_click(number):
+        current = newWindow.get()
+        newWindow.delete(0, END)
+        newWindow.insert(0, str(current) + str(number))
+
+    def button_clear():
+        newWindow.delete(0, END)
+
+    def button_add():
+        first_number = newWindow.get()
+        global f_num
+        global math
+        math = &quot;addition&quot;
+        f_num = int(first_number)
+        newWindow.delete(0, END)
+
+    def button_equal():
+        second_number = newWindow.get()
+        newWindow.delete(0, END)
+    
+        if math == &quot;addition&quot;:
+            newWindow.insert(0, f_num + int(second_number))
+
+        if math == &quot;subtraction&quot;:
+            newWindow.insert(0, f_num - int(second_number))
+
+        if math == &quot;multiplication&quot;:
+            newWindow.insert(0, f_num * int(second_number))
+
+        if math == &quot;devision&quot;:
+            newWindow.insert(0, f_num /  int(second_number))
+
+    def button_subtract():
+        first_number = newWindowe.get()
+        global f_num
+        global math
+        math = &quot;subtraction&quot;
+        f_num = int(first_number)
+        newWindow.delete(0, END)
+
+    def button_multiply():
+        first_number = newWindow.get()
+        global f_num
+        global math
+        math = &quot;multiplication&quot;
+        f_num = int(first_number)
+        newWindow.delete(0, END)
+
+    def button_devide():
+        first_number = newWindow.get()
+        global f_num
+        global math
+        math = &quot;devision&quot;
+        f_num = int(first_number)
+        newWindow.delete(0, END)
+
+    button_1 = Button(root, text=&quot;1&quot;, padx=40, pady=20, command=lambda: button_click(1))
+    button_2 = Button(root, text=&quot;2&quot;, padx=40, pady=20, command=lambda: button_click(2))
+    button_3 = Button(root, text=&quot;3&quot;, padx=40, pady=20, command=lambda: button_click(3))
+    button_4 = Button(root, text=&quot;4&quot;, padx=40, pady=20, command=lambda: button_click(4))
+    button_5 = Button(root, text=&quot;5&quot;, padx=40, pady=20, command=lambda: button_click(5))
+    button_6 = Button(root, text=&quot;6&quot;, padx=40, pady=20, command=lambda: button_click(6))
+    button_7 = Button(root, text=&quot;7&quot;, padx=40, pady=20, command=lambda: button_click(7))
+    button_8 = Button(root, text=&quot;8&quot;, padx=40, pady=20, command=lambda: button_click(8))
+    button_9 = Button(root, text=&quot;9&quot;, padx=40, pady=20, command=lambda: button_click(9))
+    button_0 = Button(root, text=&quot;0&quot;, padx=40, pady=20, command=lambda: button_click(0))
+    button_add = Button(root, text=&quot;+&quot;, padx=39, pady=20, command=button_add)
+    button_equal = Button(root, text=&quot;=&quot;, padx=91, pady=20, command=button_equal)
+    button_clear = Button(root, text=&quot;C&quot;, padx=91, pady=20, command=button_clear)
+
+    button_subtract = Button(root, text=&quot;-&quot;, padx=41, pady=20, command=button_subtract)
+    button_multiply = Button(root, text=&quot;*&quot;, padx=40, pady=20, command=button_multiply)
+    button_devide = Button(root, text=&quot;/&quot;, padx=41, pady=20, command=button_devide)
+
+    # Put the buttons on the screen
+    #myButton = Button(root, text=&quot;What is your name?&quot;, command=myClick)
+
+    button_1.grid(row=3, column=0)
+    button_2.grid(row=3, column=1)
+    button_3.grid(row=3, column=2)
+
+    button_4.grid(row=2, column=0)
+    button_5.grid(row=2, column=1)
+    button_6.grid(row=2, column=2)
+
+    button_7.grid(row=1, column=0)
+    button_8.grid(row=1, column=1)
+    button_9.grid(row=1, column=2)
+
+    button_0.grid(row=4, column=0)
+    button_clear.grid(row=4, column=1, columnspan=2)
+    button_add.grid(row=5, column=0)
+    button_equal.grid(row=5, column=1, columnspan=2)
+
+    button_subtract.grid(row=6, column=0)
+    button_multiply.grid(row=6, column=1)
+    button_devide.grid(row=6, column=2)
+ 
+ 
+label = Label(master,
+              text =&quot;Window&quot;)
+ 
+label.pack(pady = 10)
+ 
+btn = Button(master,
+             text =&quot;Calculator&quot;,
+             command = openNewWindow)
+btn.pack(pady = 10)
+ 
+mainloop()
+</code></pre>
+"
+69833159,Why do we first need the cd command when opening the .py file in the terminal by python?,python|python-3.x|terminal,17323381,user17323381,https://stackoverflow.com/users/17323381/user17323381,2021-11-04T00:15:40+00:00,https://stackoverflow.com/questions/69833159/why-do-we-first-need-the-cd-command-when-opening-the-py-file-in-the-terminal-by,CC BY-SA 4.0,"<p>Why can't we open the .py file with its path by python?</p>
+<p>noob asking. Apologies if I am stupid.</p>
+"
+69847204,Cython: How to sort vector with closure,python|c++|lambda|migration|cython,5581893,Dan D,https://stackoverflow.com/users/5581893/dan-d,2021-11-05T00:00:09+00:00,https://stackoverflow.com/questions/69847204/cython-how-to-sort-vector-with-closure,CC BY-SA 4.0,"<p>I'm using latest Cython with C++17 flag (above C++11 to have closure syntax) to GCC. This C++ sort in Cython doesn't seem allowing closure:</p>
+<pre><code># File: myfunc.pyx
+from libcpp.vector cimport vector
+from libcpp.algorithm cimport sort
+
+# cpdef to call from Python, it just wraps cdef anyway
+cpdef myfunc():
+    # int is just example, I need to sort struct vector
+    cdef vector[int] v 
+    v.push_back(2)
+    v.push_back(1)
+
+    # Compile error: Expected ')', found 'a'
+    sort(v.begin(),v.end(), [](int a,int b){
+        return a&lt;b 
+    })
+</code></pre>
+<p><strong>Is Cython supporting C++ closure and how to use it</strong>? How to do C++ sort with closure coz I'm porting Python to Cython and there are a lot of lambda sorts.</p>
+"
+69847212,Don't understand cause of this TypeError,python|function|class|typeerror,17332211,Cfrscor,https://stackoverflow.com/users/17332211/cfrscor,2021-11-05T00:01:12+00:00,https://stackoverflow.com/questions/69847212/dont-understand-cause-of-this-typeerror,CC BY-SA 4.0,"<p>Can someone help me figure this out the cause if this TypeError?</p>
+<pre><code>class bmi:
+    def __init__(self):
+        self.weight = 0
+        self.height = 0
+
+    def calc_bmi(self,weight,height):
+        self.bm = self.weight /self.height * self.height
+        return self.bm
+
+def main():
+    obj = bmi()
+    weight = float(input(&quot;Enter weight&quot;))
+    height = float(input(&quot;Enter height&quot;))
+
+    result =  bmi.calc_bmi(weight,height)
+    print(f&quot;Your bmi is {result}&quot;)
+
+main()
+</code></pre>
+<p>Error traceback:</p>
+<pre><code>Traceback (most recent call last):
+  File bmi_calculator.py, 
+    line 21, in &lt;module&gt; main()
+  File bmi_calculator.py, 
+    line 18, in main
+    result =  bmi.calc_bmi(weight,height)
+TypeError: calc_bmi() missing 1 required positional argument: 'height'
+</code></pre>
+"
+69847272,Pandas dataframe drop by column,python|pandas|drop,11311641,gokberk,https://stackoverflow.com/users/11311641/gokberk,2021-11-05T00:10:49+00:00,https://stackoverflow.com/questions/69847272/pandas-dataframe-drop-by-column,CC BY-SA 4.0,"<p>I want to filter a dataframe based on values in a column. Here is how the df looks:</p>
+<pre><code>    lead_snp Set_1 Set_2 Set_3 Set_4 Set_5  ... Set_4995 Set_4996 Set_4997 Set_4998 Set_4999 Set_5000
+0  1:2444414     8     7     1    10    17  ...       16        6       10       12        8       12
+1  1:1865298     2     2    11    21     6  ...       16        3       13       17        8        3
+2  1:1865298     2     2    11    21     6  ...       16        3       13       17        8        3
+3  1:1865298     2     2    11    21     6  ...       16        3       13       17        8        3
+4  1:1865298     2     2    11    21     6  ...       16        3       13       17        8        3
+</code></pre>
+<p>When I run <code>(lead_chrom_only_df.groupby(&quot;lead_snp&quot;).nunique().drop(&quot;lead_snp&quot;, axis=1))</code>, I get the error below:</p>
+<pre><code>KeyError: &quot;['lead_snp'] not found in axis&quot;
+</code></pre>
+<p>Not sure if I'm missing something obvious, thanks in advance.</p>
+"
+69847274,How can I store each key-value pair of my python dictionary on a separate line in json file?,python|json|dump,12348771,markovv.sim,https://stackoverflow.com/users/12348771/markovv-sim,2021-11-05T00:10:52+00:00,https://stackoverflow.com/questions/69847274/how-can-i-store-each-key-value-pair-of-my-python-dictionary-on-a-separate-line-i,CC BY-SA 4.0,"<p>I am not sure if this question has been asked before but I could not find it.</p>
+<p>I have a python dictionary where all values are a list. So, for example:</p>
+<p><code> d = {&quot;car&quot; : [&quot;toyota&quot;, &quot;honda&quot;], &quot;bus&quot; : [&quot;hackney&quot;, &quot;bombardier&quot;]</code></p>
+<p>When I try to dump this to a json file via:</p>
+<pre><code>with open(output.json, 'w') as f:
+   json.dump(d, f)
+
+</code></pre>
+<p>I get:</p>
+<pre><code>{
+   &quot;car&quot;: [
+      &quot;toyota&quot;,
+      &quot;honda&quot;
+   ],
+   &quot;bus&quot;: [
+      &quot;hackney&quot;,
+      &quot;bombardier&quot;
+   ]
+}
+</code></pre>
+<p>But I want it to look like:</p>
+<pre><code>{
+   &quot;car&quot;: [ &quot;toyota&quot;, &quot;honda&quot;]
+   &quot;bus&quot;: [ &quot;hackney&quot;, &quot;bombardier&quot;]
+}
+</code></pre>
+<p>I tried with indent=2 and indent=4 but yet no luck! Any ideas? I ideally want to accomplish this without having to use any other packages.</p>
+"
+69847286,ValueError: time data '2021-11-05 10:13:46+11:00' does not match format '%y-%m-%d %H:%M:%S%z',python|datetime|strptime,,user12011833,,2021-11-05T00:13:47+00:00,https://stackoverflow.com/questions/69847286/valueerror-time-data-2021-11-05-1013461100-does-not-match-format-y-m,CC BY-SA 4.0,"<p>I have a string timestamp:</p>
+<pre class=""lang-py prettyprint-override""><code>ts = &quot;2021-11-05 10:13:46+11:00&quot;
+</code></pre>
+<p>That I would like to convert to a datetime using:</p>
+<pre class=""lang-py prettyprint-override""><code>datetime.strptime(ts, &quot;%y-%m-%d %H:%M:%S%z&quot;)
+</code></pre>
+<p>But I am getting a <code>ValueError</code>:</p>
+<p>ValueError: time data '2021-11-05 10:13:46+11:00' does not match format '%y-%m-%d %H:%M:%S%z'</p>
+<p>I think this is happening because the &quot;+11:00&quot; has a &quot;:&quot; in it?</p>
+<p>Heres the code to reproduce the error</p>
+<pre class=""lang-py prettyprint-override""><code>from datetime import datetime
+
+ts = &quot;2021-11-05 10:13:46+11:00&quot;
+
+date_ts = datetime.strptime(ts, &quot;%y-%m-%d %H:%M:%S%z&quot;)
+
+print(date_ts)
+</code></pre>
+"
+69847297,Trouble running python file as a keyword in Robot Framework,python|robotframework,6300987,Joshua Clew,https://stackoverflow.com/users/6300987/joshua-clew,2021-11-05T00:16:00+00:00,https://stackoverflow.com/questions/69847297/trouble-running-python-file-as-a-keyword-in-robot-framework,CC BY-SA 4.0,"<p>I am trying to run a python file as a keyword in robot framework. However, when I run it, it says the keyword is not found. I have tried multiple variations on the following code with no luck. Both the robot framework and python file are in the same directory. My goal is to determine if a particular string is in the .csv file</p>
+<p>Robot Framework file:</p>
+<pre><code>*** Settings ***
+Library             CheckDataInCSV
+
+*** Test Cases ***
+    ${encryption_in_csv}=   CheckDataInCSV.IsDataInCsv  | readings.csv  | C:\\Users\\me\\Downloads
+    log   |  ${encryption_in_csv}
+</code></pre>
+<p>Python File CheckDataInCSV.py:</p>
+<pre><code>from robot.api.deco import keyword
+
+@keyword(&quot;IsDataInCsv&quot;)
+def IsDataInCsv(text, downloads_path):
+    f = open(downloads_path+'readings.csv', 'r')
+    file_contents = f.readlines()
+    f.close()
+    for item in file_contents:
+        if text in item:
+            return True
+        else:
+            pass
+    return False
+</code></pre>
+<p>I have also tried this without the <code>@keyword</code> header as well as just calling the keyword without the library: <code>IsDataInCsv</code> instead of <code>CheckDataInCSV.IsDataInCsv</code> as well as using a different name for the @keyword and function name.</p>
+"
+69847365,Shutting down Flask application from C#?,python|c#|flask,4094312,JohnWick,https://stackoverflow.com/users/4094312/johnwick,2021-11-05T00:27:32+00:00,https://stackoverflow.com/questions/69847365/shutting-down-flask-application-from-c,CC BY-SA 4.0,"<p>I am relaying HTTP requests from a C# application by sending JSON data to a localhost flask application, sending the requests with python, and relaying the response back to my C# application.  Needs to be done this way because the server I am dealing with is 3rd party and fingerprints SCHANNEL requests and sends back dummy data (Does this with Powershell as well, but not curl, Postman, or Python).</p>
+<pre><code>var process = new Process();
+process.StartInfo = new ProcessStartInfo()
+{
+    FileName = &quot;cmd.exe&quot;,
+    Arguments = @&quot; /k python Assets\Scripts\server.py&quot;,
+    UseShellExecute = true
+};
+process.Start();
+</code></pre>
+<p>I found this solution, which uses an endpoint (/shutdown)</p>
+<pre><code>def shutdown_server():
+    func = request.environ.get('werkzeug.server.shutdown')
+    if func is None:
+        raise RuntimeError('Not running with the Werkzeug Server')
+    func()
+</code></pre>
+<p>Get a warning that it is being deprecated.  I can live with that, but my OCD makes me want to do this properly.  The warning tells me this is a hacky solution.</p>
+<p>I am new to python/flask.  What would be a good way about going about this?</p>
+<p>Sidenote: process.Kill() doesn't work.  Wish it did.</p>
+"
+69860445,Passing Python large integers (>256bits) to and from C++ with pybind11,python|c++|pybind11|bignum,4355795,Ghostx,https://stackoverflow.com/users/4355795/ghostx,2021-11-06T00:02:08+00:00,https://stackoverflow.com/questions/69860445/passing-python-large-integers-256bits-to-and-from-c-with-pybind11,CC BY-SA 4.0,"<p>I'm developing a python wrapper for C++ based cryptography scheme where the keys and ciphertext are very large numbers (up to 2048 bits).</p>
+<p>In C++, I'm using <a href=""https://www.intel.com/content/www/us/en/develop/documentation/ipp-crypto-reference/top/appendix-a-support-functions-and-classes/classes-and-functions-used-in-examples/bignumber-class.html"" rel=""nofollow noreferrer"">Intel BigNumber class</a> to store and handle such large numbers.</p>
+<p>As Python natively supports &quot;seemingly&quot; infinite bits of integer through objects, I'm having trouble passing such variables as parameters via Python.</p>
+<pre><code>  py::class_&lt;BigNumber&gt;(m, &quot;BigNumber&quot;)
+      .def(py::init&lt;unsigned int&gt;())
+      .def(py::init&lt;int&gt;())
+      .def(py::init&lt;BigNumber&gt;())
+      .def(py::init([](py::list data) {
+        size_t length = data.size();
+        unsigned int* pData = new unsigned int[length];
+        for (int i = 0; i &lt; length; i++) {
+          pData[i] = data[i].cast&lt;unsigned int&gt;();
+        }
+        return std::unique_ptr&lt;BigNumber&gt;(new BigNumber(pData, length));
+      }))
+      .def(py::init([](py::array_t&lt;unsigned int&gt; data) {
+        py::buffer_info buffer_info = data.request();
+
+        unsigned int* pData = static_cast&lt;unsigned int*&gt;(buffer_info.ptr);
+        std::vector&lt;ssize_t&gt; shape = buffer_info.shape;
+        return std::unique_ptr&lt;BigNumber&gt;(new BigNumber(pData, shape[0]));
+      }))
+</code></pre>
+<p>Above portion allows up to 32 bits single variable or a list/array of broken down large integer (each 32bit)</p>
+<p>What if I want to take very large integers from Python as an input to fill the <code>BigNumber</code> class, and also what should I do to define a <code>def_property_readonly()</code> function that returns as a Python understandable large integer object?</p>
+<p>Edit1: Passing large integer from Python to C++
+With the help of <code>BigNumber(const char* s)</code> constructor, it can be done by:</p>
+<pre><code>      .def(py::init([](py::object obj){
+        std::string s_obj = py::str(obj);
+        return std::unique_ptr&lt;BigNumber&gt;(new BigNumber(&amp;s_obj[0]));
+      }))
+</code></pre>
+<p>Figuring out how to do reverse, probably <code>std::string</code> to <code>py::object</code> with <code>py::cast</code>?</p>
+"
+69860450,Error keeps appearing even with try except block of code,python|selenium|error-handling|try-except|nosuchelementexception,,user17230900,,2021-11-06T00:02:56+00:00,https://stackoverflow.com/questions/69860450/error-keeps-appearing-even-with-try-except-block-of-code,CC BY-SA 4.0,"<p>I've been trying to make this automation whereby it refreshes the page(by pressing the back button and pressing the search button), until slots come up in the search page. So I have created a for loop that presses the webelement search button and presses the back button back to return to the previous page. The excess code at the bottom is to make sure the program books the slot, but it usually does not reach those lines of code as I get the error.</p>
+<p>However, after awhile of running the program, once i found a slot , and the back button becomes obsolete, I get the error NoSuchElementException, cannot find element button back(<em>ref. bottom of qn</em>), even when I have already indicated what the program should do when is unable to find the back button under the except column - which is then to proceed to the except block and select the slot that is available on the webpage</p>
+<p>Side note:The program is able to run for awhile, refreshing the page so I'm certain that I have inputted the correct element path for the back button. However, I really cant figure out what is wrong with my except block such that my program does not automatically reach there and book the slots as indicated when the error pops up and instead, returns me the error in console</p>
+<pre><code>    no_slot = True
+while no_slot == 1:
+    for i in range(60):
+        search_button = browser.find_element(By.NAME, &quot;btnSearch&quot;)
+        search_button.click()
+        try:
+            noslot_back_button = browser.find_element(By.CSS_SELECTOR, 'input[name=&quot;btnBack&quot;]')
+        except NoSuchElementException:
+            # Proceed with booking
+            slot_radio_info = browser.find_element(By.NAME, 'slot')
+            slot_id = slot_radio_info.get_attribute('id')
+            radio_button = browser.find_element(By.XPATH, '//input[@id=&quot;' + str(slot_id) + '&quot;]')
+            radio_button.click()
+            slot_submit_button = browser.find_element(By.CSS_SELECTOR, 'input[value=&quot;Submit&quot;]')
+            slot_submit_button.click()
+            double_cfm_button = browser.find_element(By.CSS_SELECTOR, 'input[value=&quot;Confirm&quot;]')
+            double_cfm_button.click()
+            no_slot = False
+</code></pre>
+<p>This is the error received in console:</p>
+<pre><code>    Traceback (most recent call last):
+  File &quot;C:/Users/Jonathan/PycharmProjects/Riddle/BBDC_fullauto.py&quot;, line 81, in &lt;module&gt;
+    noslot_back_button = browser.find_element(By.CSS_SELECTOR, 'input[name=&quot;btnBack&quot;]')
+  File &quot;C:\Users\Jonathan\venvs\automation\lib\site-packages\selenium\webdriver\remote\webdriver.py&quot;, line 1238, in find_element
+    return self.execute(Command.FIND_ELEMENT, {
+  File &quot;C:\Users\Jonathan\venvs\automation\lib\site-packages\selenium\webdriver\remote\webdriver.py&quot;, line 418, in execute
+    self.error_handler.check_response(response)
+  File &quot;C:\Users\Jonathan\venvs\automation\lib\site-packages\selenium\webdriver\remote\errorhandler.py&quot;, line 243, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;input[name=&quot;btnBack&quot;]&quot;}
+  (Session info: chrome=95.0.4638.69)
+Stacktrace:
+Backtrace:
+    Ordinal0 [0x00CC3AB3+2505395]
+    Ordinal0 [0x00C5AE41+2076225]
+    Ordinal0 [0x00B62498+1057944]
+    Ordinal0 [0x00B8CB74+1231732]
+    Ordinal0 [0x00BB6D92+1404306]
+    Ordinal0 [0x00BA5A2A+1333802]
+    Ordinal0 [0x00BB5168+1397096]
+    Ordinal0 [0x00BA58BB+1333435]
+    Ordinal0 [0x00B823E4+1188836]
+    Ordinal0 [0x00B8323F+1192511]
+    GetHandleVerifier [0x00E4CB36+1554566]
+    GetHandleVerifier [0x00EF4A0C+2242396]
+    GetHandleVerifier [0x00D50E0B+523099]
+    GetHandleVerifier [0x00D4FEB0+519168]
+    Ordinal0 [0x00C602FD+2097917]
+    Ordinal0 [0x00C64388+2114440]
+    Ordinal0 [0x00C644C2+2114754]
+    Ordinal0 [0x00C6E041+2154561]
+    BaseThreadInitThunk [0x7592FA29+25]
+    RtlGetAppContainerNamedObjectPath [0x774E7A9E+286]
+    RtlGetAppContainerNamedObjectPath [0x774E7A6E+238]
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File &quot;C:\Users\Jonathan\PyCharm\plugins\python-ce\helpers\pydev\pydevd.py&quot;, line 1483, in _exec
+    pydev_imports.execfile(file, globals, locals)  # execute the script
+  File &quot;C:\Users\Jonathan\PyCharm\plugins\python-ce\helpers\pydev\_pydev_imps\_pydev_execfile.py&quot;, line 18, in execfile
+    exec(compile(contents+&quot;\n&quot;, file, 'exec'), glob, loc)
+  File &quot;C:/Users/Jonathan/PycharmProjects/Riddle/BBDC_fullauto.py&quot;, line 89, in &lt;module&gt;
+    slot_submit_button.click()
+  File &quot;C:\Users\Jonathan\venvs\automation\lib\site-packages\selenium\webdriver\remote\webelement.py&quot;, line 80, in click
+    self._execute(Command.CLICK_ELEMENT)
+  File &quot;C:\Users\Jonathan\venvs\automation\lib\site-packages\selenium\webdriver\remote\webelement.py&quot;, line 693, in _execute
+    return self._parent.execute(command, params)
+  File &quot;C:\Users\Jonathan\venvs\automation\lib\site-packages\selenium\webdriver\remote\webdriver.py&quot;, line 418, in execute
+    self.error_handler.check_response(response)
+  File &quot;C:\Users\Jonathan\venvs\automation\lib\site-packages\selenium\webdriver\remote\errorhandler.py&quot;, line 243, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted: Element &lt;input type=&quot;button&quot; name=&quot;&quot; value=&quot;Submit&quot; class=&quot;btn&quot; onclick=&quot;postBooking(this.form, 'b-TPDSBookingConfirm.asp?limit=TPDS', '', 'Please select a slot to book.')&quot; onmouseover=&quot;blueBtnOver(this)&quot; onmouseout=&quot;blueBtnOut(this)&quot;&gt; is not clickable at point (118, 330). Other element would receive the click: &lt;td align=&quot;right&quot; class=&quot;bluetxtbold&quot;&gt;...&lt;/td&gt;
+  (Session info: chrome=95.0.4638.69)
+Stacktrace:
+Backtrace:
+    Ordinal0 [0x00CC3AB3+2505395]
+    Ordinal0 [0x00C5AE41+2076225]
+    Ordinal0 [0x00B62498+1057944]
+    Ordinal0 [0x00B92C09+1256457]
+    Ordinal0 [0x00B90F48+1249096]
+    Ordinal0 [0x00B8ED0D+1240333]
+    Ordinal0 [0x00B8DB68+1235816]
+    Ordinal0 [0x00B83857+1194071]
+    Ordinal0 [0x00BA59F3+1333747]
+    Ordinal0 [0x00B83676+1193590]
+    Ordinal0 [0x00BA5ADA+1333978]
+    Ordinal0 [0x00BB5168+1397096]
+    Ordinal0 [0x00BA58BB+1333435]
+    Ordinal0 [0x00B823E4+1188836]
+    Ordinal0 [0x00B8323F+1192511]
+    GetHandleVerifier [0x00E4CB36+1554566]
+    GetHandleVerifier [0x00EF4A0C+2242396]
+    GetHandleVerifier [0x00D50E0B+523099]
+    GetHandleVerifier [0x00D4FEB0+519168]
+    Ordinal0 [0x00C602FD+2097917]
+    Ordinal0 [0x00C64388+2114440]
+    Ordinal0 [0x00C644C2+2114754]
+    Ordinal0 [0x00C6E041+2154561]
+    BaseThreadInitThunk [0x7592FA29+25]
+    RtlGetAppContainerNamedObjectPath [0x774E7A9E+286]
+    RtlGetAppContainerNamedObjectPath [0x774E7A6E+238]
+python-BaseException
+</code></pre>
+"
+69860491,The cv2.imshow not showing webcam video and not opening any window,python|opencv|video-processing|face-recognition|webcam-capture,13442851,Alexander Bogatko,https://stackoverflow.com/users/13442851/alexander-bogatko,2021-11-06T00:12:21+00:00,https://stackoverflow.com/questions/69860491/the-cv2-imshow-not-showing-webcam-video-and-not-opening-any-window,CC BY-SA 4.0,"<p>I have an issue with showing up the window and cam capture using OpenCV</p>
+<p>When i'm run the script, i see that the cam is working, but the window with this cam is not showing anywhere, i've had just the Python icon showed up but it`s even not clickable.</p>
+<p><img src=""https://i.sstatic.net/fKyTY.png"" alt=""here"" /></p>
+<p>setup:</p>
+<ul>
+<li>macOS Big Sur 11.4</li>
+<li>python 3.8</li>
+<li>cv2 4.2.0</li>
+</ul>
+<p>I`ve tried to:</p>
+<ul>
+<li>Add sleep before <code>ret, frame = video_capture.read()</code></li>
+<li>Change cv2.waitKey() to 0, 1, and 500</li>
+<li>Had tested on my notebook cam, and on phone using IriunWebcam</li>
+<li>Tried different IDEs(Visual code, and PyCharm), and tried to run the
+script in the terminal</li>
+</ul>
+<pre><code>import cv2
+import sys
+import logging as log
+import datetime as dt
+from time import sleep
+
+faceCascade = cv2.CascadeClassifier('/Users/***/Documents/GitHub/FaceAuth/haarcascade_frontalface_default.xml')
+log.basicConfig(filename='webcam.log', level=log.INFO)
+
+video_capture = cv2.VideoCapture(0)  # 0 for phone cam, 1 for pc cam
+anterior = 0
+
+while True:
+    if not video_capture.isOpened():
+        print('Unable to load camera.')
+        sleep(5)
+        pass
+
+    # Capture frame-by-frame
+    ret, frame = video_capture.read()
+
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+
+    faces = faceCascade.detectMultiScale(gray, 1.1, 4)
+
+    # Draw a rectangle around the faces
+    for (x, y, w, h) in faces:
+        cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 255, 0), 2)
+
+    if anterior != len(faces):
+        anterior = len(faces)
+        log.info(&quot;faces: &quot; + str(len(faces)) + &quot; at &quot; + str(dt.datetime.now()))
+
+    # Display the resulting frame
+    cv2.imshow('Video', frame)
+
+    if cv2.waitKey(1) &amp; 0xFF == ord('q'):
+        break
+
+    # Display the resulting frame
+    cv2.imshow('Video', frame)
+
+# When everything is done, release the capture
+video_capture.release()
+cv2.destroyAllWindows()
+
+</code></pre>
+<p><img src=""https://i.sstatic.net/RqrH3.png"" alt=""here"" /> This is my variables in debug breakpoint, before <code>cv2.imshow('Video', frame)</code></p>
+"
+69860495,Multiline regex in pdf file,python|regex|pdf,17340064,conclv_damian,https://stackoverflow.com/users/17340064/conclv-damian,2021-11-06T00:13:10+00:00,https://stackoverflow.com/questions/69860495/multiline-regex-in-pdf-file,CC BY-SA 4.0,"<p>I am interested in extracting some information from some PDF files that look like <a href=""https://www.oni.navy.mil/News/Shipping-Threat-Reports/Archive/FileId/16152/"" rel=""nofollow noreferrer"">this</a>. I only need the information at pages 2 and after which looks like this:</p>
+<ol>
+<li>(U) country: On [date] [text]. (text in brackets)</li>
+</ol>
+<p>This means it always starts with a number a dot a country and finishes with brackets which brackets may also go to the next line too.</p>
+<p>My implementation in python is the following:</p>
+<ol>
+<li>use pdfminer extract_text function to get the whole text.</li>
+<li>Then use re.findall function in the whole text using this regex <code>^\d{1,2}\. \(u\) \w+.\w*.\w*:.* on \d{1,2} \w+.*$</code> with the re.MULTILINE option too.</li>
+</ol>
+<p>I have noticed that this extracts the first line of all the paragraphs that I am interested in, but I cannot find a way to grab everything until the end of the paragraph which is the brackets (.*).</p>
+<p>I was wondering if anyone can provide some help into this. I was hoping I can match this by only one regex. Otherwise I might try split it by line and iterate through each one.</p>
+<p>Thanks in advance.</p>
+"
+69860532,Return Next Pages of Results Based on Tag in API,python|soap|pagination,4480738,nam24,https://stackoverflow.com/users/4480738/nam24,2021-11-06T00:21:06+00:00,https://stackoverflow.com/questions/69860532/return-next-pages-of-results-based-on-tag-in-api,CC BY-SA 4.0,"<p>I am trying to come up with a script that loops and returns all results from an API. The max transactions per call is 500, and there is a tag 'MoreFlag' that is 0 when there are less than or equal to 500 transactions and 1 when there are more than 500 transactions (per page). How can I write the code so that when 'MoreFlag' is 1 go to the next page until the tag changes to 0?</p>
+<p>The API requires a license key and password, but here's a piece of the output.</p>
+<pre><code>r = 0
+station_name = 'ORANGE'
+usageSearchQuery = {
+    'stationName': station_name,
+    'startRecord': 1 + r,
+    'numTransactions': 500
+}
+trans_data = client.service.getTransactionData(usageSearchQuery)
+for c in enumerate(trans_data):
+    print(c)
+</code></pre>
+<p>This returns the following:</p>
+<pre><code>(0, 'responseCode')
+(1, 'responseText')
+(2, 'transactions')
+(3, 'MoreFlag')
+</code></pre>
+<p>Next, if I use this code:</p>
+<pre><code>for c in enumerate(trans_data.transactions):
+    print(trans_data)
+    # add 500 to startRecord
+</code></pre>
+<p>The API returns:</p>
+<pre><code>{
+'responseCode': '100',
+'responseText': 'API input request executed successfully.',
+'transactions': {
+    'transactionData': [
+        {
+            'stationID': '1’,
+            'stationName': 'ORANGE',
+            'transactionID': 178543,
+            'Revenue': 1.38,
+            'companyID': ‘ABC’,
+            'recordNumber': 1
+        },
+        {
+            'stationID': '1’,
+            'stationName': 'ORANGE',
+            'transactionID': 195325,
+            'Revenue': 1.63,
+            'companyID': ‘ABC’,
+            'recordNumber': 2
+        },
+        {
+            'stationID': '1’,
+            'stationName': 'ORANGE',
+            'transactionID': 287006,
+            'Revenue': 8.05,
+            'companyID': ‘ABC’,
+            'recordNumber': 500
+        }
+    ]
+},
+'MoreFlag': 1
+}
+</code></pre>
+<p>The idea is to pull data from trans_data.transactions.transactionData, but I'm getting tripped up when I need more than 500 results, i.e. subsequent pages.</p>
+"
+69860541,Pytorch Tensor MNIST Image Ploting,python|indexing|tensor|pytorch-dataloader,17340092,Nordcus,https://stackoverflow.com/users/17340092/nordcus,2021-11-06T00:23:12+00:00,https://stackoverflow.com/questions/69860541/pytorch-tensor-mnist-image-ploting,CC BY-SA 4.0,"<p>I'm new to PyTorch and have been struggling a little bit with it. I'm trying to plot some MNIST dataset Images and I'm confused about the tensor indexing</p>
+<p>Here's my code:</p>
+<pre><code>from torch.utils.data import DataLoader
+
+train_dataloader = DataLoader(training_data,batch_size=100,shuffle=True)
+test_dataloader = DataLoader(test_data,batch_size=100,shuffle=True)
+
+examples = enumerate(test_dataloader)
+batch_idx, (example_data, example_targets) = next(examples)
+
+examples_idx = np.random.randint(0,high=len(example_data),size=25)
+fig = plt.figure(figsize=(10,8))
+rows, cols = 5,5
+
+for i,j in enumerate(examples_idx):
+  fig.add_subplot(rows,cols,i+1)
+  plt.tight_layout()
+  plt.imshow(example_data[j][0],cmap='gray')
+  plt.title(&quot;Label: %g&quot; %example_targets[j])
+  plt.axis('off')
+plt.show()
+</code></pre>
+<p>I was getting the following error when I tried to plot just
+example_data[j] with only a single indexing:</p>
+<p>Invalid shape (1, 28, 28) for image data</p>
+<p>I did some research and found out that apparently imshow expects a 2D array instead of a 3D one, since example_data[j] is a tensor with a [1,28,28] size. With that being said, I found two workarounds, I can either use np.squeeze(example_data[j)) or example_data[j][0] to make it work. However, I'm confused about the second one. What does this &quot;0&quot; stand for? Is it indexing the channel? If so, since example_data has shape [1,28,28], shouldn't I be indexing the 0 on the front like example_data[0,j] instead of doing it after the j index like before?</p>
+"
+69860559,Rename csv columns according to the choosen dropdown list in streamlit in python,python|csv|streamlit,17340131,app rapido,https://stackoverflow.com/users/17340131/app-rapido,2021-11-06T00:26:52+00:00,https://stackoverflow.com/questions/69860559/rename-csv-columns-according-to-the-choosen-dropdown-list-in-streamlit-in-python,CC BY-SA 4.0,"<p>I am using <code>pandas</code> and <code>streamlit</code> to rename the columns of the csv. And I am new to python. How can I do it in streamlit/python? In JS it can be done via mapping and updating the object. But I wan't to achieve it in python/streamlit.</p>
+<p><code>df.rename(columns={'Name': 'Name', 'Address1': 'Address_1','Address2': 'Address_2','Address3': 'Address_3','Address4': 'Address_4'}, inplace=True)</code></p>
+<p><a href=""https://i.sstatic.net/ILW9D.png"" rel=""nofollow noreferrer"">Desired Output</a></p>
+<p><a href=""https://i.sstatic.net/Vs3ef.png"" rel=""nofollow noreferrer"">Desire Output</a></p>
+"
+69868868,Postgresql not working with django on Macos: El Capitan,python|django|database|postgresql,4710409,Mohammed Baashar,https://stackoverflow.com/users/4710409/mohammed-baashar,2021-11-07T00:05:44+00:00,https://stackoverflow.com/questions/69868868/postgresql-not-working-with-django-on-macos-el-capitan,CC BY-SA 4.0,"<p>I installed Postgresql from the official site (version 4.0), I created a database with &quot;pgAdmin 4&quot;, and tried to connect my django project to it.</p>
+<p>But an error prevented me from the running the django server, the error says:</p>
+<pre><code>Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/db/backends/postgresql/base.py&quot;, line 25, in &lt;module&gt;
+    import psycopg2 as Database
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/psycopg2/__init__.py&quot;, line 51, in &lt;module&gt;
+    from psycopg2._psycopg import (                     # noqa
+ImportError: dlopen(/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/psycopg2/_psycopg.cpython-39-darwin.so, 2): Symbol not found: ____chkstk_darwin
+  Referenced from: /Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/psycopg2/.dylibs/libcrypto.1.1.dylib
+  Expected in: /usr/lib/libSystem.B.dylib
+ in /Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/psycopg2/.dylibs/libcrypto.1.1.dylib
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File &quot;/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/threading.py&quot;, line 973, in _bootstrap_inner
+    self.run()
+  File &quot;/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/threading.py&quot;, line 910, in run
+    self._target(*self._args, **self._kwargs)
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/utils/autoreload.py&quot;, line 53, in wrapper
+    fn(*args, **kwargs)
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/core/management/commands/runserver.py&quot;, line 110, in inner_run
+    autoreload.raise_last_exception()
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/utils/autoreload.py&quot;, line 76, in raise_last_exception
+    raise _exception[1]
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/core/management/__init__.py&quot;, line 357, in execute
+    autoreload.check_errors(django.setup)()
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/utils/autoreload.py&quot;, line 53, in wrapper
+    fn(*args, **kwargs)
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/__init__.py&quot;, line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/apps/registry.py&quot;, line 114, in populate
+    app_config.import_models()
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/apps/config.py&quot;, line 211, in import_models
+    self.models_module = import_module(models_module_name)
+  File &quot;/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/importlib/__init__.py&quot;, line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1030, in _gcd_import
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1007, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 986, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 680, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 850, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 228, in _call_with_frames_removed
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/contrib/auth/models.py&quot;, line 2, in &lt;module&gt;
+    from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/contrib/auth/base_user.py&quot;, line 48, in &lt;module&gt;
+    class AbstractBaseUser(models.Model):
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/db/models/base.py&quot;, line 122, in __new__
+    new_class.add_to_class('_meta', Options(meta, app_label))
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/db/models/base.py&quot;, line 326, in add_to_class
+    value.contribute_to_class(cls, name)
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/db/models/options.py&quot;, line 206, in contribute_to_class
+    self.db_table = truncate_name(self.db_table, connection.ops.max_name_length())
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/db/__init__.py&quot;, line 28, in __getattr__
+    return getattr(connections[DEFAULT_DB_ALIAS], item)
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/db/utils.py&quot;, line 214, in __getitem__
+    backend = load_backend(db['ENGINE'])
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/db/utils.py&quot;, line 111, in load_backend
+    return import_module('%s.base' % backend_name)
+  File &quot;/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/importlib/__init__.py&quot;, line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File &quot;/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/django/db/backends/postgresql/base.py&quot;, line 29, in &lt;module&gt;
+    raise ImproperlyConfigured(&quot;Error loading psycopg2 module: %s&quot; % e)
+django.core.exceptions.ImproperlyConfigured: Error loading psycopg2 module: dlopen(/Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/psycopg2/_psycopg.cpython-39-darwin.so, 2): Symbol not found: ____chkstk_darwin
+  Referenced from: /Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/psycopg2/.dylibs/libcrypto.1.1.dylib
+  Expected in: /usr/lib/libSystem.B.dylib
+ in /Users/yyy/.local/share/virtualenvs/mysite-G0YpajmP/lib/python3.9/site-packages/psycopg2/.dylibs/libcrypto.1.1.dylib
+</code></pre>
+<hr />
+<p>The django project is created inside a &quot;pipenv&quot; virtual environment with the following pip packages installed:</p>
+<pre><code>asgiref            3.4.1
+certifi            2021.10.8
+charset-normalizer 2.0.7
+cPython            0.0.6
+Django             3.1.13
+idna               3.3
+pip                21.2.4
+postgres           4.0
+psycopg2-binary    2.9.1
+psycopg2-pool      1.1
+pymongo            3.12.1
+pytz               2021.3
+requests           2.26.0
+setuptools         58.2.0
+sqlparse           0.4.2
+urllib3            1.26.7
+wheel              0.37.0
+</code></pre>
+<p>I tried other solutions but all of them didn't work.</p>
+<p>Why doesn't postgresql run probably with django on my machine?</p>
+"
+69868873,Use python to send JSON to ElasticSearch Indexing with timestamp field,python|json|elasticsearch,12883372,Luke Patrick,https://stackoverflow.com/users/12883372/luke-patrick,2021-11-07T00:07:17+00:00,https://stackoverflow.com/questions/69868873/use-python-to-send-json-to-elasticsearch-indexing-with-timestamp-field,CC BY-SA 4.0,"<p>I have a script that makes a call to my API and pulls down stock data. I want to save the response from the API as a JSON file and then create an ES index using the 't' field in the response as the Date field/Timestamp.</p>
+<p>I can see the data in my ES cluster but its not indexed and the 't' field is showing as the wrong type. Long instead of Date.</p>
+<p>I'm not sure how best I can index the <code>results</code> as that's whats key for me as I really want to show this as a time series.</p>
+<p><strong>Collector.py</strong></p>
+<pre><code>def collect():
+    import json
+    key = &quot;&quot;
+    url = &quot;https://api&quot;
+    payload={}
+    headers = {}
+    response = requests.request(&quot;GET&quot;, url, headers=headers, data=payload)
+    j = response.json()
+    print (j['results'][1])
+    data = response.text
+    for i in j['results']: 
+        print (i)
+    with open('data.json', 'w', encoding='utf-8') as f:
+        json.dump(j, f, ensure_ascii=False, indent=4)
+    import os, sys
+    from elasticsearch import Elasticsearch
+    directory = '/home/'
+    res = requests.get('http://localhost:9200')    
+    print (res.content)
+    es = Elasticsearch([{'host': 'localhost', 'port': '9200'}])
+    i = 1
+    for filename in os.listdir(directory):
+        if filename.endswith(&quot;.json&quot;):
+         f = open(filename)
+         docket_content = f.read()
+         # Send the data into es
+         es.index(index='core', ignore=400, doc_type='docket', 
+         id=i, body=json.loads(docket_content))
+         i = i + 1
+    return render_template('show.html', data=data)
+</code></pre>
+<p><strong>JSON Response &amp; Contents of data.json</strong></p>
+<pre><code>{
+  &quot;ticker&quot;: &quot;AAPL&quot;,
+  &quot;queryCount&quot;: 10,
+  &quot;resultsCount&quot;: 10,
+  &quot;adjusted&quot;: true,
+  &quot;results&quot;: [
+    {
+      &quot;v&quot;: 1668,
+      &quot;vw&quot;: 151.8826,
+      &quot;a&quot;: 151.8826,
+      &quot;o&quot;: 152,
+      &quot;c&quot;: 151.92,
+      &quot;h&quot;: 152,
+      &quot;l&quot;: 151.75,
+      &quot;t&quot;: 1636012800000,
+      &quot;n&quot;: 70
+    },
+    {
+      &quot;v&quot;: 1467,
+      &quot;vw&quot;: 151.9323,
+      &quot;a&quot;: 151.9059,
+      &quot;o&quot;: 151.95,
+      &quot;c&quot;: 151.96,
+      &quot;h&quot;: 151.96,
+      &quot;l&quot;: 151.89,
+      &quot;t&quot;: 1636012860000,
+      &quot;n&quot;: 60
+    },
+    {
+      &quot;v&quot;: 1096,
+      &quot;vw&quot;: 151.9585,
+      &quot;a&quot;: 151.9195,
+      &quot;o&quot;: 151.96,
+      &quot;c&quot;: 151.94,
+      &quot;h&quot;: 151.96,
+      &quot;l&quot;: 151.94,
+      &quot;t&quot;: 1636012920000,
+      &quot;n&quot;: 64
+    },
+    {
+      &quot;v&quot;: 1303,
+      &quot;vw&quot;: 151.7871,
+      &quot;a&quot;: 151.8889,
+      &quot;o&quot;: 151.77,
+      &quot;c&quot;: 151.73,
+      &quot;h&quot;: 151.77,
+      &quot;l&quot;: 151.73,
+      &quot;t&quot;: 1636013040000,
+      &quot;n&quot;: 70
+    },
+    {
+      &quot;v&quot;: 847,
+      &quot;vw&quot;: 151.8279,
+      &quot;a&quot;: 151.8811,
+      &quot;o&quot;: 151.87,
+      &quot;c&quot;: 151.8,
+      &quot;h&quot;: 151.87,
+      &quot;l&quot;: 151.8,
+      &quot;t&quot;: 1636013100000,
+      &quot;n&quot;: 37
+    },
+    {
+      &quot;v&quot;: 451,
+      &quot;vw&quot;: 151.8722,
+      &quot;a&quot;: 151.8737,
+      &quot;o&quot;: 151.87,
+      &quot;c&quot;: 151.87,
+      &quot;h&quot;: 151.87,
+      &quot;l&quot;: 151.87,
+      &quot;t&quot;: 1636013280000,
+      &quot;n&quot;: 17
+    },
+    {
+      &quot;v&quot;: 5347,
+      &quot;vw&quot;: 151.8021,
+      &quot;a&quot;: 151.8446,
+      &quot;o&quot;: 151.82,
+      &quot;c&quot;: 151.8,
+      &quot;h&quot;: 151.82,
+      &quot;l&quot;: 151.8,
+      &quot;t&quot;: 1636013400000,
+      &quot;n&quot;: 55
+    },
+    {
+      &quot;v&quot;: 2834,
+      &quot;vw&quot;: 151.7431,
+      &quot;a&quot;: 151.8266,
+      &quot;o&quot;: 151.74,
+      &quot;c&quot;: 151.73,
+      &quot;h&quot;: 151.74,
+      &quot;l&quot;: 151.73,
+      &quot;t&quot;: 1636013460000,
+      &quot;n&quot;: 58
+    },
+    {
+      &quot;v&quot;: 615,
+      &quot;vw&quot;: 151.7193,
+      &quot;a&quot;: 151.8226,
+      &quot;o&quot;: 151.73,
+      &quot;c&quot;: 151.68,
+      &quot;h&quot;: 151.73,
+      &quot;l&quot;: 151.68,
+      &quot;t&quot;: 1636013520000,
+      &quot;n&quot;: 22
+    },
+    {
+      &quot;v&quot;: 876,
+      &quot;vw&quot;: 151.717,
+      &quot;a&quot;: 151.8173,
+      &quot;o&quot;: 151.71,
+      &quot;c&quot;: 151.73,
+      &quot;h&quot;: 151.73,
+      &quot;l&quot;: 151.71,
+      &quot;t&quot;: 1636013580000,
+      &quot;n&quot;: 33
+    }
+  ],
+  &quot;status&quot;: &quot;OK&quot;,
+  &quot;request_id&quot;: &quot;2354523452356236&quot;,
+  &quot;count&quot;: 10
+}
+</code></pre>
+<p><strong>elastic index</strong></p>
+<pre><code>core    
+mappings    
+properties  
+a   
+type    &quot;float&quot;
+c   
+type    &quot;float&quot;
+h   
+type    &quot;float&quot;
+l   
+type    &quot;float&quot;
+n   
+type    &quot;long&quot;
+o   
+type    &quot;float&quot;
+t   
+type    &quot;long&quot;
+v   
+type    &quot;long&quot;
+vw  
+type    &quot;float&quot;
+</code></pre>
+"
+69868937,Is there an easy way to detect four near identical images with OpenCV when thresholding is insufficient?,python|opencv|image-processing,17346487,Stevphen,https://stackoverflow.com/users/17346487/stevphen,2021-11-07T00:28:19+00:00,https://stackoverflow.com/questions/69868937/is-there-an-easy-way-to-detect-four-near-identical-images-with-opencv-when-thres,CC BY-SA 4.0,"<p>I'm trying to detect these chevrons from four instances of bluestacks running the same game:</p>
+<p><a href=""https://i.sstatic.net/mk9FN.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/mk9FN.png"" alt=""chevrons"" /></a></p>
+<p>To make it a little easier at a glance to see the differences. These are the same chevrons zoomed. For some reason, bluestacks render them marginally different every time.</p>
+<p><a href=""https://i.sstatic.net/97ETf.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/97ETf.png"" alt=""chevrons zoomed"" /></a></p>
+<p>I've tried to use thresholding and different methods with OpenCV but I need to drop it so low I get too many false positives and the different methods don't seem to make a difference.</p>
+<p>I'm using <code>win32gui</code> for my template:</p>
+<pre><code>class WindowCapture:
+
+    # properties
+    w = 0
+    h = 0
+    hwnd = None
+    cropped_x = 0
+    cropped_y = 0
+    offset_x = 0
+    offset_y = 0
+
+    # constructor
+    def __init__(self, window_name=None):
+        # find the handle for the window we want to capture.
+        # if no window name is given, capture the entire screen
+        if window_name is None:
+            self.hwnd = win32gui.GetDesktopWindow()
+        else:
+            self.hwnd = win32gui.FindWindow(None, window_name)
+            if not self.hwnd:
+                raise Exception('Window not found: {}'.format(window_name))
+
+        # get the window size
+        window_rect = win32gui.GetWindowRect(self.hwnd)
+        self.w = window_rect[2] - window_rect[0]
+        self.h = window_rect[3] - window_rect[1]
+
+        # account for the window border and titlebar and cut them off
+        border_pixels = 8
+        titlebar_pixels = 40
+        self.w = self.w - (border_pixels * 2)
+        self.h = self.h - titlebar_pixels - border_pixels
+        self.cropped_x = border_pixels
+        self.cropped_y = titlebar_pixels
+
+        # set the cropped coordinates offset so we can translate screenshot
+        # images into actual screen positions
+        self.offset_x = window_rect[0] + self.cropped_x
+        self.offset_y = window_rect[1] + self.cropped_y
+
+    def get_screenshot(self):
+
+        # get the window image data
+        wDC = win32gui.GetWindowDC(self.hwnd)
+        dcObj = win32ui.CreateDCFromHandle(wDC)
+        cDC = dcObj.CreateCompatibleDC()
+        dataBitMap = win32ui.CreateBitmap()
+        dataBitMap.CreateCompatibleBitmap(dcObj, self.w, self.h)
+        cDC.SelectObject(dataBitMap)
+        cDC.BitBlt((0, 0), (self.w, self.h), dcObj, (self.cropped_x, self.cropped_y), win32con.SRCCOPY)
+
+        # convert the raw data into a format opencv can read
+        # dataBitMap.SaveBitmapFile(cDC, 'debug.bmp')
+        signedIntsArray = dataBitMap.GetBitmapBits(True)
+        img = np.fromstring(signedIntsArray, dtype='uint8')
+        img.shape = (self.h, self.w, 4)
+
+        # free resources
+        dcObj.DeleteDC()
+        cDC.DeleteDC()
+        win32gui.ReleaseDC(self.hwnd, wDC)
+        win32gui.DeleteObject(dataBitMap.GetHandle())
+        img = img[...,:3]
+        img = np.ascontiguousarray(img)
+
+        return img
+
+    @staticmethod
+    def list_window_names():
+        def winEnumHandler(hwnd, ctx):
+            if win32gui.IsWindowVisible(hwnd):
+                print(hex(hwnd), win32gui.GetWindowText(hwnd))
+        win32gui.EnumWindows(winEnumHandler, None)
+
+    # translate a pixel position on a screenshot image to a pixel position on the screen.
+    # pos = (x, y)
+    def get_screen_position(self, pos):
+        return (pos[0] + self.offset_x, pos[1] + self.offset_y)
+</code></pre>
+<p>And <code>OpenCV</code> and <code>Numpy</code> for my object detection:</p>
+<pre><code>class Vision:
+
+    # properties
+    needle_img = None
+    needle_w = 0
+    needle_h = 0
+    method = None
+
+    # constructor
+    def __init__(self, needle_img_path, method=cv.TM_CCOEFF_NORMED):
+        self.needle_img = cv.imread(needle_img_path, cv.IMREAD_UNCHANGED)
+
+        # Save the dimensions of the needle image
+        self.needle_w = self.needle_img.shape[1]
+        self.needle_h = self.needle_img.shape[0]
+
+        # There are 6 methods to choose from:
+        # TM_CCOEFF, TM_CCOEFF_NORMED, TM_CCORR, TM_CCORR_NORMED, TM_SQDIFF, TM_SQDIFF_NORMED
+        self.method = method
+
+    def find(self, haystack_img, threshold=0.5, debug_mode=None):
+        # run the OpenCV algorithm
+        result = cv.matchTemplate(haystack_img, self.needle_img, self.method)
+
+        # Get the all the positions from the match result that exceed our threshold
+        locations = np.where(result &gt;= threshold)
+        locations = list(zip(*locations[::-1]))
+        rectangles = []
+        for loc in locations:
+            rect = [int(loc[0]), int(loc[1]), self.needle_w, self.needle_h]
+            # Add every box to the list twice in order to retain single (non-overlapping) boxes
+            rectangles.append(rect)
+            rectangles.append(rect)
+        # Apply group rectangles
+        rectangles, weights = cv.groupRectangles(rectangles, groupThreshold=1, eps=0.5)
+
+        points = []
+        if len(rectangles):
+            line_color = (0, 255, 0)
+            line_type = cv.LINE_4
+            marker_color = (255, 0, 255)
+            marker_type = cv.MARKER_CROSS
+
+            # Loop over all the rectangles
+            for (x, y, w, h) in rectangles:
+
+                # Determine the center position
+                center_x = x + int(w/2)
+                center_y = y + int(h/2)
+                # Save the points
+                points.append((center_x, center_y))
+
+                if debug_mode == 'rectangles':
+                    # Determine the box position
+                    top_left = (x, y)
+                    bottom_right = (x + w, y + h)
+                    # Draw the box
+                    cv.rectangle(haystack_img, top_left, bottom_right, color=line_color, 
+                                lineType=line_type, thickness=2)
+                elif debug_mode == 'points':
+                    # Draw the center point
+                    cv.drawMarker(haystack_img, (center_x, center_y), 
+                                color=marker_color, markerType=marker_type, 
+                                markerSize=40, thickness=2)
+
+        return points
+</code></pre>
+<p>And then I'm calling the match like this:</p>
+<pre><code>chevronsicon = Vision('chevrons.jpg')
+# checks for chevrons 
+chevron = chevronsicon.find(screenshotCropped, 0.86, 'points')
+# mouse controls
+if chevrons : 
+    py.moveTo(chevrons[0])
+</code></pre>
+<p>Thresholding and different OpenCV methods have worked every single time I've come across this issue previously. I was considering using a gaussian function to blur the edges and then canny to see if I could get a consistent match but I'm not sure if that's overworking what might be a very simple answer I'm simply not aware of.</p>
+<p>Is there an easier way to detect these?</p>
+"
+69868951,websocket server/client only works on LAN,javascript|python|websocket,12922710,John Jorgensen,https://stackoverflow.com/users/12922710/john-jorgensen,2021-11-07T00:32:23+00:00,https://stackoverflow.com/questions/69868951/websocket-server-client-only-works-on-lan,CC BY-SA 4.0,"<p>I'm trying to make a chat server with a web client and python backend. Everything works fine on the local network (both localhost and different computers under the same router). However, when I try to connect with my external IP it doesn't work. (this is true for both a JavaScript and Python client). The external port is forwarded on TCP.</p>
+<p>Backend server content is the basic server shown on the documentation for the Python websockets library.
+Client is a JS oneliner that is only trying to connect: <code>var client = new WebSocket(&quot;ws://ip:port&quot;);</code></p>
+<p>EDIT: I'm actually stupid. I thought you could access the external IP on the local network and it would have the same effect. I believed this because ssh works that way.</p>
+"
+69868958,Pandas nan not treated as string,python|pandas|type-conversion,10112162,Elias Knudsen,https://stackoverflow.com/users/10112162/elias-knudsen,2021-11-07T00:34:57+00:00,https://stackoverflow.com/questions/69868958/pandas-nan-not-treated-as-string,CC BY-SA 4.0,"<p>I have a csv file containing multiuple crypto currencies like this. Column 2 to 4 is id, symbol, name.</p>
+<pre><code>6201,nano-dogecoin,indc,Nano Dogecoin
+6202,nano-shiba-inu,NanoShiba,Nano Shiba Inu
+6203,nantrade,nan,NanTrade
+6204,naos-finance,naos,NAOS Finance
+6205,napoleon-x,npx,Napoleon X
+</code></pre>
+<p>I have a function where i get ids by symbols like this:</p>
+<pre><code>def symbols_to_ids(self, symbols):
+    ids = []
+    df = pd.read_csv(os.getcwd() + &quot;/Backtester/Results/Misc/allcoins.csv&quot;)
+    for index, row in df.iterrows():
+        for symbol in symbols:
+            
+            if str(row[&quot;symbol&quot;].lower()) == str(symbol.lower()):
+                
+                ids.append(row[&quot;id&quot;])
+    return ids
+</code></pre>
+<p>However i get an error because the one of the symbols is nan. I am pretty sure it gets treated as a float, since this error gets thrown when the row symbol is nan:</p>
+<blockquote>
+<pre><code>  if str(row[&quot;symbol&quot;].lower()) == str(symbol.lower()):
+AttributeError: 'float' object has no attribute 'lower'
+</code></pre>
+</blockquote>
+<p>I tried to convert it to string, but it does not work. I think this could be solved in pandas, but I dont know how.</p>
+"
+69868969,How to reduce the tk.Listbox shown values and add scrollbar,python|tkinter,3458191,FotisK,https://stackoverflow.com/users/3458191/fotisk,2021-11-07T00:37:01+00:00,https://stackoverflow.com/questions/69868969/how-to-reduce-the-tk-listbox-shown-values-and-add-scrollbar,CC BY-SA 4.0,"<p>I am trying to add a scrollbar to a listbox in tkinter and also reduce the amount of values to 2 or 3 that are shown in the listbox.</p>
+<p>My code at the moment shows the listbox with all the inserted values and without a scrollbar although I have created one according to some reads:</p>
+<pre><code>from Tkinter import *
+import tkMessageBox
+import Tkinter
+
+root = Tkinter.Tk()
+// some more tkinter items
+// using a grid of 4 columns and 9 rows
+// the first one rows are simple tkinter objects
+yScroll = Scrollbar(root, orient=VERTICAL) // vertical scrollbar for the list_prio
+yScroll.grid(row=6, column=2, sticky='ns')
+ 
+list_prio = Listbox(root)
+list_prio.insert(1, &quot;low&quot;)
+list_prio.insert(2, &quot;low+&quot;)
+list_prio.insert(3, &quot;normal&quot;)
+list_prio.insert(4, &quot;normal+&quot;)
+list_prio.insert(5, &quot;high&quot;)
+list_prio.insert(6, &quot;high+&quot;)
+list_prio.insert(7, &quot;very-high&quot;)
+list_prio.insert(8, &quot;very-high+&quot;)
+list_prio.select_set(3)
+list_prio.grid(row=6, rowspan=9, column=1)
+list_prio.config(yscrollcommand=yScroll.set, width=10)
+yScroll.config(command=list_prio.yview)
+
+root.mainloop()
+</code></pre>
+<p>The above code will show this result:
+<a href=""https://i.sstatic.net/9Hesp.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/9Hesp.png"" alt=""enter image description here"" /></a></p>
+<p>I can observe the upper and lower edge of the scrollbar under the text &quot;Select amount&quot; and under the slider on the right.</p>
+<p>What am I doing wrong and how can I make to show only 3 choices in the listbox (although I have 8)?</p>
+<p>I did some updates in my code:</p>
+<pre><code>...
+yScroll = Scrollbar(root, orient=VERTICAL)
+yScroll.grid(row=6, rowspan=9, column=1, sticky='ns')
+ 
+list_prio = Listbox(root, height=6, width=19)
+list_prio.insert(1, &quot;low&quot;)
+list_prio.insert(2, &quot;low+&quot;)
+list_prio.insert(3, &quot;normal&quot;)
+list_prio.insert(4, &quot;normal+&quot;)
+list_prio.insert(5, &quot;high&quot;)
+list_prio.insert(6, &quot;high+&quot;)
+list_prio.insert(7, &quot;very-high&quot;)
+list_prio.insert(8, &quot;very-high+&quot;)
+list_prio.select_set(3)
+list_prio.grid(row=6, rowspan=9, column=1, sticky='nw')
+list_prio.config(yscrollcommand=yScroll.set)
+yScroll.config(command=list_prio.yview)
+    
+label_amount = Label(root, text=&quot;Select amount:&quot;)
+label_amount.grid(row=5, column=1, sticky='ne')
+ 
+amount = DoubleVar()
+scale = Scale(root, from_=1, to=8, variable=amount)
+scale.grid(row=6, rowspan=4, column=1, sticky='ne')
+</code></pre>
+<p>Which gives the below result, but still not very satisfied, because now it is to close to the radiobuttons, see:
+<a href=""https://i.sstatic.net/OCQ0T.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/OCQ0T.png"" alt=""enter image description here"" /></a></p>
+<p>It is better then before but I would like to have this listbox + scrollbar (in column 1) with some more space between the radiobuttons (column 0).</p>
+"
+69868981,how to merge multiple subtitle files in python?,python|merge,14738980,japey49036m,https://stackoverflow.com/users/14738980/japey49036m,2021-11-07T00:40:23+00:00,https://stackoverflow.com/questions/69868981/how-to-merge-multiple-subtitle-files-in-python,,"<p>I have a batch of files &quot;srt&quot; I want to merge</p>
+<p>sub1.srt</p>
+<pre><code>1
+00:00:21,601 --&gt; 00:00:24,130
+- What happened? - It's a mess, I heard.
+
+2
+00:00:24,131 --&gt; 00:00:25,900
+- What's that? - Dead bodies?
+
+3
+00:00:25,901 --&gt; 00:00:28,839
+- What's going on? - I wish I knew.
+</code></pre>
+<p>sub2.srt</p>
+<pre><code>1
+00:00:28,840 --&gt; 00:00:31,310
+No one knows. They won't say.
+
+2
+00:00:31,311 --&gt; 00:00:35,276
+- My gosh. - How can so many die?
+
+3
+00:00:45,191 --&gt; 00:00:46,556
+When you starve,
+</code></pre>
+<p>after merge</p>
+<pre><code>1
+00:00:21,601 --&gt; 00:00:24,130
+- What happened? - It's a mess, I heard.
+
+2
+00:00:24,131 --&gt; 00:00:25,900
+- What's that? - Dead bodies?
+
+3
+00:00:25,901 --&gt; 00:00:28,839
+- What's going on? - I wish I knew.
+
+4
+00:00:28,840 --&gt; 00:00:31,310
+No one knows. They won't say.
+
+5
+00:00:31,311 --&gt; 00:00:35,276
+- My gosh. - How can so many die?
+
+6
+00:00:45,191 --&gt; 00:00:46,556
+When you starve,
+</code></pre>
+<p>I found this script that it works The problem is in the numbers The subtitle are not in order</p>
+<pre><code>filenames = ['sub1.srt', 'sub2.srt']
+with open('output_file.srt', 'w') as outfile:
+    for fname in filenames:
+        with open(fname) as infile:
+            for line in infile:
+                outfile.write(line)
+</code></pre>
+<p>appear unordered</p>
+<pre><code>1
+2
+3
+1
+2
+3
+</code></pre>
+<p>how to fix?</p>
+"
