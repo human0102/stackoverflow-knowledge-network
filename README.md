@@ -113,22 +113,22 @@ python -B -m unittest discover -s tests -v
 
 ## Compare Bloom’s levels across 2021–2026
 
-To contextualize the November 2026 `python` sample, [collect_era_samples.py](collect_era_samples.py) collects matched November 1–7 samples from 2021 through 2025 by taking the first 7 `python` questions created on each UTC day (`n = 49` per year, matching all 49 questions in November 2026; `n = 294` total). Surviving weekly `python` question counts dropped from `4,393` (Nov 2021) and `4,396` (Nov 2022) to `1,520` (Nov 2023), `601` (Nov 2024), `149` (Nov 2025), and `49` (Nov 2026). All historical samples were labeled with the same ACM CCECC Bloom’s rubric in [question_labels_2021.csv](results/question_labels_2021.csv) through [question_labels_2025.csv](results/question_labels_2025.csv).
+To contextualize the November 2026 `python` sample with tighter confidence intervals, [collect_era_samples.py](collect_era_samples.py) collects full-November (`Nov 1–30`) cohorts across 2021–2026: the first 5 `python` questions per UTC day in 2021–2025 (`n = 150` each, `149` in 2025) and all `152` surviving questions in November 2026 (`n = 901` labeled total, preserving all 49 core Nov 1–7, 2026 labels verbatim). Surviving full-November `python` question counts dropped 99.2% from `19,865` (Nov 2021) and `18,628` (Nov 2022) to `6,648` (Nov 2023), `2,498` (Nov 2024), `624` (Nov 2025), and `152` (Nov 2026). All six cohorts were labeled with the same ACM CCECC Bloom’s rubric in [question_labels_2021_nov.csv](results/question_labels_2021_nov.csv) through [question_labels_2026_nov.csv](results/question_labels_2026_nov.csv).
 
-Run these commands from the repository root to regenerate [bloom_era_trend.png](results/bloom_era_trend.png) offline and validate all six label tables with [test_bloom_trend.py](tests/test_bloom_trend.py).
+Run these commands from the repository root to regenerate [bloom_era_trend.png](results/bloom_era_trend.png) offline and validate all label tables with [test_bloom_trend.py](tests/test_bloom_trend.py).
 
 ```sh
 python plot_bloom_trend.py results/bloom_era_trend.png
 python -B -m unittest discover -s tests -v
 ```
 
-| Bloom’s level | Nov 2021 | Nov 2022 | Nov 2023 | Nov 2024 | Nov 2025 | Nov 2026 |
+| Bloom’s level | Nov 2021 (`n=150`) | Nov 2022 (`n=150`) | Nov 2023 (`n=150`) | Nov 2024 (`n=150`) | Nov 2025 (`n=149`) | Nov 2026 (`n=152`) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Remembering | 2 (4.1%) | 1 (2.0%) | 1 (2.0%) | 0 (0.0%) | 0 (0.0%) | 1 (2.0%) |
-| Understanding | 2 (4.1%) | 3 (6.1%) | 3 (6.1%) | 2 (4.1%) | 3 (6.1%) | 3 (6.1%) |
-| Applying | 23 (46.9%) | 27 (55.1%) | 23 (46.9%) | 17 (34.7%) | 11 (22.4%) | 16 (32.7%) |
-| Analyzing | 18 (36.7%) | 16 (32.7%) | 17 (34.7%) | 22 (44.9%) | 20 (40.8%) | 18 (36.7%) |
-| Evaluating | 3 (6.1%) | 1 (2.0%) | 3 (6.1%) | 5 (10.2%) | 10 (20.4%) | 6 (12.2%) |
-| Creating | 1 (2.0%) | 1 (2.0%) | 2 (4.1%) | 3 (6.1%) | 5 (10.2%) | 5 (10.2%) |
+| Remembering | 7 (4.7%) | 2 (1.3%) | 1 (0.7%) | 5 (3.3%) | 5 (3.4%) | 4 (2.6%) |
+| Understanding | 3 (2.0%) | 4 (2.7%) | 8 (5.3%) | 2 (1.3%) | 10 (6.7%) | 10 (6.6%) |
+| Applying | 60 (40.0%) | 69 (46.0%) | 51 (34.0%) | 44 (29.3%) | 32 (21.5%) | 44 (28.9%) |
+| Analyzing | 67 (44.7%) | 65 (43.3%) | 76 (50.7%) | 79 (52.7%) | 73 (49.0%) | 73 (48.0%) |
+| Evaluating | 7 (4.7%) | 7 (4.7%) | 8 (5.3%) | 15 (10.0%) | 21 (14.1%) | 14 (9.2%) |
+| Creating | 6 (4.0%) | 3 (2.0%) | 6 (4.0%) | 5 (3.3%) | 8 (5.4%) | 7 (4.6%) |
 
-Across the six November 1–7 cohorts, routine `Applying` questions averaged 51.0% before ChatGPT (`2021–2022`) before dropping to 22.4%–34.7% in `2024–2026`, `Analyzing` remained the steady core (32.7%–44.9%), and combined `Evaluating + Creating` rose from 4.1%–8.2% (`2021–2022`) to 16.3%–30.6% (`2024–2026`). Weekly totals reflect non-deleted questions returned by the Stack Exchange API at collection time.
+Across the six full-November cohorts (`n = 901`), routine `Applying` questions fell from an average of 43.0% before ChatGPT (`2021–2022`) to 21.5%–34.0% in `2023–2026`, `Analyzing` rose from ~44% to 48.0%–52.7% as the dominant category, and combined `Evaluating + Creating` roughly doubled from 6.7%–8.7% (`2021–2022`) to 13.3%–19.5% (`2024–2026`). Panel B includes 95% Wilson confidence intervals showing that the pre- vs. post-2022 shift is well outside sampling error while the `2025 → 2026` fluctuation sits within overlapping confidence bounds. Monthly totals reflect non-deleted questions returned by the Stack Exchange API at collection time.
