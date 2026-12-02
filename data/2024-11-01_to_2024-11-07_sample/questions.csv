@@ -1,0 +1,2374 @@
+question_id,title,tags,user_id,author,author_url,created_utc,url,content_license,body_html
+79146647,Can't install TTS on AWS instance t3-large,python|amazon-web-services|text-to-speech,16791732,Tobi ,https://stackoverflow.com/users/16791732/tobi,2024-11-01T00:27:26+00:00,https://stackoverflow.com/questions/79146647/cant-install-tts-on-aws-instance-t3-large,CC BY-SA 4.0,"<p>I'm currently working on a project which need to upload and run a django project on AWS window instance. I have tested this project and run well on my desktop and laptop have no issue at all. However, when I uploaded to AWS I can't install the TTS library which is a requirement for the project. First, I used Python 3.11.9 then I downgraded to 3.10.8 because I heard it is more stable. I also installed C++ v14 with window 11 SDK already. The error appeared when installing Spacy. I try install Spacy alone and it work fine, but it got error when building wheel. My guess is either the SDK version not install correctly or the instance type is not strong enough (I'm currently using t3-large). Have any one encounter this issue please help. Thanks in advance.</p>
+<pre><code>    Using cached spacy-3.0.6.tar.gz (7.1 MB)
+    Installing build dependencies ... done
+      Getting requirements to build wheel ... error
+      error: subprocess-exited-with-error
+
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─&gt; [164 lines of output]
+
+      Error compiling Cython file:
+      ------------------------------------------------------------
+      ...
+          int length
+
+
+      cdef class Vocab:
+          cdef Pool mem
+          cpdef readonly StringStore strings
+                ^
+      ------------------------------------------------------------
+
+      spacy\vocab.pxd:28:10: Variables cannot be declared with 'cpdef'. Use 'cdef' instead.
+
+      Error compiling Cython file:
+      ------------------------------------------------------------
+      ...
+
+
+      cdef class Vocab:
+          cdef Pool mem
+          cpdef readonly StringStore strings
+          cpdef public Morphology morphology
+                ^
+      ------------------------------------------------------------
+
+      spacy\vocab.pxd:29:10: Variables cannot be declared with 'cpdef'. Use 'cdef' instead.
+
+      Error compiling Cython file:
+      ------------------------------------------------------------
+      ...
+
+      cdef class Vocab:
+          cdef Pool mem
+          cpdef readonly StringStore strings
+          cpdef public Morphology morphology
+          cpdef public object vectors
+                ^
+      ------------------------------------------------------------
+
+      spacy\vocab.pxd:30:10: Variables cannot be declared with 'cpdef'. Use 'cdef' instead.
+
+      Error compiling Cython file:
+      ------------------------------------------------------------
+      ...
+      cdef class Vocab:
+          cdef Pool mem
+          cpdef readonly StringStore strings
+          cpdef public Morphology morphology
+          cpdef public object vectors
+          cpdef public object _lookups
+                ^
+      ------------------------------------------------------------
+
+      spacy\vocab.pxd:31:10: Variables cannot be declared with 'cpdef'. Use 'cdef' instead.
+
+      Error compiling Cython file:
+      ------------------------------------------------------------
+      ...
+          cdef Pool mem
+          cpdef readonly StringStore strings
+          cpdef public Morphology morphology
+          cpdef public object vectors
+          cpdef public object _lookups
+          cpdef public object writing_system
+                ^
+      ------------------------------------------------------------
+
+      spacy\vocab.pxd:32:10: Variables cannot be declared with 'cpdef'. Use 'cdef' instead.
+
+      Error compiling Cython file:
+      ------------------------------------------------------------
+      ...
+          cpdef readonly StringStore strings
+          cpdef public Morphology morphology
+          cpdef public object vectors
+          cpdef public object _lookups
+          cpdef public object writing_system
+          cpdef public object get_noun_chunks
+                ^
+      ------------------------------------------------------------
+
+      spacy\vocab.pxd:33:10: Variables cannot be declared with 'cpdef'. Use 'cdef' instead.
+
+      Error compiling Cython file:
+      ------------------------------------------------------------
+      ...
+          cdef float prior_prob
+
+
+      cdef class KnowledgeBase:
+          cdef Pool mem
+          cpdef readonly Vocab vocab
+                ^
+      ------------------------------------------------------------
+
+      spacy\kb.pxd:31:10: Variables cannot be declared with 'cpdef'. Use 'cdef' instead.
+      Copied C:\Users\Administrator\AppData\Local\Temp\2\pip-install-kxff7n82\spacy_67c11f539ddc49f59b8b663ae8274dab\setup.cfg -&gt; C:\Users\Administrator\AppData\Local\Temp\2\pip-install-kxff7n82\spacy_67c11f539ddc49f59b8b663ae8274dab\spacy\tests\package
+      Copied C:\Users\Administrator\AppData\Local\Temp\2\pip-install-kxff7n82\spacy_67c11f539ddc49f59b8b663ae8274dab\pyproject.toml -&gt; C:\Users\Administrator\AppData\Local\Temp\2\pip-install-kxff7n82\spacy_67c11f539ddc49f59b8b663ae8274dab\spacy\tests\package
+      Cythonizing sources
+      Compiling spacy/training/example.pyx because it changed.
+      Compiling spacy/parts_of_speech.pyx because it changed.
+      Compiling spacy/strings.pyx because it changed.
+      Compiling spacy/lexeme.pyx because it changed.
+      Compiling spacy/vocab.pyx because it changed.
+      Compiling spacy/attrs.pyx because it changed.
+      Compiling spacy/kb.pyx because it changed.
+      Compiling spacy/ml/parser_model.pyx because it changed.
+      Compiling spacy/morphology.pyx because it changed.
+      Compiling spacy/pipeline/dep_parser.pyx because it changed.
+      Compiling spacy/pipeline/morphologizer.pyx because it changed.
+      Compiling spacy/pipeline/multitask.pyx because it changed.
+      Compiling spacy/pipeline/ner.pyx because it changed.
+      Compiling spacy/pipeline/pipe.pyx because it changed.
+      Compiling spacy/pipeline/trainable_pipe.pyx because it changed.
+      Compiling spacy/pipeline/sentencizer.pyx because it changed.
+      Compiling spacy/pipeline/senter.pyx because it changed.
+      Compiling spacy/pipeline/tagger.pyx because it changed.
+      Compiling spacy/pipeline/transition_parser.pyx because it changed.
+      Compiling spacy/pipeline/_parser_internals/arc_eager.pyx because it changed.
+      Compiling spacy/pipeline/_parser_internals/ner.pyx because it changed.
+      Compiling spacy/pipeline/_parser_internals/nonproj.pyx because it changed.
+      Compiling spacy/pipeline/_parser_internals/_state.pyx because it changed.
+      Compiling spacy/pipeline/_parser_internals/stateclass.pyx because it changed.
+      Compiling spacy/pipeline/_parser_internals/transition_system.pyx because it changed.
+      Compiling spacy/pipeline/_parser_internals/_beam_utils.pyx because it changed.
+      Compiling spacy/tokenizer.pyx because it changed.
+      Compiling spacy/training/align.pyx because it changed.
+      Compiling spacy/training/gold_io.pyx because it changed.
+      Compiling spacy/tokens/doc.pyx because it changed.
+      Compiling spacy/tokens/span.pyx because it changed.
+      Compiling spacy/tokens/token.pyx because it changed.
+      Compiling spacy/tokens/span_group.pyx because it changed.
+      Compiling spacy/tokens/graph.pyx because it changed.
+      Compiling spacy/tokens/morphanalysis.pyx because it changed.
+      Compiling spacy/tokens/_retokenize.pyx because it changed.
+      Compiling spacy/matcher/matcher.pyx because it changed.
+      Compiling spacy/matcher/phrasematcher.pyx because it changed.
+      Compiling spacy/matcher/dependencymatcher.pyx because it changed.
+      Compiling spacy/symbols.pyx because it changed.
+      Compiling spacy/vectors.pyx because it changed.
+      [ 1/41] Cythonizing spacy/attrs.pyx
+      [ 2/41] Cythonizing spacy/kb.pyx
+      Traceback (most recent call last):
+        File &quot;C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py&quot;, line 353, in &lt;module&gt;
+          main()
+        File &quot;C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py&quot;, line 335, in main
+          json_out['return_val'] = hook(**hook_input['kwargs'])
+        File &quot;C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py&quot;, line 118, in get_requires_for_build_wheel
+          return hook(config_settings)
+        File &quot;C:\Users\Administrator\AppData\Local\Temp\2\pip-build-env-qx2w3xqu\overlay\Lib\site-packages\setuptools\build_meta.py&quot;, line 333, in get_requires_for_build_wheel
+          return self._get_build_requires(config_settings, requirements=[])
+        File &quot;C:\Users\Administrator\AppData\Local\Temp\2\pip-build-env-qx2w3xqu\overlay\Lib\site-packages\setuptools\build_meta.py&quot;, line 303, in _get_build_requires
+          self.run_setup()
+        File &quot;C:\Users\Administrator\AppData\Local\Temp\2\pip-build-env-qx2w3xqu\overlay\Lib\site-packages\setuptools\build_meta.py&quot;, line 319, in run_setup
+          exec(code, locals())
+        File &quot;&lt;string&gt;&quot;, line 224, in &lt;module&gt;
+        File &quot;&lt;string&gt;&quot;, line 211, in setup_package
+        File &quot;C:\Users\Administrator\AppData\Local\Temp\2\pip-build-env-qx2w3xqu\overlay\Lib\site-packages\Cython\Build\Dependencies.py&quot;, line 1154, in cythonize
+          cythonize_one(*args)
+        File &quot;C:\Users\Administrator\AppData\Local\Temp\2\pip-build-env-qx2w3xqu\overlay\Lib\site-packages\Cython\Build\Dependencies.py&quot;, line 1321, in cythonize_one
+          raise CompileError(None, pyx_file)
+      Cython.Compiler.Errors.CompileError: spacy/kb.pyx
+      [end of output]
+
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+error: subprocess-exited-with-error
+
+× Getting requirements to build wheel did not run successfully.
+│ exit code: 1
+╰─&gt; See above for output.
+
+note: This error originates from a subprocess, and is likely not a problem with pip.
+</code></pre>
+"
+79146729,Airflow DAG to retry if any of the Airflow Tasks fails,python|exception|airflow|retry-logic,1495652,awakener1986,https://stackoverflow.com/users/1495652/awakener1986,2024-11-01T01:35:12+00:00,https://stackoverflow.com/questions/79146729/airflow-dag-to-retry-if-any-of-the-airflow-tasks-fails,CC BY-SA 4.0,"<p>Would like to ask a Airflow question , currently when we set on the DAG default args to retry 5 times
+if failure happens</p>
+<pre><code>   default_args = {
+        'owner': 'testing',
+        'retries': 5,
+        'retry_delay': timedelta(minutes=1)
+    }
+</code></pre>
+<p>so what happens now is that if any tasks on the DAG fails it will retry on the tasks. Would like to know if there is any way to set if anyone of the tasks fails to restart the entire DAG instead ?</p>
+<p>Test DAG</p>
+<p>task1 --&gt; task2 --&gt; task3 --&gt; task4</p>
+<p>so for example if tasks 3 has occurred failure , i would like it to start from task1 again . would that be possible ??</p>
+<p>Thank you</p>
+"
+79146738,How do I animate a point moving over a grid without it becoming a line?,python|matplotlib,17852756,Amber,https://stackoverflow.com/users/17852756/amber,2024-11-01T01:43:50+00:00,https://stackoverflow.com/questions/79146738/how-do-i-animate-a-point-moving-over-a-grid-without-it-becoming-a-line,CC BY-SA 4.0,"<p>I have two sets of x,y coordinates that describe the motions of two planets orbiting the sun over time. My assignment asks me to animate this data in Python using Matplotlib, but my syllabus doesn't cover it well. I've managed to animate the trajectory with the help of <a href=""https://matplotlib.org/stable/users/explain/animations/animations.html"" rel=""nofollow noreferrer"">MatPlotLib's documentation</a>, but I am unable to display a moving dot at the current locations of the planets:</p>
+<pre><code>import matplotlib.pylab as plt
+import matplotlib.animation as animation
+
+earthx = planetRs[0][0] #these are arrays of x and y coordinates of Earth and Mars
+earthy = planetRs[0][1]
+marsx = planetRs[2][0]
+marsy = planetRs[2][1]
+
+
+fig, ax = plt.subplots()
+
+line1 = ax.plot(marsx[0], marsy[0], label='Mars')[0]
+line2 = ax.plot(earthx[0], earthy[0], label='Earth')[0]
+ax.set(xlim=[-2, 2], ylim=[-2, 2], xlabel='X position', ylabel='Y position')
+ax.legend()
+
+def update(frame):
+    line1.set_xdata(marsx[:frame])
+    line1.set_ydata(marsy[:frame])
+    line2.set_xdata(earthx[:frame])
+    line2.set_ydata(earthy[:frame])
+    return line1, line2
+
+ani = animation.FuncAnimation(fig=fig, func=update, frames=60, interval=30)
+plt.close()
+ani
+</code></pre>
+<p>Every time I try, it becomes a line with dots at each x,y coordinate. I want the dots to merely show the most recent x,y location of both planets. Could someone help me out?</p>
+"
+79146794,CORS error on Azure Storage calls from Javascript to commit chunked uploads,javascript|python|cors|azure-blob-storage,1111088,rikitikitik,https://stackoverflow.com/users/1111088/rikitikitik,2024-11-01T02:38:35+00:00,https://stackoverflow.com/questions/79146794/cors-error-on-azure-storage-calls-from-javascript-to-commit-chunked-uploads,CC BY-SA 4.0,"<p>I want users to upload a huge file directly into Azure Storage. I have a Flask Python web app but I do not want the file to be uploaded into my web server due to size constraints.</p>
+<p>When the user has selected the file they want to upload and clicks the upload button, the following happens:</p>
+<ol>
+<li>An API is called that generates a SAS URL and a blob name to assign to the file to be uploaded. The code that generates both is:</li>
+</ol>
+<pre><code>    blob_name = str(uuid.uuid4())  
+
+    container_name = os.environ[default_container_name_setting]
+
+    sas = generate_blob_sas(account_name=service.account_name,
+                            account_key=access_key,
+                            container_name=container_name,
+                            blob_name=blob_name,
+                            permission=BlobSasPermissions(write=True, read=True, create=True),
+                            expiry=datetime.utcnow() + timedelta(hours=2)) 
+
+    sas_url = 'https://' + service.account_name + '.blob.core.windows.net/' + container_name + '/' + blob_name + '?' + sas
+    return sas_url, blob_name
+</code></pre>
+<ol start=""2"">
+<li>The file is then uploaded in chunks via Javascript:</li>
+</ol>
+<pre><code>const chunkSize = 1024 * 1024 * 20; 
+const totalChunks = Math.ceil(file.size / chunkSize);
+const blockIds = []; // Array to hold block IDs
+
+for (let i = 0; i &lt; totalChunks; i++) {
+    const start = i * chunkSize;
+    const end = Math.min(start + chunkSize, file.size);
+    const chunk = file.slice(start, end);
+    const blockId = btoa(&quot;block-&quot; + i); // Base64 encode block ID
+    blockIds.push(blockId);
+
+    // Upload each chunk
+    const uploadResponse = await fetch(sas_url + &quot;&amp;comp=block&amp;blockid=&quot; + blockId, {
+        method: &quot;PUT&quot;,
+        headers: {
+            &quot;x-ms-blob-type&quot;: &quot;BlockBlob&quot;,
+            &quot;Content-Type&quot;: file.type
+        },
+        body: chunk
+    });
+
+    if (!uploadResponse.ok) {
+        return false;
+    }
+}
+</code></pre>
+<p>It works up to this point. However, the next step is to tell Azure to put the chunks together, still via Javascript:</p>
+<pre><code>const commitResponse = await fetch(sas_url + &quot;&amp;comp=commitBlockList&quot;, {
+    method: &quot;PUT&quot;,
+    headers: {
+        &quot;Content-Type&quot;: &quot;application/xml&quot;,
+        &quot;x-ms-version&quot;: &quot;2020-10-02&quot;,
+        &quot;Content-Length&quot;: &quot;0&quot;
+    },
+    body: `&lt;BlockList&gt;${blockIds.map(id =&gt; `&lt;Latest&gt;${id}&lt;/Latest&gt;`).join('')}&lt;/BlockList&gt;`
+});
+
+if (!commitResponse.ok) {
+    throw new Error(&quot;Failed to commit blocks to blob.&quot;);
+}
+</code></pre>
+<p>I always get a CORS error at this point:</p>
+<blockquote>
+<p>Access to fetch at 'https://xxx.blob.core.windows.net/container/e07d13fa-bcd6-45cf-9eea-3295e17dc567?se=2024-11-01T04%2A18%3B30Q&amp;sp=rcw&amp;sv=2024-11-04&amp;sr=b&amp;sig=Cudr...&amp;comp=commitBlockList' from origin 'http://localhost:4449' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.</p>
+</blockquote>
+<p>I know I have properly set the CORS in Azure Storage because the upload part works.</p>
+<p>Under Blob Service tab, I have added my localhost origin, with allowed methods GET, POST, OPTIONS, and PUT.</p>
+<p>I have tried regenerating another SAS Url with the retrieved Blob name but I'm still getting the CORS error.</p>
+<p>What am I missing?</p>
+<p>Update: I have narrowed down the CORS error to the query string &quot;&amp;comp=commitBlockList&quot; added to the SAS URL in the commit step. I still don't know how to resolve it, though.</p>
+"
+79146802,Adding Lists to DataFrame as rows,python|pandas|dataframe,21926611,Tex,https://stackoverflow.com/users/21926611/tex,2024-11-01T02:45:08+00:00,https://stackoverflow.com/questions/79146802/adding-lists-to-dataframe-as-rows,CC BY-SA 4.0,"<p>I have a program that calls yfinance to get some stock data for a list of ticker symbols. I use ThreadPoolExecutor to process the yfinance call and a list of data is returned for each ticker.</p>
+<pre><code>#!/usr/bin/env python
+import sys
+import yfinance as yf
+from concurrent.futures import ThreadPoolExecutor
+import pandas as pd
+
+def get_stats(ticker):
+    info = yf.Tickers(ticker).tickers[ticker].info
+    data = [ticker, info['volume']/info['floatShares'], info['floatShares']]
+    return data
+
+ticker_list = sys.argv[1:]
+ticker_list = ['AAPL', 'AMZN', 'GOOG']
+ticker_list = [item.upper() for item in ticker_list]
+
+table_title = ['Symbol', 'FTR', 'Float']
+df = pd.DataFrame(columns = table_title)
+
+with ThreadPoolExecutor() as executor:
+    results = list(executor.map(get_stats, ticker_list))
+    df.loc[len(df)] = results
+
+print(df)
+</code></pre>
+<p>When I execute the above code I get the following output:</p>
+<pre><code>                                      Symbol                                       FTR                                       Float
+0  [AAPL, 0.003960062654206358, 15179506298]  [AMZN, 0.006952834770567285, 9360261411]  [GOOG, 0.0029524428963116282, 10942799280]
+</code></pre>
+<p>Checking the suggestion found here <a href=""https://stackoverflow.com/a/48440126/21926611"">https://stackoverflow.com/a/48440126/21926611</a> I'm not sure why I get the above output instead of the desired output</p>
+<pre><code>   Symbol FTR                   Float
+0  AAPL   0.003960062654206358  15179506298
+1  AMZN   0.006952834770567285  9360261411
+2  GOOG   0.0029524428963116282 10942799280
+</code></pre>
+"
+79146851,"When using pip install and pip uninstall, is the package name always the same?",python|installation|pip|uninstallation,5590919,Mat Watershed,https://stackoverflow.com/users/5590919/mat-watershed,2024-11-01T03:25:40+00:00,https://stackoverflow.com/questions/79146851/when-using-pip-install-and-pip-uninstall-is-the-package-name-always-the-same,CC BY-SA 4.0,"<p>For example, when installing the <code>requests</code> package:</p>
+<pre><code>pip install requests
+</code></pre>
+<p>Do you use always the same name when uninstalling it?</p>
+<pre><code>pip uninstall requests
+</code></pre>
+<p>The following three cases can be disregarded：</p>
+<ul>
+<li><p>Version specification:</p>
+<ul>
+<li>For example, if you want to install a specific version, you would use something like <code>pip install requests==2.25.1</code>, but for uninstalling, simply <code>pip uninstall requests</code> will work.</li>
+</ul>
+</li>
+<li><p>Dependencies:</p>
+<ul>
+<li><code>pip uninstall</code> only removes the target package, so any dependent packages may remain. If you want to remove these dependencies as well, you’ll need to check the dependencies and uninstall them individually.</li>
+</ul>
+</li>
+<li><p>The extras option during installation:</p>
+<ul>
+<li>When using <code>pip install package[extra]</code> to install with additional features, you should uninstall the package without specifying the extra part. Instead, execute the uninstall command with only the base package name.</li>
+</ul>
+</li>
+</ul>
+"
+79146880,How to prevent python run program at import?,python,963844,CL So,https://stackoverflow.com/users/963844/cl-so,2024-11-01T03:44:29+00:00,https://stackoverflow.com/questions/79146880/how-to-prevent-python-run-program-at-import,CC BY-SA 4.0,"<p>I want my python program can apply changes real time, like a php. So I write <code>run.py</code> to achieve this purpose.</p>
+<p>Everybody say never use exec, then I use <code>importlib.reload</code>, but there is a problem, <code>print(&quot;main1&quot;)</code> will run two times.</p>
+<p>If I put it into <code>if __name__ == '__main__':</code>, then it never run.</p>
+<p>How to prevent the duplicate running?</p>
+<p>original main.py</p>
+<pre><code>import time
+
+def fun():
+    print(&quot;main2&quot;)
+
+while True:
+    print(&quot;main1&quot;)
+    fun()
+    time.sleep(1)
+</code></pre>
+<hr />
+<p>run.py</p>
+<pre><code>import time
+import main
+import importlib
+
+while True:
+    try:
+        # exec(open(&quot;main.py&quot;, encoding='utf-8').read())
+        # fun()
+        importlib.reload(main)
+        main.fun()
+    except:
+        print(&quot;error&quot;)
+    time.sleep(1)
+</code></pre>
+<p>main.py</p>
+<pre><code>def fun():
+    print(&quot;main2&quot;)
+    
+
+print(&quot;main1&quot;)
+</code></pre>
+"
+79149707,How to obtain n-th even triangle number using recursive algorithm,python|recursion|sequence|pascals-triangle|oeis,28092306,landee,https://stackoverflow.com/users/28092306/landee,2024-11-02T00:04:32+00:00,https://stackoverflow.com/questions/79149707/how-to-obtain-n-th-even-triangle-number-using-recursive-algorithm,CC BY-SA 4.0,"<p>I know there is a formula for n-th even triangle, but it's just a matter of interest for me to try to write a recursive algorithm.</p>
+<pre><code>def even_triangle(n):
+    value = n * (n + 1) // 2
+    if value % 2 == 0:
+        return value
+    return even_triangle(n + 1)
+
+for i in range(1, 12):
+    print(f&quot;{i})&quot;, even_triangle(i))
+</code></pre>
+<p>I tried to write a function which could compute the n-th even triangle number (<a href=""https://oeis.org/A014494"" rel=""nofollow noreferrer"">OEIS A014494</a>), but it turned out that it returns the previous result if the n-th triangle number is odd, but not the next even triangle number as expected.</p>
+<p>Output:</p>
+<pre class=""lang-none prettyprint-override""><code>1) 6  
+2) 6  
+3) 6  
+4) 10 
+5) 28 
+6) 28 
+7) 28 
+8) 36 
+9) 66 
+10) 66
+11) 66
+</code></pre>
+<p>What I expect:</p>
+<pre class=""lang-none prettyprint-override""><code>1) 6
+2) 10
+3) 28
+4) 36
+5) 66
+6) 78
+7) 120
+8) 136
+9) 190
+10) 210
+11) 276
+</code></pre>
+"
+79149709,Efficient way to delete columns and rows from a numpy array using slicing and not np.delete,python|arrays|algorithm|numpy|slice,27958463,KyroHere,https://stackoverflow.com/users/27958463/kyrohere,2024-11-02T00:05:09+00:00,https://stackoverflow.com/questions/79149709/efficient-way-to-delete-columns-and-rows-from-a-numpy-array-using-slicing-and-no,CC BY-SA 4.0,"<p>Would it be possible given an array A, bad row indices and bad column indices to use slicing to make a new array that does not have these rows or columns?</p>
+<p>This can be done with np.delete as follows:</p>
+<pre><code>import numpy as np
+A=np.random.rand(20,16)
+bad_col=np.arange(0,A.shape[1],4)[1:]
+bad_row=np.arange(0,A.shape[0],4)[1:]
+Anew=np.delete(np.delete(A,bad_row,0),bad_col,1)
+print('old shape ',A.shape)
+print('new shape ',Anew.shape)
+
+</code></pre>
+<p>I also know that you can use slicing to select certain columns and rows from an array. But I'm wondering if it can be used to exclude certain column and rows? and if not what the best way besides <code>np.delete</code> to do that.</p>
+<p>EDIT: Based on comments, it might not be possible with slicing in place. How about creating a new array with advanced indexing?</p>
+<p>It can be done with the following code but slow, looking for a faster alternative:</p>
+<pre><code>good_col = [i for i in range(A.shape[1]) if i==0 or i % 4 != 0]
+good_row=[ i for i in range(A.shape[0]) if i==0 or i % 4 != 0]
+
+Anew2=A[good_row,:][:,good_col]
+print('new shape ',Anew2.shape)
+</code></pre>
+<p>Thank you</p>
+"
+79149716,Pandas memory_usage inconsistent for in-line numpy,python|pandas|dataframe|numpy,2213289,richliaw,https://stackoverflow.com/users/2213289/richliaw,2024-11-02T00:12:40+00:00,https://stackoverflow.com/questions/79149716/pandas-memory-usage-inconsistent-for-in-line-numpy,CC BY-SA 4.0,"<p>Could someone help explain why there's a difference of results here?</p>
+<p>In particular, the memory usage outputted after serialization/deserialization is dramatically different.</p>
+<p>The only clue I have is that <code>df[&quot;data&quot;][0].flags</code> outputs 'OWNDATA` differently from the latter.</p>
+<pre><code>import pandas as pd
+import numpy as np
+import pickle
+
+df = pd.DataFrame({
+    &quot;data&quot;: [np.random.randint(size=1024, low=0, high=100, dtype=np.int8) for _ in range(1_000_000)]
+})
+
+print(df[&quot;data&quot;].size, df[&quot;data&quot;].dtype, df.memory_usage(index=True, deep=True).sum())
+# 1000000 object 1144000132
+df2 = pickle.loads(pickle.dumps(df))
+print(df2[&quot;data&quot;].size, df2[&quot;data&quot;].dtype, df2.memory_usage(index=True, deep=True).sum())
+# 1000000 object 120000132
+
+print(np.array_equal(df[&quot;data&quot;][0], df2[&quot;data&quot;][0])) 
+</code></pre>
+"
+79149745,"Use pl.when to create a list with same number of elements, but different content",python|python-polars,16611809,gernophil,https://stackoverflow.com/users/16611809/gernophil,2024-11-02T00:37:32+00:00,https://stackoverflow.com/questions/79149745/use-pl-when-to-create-a-list-with-same-number-of-elements-but-different-content,CC BY-SA 4.0,"<p>I asked a <a href=""https://stackoverflow.com/questions/79138384/use-np-where-to-create-a-list-with-same-number-of-elements-but-different-conten"">similar question for Pandas</a> already, but as I mentioned elsewhere, I am switching to Polars. So, now I need a solution for Polars doing the same thing:</p>
+<p>I have a Polars DataFrame where a value sometimes gets NA (for Polars it's null (=None), if I got that correct). I want to fill this column with a list of strings with the same length as another column:</p>
+<pre><code>import polars as pl
+
+df = pl.DataFrame({&quot;a&quot;: [&quot;one&quot;, &quot;two&quot;],
+                   &quot;b&quot;: [&quot;three&quot;, &quot;four&quot;],
+                   &quot;c&quot;: [[1, 2], [3, 4]],
+                   &quot;d&quot;: [[5, 6], None]})
+</code></pre>
+<div class=""s-table-container""><table class=""s-table"">
+<thead>
+<tr>
+<th>a</th>
+<th>b</th>
+<th>c</th>
+<th>d</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one</td>
+<td>three</td>
+<td>[1, 2]</td>
+<td>[5, 6]</td>
+</tr>
+<tr>
+<td>two</td>
+<td>four</td>
+<td>[3, 4]</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table></div>
+<p>and I want this to become</p>
+<div class=""s-table-container""><table class=""s-table"">
+<thead>
+<tr>
+<th>a</th>
+<th>b</th>
+<th>c</th>
+<th>d</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one</td>
+<td>three</td>
+<td>[1, 2]</td>
+<td>[5, 6]</td>
+</tr>
+<tr>
+<td>two</td>
+<td>four</td>
+<td>[3, 4]</td>
+<td>[no_value, no_value]</td>
+</tr>
+</tbody>
+</table></div>
+<p>I tried</p>
+<pre><code>df = df.with_columns(d = pl.when(pl.col('d').is_null())
+                        #    .then(pl.Series([['no_value'] * len(lst) for lst in pl.col('c')])) # 'Expr' object is not iterable
+                        #    .then(pl.Series([['no_value'] * pl.col('c').list.len()])) # failed to determine supertype of object and list[i64]
+                        #    .then([['no_value'] * pl.col('c').list.len()]) # not yet implemented: Nested object types
+                           .otherwise(pl.col('d')))
+</code></pre>
+"
+79149763,Python 3.13 REPL with vim or emacs key bindings?,python|read-eval-print-loop|python-interactive|python-3.13,1393162,Ben Kovitz,https://stackoverflow.com/users/1393162/ben-kovitz,2024-11-02T01:00:18+00:00,https://stackoverflow.com/questions/79149763/python-3-13-repl-with-vim-or-emacs-key-bindings,CC BY-SA 4.0,"<p>I just upgraded to Python 3.13 and found that the vim key bindings that I had set up via readline and ~/.editrc, which worked in previous releases of the Python REPL, no longer work. Is there some way to get vim (or emacs) key bindings to work in the new REPL?</p>
+"
+79149811,how to provide aws glue job parameters via terraform?,python|amazon-web-services|aws-glue,23035537,nohardfeelings,https://stackoverflow.com/users/23035537/nohardfeelings,2024-11-02T01:56:04+00:00,https://stackoverflow.com/questions/79149811/how-to-provide-aws-glue-job-parameters-via-terraform,CC BY-SA 4.0,"<p>I am setting up an glue job in aws via terraform (sample below ) . based on the docs here - <a href=""https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-glue-arguments.html"" rel=""nofollow noreferrer"">https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-glue-arguments.html</a>, any additional package needed for the glue job can be passed via --additional-python-modules under job parameter reference, but how do i pass this information when setting up a job via terraform like below .</p>
+<pre><code>resource &quot;aws_glue_job&quot; &quot;example&quot; {
+  name     = &quot;example job&quot;
+  role_arn = aws_iam_role.example.arn
+  number_of_workers=4
+
+  command {
+    name            = &quot;gluestreaming&quot;
+    script_location = &quot;s3://${aws_s3_bucket.test.data}/temp.script&quot;
+  }
+  # ... other configuration ...
+
+  default_arguments = {
+    # ... potentially other arguments ...
+    &quot;--continuous-log-logGroup&quot;          = aws_cloudwatch_log_group.example.name
+    &quot;--enable-continuous-cloudwatch-log&quot; = &quot;true&quot;
+    &quot;--enable-continuous-log-filter&quot;     = &quot;true&quot;
+    &quot;--enable-metrics&quot;                   = &quot;&quot;
+  }
+}
+</code></pre>
+"
+79149821,Python Package Bug on installing via conda,python|pytorch|anaconda|conda|miniconda,10693530,Johnson Carson,https://stackoverflow.com/users/10693530/johnson-carson,2024-11-02T02:07:25+00:00,https://stackoverflow.com/questions/79149821/python-package-bug-on-installing-via-conda,CC BY-SA 4.0,"<p>I attempted conda install on a remote pc from my university.
+Attempted
+conda install pytorch==2.2.0 torchvision==0.17.0 pytorch-cuda=12.1 -c pytorch -c nvidia -y</p>
+<p>It is very slow and I am unable to install from it. It gives the following error.
+Can anybody help on looking at the error? I installed miniconda from the official website by command line.</p>
+<p>Here's the bug:</p>
+<pre><code>CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/ATen/templates/RegisterDispatchKey.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/ATen/templates/RegisterFunctionalization.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/ATen/templates/RegisterSchema.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/ATen/templates/TensorMethods.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/ATen/templates/UfuncCPU.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/ATen/templates/UfuncCPUKernel.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/ATen/templates/UfuncCUDA.cu'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/ATen/templates/UnboxingFunctions.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/README.md'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/build.bzl'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/ADInplaceOrViewType.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/Functions.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/TraceType.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/VariableType.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/annotated_fn_args.py.in'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/python_enum_tag.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/python_fft_functions.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/python_functions.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/python_linalg_functions.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/python_nested_functions.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/python_nn_functions.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/python_return_types.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/python_sparse_functions.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/python_special_functions.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/python_torch_functions.cpp'
+specified in the package manifest cannot be found.
+
+CondaVerificationError: The package for pytorch located at /home/wang.ziyue7/miniconda3/pkgs/pytorch-2.2.0-py3.10_cuda12.1_cudnn8.9.2_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/torchgen/packaged/autograd/templates/python_variable_methods.cpp'
+specified in the package manifest cannot be found.
+
+ClobberError: This transaction has incompatible packages due to a shared path.
+  packages: defaults/linux-64::jpeg-9e-h5eee18b_3, pytorch/linux-64::libjpeg-turbo-2.0.0-h9bf148f_0
+  path: 'bin/cjpeg'
+
+
+ClobberError: This transaction has incompatible packages due to a shared path.
+  packages: defaults/linux-64::jpeg-9e-h5eee18b_3, pytorch/linux-64::libjpeg-turbo-2.0.0-h9bf148f_0
+  path: 'bin/djpeg'
+
+
+ClobberError: This transaction has incompatible packages due to a shared path.
+  packages: defaults/linux-64::jpeg-9e-h5eee18b_3, pytorch/linux-64::libjpeg-turbo-2.0.0-h9bf148f_0
+  path: 'bin/jpegtran'
+
+
+ClobberError: This transaction has incompatible packages due to a shared path.
+  packages: defaults/linux-64::jpeg-9e-h5eee18b_3, pytorch/linux-64::libjpeg-turbo-2.0.0-h9bf148f_0
+  path: 'bin/rdjpgcom'
+
+
+ClobberError: This transaction has incompatible packages due to a shared path.
+  packages: defaults/linux-64::jpeg-9e-h5eee18b_3, pytorch/linux-64::libjpeg-turbo-2.0.0-h9bf148f_0
+  path: 'bin/wrjpgcom'
+
+
+ClobberError: This transaction has incompatible packages due to a shared path.
+  packages: defaults/linux-64::jpeg-9e-h5eee18b_3, pytorch/linux-64::libjpeg-turbo-2.0.0-h9bf148f_0
+  path: 'include/jconfig.h'
+
+
+ClobberError: This transaction has incompatible packages due to a shared path.
+  packages: defaults/linux-64::jpeg-9e-h5eee18b_3, pytorch/linux-64::libjpeg-turbo-2.0.0-h9bf148f_0
+  path: 'include/jerror.h'
+
+
+ClobberError: This transaction has incompatible packages due to a shared path.
+  packages: defaults/linux-64::jpeg-9e-h5eee18b_3, pytorch/linux-64::libjpeg-turbo-2.0.0-h9bf148f_0
+  path: 'include/jmorecfg.h'
+
+
+ClobberError: This transaction has incompatible packages due to a shared path.
+  packages: defaults/linux-64::jpeg-9e-h5eee18b_3, pytorch/linux-64::libjpeg-turbo-2.0.0-h9bf148f_0
+  path: 'include/jpeglib.h'
+
+
+ClobberError: This transaction has incompatible packages due to a shared path.
+  packages: defaults/linux-64::jpeg-9e-h5eee18b_3, pytorch/linux-64::libjpeg-turbo-2.0.0-h9bf148f_0
+  path: 'lib/libjpeg.a'
+
+
+ClobberError: This transaction has incompatible packages due to a shared path.
+  packages: defaults/linux-64::jpeg-9e-h5eee18b_3, pytorch/linux-64::libjpeg-turbo-2.0.0-h9bf148f_0
+  path: 'lib/libjpeg.so'
+</code></pre>
+"
+79151876,Converting zlib related python code to java,python|java|encoding|compression|zlib,27967046,cdczc,https://stackoverflow.com/users/27967046/cdczc,2024-11-03T01:09:01+00:00,https://stackoverflow.com/questions/79151876/converting-zlib-related-python-code-to-java,CC BY-SA 4.0,"<p>I am trying to convert the below python code into java</p>
+<pre><code> def _convert_base10encoded_to_decompressed_array(base10encodedstring) -&gt; None:
+        bytes_array = base10encodedstring.to_bytes(5000, 'big').lstrip(b'\x00')
+        self.decompressed_array = zlib.decompress(bytes_array, 16+zlib.MAX_WBITS)
+</code></pre>
+<p>the java code</p>
+<pre><code>public void convertBase10EncodedToDecompressedArray(String base10encodedstring) throws Exception {
+        // Step 1: Convert base10encodedString to a BigInteger
+        BigInteger bigIntValue = new BigInteger(this.base10encodedstring);
+
+        // Step 2: Convert BigInteger to a byte array in big-endian order
+        byte[] bigIntBytes = bigIntValue.toByteArray();
+        byte[] bytesArray = new byte[5000]; // Create a 5000-byte array (zero-initialized)
+
+        // Copy the BigInteger's byte array to the end of the 5000-byte array to mimic Python's behavior
+        int copyStart = 5000 - bigIntBytes.length;
+        System.arraycopy(bigIntBytes, 0, bytesArray, copyStart, bigIntBytes.length);
+
+        // Step 3: Remove leading zeros to mimic Python's lstrip(b'\x00')
+        int nonZeroIndex = 0;
+        while (nonZeroIndex &lt; bytesArray.length &amp;&amp; bytesArray[nonZeroIndex] == 0) {
+            nonZeroIndex++;
+        }
+        byte[] trimmedBytesArray = new byte[bytesArray.length - nonZeroIndex];
+        System.arraycopy(bytesArray, nonZeroIndex, trimmedBytesArray, 0, trimmedBytesArray.length);
+
+        // Step 4: Decompress the byte array using Inflater with a header flag
+        Inflater inflater = new Inflater(true); // `true` for handling zlib/gzip headers
+        inflater.setInput(trimmedBytesArray);
+
+        // Prepare output buffer for decompressed data
+        byte[] output = new byte[10000]; // Adjust size as needed for decompression
+        int decompressedDataLength;
+
+        try {
+            decompressedDataLength = inflater.inflate(output);
+            inflater.end();
+        } catch (DataFormatException e) {
+            throw new Exception(&quot;Decompression failed: &quot; + e.getMessage(), e);
+        }
+
+        // Store the decompressed data in decompressedArray
+        decompressedArray = new byte[decompressedDataLength];
+        System.arraycopy(output, 0, decompressedArray, 0, decompressedDataLength);
+    }
+</code></pre>
+<p>The java code seems to be not doing the conversion same as python and erroring out:</p>
+<pre><code>Decompression failed: invalid block type
+java.lang.Exception: Decompression failed: invalid block type
+</code></pre>
+<p>Here is the sample data that can be used for testing
+<strong>119042439702058329181580366339137026727847632133400914982925157100269769134885477532825542376007928853630543405886877144858046550370019093958674847428579819304849334337536</strong></p>
+<p>this works well with python but fails in Java, generated it using the logic</p>
+<pre><code>sample_data = b&quot;This is a sample data for testing zlib decompression.&quot;
+
+# Compress the data using gzip
+buf = io.BytesIO()
+with gzip.GzipFile(fileobj=buf, mode='wb') as f:
+    f.write(sample_data)
+
+compressed_data = buf.getvalue()
+
+# Convert the compressed data to a base-10 integer
+compressed_int = int.from_bytes(compressed_data, 'big')
+</code></pre>
+"
+79151929,image from uint16 array from serial port,python|arrays|list|image|python-imaging-library,11331093,Gaston Melo,https://stackoverflow.com/users/11331093/gaston-melo,2024-11-03T02:10:13+00:00,https://stackoverflow.com/questions/79151929/image-from-uint16-array-from-serial-port,,"<p>I'm getting values uint16 (RGB565) from serial port. The array contains 76800 uint16 values from an image 320x240. Right now I'm just sending the test bar image and I'm getting this image:</p>
+<p><a href=""https://i.sstatic.net/VBrcSLth.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/VBrcSLth.png"" alt=""enter image description here"" /></a></p>
+<p>which it seems to be generated multiple times by the python script I used, which is this:</p>
+<pre><code>def TakePicture():
+    xdim = 320
+    ydim = 240
+    i=0
+    RGB_list.pop(0)
+    im = Image.new(&quot;RGB&quot;,(xdim,ydim))
+    for k in range(76800):
+        value1=int(RGB_list[k])
+        RGB_values.append(value1)
+    for y in range(ydim):
+        for x in range(xdim):
+            px = RGB_values[i]
+            i = i+1
+            im.putpixel((x,y),((px&amp;0xF800) &gt;&gt; 8, (px&amp;0x07E0) &gt;&gt; 3, (px&amp;0x001F) &lt;&lt; 3))  
+    im.save('image.png')  
+    im.show()    
+
+def main():
+    try:
+        serialPort=serial.Serial(port='/dev/ttyUSB1', baudrate=115200,bytesize=8,parity=serial.PARITY_NONE,stopbits=1,timeout=0)
+    except:
+        print(&quot;unable to open port&quot;)
+    while(1):
+        if(serialPort.in_waiting&gt;0):
+            incoming=serialPort.readline().decode('ascii','ignore')
+            incoming=incoming.rstrip()
+            if('ET' not in incoming):
+                if(not incoming):
+                    incoming='0'
+                print(incoming)
+                RGB_list.append(incoming)
+            else:
+                with open('serial_python.txt','w',newline='',encoding='utf-8') as txtfile:
+                    writer=csv.writer(txtfile)
+                    for i in RGB_list:
+                        writer.writerow([i])
+                TakePicture()
+</code></pre>
+<p>I'm using PIL to take every value from the array and generate a pixel, but why is not wroking? I take this values through serial port and convert those values to integer and fill another array to later generated every pixel.</p>
+<p>At first I though it was the encoding, but then I realize that it seems something related with the way the image is generated. I found something related to this in the forum and many used np arrays.</p>
+"
+79151967,"Cannot handle files when using ""input webkitdirectory"" with Flask",python|html|flask|multiple-file-upload|webkitdirectory,22193637,Muoi,https://stackoverflow.com/users/22193637/muoi,2024-11-03T02:46:05+00:00,https://stackoverflow.com/questions/79151967/cannot-handle-files-when-using-input-webkitdirectory-with-flask,CC BY-SA 4.0,"<p>I want to use webkitdirectory to let user upload multiple files of a folder. When I try search for a specific file by its name to analyze it in app.py, it doesn't work.</p>
+<p>This is my HTML code</p>
+<pre><code>{% extends &quot;layout.html&quot; %} {% block title %} Home {% endblock %}
+{% block main %}
+&lt;div&gt;
+  &lt;h2&gt;Add your data&lt;/h2&gt;
+  &lt;form action=&quot;/analyze&quot; method=&quot;post&quot; enctype=&quot;multipart/form-data&quot;&gt;
+    &lt;div class=&quot;mb-3&quot;&gt;
+      &lt;input type=&quot;file&quot; id=&quot;folderUpload&quot; name=&quot;files&quot; class=&quot;form-control&quot; webkitdirectory multiple&gt;
+    &lt;/div&gt;
+    &lt;button type=&quot;submit&quot; class=&quot;btn btn-primary&quot;&gt;Upload&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/div&gt;
+{% endblock %}
+</code></pre>
+<p>And this is my python code in app.py</p>
+<pre><code>@app.route(&quot;/analyze&quot;, methods=[&quot;POST&quot;])
+def analyze():
+    if request.method == &quot;POST&quot;:
+        # Check if the file was uploaded
+        if &quot;files&quot; not in request.files or not request.files[&quot;files&quot;].filename:
+            return apology(&quot;no file uploaded&quot;, 400)
+
+        search_history_file = None
+        files = request.files.getlist(&quot;files&quot;)
+        for file in files:
+            if file.filename == &quot;your_search_history.json&quot;:
+                search_history_file = file
+                break
+
+        if search_history_file is None:
+            return &quot;your_search_history.json not found&quot;, 400
+
+        # Generate the chart using the JSON file
+        chart_data = generate_searched_text_chart(search_history_file)
+        return render_template(&quot;analyze.html&quot;, chart_data=chart_data)
+</code></pre>
+<p>When I tried uploading files including &quot;your_search_history.json&quot;, it showed &quot;your_search_history.json not found&quot; on the screen. After that I wrote a test function like this in app.py to print out all the files' names in order to see why I cannot find &quot;your_search_history.json&quot;:</p>
+<pre><code>@app.route(&quot;/test&quot;, methods=[&quot;POST&quot;])
+def test():
+    files = request.files.getlist(&quot;files&quot;)
+    filesname = []
+    for file in files:
+        filesname += file.filename
+    return render_template(&quot;test.html&quot;, filesname=filesname)
+</code></pre>
+<p><a href=""https://i.sstatic.net/UaHT6mED.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/UaHT6mED.png"" alt=""The result1"" /></a>
+<a href=""https://i.sstatic.net/6sOGtRBM.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/6sOGtRBM.png"" alt=""The result2"" /></a></p>
+<p>It turned out that the files' names are sent with single characters, which made me cannot find the file I need by its name. Eventhough I think I found the problem, I still don't know how to fix it.</p>
+<p>How can I find and draw a chart based on a file named &quot;your_search_history.json&quot; in the files sent by the user. I really appreciate if you can give me a help. Thank you in advance.</p>
+"
+79152012,Cannot decrypt private ED25519 key generated with cryptography Python module in ssh-keygen,python|cryptography|python-cryptography,489607,davidcesarino,https://stackoverflow.com/users/489607/davidcesarino,2024-11-03T03:34:28+00:00,https://stackoverflow.com/questions/79152012/cannot-decrypt-private-ed25519-key-generated-with-cryptography-python-module-in,CC BY-SA 4.0,"<h3>1. Minimal Python code</h3>
+<pre class=""lang-none prettyprint-override""><code>import os
+from stat import S_IRUSR
+from stat import S_IWUSR
+
+from cryptography.hazmat.primitives.asymmetric import ed25519
+from cryptography.hazmat.primitives.serialization import BestAvailableEncryption
+from cryptography.hazmat.primitives.serialization import Encoding
+from cryptography.hazmat.primitives.serialization import PrivateFormat
+
+if __name__ == &quot;__main__&quot;:
+    private=ed25519.Ed25519PrivateKey.generate()
+    secret=&quot;123456&quot;.encode()
+
+    a=&quot;./ed-pkcs8&quot;
+    with open(a, &quot;wb&quot;) as f:
+        contents=private.private_bytes(
+            Encoding.PEM, 
+            PrivateFormat.PKCS8,  # OpenSSH works. RSA works with both.
+            BestAvailableEncryption(secret))
+        f.write(contents)
+    os.chmod(a, S_IRUSR | S_IWUSR)
+</code></pre>
+<h3>2. Test and expectations with <code>ssh-keygen</code></h3>
+<pre class=""lang-bash prettyprint-override""><code>python keytest.py
+
+ssh-keygen -y -f ed-pkcs8
+</code></pre>
+<p>(type <em>123456</em>, press <kbd>ENTER</kbd>)</p>
+<p>I expected the contents of the key to appear (unencrypted). Instead, I get the error message “<em><strong>Load key &quot;ed-pkcs8&quot;: incorrect passphrase supplied to decrypt private key</strong></em>.”</p>
+<h3>3. Alternatives that work</h3>
+<ul>
+<li>Replacing <code>PrivateFormat.PKCS8</code> with <code>PrivateFormat.OpenSSH</code>. But then again a different format is generated, of course.</li>
+<li>Generating an RSA (instead of ED25519).</li>
+<li>If I reload the file in the Python cryptography module itself using the <code>load_pem_private_key</code> method (instead of using <code>ssh-keygen</code>).</li>
+</ul>
+<p>What am I doing wrong? Is this an incompatibility of ssh-keygen with the module? Do I need to do something else? Thank you.</p>
+<p>I may be on to something <a href=""https://superuser.com/q/1840476/140017"">here</a> but then again I am not familiar with OpenSSH so I can't comment.</p>
+<h3>(Versions)</h3>
+<ul>
+<li>Darwin laptop-david.local 24.1.0 Darwin Kernel Version 24.1.0: Thu Oct 10 21:03:15 PDT 2024; root:xnu-11215.41.3~2/RELEASE_ARM64_T6000 arm64</li>
+<li>Python 3.13.0 [ cffi==1.17.1, cryptography==43.0.3, pycparser==2.22, bcrypt==4.2.0 ]</li>
+<li>OpenSSH_9.8p1, LibreSSL 3.3.6 (notwithstanding <a href=""https://superuser.com/a/1767067/140017"">limitations</a>)</li>
+</ul>
+"
+79152014,Slowly scrollable with multiple plots in Tkinter,python|tkinter,17115228,chews,https://stackoverflow.com/users/17115228/chews,2024-11-03T03:36:56+00:00,https://stackoverflow.com/questions/79152014/slowly-scrollable-with-multiple-plots-in-tkinter,CC BY-SA 4.0,"<p>The primary problem here is when plotting too much data (~36 subplots) using <code>FigureCanvasTkAgg</code> the <code>Scrollbar</code> of Tkinter being too sluggish and slow when the user is scrolling. Is there any solution to this problem, I don't want my user to experience this. Thanks.</p>
+<p>You can try this code here:</p>
+<pre><code>import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+import tkinter as tk
+
+class App:
+    def __init__(self, root):
+        self.root = root
+        self.root.title(&quot;Scrollable Matplotlib Plot with 9 Subplots&quot;)
+
+        # Create a frame for the canvas and scrollbars
+        frame = tk.Frame(root)
+        frame.pack(fill=tk.BOTH, expand=True)
+
+        # Create a canvas for the Matplotlib figure
+        self.canvas = tk.Canvas(frame)
+        self.canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+
+        # Create vertical scrollbar
+        self.v_scrollbar = tk.Scrollbar(frame, orient=tk.VERTICAL, command=self.canvas.yview)
+        self.v_scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+
+        # Create horizontal scrollbar
+        self.h_scrollbar = tk.Scrollbar(root, orient=tk.HORIZONTAL, command=self.canvas.xview)
+        self.h_scrollbar.pack(side=tk.BOTTOM, fill=tk.X)
+
+        # Configure canvas with scrollbars
+        self.canvas.configure(yscrollcommand=self.v_scrollbar.set)
+        self.canvas.configure(xscrollcommand=self.h_scrollbar.set)
+
+        # Create a figure and multiple subplots
+        self.fig, self.axs = plt.subplots(6, 6, figsize=(10, 10))  # 3x3 grid of subplots
+
+        # Generate some data for the plots
+        x = np.linspace(0, 10, 100)
+        for i, ax in enumerate(self.axs.flat):
+            ax.plot(x, np.sin(x + i), label=f'Sine Wave {i+1}')
+            ax.set_title(f'Plot {i+1}')
+            ax.legend()
+
+        # Add the Matplotlib figure to the canvas
+        self.figure_canvas = FigureCanvasTkAgg(self.fig, master=self.canvas)
+        self.figure_canvas.get_tk_widget().pack(fill=tk.BOTH, expand=True)
+
+        # Bind the canvas to scrolling
+        self.canvas.create_window((0, 0), window=self.figure_canvas.get_tk_widget(), anchor='nw')
+
+        # Update the scroll region
+        self.update_scroll_region()
+
+        # Bind the resize event to update scroll region
+        self.root.bind(&quot;&lt;Configure&gt;&quot;, self.on_resize)
+
+    def update_scroll_region(self):
+        &quot;&quot;&quot;Update the scroll region based on the canvas content.&quot;&quot;&quot;
+        self.canvas.configure(scrollregion=self.canvas.bbox(&quot;all&quot;))
+
+    def on_resize(self, event):
+        &quot;&quot;&quot;Update the scroll region when the window is resized.&quot;&quot;&quot;
+        self.update_scroll_region()
+
+# Create the main window
+root = tk.Tk()
+app = App(root)
+root.mainloop()
+</code></pre>
+"
+79152213,how to find users who forwarded messages to a group using aiogram 3,python|python-telegram-bot|aiogram,22929662,Murodjon Isroilov,https://stackoverflow.com/users/22929662/murodjon-isroilov,2024-11-03T07:07:06+00:00,https://stackoverflow.com/questions/79152213/how-to-find-users-who-forwarded-messages-to-a-group-using-aiogram-3,CC BY-SA 4.0,"<p>how to find users who forwarded messages to a group using aiogram 3. that is, if someone forwards messages in the group, the bot should alert the admin. is it possible to do so? I can't identify the messages forwarded by the bot written in aiogram</p>
+<p>I could not identify forwarded messages in aiogram. that is, I could not monitor the messages in this way. Help me Pleeeeeeeease!!!</p>
+"
+79152226,How to explicitly set values to None in FastAPI with Pydantic models?,python|repository|fastapi,24051094,Palmos,https://stackoverflow.com/users/24051094/palmos,2024-11-03T07:19:06+00:00,https://stackoverflow.com/questions/79152226/how-to-explicitly-set-values-to-none-in-fastapi-with-pydantic-models,,"<p>I'm using a Repository which updates values in db only if the value is not None.</p>
+<pre><code>db_entry = get_entry(...)
+for name, value in entry_to_update.dict().items():
+    setattr(db_entry, name, value) if value else None
+</code></pre>
+<p>But sometimes i want to reset a value explicit to None, which would be currently not possible.</p>
+<p><strong>I wonder what is the best approach to solve this?</strong></p>
+<p>I think a good approach would be to add a condition which checks if the value was explicit set to None else it would be not be part of the  entry_to_update.dict.</p>
+<pre><code>for name, value in entry_to_update.dict().items():
+    if value is not None or (value is None and name in answer.dict()):
+        setattr(db_entry, name, value)
+</code></pre>
+<p>But my Pydantic Schema always returns None values if created:</p>
+<pre><code>class EntryToUpdateSchema(BaseModel):
+    value_a: Optional[str]
+    value_b: Optional[str]
+
+entry_to_update = EntryToUpdateSchema(value_a=&quot;A&quot;)
+# entry_to_update is then EntryToUpdateSchema(value_a=&quot;A&quot;, value_b=None)
+# -&gt; value_b would be set to None but should be ignored
+</code></pre>
+<p>A other possible solution would be to update always every attribute from the entry, but i don't want that my frontend get all attributes.</p>
+<p>Therefore i thought about to introduce a new Object, which indicates that the value was set explicit to None.<br />
+Something like:</p>
+<pre><code>for name, value in entry_to_update.dict().items():
+    if value is not None or isinstance(value, ValueNoneObject):
+        setattr(db_entry, name, None if isinstance(value, ValueNoneObject) else value)
+</code></pre>
+<p>But I think there must be a better or more common solution for that.</p>
+"
+79153920,Python Backtest Dataframe Shape Error Issue,python|dataframe|numpy|quantitative-finance|back-testing,28102875,user28102875,https://stackoverflow.com/users/28102875/user28102875,2024-11-04T00:32:32+00:00,https://stackoverflow.com/questions/79153920/python-backtest-dataframe-shape-error-issue,CC BY-SA 4.0,"<p>I'm running the following code and getting this error - ChatGPT cannot solve this one. Please help.
+Here is the code:</p>
+<pre><code>import pandas as pd
+import numpy as np
+import yfinance as yf
+import matplotlib.pyplot as plt
+
+# Fetch historical SPY data
+def fetch_data(symbol, start_date, end_date):
+    data = yf.download(symbol, start=start_date, end=end_date)
+    return data
+
+# Calculate RSI
+def calculate_rsi(data, window=14):
+    delta = data['Close'].diff()
+    gain = (delta.where(delta &gt; 0, 0)).rolling(window=window).mean()
+    loss = (-delta.where(delta &lt; 0, 0)).rolling(window=window).mean()
+    rs = gain / loss
+    rsi = 100 - (100 / (1 + rs))
+    data['RSI'] = rsi
+    return data
+
+# Create buy and sell signals based on RSI thresholds
+def create_signals(data, buy_threshold=30, sell_threshold=70):
+    data['Buy_Signal'] = np.where(data['RSI'] &lt; buy_threshold, data['Close'], np.nan)
+    data['Sell_Signal'] = np.where(data['RSI'] &gt; sell_threshold, data['Close'], np.nan)
+    return data
+
+class RSIStrategy:
+    def __init__(self, initial_investment):
+        self.initial_investment = initial_investment
+        self.portfolio_value = initial_investment
+        self.shares_owned = 0
+    
+    def execute_trade(self, price, signal_type):
+        if signal_type == 'buy':
+            if self.shares_owned == 0:  # Buy only if no shares are owned
+                self.shares_owned = self.portfolio_value / price
+                self.portfolio_value = 0  # All investment goes to shares
+                return &quot;Bought&quot;
+        elif signal_type == 'sell':
+            if self.shares_owned &gt; 0:  # Sell only if shares are owned
+                self.portfolio_value = self.shares_owned * price
+                self.shares_owned = 0  # All shares sold
+                return &quot;Sold&quot;
+        return &quot;No action&quot;
+
+def simulate_trading(data, initial_investment):
+    strategy = RSIStrategy(initial_investment)
+    trades = []
+
+    for index, row in data.iterrows():
+        if pd.notna(row['Buy_Signal']):
+            action = strategy.execute_trade(row['Close'], 'buy')
+            trades.append((index, action, row['Close']))
+        elif pd.notna(row['Sell_Signal']):
+            action = strategy.execute_trade(row['Close'], 'sell')
+            trades.append((index, action, row['Close']))
+
+    # Final portfolio value after all trades
+    final_value = strategy.portfolio_value + (strategy.shares_owned * data['Close'].iloc[-1])
+    return final_value, trades
+
+# Define parameters and run the backtest
+start_date = '2022-01-01'
+end_date = '2023-12-31'
+symbol = 'SPY'
+initial_investment = 10000
+
+# Fetch and prepare data
+spy_data = fetch_data(symbol, start_date, end_date)
+spy_data = calculate_rsi(spy_data)
+spy_data = create_signals(spy_data)
+
+# Simulate trading
+final_value, trades = simulate_trading(spy_data, initial_investment)
+
+# Output results
+print(f&quot;Final Portfolio Value: ${final_value:.2f}&quot;)
+print(&quot;Trades executed:&quot;)
+for trade in trades:
+    print(trade)
+
+# Plotting the results
+plt.figure(figsize=(14, 7))
+plt.plot(spy_data['Close'], label='SPY Close Price', alpha=0.5)
+plt.scatter(spy_data.index, spy_data['Buy_Signal'], marker='^', color='g', label='Buy Signal', alpha=1)
+plt.scatter(spy_data.index, spy_data['Sell_Signal'], marker='v', color='r', label='Sell Signal', alpha=1)
+plt.title('SPY Trading Strategy with RSI Signals')
+plt.xlabel('Date')
+plt.ylabel('Price')
+plt.legend()
+plt.show()
+
+</code></pre>
+<p>I've tried everything ChatGPT has requested but it still doesn't work. This is what chatGPT said:
+bitwise operations with a boolean check, particularly when you're working within a Pandas context. However, since self.shares_owned is a single variable (not a DataFrame column), it should not inherently cause this error.&quot;</p>
+<pre><code>&gt; ---------------------------------------------------------------------------
+KeyError                                  Traceback (most recent call last)
+/usr/local/lib/python3.10/dist-packages/pandas/core/indexes/base.py in get_loc(self, key)
+   3804         try:
+-&gt; 3805             return self._engine.get_loc(casted_key)
+   3806         except KeyError as err:
+
+index.pyx in pandas._libs.index.IndexEngine.get_loc()
+
+index.pyx in pandas._libs.index.IndexEngine.get_loc()
+
+pandas/_libs/hashtable_class_helper.pxi in pandas._libs.hashtable.PyObjectHashTable.get_item()
+
+pandas/_libs/hashtable_class_helper.pxi in pandas._libs.hashtable.PyObjectHashTable.get_item()
+
+KeyError: 'Buy_Signal'
+
+The above exception was the direct cause of the following exception:
+
+KeyError                                  Traceback (most recent call last)
+10 frames
+KeyError: 'Buy_Signal'
+
+During handling of the above exception, another exception occurred:
+
+ValueError                                Traceback (most recent call last)
+/usr/local/lib/python3.10/dist-packages/pandas/core/internals/managers.py in insert(self, loc, item, value, refs)
+   1368             value = value.T
+   1369             if len(value) &gt; 1:
+-&gt; 1370                 raise ValueError(
+   1371                     f&quot;Expected a 1D array, got an array with shape {value.T.shape}&quot;
+   1372                 )
+
+ValueError: Expected a 1D array, got an array with shape (501, 501)
+
+</code></pre>
+"
+79153944,IBM Watson Speech to Text returning Error 503 called from Python on Windows,python|ibm-cloud|speech-to-text|ibm-watson,28117287,SteveC,https://stackoverflow.com/users/28117287/stevec,2024-11-04T01:05:06+00:00,https://stackoverflow.com/questions/79153944/ibm-watson-speech-to-text-returning-error-503-called-from-python-on-windows,CC BY-SA 4.0,"<p>I am trying to call IBM Watson Speech to Text &quot;recognize&quot; method and keep getting Error code 503 (but have confirmed that IBM Cloud is up and running).
+I am using Python on Windows</p>
+<p>Here is the call to IBM API from Python:</p>
+<pre><code>with open(MyAudioFile, 'rb') as audio_file: ResultN = speech_to_text.recognize(audio=audio_file, content_type='audio/mp3', model='en-US_BroadbandModel', speaker_labels=True).get_result()
+</code></pre>
+<p>And here is what is returned:</p>
+<pre><code>Traceback (most recent call last):
+      File &quot;D:\IBM\SampPyth2.py&quot;, line 25, in &lt;module&gt;
+        ResultN = speech_to_text.recognize(audio=audio_file, content_type='audio/mp3', model='en-
+            US_BroadbandModel', speaker_labels=True).get_result()
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&gt; ^^^^^^^^^^^^
+  File &quot;C:\Users\USER\AppData\Local\Programs\Python\Python312\Lib\site-
+packages\ibm_watson\speech_to_text_v1.py&quot;, line 671, in recognize
+    response = self.send(request, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\USER\AppData\Local\Programs\Python\Python312\Lib\site-
+&gt;packages\ibm_cloud_sdk_core\base_service.py&quot;, line 362, in send
+    raise ApiException(response.status_code, http_response=response)
+ ibm_cloud_sdk_core.api_exception.ApiException: Error: &lt;HTML&gt;&lt;HEAD&gt;
+ &lt;TITLE&gt;Internal Server Error&lt;/TITLE&gt;
+ &lt;/HEAD&gt;&lt;BODY&gt;
+ &lt;H1&gt;Internal Server Error - Write&lt;/H1&gt;
+ The server encountered an internal error or misconfiguration and was unable to
+ complete your request.&lt;P&gt;
+ Reference&amp;#32;&amp;#35;4&amp;#46;3aaa2c17&amp;#46;1730680712&amp;#46;33c6700
+ &lt;P&gt;https&amp;#58;&amp;#47;&amp;#47;errors&amp;#46;edgesuite&amp;#46;net&amp;#47;4&amp;#46;3aaa2c17&amp;#46;1730680712&amp;#46;33c6700&lt;/P&gt;
+ &lt;/BODY&gt;&lt;/HTML&gt;
+ , Status code: 503
+</code></pre>
+<p>I have tried tweaking the line in various ways, tried adding a trailing '/' on the URL (per an older post here) but am unable to figure out the reason for the 503 error.</p>
+<p>Any ideas or suggestions for resolving error would be greatly appreciated.</p>
+<p>Thank you in advance.</p>
+<p>Steve</p>
+"
+79153992,Do dictionaries have the same implicit line continuation as parentheses?,python|syntax,3849766,Akiva,https://stackoverflow.com/users/3849766/akiva,2024-11-04T01:49:16+00:00,https://stackoverflow.com/questions/79153992/do-dictionaries-have-the-same-implicit-line-continuation-as-parentheses,CC BY-SA 4.0,"<p>I was surprised that this seems to work without parentheses:</p>
+<pre class=""lang-py prettyprint-override""><code>dict = {
+    &quot;a&quot;: 1 if True
+        else 2,
+    &quot;b&quot;: 2
+}
+</code></pre>
+<p>I know that dictionaries have implicit line continuation, but I presumed that only let you split between commas. Does it simply function like parentheses, where everything is treated as one line?</p>
+"
+79154006,Accessing static file in flask app python,python|flask|keras,28117628,Christopher Body,https://stackoverflow.com/users/28117628/christopher-body,2024-11-04T01:58:18+00:00,https://stackoverflow.com/questions/79154006/accessing-static-file-in-flask-app-python,CC BY-SA 4.0,"<p>I've been making a simple website which runs an image classification model using keras on an image captured from the users webcam. At the moment, my model is saved in the static folder of my flask app. The problem is in the actual loading of the model. When I try to load the model (in the python file, app.py, which contains my flask app).</p>
+<pre><code>@app.route('/')
+def init():
+    
+    model = load_model('/static/model/model.keras')
+    return render_template('index.html')
+</code></pre>
+<p>it throws an error that the file could not be found.</p>
+<p>I've tried using requests to load it and write it from github, which resulted in the same error.
+I've also tried doing</p>
+<pre><code>@app.route('/cdn/&lt;path:filename&gt;')
+def custom_static(filename):
+    return send_from_directory('/static', filename)
+</code></pre>
+<p>and loading it from that, but the same error persists.</p>
+"
+79154017,How to Close All Excel Files in a Specific Directory Using Python?,python|excel|automation|file-handling|pywin32,28089937,Lucas Brito,https://stackoverflow.com/users/28089937/lucas-brito,2024-11-04T02:07:38+00:00,https://stackoverflow.com/questions/79154017/how-to-close-all-excel-files-in-a-specific-directory-using-python,CC BY-SA 4.0,"<p>I'm working on automating some tasks using Python, and one of the requirements is to close all Excel files that are currently open in a specific directory. I often have multiple Excel files open from the same folder, such as C:\MyExcelFiles, and I'd like to close them programmatically to ensure they don't interfere with further processing.</p>
+<p>These Excel files are opened after extracting data from SAP. Since there are many files and SAP always opens them by default, I would like to close them automatically to streamline the workflow.</p>
+<p>So far, I have only found solutions that close all open Excel files on the system, but ideally, I want to close just the files from the specific directory. I couldn't find a clear example that addresses cl</p>
+<p>osing only the files from a given folder.</p>
+<p>Does anyone have any suggestions or perhaps a script that can achieve this?</p>
+<p>Thanks for your help!</p>
+<p>I tried using pywin32 to close open Excel files, but the code I found closes all Excel files on the system, regardless of their location. I was expecting to find a solution that closes only the files from a specific directory, but couldn't achieve this yet.</p>
+<pre><code># Delay de 5 segundos
+        time.sleep(5)
+        
+        # Nome da planilha que queremos verificar
+        excel_file_name = f&quot;{valor.replace('*', '')}.xlsx&quot;
+        
+        # Função para verificar se um arquivo Excel está aberto
+        def is_excel_file_open(file_name):
+            # Itera pelos processos ativos
+            for proc in psutil.process_iter(['pid', 'name']):
+                try:
+                    # Verifica se o processo é do Excel
+                    if proc.info['name'] == 'EXCEL.EXE':
+                        for file in proc.open_files():
+                            # Se o arquivo está aberto pelo Excel, retorna True
+                            if file_name in file.path:
+                                return proc
+                except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
+                    pass
+            return None
+        
+        # Função para fechar o arquivo se estiver aberto
+        def close_excel_file(file_name):
+            process = is_excel_file_open(file_name)
+            if process:
+                print(f&quot;Fechando o arquivo: {file_name}&quot;)
+                process.terminate()  # Envia o comando de término para o processo
+                process.wait()       # Espera até o fechamento completo do processo
+                print(&quot;Arquivo fechado com sucesso!&quot;)
+            else:
+               print(f&quot;O arquivo {file_name} não está aberto.&quot;)
+        
+        # Caminho completo do arquivo Excel
+        excel_path = os.path.join(&quot;C:\TEMP\Avaliacao&quot;, excel_file_name)
+        
+        # Fecha o arquivo se estiver aberto
+        close_excel_file(excel_path)
+</code></pre>
+"
+79154055,Creating a 'Draw Line' Button with Mouse Clicks in PyQt5,python|user-interface|pyqt5|mouseevent,28117503,kauselis3000,https://stackoverflow.com/users/28117503/kauselis3000,2024-11-04T02:35:28+00:00,https://stackoverflow.com/questions/79154055/creating-a-draw-line-button-with-mouse-clicks-in-pyqt5,CC BY-SA 4.0,"<p>I'm using PyQt5 to build a GUI program similar to Microsoft Paint, but specifically for drawing shapes (components) and lines (wires) on an adjustable circuit board. So far, I've created the circuit board and can draw shapes that can be moved with the mouse. In a separate Python file, I've also written code to draw lines using mouse clicks. The code is as follows:</p>
+<pre><code>import sys
+from PyQt5.QtWidgets import QApplication, QLabel, QWidget
+from PyQt5.QtGui import QPainter, QColor, QPen
+from PyQt5.QtCore import Qt,QPoint
+
+class DrawingWidget(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.begin = QPoint()
+        self.destination = QPoint()
+        self.setWindowTitle(&quot;Drawing Example&quot;)
+        self.setGeometry(100, 100, 800, 600)
+        self.line1x = []
+        self.line1y = []
+        self.line2y = []
+        self.line2x = []
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            self.begin = event.pos()
+            self.destination = self.begin
+            self.line1x.append(event.x())
+            self.line1y.append(event.y())
+            self.update()
+
+    def mouseMoveEvent(self, event):
+        if event.buttons() &amp; Qt.LeftButton:
+            self.destination = event.pos()
+            self.update()
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        pen = QPen(Qt.black, 2)
+        painter.setPen(pen)
+
+        if self.line2x:
+            range_limit = len(self.line2x)
+            for i in range(0,range_limit):
+                painter.drawLine(self.line1x[i],self.line1y[i],self.line2x[i],self.line2y[i])
+        painter.drawLine(self.begin, self.destination)
+
+    def mouseReleaseEvent(self, event):
+        if event.button() &amp; Qt.LeftButton:
+            self.begin = QPoint()
+            self.destination = QPoint()
+            self.line2x.append(event.x())
+            self.line2y.append(event.y())
+            self.update()
+
+if __name__ == &quot;__main__&quot;:
+    app = QApplication(sys.argv)
+    window = DrawingWidget()
+    window.show()
+    sys.exit(app.exec_())
+</code></pre>
+<p>The issue is that this isn't a single function but rather a set of functions within a class, which has made it challenging to integrate into my main program and call it with a button. Below is my main code, which includes the line-drawing class (some parts are omitted):</p>
+<pre><code>from PyQt5 import QtCore, QtGui, QtWidgets
+from PyQt5.QtWidgets import (
+    QMessageBox,
+    QApplication,
+    QMainWindow, QLineEdit,
+    QLabel, QPushButton,
+    QVBoxLayout,
+    QGraphicsView,
+    QGraphicsScene,
+    QGraphicsItem,
+    QWidget
+)
+from PyQt5.QtCore import Qt, QPoint
+from PyQt5.QtGui import (
+    QIntValidator,
+    QDoubleValidator,
+    QFont,
+    QBrush,
+    QPen,
+    QPainter,
+    QColor
+)
+import sys
+import string
+
+class LineDraw_class(QGraphicsItem):
+    def __init__(self):
+        super().__init__()
+        self.begin = QPoint()
+        self.destination = QPoint()
+        self.line1x = []
+        self.line1y = []
+        self.line2y = []
+        self.line2x = []
+
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            self.begin = event.pos()
+            self.destination = self.begin
+            # self.line1 = (event.x(),event.y())
+            self.line1x.append(event.x())
+            self.line1y.append(event.y())
+            self.update()
+            print(&quot;mousepress&quot;)
+
+    def mouseMoveEvent(self, event):
+        if event.buttons() &amp; Qt.LeftButton:
+            self.destination = event.pos()
+            self.update()
+            print(&quot;mousemove&quot;)
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        pen = QPen(Qt.black, 2)
+        painter.setPen(pen)
+        print(&quot;mousemoveevent&quot;)
+        if self.line2x:
+            range_limit = len(self.line2x)
+            for i in range(0,range_limit):
+                painter.drawLine(self.line1x[i],self.line1y[i],self.line2x[i],self.line2y[i])
+        painter.drawLine(self.begin, self.destination)
+
+    def mouseReleaseEvent(self, event):
+        if event.button() &amp; Qt.LeftButton:
+            self.begin = QPoint()
+            self.destination = QPoint()
+            self.line2x.append(event.x())
+            self.line2y.append(event.y())
+            print(&quot;mouserelease&quot;)
+            self.update()
+
+class Window(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle(&quot;Boardas&quot;)
+        self.setGeometry(300,200,1040,640)
+        self.create_ui()
+        self.show()
+    def make_square(self):
+        rect = scene.addRect(17, 10, 50, 50, blackPen)
+        rect.setFlag(QGraphicsItem.ItemIsMovable)
+    def draw_new_line(self):
+        drawn_line = LineDraw_class()
+
+#functions for some buttons are skipped
+        
+    def create_ui(self):
+        global scene
+        scene = QGraphicsScene(self)
+
+        global blackPen
+        blackPen = QPen(Qt.black)
+        blackPen.setWidth(4)
+
+        self.view = QGraphicsView(scene, self)
+        self.view.setGeometry(0, 0, 740, 640)
+
+#the for loop below generates a set of ellipses that form a circuit board
+        j = 0
+        z = 0
+        x = 23
+        y = 8
+
+        x_values = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+               'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
+
+        y_values = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10',
+                   '11', '12', '13', '14', '15', '16', '17', '18', '19', '20',
+                   '21', '22', '23', '24', '25', '26', '27', '28', '29', '30',
+                   '31', '32']
+
+        for i in range (x*y):
+
+            if j == 0:
+                x_1 = x
+                for x_1 in range(x_1):
+                    w = scene.addText(x_values[x_1])
+                    w.moveBy(7+x_1*17, 0)
+            if z % x == 0:
+                j = j+1
+                z = 0
+            y_1 = y
+            c = 0
+            for c in reversed(range(y_1)):
+                index = y_1 - c -1
+                w = scene.addText(y_values[index])
+                w.moveBy(-15, c*17+19)
+
+            ellipse = scene.addEllipse(10+z*17,10+j*17,10,10, blackPen)
+            z = z + 1
+
+
+
+        self.b3 = QtWidgets.QPushButton(self)
+        self.b3.setText(&quot;Make a square&quot;)
+        self.b3.move(770, 80)
+        self.b3.clicked.connect(self.make_square)
+        self.b3.adjustSize()
+
+#buttons b4~b7 are skipped
+
+        self.b8 = QtWidgets.QPushButton(self)
+        self.b8.setText(&quot;Draw a line&quot;)
+        self.b8.move(840, 340)
+        self.b8.clicked.connect(self.draw_new_line)
+        self.b8.adjustSize()
+
+
+
+app = QApplication([])
+window = Window()
+window.show()
+app.exec_()
+</code></pre>
+<p>Obviously, pressing the button &quot;Draw a line&quot; doesn't do anything because nothing is actually in the draw_new_line(self) function. I just don't know how to make the lines appear on the screen. I've tried making drawn_line an item and messing around with the scene but it ends up crashing the program. I also don't know how to handle the paintEvent(self, event) function which has to continue to run the loop so that I still see all of the lines which I drew even if I start pressing other buttons. What might be the primary issue here? Am I missing something or misunderstanding how PyQt and its widgets work?</p>
+<p>I realize my code might be messy and inefficient, but I’m not looking for advice on improving its structure right now. I just need help fixing the issue with the class and the button so I can move forward. Any hints would be appreciated.</p>
+"
+79154080,Why Isn't My sphinx-apidoc --templatedir Option Working as Expected?,python|python-sphinx|sphinx-apidoc,19609616,WA WASSA,https://stackoverflow.com/users/19609616/wa-wassa,2024-11-04T02:52:54+00:00,https://stackoverflow.com/questions/79154080/why-isnt-my-sphinx-apidoc-templatedir-option-working-as-expected,CC BY-SA 4.0,"<p>I am trying to customize <code>./docs/conf.py</code> to make documentation management easier, so I executed the following command:</p>
+<pre class=""lang-bash prettyprint-override""><code>sphinx-apidoc -F -o &quot;./docs&quot; --templatedir=./templates &quot;.&quot;
+</code></pre>
+<p>I placed the following <code>conf.py_t</code> file in the <code>./templates</code> directory, but the <code>--templatedir</code> option does not seem to work as expected. (I checked the generated <code>./docs/conf.py</code> file, and it is different from the template file in <code>./templates/conf.py_t</code>. Of course, I delete the <code>./docs</code> directory each time before I execute this command).</p>
+<p>Could you please help me understand how to solve this problem?
+Thank you for your cooperation.</p>
+<p>Here's the details of the problem.
+Thank you for your assistance.</p>
+<ul>
+<li><p><strong>OS</strong>: Windows</p>
+</li>
+<li><p><strong>Shell</strong>: PowerShell</p>
+</li>
+<li><p><strong>Python Environment</strong>:</p>
+<ul>
+<li>Miniconda: 24.1.2</li>
+<li>Python: 3.12.2</li>
+</ul>
+</li>
+<li><p><strong>Sphinx Version</strong>: 8.1.3</p>
+</li>
+<li><p>executed result</p>
+</li>
+</ul>
+<pre><code>ファイル C:\Users\username\Downloads\test\docs\conf.py を作成しています。
+ファイル C:\Users\username\Downloads\test\docs\index.rst を作成しています。
+ファイル C:\Users\username\Downloads\test\docs\Makefile を作成しています。
+ファイル C:\Users\username\Downloads\test\docs\make.bat を作成しています。
+</code></pre>
+<p>this says, each file is generated without an error message. (language setting is Japanese)</p>
+<hr />
+<h1><code>conf.py_t</code> File Content</h1>
+<pre class=""lang-py prettyprint-override""><code>#hogehoge
+#hogehoge
+#hogehoge
+#hogehoge
+#hogehoge
+#hogehoge
+#hogehoge
+# Configuration file for the Sphinx documentation builder.
+# 
+# This file only contains a selection of the most common options. For a full
+# list see the documentation:
+# https://www.sphinx-doc.org/en/master/usage/configuration.html
+
+import os
+import sys
+sys.path.insert(0, os.path.abspath('../'))
+
+# -- Project information -----------------------------------------------------
+
+project = '{{ project_name }}'
+copyright = '{{ copyright_year }}, {{ author }}'
+author = '{{ author }}'
+
+# The full version, including alpha/beta/rc tags
+release = '{{ version }}'
+
+# -- General configuration ---------------------------------------------------
+
+extensions = [
+    'sphinx.ext.autodoc',
+    'sphinx.ext.napoleon',
+    'sphinx.ext.viewcode'
+]
+
+templates_path = ['_templates']
+exclude_patterns = []
+
+# -- Options for HTML output -------------------------------------------------
+
+html_theme = 'alabaster'
+html_static_path = ['_static']
+</code></pre>
+<hr />
+<h1>Generated <code>./docs/conf.py</code> File Content</h1>
+<pre class=""lang-py prettyprint-override""><code># Configuration file for the Sphinx documentation builder.
+#
+# For the full list of built-in configuration values, see the documentation:
+# https://www.sphinx-doc.org/en/master/usage/configuration.html
+
+# -- Project information -----------------------------------------------------
+# https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
+
+project = 'test'
+copyright = '2024, Author'
+author = 'Author'
+
+# -- General configuration ---------------------------------------------------
+# https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
+
+extensions = [
+    'sphinx.ext.autodoc',
+    'sphinx.ext.viewcode',
+    'sphinx.ext.todo',
+]
+
+templates_path = ['_templates']
+exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
+
+language = 'en'
+
+# -- Options for HTML output -------------------------------------------------
+# https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
+
+html_theme = 'alabaster'
+html_static_path = ['_static']
+
+# -- Options for todo extension ----------------------------------------------
+# https://www.sphinx-doc.org/en/master/usage/extensions/todo.html#configuration
+
+todo_include_todos = True
+</code></pre>
+<p>Note: The generated <code>conf.py</code> file is different from the <code>conf.py_t</code> template file, and I do not know why the template is not being applied.</p>
+"
+79157334,Numpy: What should I be considering when deciding where to put batch dimensions in my class functions to leverage vectorization?,python|numpy|matplotlib,21215230,Minty,https://stackoverflow.com/users/21215230/minty,2024-11-05T00:05:13+00:00,https://stackoverflow.com/questions/79157334/numpy-what-should-i-be-considering-when-deciding-where-to-put-batch-dimensions,CC BY-SA 4.0,"<p>I am writing some code using numpy that involves vectors, matrices, and functions from vectors to matrices. In particular, I am interested in running these functions over many vectors and many matrices in a way that makes use of numpy's vectorization features for massive speedup over for loops.</p>
+<p>What I'm noticing is that the convenient place to put these 'batch' dimensions is not consistent between the built-in numpy and matplotlib functions I'm using, and being relatively new to thinking about these kinds of things, I'm not sure how to interpret <em>why</em> this is the case and how it should impact the way I'm writing my code.</p>
+<p>For example, if I want to map a 2D vector to a matrix, such as</p>
+<pre><code>def f(x):
+    return np.array([[np.sin(x[0]), np.cos(x[1])               ],
+                     [np.cos(x[1]), np.cos(x[0]) + np.sin(x[1])]])
+</code></pre>
+<p>Then this function has it most convenient to put the batch dimensions last. If the input has shape (2, ...) then the output is shape (2, 2, ....), so that the position of the batch dimensions are consistent the syntax is very readable and intuitive with how I want things to behave. Since x is to be interpreted as a collection of points in euclidean space, being able to plot the points in something like matplotlib with just <code>plt.scatter(*x)</code> is also extremely very convenient.</p>
+<p>On the other hand, if I wanted to then diagonalize this batch of matrices, or multiply them with np.matmul, etc. I'd need to swap axes over to the final ones since these functions all expect the batch dimensions to be in the front.</p>
+<p>I have absolutely no problem with tracking this. The crux of what I'm really wondering is if the (small) hoops I'm jumping through to work with get f(x) to work this conveniently with numpy functions is a sign that I'm doing something 'wrong' or 'unintuitive to a new user' in the actual interface of my class methods, even though the functions themselves look a lot cleaner to me as the guy who is debugging them.</p>
+"
+79157376,Trying to find if value exists in nested dictionary,python|dictionary,26753222,razzo,https://stackoverflow.com/users/26753222/razzo,2024-11-05T00:42:34+00:00,https://stackoverflow.com/questions/79157376/trying-to-find-if-value-exists-in-nested-dictionary,CC BY-SA 4.0,"<p>I have the following nested dictionary, but I can't figure out how to get a particular nested value:</p>
+<pre><code>dictionary = {
+    &quot;UID1&quot; : {
+        &quot;es&quot; : {
+            &quot;lemma&quot; : &quot;caminar&quot;,
+            &quot;conjugations&quot; : {
+                &quot;present_simple&quot; : {
+                    &quot;1ps&quot; : &quot;camino&quot;,
+                    &quot;2ps&quot; : &quot;caminas&quot;,
+                    &quot;3ps&quot; : &quot;camina&quot;,
+                    &quot;1pp&quot; : &quot;caminamos&quot;,
+                    &quot;2pp&quot; : &quot;camináis&quot;,
+                    &quot;3pp&quot; : &quot;caminan&quot;
+                }
+            }
+        }
+    },
+    &quot;UID2&quot; : {
+        &quot;es&quot; : {
+            &quot;lemma&quot; : &quot;cocinar&quot;,
+            &quot;conjugations&quot; : {
+                &quot;present_simple&quot; : {
+                    &quot;1ps&quot; : &quot;cocino&quot;,
+                    &quot;2ps&quot; : &quot;cocinas&quot;,
+                    &quot;3ps&quot; : &quot;cocina&quot;,
+                    &quot;1pp&quot; : &quot;cocinamos&quot;,
+                    &quot;2pp&quot; : &quot;cocináis&quot;,
+                    &quot;3pp&quot; : &quot;cocinan&quot;
+                }
+            }
+        }
+    }
+    }
+
+def word_check(word):
+    if any (word) in dictionary.values():
+        print(&quot;Yes&quot;)
+    else:
+        print(&quot;No&quot;)
+
+word_check(&quot;camino&quot;)
+
+</code></pre>
+<p>But this doesn't work.</p>
+<p>I considered a for loop but I couldn't figure out how to get it to go through the nested keys in an agnostic way. Also checked recursive loops but can't figure those out either. I feel like I'm almost there but can't quite put it together...</p>
+<p>Something like:</p>
+<pre><code>dictionary.values() = primary_key
+primary_key.values() = layer_one
+layer_one.values() = layer_two
+etc.
+</code></pre>
+<p>But that doesn't seem terribly pythonic...</p>
+"
+79157392,How to replace an Excel sheet in a complex notebook with Python,python|excel,5965062,Steve,https://stackoverflow.com/users/5965062/steve,2024-11-05T00:52:03+00:00,https://stackoverflow.com/questions/79157392/how-to-replace-an-excel-sheet-in-a-complex-notebook-with-python,CC BY-SA 4.0,"<p>I’m stuck working with an Excel workbook that is filled with multiple pivot tables and figures. Updating the workbook requires writing over the raw data split across six Excel sheets. I want to automate the update process by having Python replace the raw data sheets.</p>
+<p>The only suggestion I've found is to use openpyxl. For example:</p>
+<pre><code>with pd.ExcelWriter('filename.xlsx', engine='openpyxl', mode='a') as writer:
+    df1.to_excel(writer,sheet_name='sheet1',index=False)
+    df2.to_excel(writer,sheet_name='sheet2',index=False)
+</code></pre>
+<p>Unfortunately, I think the complexity of the original Excel workbook is an issue, as I have to give up after waiting for more than 10 minutes. I've only had success with this method when I've replaced the existing data sheets with extremely simple data tables.</p>
+<p>Is there any way to replace worksheets in, or just add worksheets to, an existing workbook with a ton of complexity? E.g., a method that lets one copy worksheets into a workbook without processing the pre-existing contents of the workbook?</p>
+"
+79157429,Try to exhibit PDF but didn't show,python|python-3.x|tkinter|pdf|pdf-viewer,23518061,Victor Luz ,https://stackoverflow.com/users/23518061/victor-luz,2024-11-05T01:21:44+00:00,https://stackoverflow.com/questions/79157429/try-to-exhibit-pdf-but-didnt-show,CC BY-SA 4.0,"<p>I want to exhibt a PDF file in a tk window but the window is not opening and no Exception is raised</p>
+<pre class=""lang-py prettyprint-override""><code>import tkinter as tk
+from tkPDFViewer import tkPDFViewer as pdf
+
+
+cur_file='PPC_Bach.Eng_.-de-Computacao_AGES_Jacobina.pdf'
+
+
+try:
+    newWindow = tk.Tk()
+    pdf.ShowPdf().pdf_view(newWindow,pdf_location=cur_file,width=75,height=100).pack()
+except Exception as e:
+    print(e)
+</code></pre>
+"
+79157437,How to change timezone of datetime object using timezone abbreviation,python|datetime,5527374,tscheingeld,https://stackoverflow.com/users/5527374/tscheingeld,2024-11-05T01:30:37+00:00,https://stackoverflow.com/questions/79157437/how-to-change-timezone-of-datetime-object-using-timezone-abbreviation,CC BY-SA 4.0,"<p>I bet this is easy, but darned if I can figure it out. Standard disclaimer that
+honestly, I've tried to figure this out.</p>
+<p>How do you change the time zone of a datetime.datetime object by using the
+abbreviation of the time zone? For example, if I have an object that has a timezone
+of EST, how do I get that same datetime for PST?</p>
+<p>How would you do something like this:</p>
+<pre><code>from datetime import datetime
+now = datetime.now().astimezone()
+pst = your_magic_function(now, 'PST)
+</code></pre>
+"
+79157442,How to create multi-channel tif image with python,python|opencv|tiff,27901378,Olga Olga,https://stackoverflow.com/users/27901378/olga-olga,2024-11-05T01:34:19+00:00,https://stackoverflow.com/questions/79157442/how-to-create-multi-channel-tif-image-with-python,CC BY-SA 4.0,"<p>I have set of microscopy images, each subset has two channels which I need to merge into one .tif image (Each merged image should contain two channels)</p>
+<pre><code>import cv2 as cv
+
+im1 = cv.imread('/img1.tif', cv.IMREAD_UNCHANGED)
+im2 = cv.imread('/img1.tif', cv.IMREAD_UNCHANGED)
+
+im3 = im1 + im2
+
+
+cv.imwrite('img3.tif', im3)
+
+</code></pre>
+<p>That way it creates a file with one channel, but I'd like to get 16-bit .tif image with two channels that can be viewed separately in ImageJ, for example. Which way it can be corrected?</p>
+"
+79157457,How to deal with overlapping data in machine learning,python|machine-learning|classification|random-forest,19330462,Shane Caesar,https://stackoverflow.com/users/19330462/shane-caesar,2024-11-05T01:41:31+00:00,https://stackoverflow.com/questions/79157457/how-to-deal-with-overlapping-data-in-machine-learning,CC BY-SA 4.0,"<p>I am creating a Machine Learning Model that determines whether a user is a bot or not, I used seaborn to plot a pairplot and realised most of the data is overlapping. Below is the code I wrote for Standardising, Splitting and Deploying the model. The image is how the model performs with just over 40000 samples. As you can see the model is playing guess work and I'm trying to find out why that is.</p>
+<p><a href=""https://i.sstatic.net/pjM9Iyfg.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/pjM9Iyfg.png"" alt=""5 Samples from the dataset"" /></a></p>
+<pre><code>X = new_df[['Retweet Count', 'Mention Count', 'Follower Count', 'Tweet', 'Hashtags', 'Verified', 'Created At']]
+y = new_df[['Bot Label']].values
+
+y = y.ravel() # Ensuring that y is 1D array instead of a 2D array
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size = 0.2, random_state = 42)
+
+Scaler = StandardScaler()
+X_train_scaled = Scaler.fit_transform(X_train)
+X_test_scaled = Scaler.transform(X_test)
+
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.datasets import make_classification
+from sklearn.metrics import confusion_matrix
+
+
+rfc = RandomForestClassifier(n_estimators = 1000)
+rfc.fit(X_train_scaled, y_train)
+y_pred = rfc.predict(X_test_scaled)
+print(classification_report(y_test, y_pred))
+print(confusion_matrix(y_test, y_pred))
+</code></pre>
+<p><a href=""https://i.sstatic.net/wiVzZt6Y.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/wiVzZt6Y.png"" alt=""This is how the model is performing with just over 40000 samples."" /></a></p>
+"
+79161023,"Why doesn't `text.replace('\n', ' ')` replace the newlines with spaces?",python|string,26796331,Roland Deschain,https://stackoverflow.com/users/26796331/roland-deschain,2024-11-06T00:01:33+00:00,https://stackoverflow.com/questions/79161023/why-doesnt-text-replace-n-replace-the-newlines-with-spaces,,"<p>I'm trying to replace newline indicators (\n, as I understand) with spaces with the following line:</p>
+<p>text.replace('\n', ' ')</p>
+<p>however it doesn't work at all. The text that I'm getting is an output from pytesseract.</p>
+<p>this is the full code with that line:</p>
+<pre><code>    if conjunction_variable is True:
+        text.replace('\n', ' ')
+        conjunctionJunction(text)
+</code></pre>
+"
+79161050,How to publish messages to GCP pub/sub topic with attributes as variables in python,python|google-cloud-pubsub,757021,gbvikas,https://stackoverflow.com/users/757021/gbvikas,2024-11-06T00:21:52+00:00,https://stackoverflow.com/questions/79161050/how-to-publish-messages-to-gcp-pub-sub-topic-with-attributes-as-variables-in-pyt,CC BY-SA 4.0,"<p>In this <a href=""https://cloud.google.com/pubsub/docs/samples/pubsub-publish-custom-attributes"" rel=""nofollow noreferrer"">python sample code</a>, I want to make &quot;origin&quot; and &quot;username&quot; as variables.</p>
+<p>The C++ code has an example but for python there is no specific example</p>
+<pre><code>from google.cloud import pubsub_v1
+
+# TODO(developer)
+# project_id = &quot;your-project-id&quot;
+# topic_id = &quot;your-topic-id&quot;
+
+publisher = pubsub_v1.PublisherClient()
+topic_path = publisher.topic_path(project_id, topic_id)
+
+for n in range(1, 10):
+    data_str = f&quot;Message number {n}&quot;
+    # Data must be a bytestring
+    data = data_str.encode(&quot;utf-8&quot;)
+    # Add two attributes, origin and username, to the message
+    future = publisher.publish(
+        topic_path, data, origin=&quot;python-sample&quot;, username=&quot;gcp&quot;
+    )
+    print(future.result())
+
+print(f&quot;Published messages with custom attributes to {topic_path}.&quot;)
+</code></pre>
+"
+79161068,How to listen for hotkeys in a separate thread using Python with Win32 API and PySide6?,python|python-multithreading|pywin32|pywinauto,19429024,Collaxd,https://stackoverflow.com/users/19429024/collaxd,2024-11-06T00:36:44+00:00,https://stackoverflow.com/questions/79161068/how-to-listen-for-hotkeys-in-a-separate-thread-using-python-with-win32-api-and-p,CC BY-SA 4.0,"<p>I’m setting up a hotkey system for Windows in Python, using the Win32 API and PySide6. I want to register hotkeys in a HotkeyManager class and listen for them in a separate thread, so the GUI remains responsive. However, when I move the listening logic to a thread, the hotkey events are not detected correctly.</p>
+<p>Here’s the code that works without using threads, where hotkeys are registered and detected on the main thread:</p>
+<pre class=""lang-py prettyprint-override""><code>from threading import Thread
+from typing import Callable, Dict
+from win32gui import RegisterHotKey, UnregisterHotKey, GetMessage
+from win32con import VK_NUMPAD0, MOD_NOREPEAT
+
+class HotkeyManager:
+    def __init__(self):
+        self.hotkey_id = 1
+        self._callbacks: Dict[int, Callable] = {}
+
+    def register_hotkey(self, key_code: int, callback: Callable):
+        self._callbacks[self.hotkey_id] = callback
+        RegisterHotKey(0, self.hotkey_id, MOD_NOREPEAT, key_code)
+        self.hotkey_id += 1
+
+    def listen(self):
+        while True:
+            print(&quot;Listener started.&quot;)
+            msg = GetMessage(None, 0, 0)
+            hotkey_id = msg[1]
+            if hotkey_id in self._callbacks:
+                self._callbacks[hotkey_id]()
+
+</code></pre>
+<p>In the main code, this setup works as expected:</p>
+<pre class=""lang-py prettyprint-override""><code>from PySide6 import QtWidgets
+from win32con import VK_NUMPAD0
+
+def on_press():
+    print(&quot;Numpad 0 pressed!&quot;)
+
+app = QtWidgets.QApplication([])
+manager = HotkeyManager()
+manager.register_hotkey(VK_NUMPAD0, on_press)
+manager.listen()
+
+# Initialize window
+widget = QtWidgets.QMainWindow()
+widget.show()
+app.exec()
+
+</code></pre>
+<p>When I try to move the listen() method to a separate thread, however, the hotkey doesn’t respond properly:</p>
+<pre class=""lang-py prettyprint-override""><code>class HotkeyManager:
+    def listen(self):
+        def run():
+            while True:
+                print(&quot;Listener started.&quot;)
+                msg = GetMessage(None, 0, 0)
+                hotkey_id = msg[1]
+                if hotkey_id in self._callbacks:
+                    self._callbacks[hotkey_id]()
+        
+        thread = Thread(target=run, daemon=True)
+        thread.start()
+</code></pre>
+<p>How can I correctly listen for hotkeys in a separate thread without losing functionality? It seems that the issue may be due to the hotkeys being registered on the main thread while the listening logic runs in a secondary thread. How could I solve this so everything works as expected?</p>
+"
+79161107,"Trying to add elements in a array without any duplicates(as per a given range n). As soon as a dup no comes up, i can add only upto n-1 range",python|duplicates,4536057,Sudipto,https://stackoverflow.com/users/4536057/sudipto,2024-11-06T01:15:51+00:00,https://stackoverflow.com/questions/79161107/trying-to-add-elements-in-a-array-without-any-duplicatesas-per-a-given-range-n,CC BY-SA 4.0,"<pre><code>&quot;&quot;&quot;
+Trying to add elements in a array without any duplicates(as per a given range n). 
+As soon as a dup no comes up, i can add only upto n-1 range while avoiding the dup element entered. 
+
+&quot;&quot;&quot;
+
+arr = []
+a = int(input('Enter a range: '))
+
+for i in range(a):
+    i = int(input())
+    if i in arr:
+        print('its a dupl,enter another')
+        continue
+    else:
+        arr.append(i)
+        
+        
+    
+    
+print(arr)
+</code></pre>
+<pre><code>##############
+
+Enter a range: 6
+1
+2
+3
+8
+9
+1 ---&gt; 'the dup ele'
+its a dupl,enter another
+[1, 2, 3, 8, 9]----&gt; can only enter 5(ie n-1 range)
+</code></pre>
+<p>As you notice above, the array only takes 5 elements out of the given range 6.
+How can i ensure to have complete 6 non-dup elements in the array.</p>
+<p>i tried</p>
+<p><code>not in</code> instead of <code>in</code>
+<code>break</code> instead of <code>continue</code></p>
+<p>used further:
+<code>i = int(input())</code> inside if</p>
+<p>but in vain.</p>
+"
+79161135,Why is my server showing bad request in the log as soon as it starts and it was working fine a few days ago,python|django|postman|backend|render,19212326,Tashinga Bwanali,https://stackoverflow.com/users/19212326/tashinga-bwanali,2024-11-06T01:34:07+00:00,https://stackoverflow.com/questions/79161135/why-is-my-server-showing-bad-request-in-the-log-as-soon-as-it-starts-and-it-was,CC BY-SA 4.0,"<p>I deployed my Django project on Render, but every time I try to access the root URL (/), I receive a 400 Bad Request error. I have confirmed that my settings are configured with ALLOWED_HOSTS and CSRF_TRUSTED_ORIGINS to include the Render domain (challo-backend-1.onrender.com). My Redis server is configured to 127.0.0.1:6379 for Channels, and I’m using Django 5.1.2.</p>
+<pre><code>   ==&gt; Your service is live 🎉
+   127.0.0.1 - - [05/Nov/2024:16:41:12 +0000] &quot;GET / HTTP/1.1&quot; 400 143 &quot;-&quot; &quot;Go-http-client/2.0&quot;
+   [2024-11-05 16:42:10 +0000] [95] [INFO] Handling signal: term
+   [2024-11-05 16:42:10 +0000] [98] [INFO] Worker exiting (pid: 98)
+   [2024-11-05 16:42:11 +0000] [95] [INFO] Shutting down: Master`  
+   
+</code></pre>
+<pre><code>&quot;&quot;&quot;
+Django settings for challo project.
+
+Generated by 'django-admin startproject' using Django 5.1.2.
+
+For more information on this file, see
+https://docs.djangoproject.com/en/5.1/topics/settings/
+
+For the full list of settings and their values, see
+https://docs.djangoproject.com/en/5.1/ref/settings/
+&quot;&quot;&quot;
+import dj_database_url
+from pathlib import Path
+from datetime import timedelta
+import os
+from django.core.exceptions import ImproperlyConfigured
+
+# Base Directory
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Security settings (replace with your environment variable)
+def get_secret_key():
+    try:
+        return os.environ['SECRET_KEY']
+    except KeyError:
+        raise ImproperlyConfigured(&quot;The SECRET_KEY setting must not be empty.&quot;)
+
+SECRET_KEY = get_secret_key()
+
+# Allowed Hosts and CSRF Trusted Origins
+ALLOWED_HOSTS = ['challo-backend-1.onrender.com', '127.0.0.1', 'localhost']
+CSRF_TRUSTED_ORIGINS = ['https://challo-backend-1.onrender.com']
+
+# Channel Layers
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels_redis.core.RedisChannelLayer',
+        'CONFIG': {
+            &quot;hosts&quot;: [('127.0.0.1', 6379)],
+        },
+    },
+}
+
+# Installed Apps
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'phonenumber_field',
+    'rest_framework',
+    'rest_framework_simplejwt',
+    'users',
+    'rides',
+    'channels',
+    'chat',
+    'django_htmx',
+    'corsheaders'
+]
+
+# Middleware
+MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+]
+
+# CORS Settings
+CORS_ALLOW_ALL_ORIGINS = True
+
+# URL Configuration
+ROOT_URLCONF = 'challo.urls'
+WSGI_APPLICATION = 'challo.wsgi.application'
+ASGI_APPLICATION = &quot;challo.asgi.application&quot;
+
+# Database
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+
+# Replace with environment variable for production
+def get_dbKey():
+    try:
+        return os.environ['DATABASE_URL']
+    except KeyError:
+        raise ImproperlyConfigured(&quot;The DATABASE_URL setting must not be empty.&quot;)
+
+DATABASE_URL = get_dbKey()
+DATABASES['default'] = dj_database_url.parse(DATABASE_URL)
+
+# Custom User Model
+AUTH_USER_MODEL = 'users.CustomUser'
+
+# REST Framework Configuration
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    )
+}
+
+# JWT Settings
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(days=1),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+    'ROTATE_REFRESH_TOKENS': True,
+    'BLACKLIST_AFTER_ROTATION': True,
+    'UPDATE_LAST_LOGIN': True,
+}
+
+# Static Files
+STATIC_URL = 'static/'
+
+# Default Primary Key Field Type
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+</code></pre>
+"
+79161150,How to publish an update to pip *just* for older Python versions?,python|python-packaging,58347,Tab Atkins-Bittner,https://stackoverflow.com/users/58347/tab-atkins-bittner,2024-11-06T01:45:09+00:00,https://stackoverflow.com/questions/79161150/how-to-publish-an-update-to-pip-just-for-older-python-versions,CC BY-SA 4.0,"<p>I have a library published on pip which previously had a minimum Python version of 3.7, and now has a minimum Python version of 3.9.</p>
+<p>This means that, when a user with Python 3.7 or 3.8 does <code>pip install my-package</code>, they silently get the last version that was published with 3.7 support, rather than the most recent version. This means they're missing updates that I've made since then; in particular, I just changed the format of an external file that my library fetches as part of its operation, and the old version just breaks on it.</p>
+<p>Is there any way to publish a new version of the library <em>just</em> for Python 3.7, so I can print a deprecation message and quit, rather than having it fail with mysterious errors?  Would it work, for example, to just go back to the last 3.7 commit, add the deprecation message and kill switch, change my setuptools to advertise 3.7 support, and publish that on pip as a new version, then immediately revert back to my existing code (advertising 3.9) and publish that on top?</p>
+"
+79161156,Dockerized Selenium script freezes on element location,python|docker|selenium-webdriver|seleniumbase,19429489,Hope,https://stackoverflow.com/users/19429489/hope,2024-11-06T01:50:52+00:00,https://stackoverflow.com/questions/79161156/dockerized-selenium-script-freezes-on-element-location,CC BY-SA 4.0,"<p>I'm trying to host my scraper on the cloud using a docker file since I can't install a desktop env on my vps. I can't find any examples for seleniumbase and it must run in headful mode for the cloudflare captcha bypass to work.</p>
+<p>I got it to work, but the script randomly freezes, even the shutdown signal handler doesn't work when I press ctrl+c and I noticed that it freezes on anything that has something to do with an element being located on the page.</p>
+<p>My dockerfile:</p>
+<pre class=""lang-none prettyprint-override""><code># Use the official Python image
+FROM python:3.10-slim
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1
+ENV DISPLAY=:99
+
+# Install system dependencies for Chrome and Xvfb
+RUN apt-get update &amp;&amp; apt-get install -y \
+    wget \
+    gnupg2 \
+    curl \
+    unzip \
+    libxi6 \
+    libgconf-2-4 \
+    libnss3 \
+    libxss1 \
+    fonts-liberation \
+    libappindicator3-1 \
+    x11-utils \
+    xvfb \
+    python3-tk \
+    python3-dev \
+    &amp;&amp; apt-get clean \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*
+
+# Install Google Chrome Stable and fonts
+RUN apt-get update &amp;&amp; apt-get install curl gnupg -y \
+  &amp;&amp; curl --location --silent https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add - \
+  &amp;&amp; sh -c 'echo &quot;deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main&quot; &gt;&gt; /etc/apt/sources.list.d/google.list' \
+  &amp;&amp; apt-get update \
+  &amp;&amp; apt-get install google-chrome-stable -y --no-install-recommends \
+  &amp;&amp; rm -rf /var/lib/apt/lists/*
+
+# Set the working directory
+WORKDIR /app
+RUN mkdir /app/misc
+
+# Copy the requirements file and install Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the rest of your application code
+COPY . .
+
+# Start Xvfb and then run the script
+CMD [&quot;sh&quot;, &quot;-c&quot;, &quot;Xvfb :99 -screen 0 1920x1080x24 &amp; python private/main.py&quot;]
+</code></pre>
+<p>The function for scraping (I removed the URL for privacy reasons):</p>
+<pre><code>async def fetch_token_hrefs():
+    &quot;&quot;&quot;
+    A generator to fetch and yield the first three tokens from front page.
+    This function will loop indefinitely to allow refreshing the page for new tokens,
+    and restart the driver every 10 minutes.
+    &quot;&quot;&quot;
+    driver = None
+    last_restart_time = time.time()
+    try:
+        while True:  # Loop to refresh the page for new tokens
+            # Restart the driver every 10 minutes
+            current_time = time.time()
+            if driver is None or (current_time - last_restart_time) &gt; 300:
+                if driver:
+                    driver.quit()
+                driver = Driver(
+                    binary_location=&quot;/usr/bin/google-chrome&quot;,
+                    undetected=True, browser='chrome', no_sandbox=True,
+                    agent=random.choice(user_agents),
+                    do_not_track=True, headless=False,
+                    #disable_gpu=True
+                )
+                driver.set_window_size(600, 600)
+                last_restart_time = current_time
+
+            start_time = time.time()
+            try:
+                # Refresh the page and click the captcha
+                driver.uc_open_with_reconnect()
+                # Check for Cloudflare captcha and click it if detected
+                if &quot;Cloudflare&quot; in driver.page_source:
+                    logging.info(&quot;Cloudflare captcha detected. Attempting to click the captcha.&quot;)
+                    driver.uc_gui_click_captcha()
+                logging.info(&quot;Passed the cloudflare captcha&quot;)
+                # Fetch the first three tokens from the page
+                tokens = []
+                WebDriverWait(driver, 5).until(
+                    EC.presence_of_all_elements_located((By.CSS_SELECTOR, 'a.custom-p8lifi'))
+                )
+                for i in range(1, 4):
+                    try:
+                        token_link = driver.find_element(By.CSS_SELECTOR, f'a.custom-p8lifi:nth-child({i})')
+                        if token_link is None:
+                            raise ValueError(f&quot;Token link for token {i} is None&quot;)
+
+                        token_name, amount = parse_token_info(token_link.text)
+                        if token_name is None or amount is None:
+                            raise ValueError(f&quot;Token name or amount for token {i} is None&quot;)
+
+                        href = token_link.get_attribute('href')
+                        if href is None:
+                            raise ValueError(f&quot;Href for token {i} is None&quot;)
+
+                        tokens.append({
+                            'name': sanitize_token_name(token_name),
+                            'amount': amount,
+                            'url': href,
+                        })
+                        logging.info(&quot;Fetched token %s: %s&quot;, i, token_name)
+
+                    except Exception as e:
+                        logging.warning(&quot;Could not fetch token %s: %s&quot;, i, str(e))
+                        #await bot.send_message(CHANNEL_ID, f&quot;🚨Token Fetching Error at {current_time}: \n{str(e)}&quot;)
+                
+                end_time = time.time()
+                elapsed_time = end_time - start_time
+                timestamp = datetime.now().strftime(&quot;%Y-%m-%d %H:%M:%S&quot;)
+                logging.info(&quot;Elapsed time: %s seconds&quot;, elapsed_time)
+
+                # Save the elapsed time to a file for later visualization
+                with open(&quot;token_fetch_times.txt&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:
+                    f.write(f&quot;{timestamp},{elapsed_time}\n&quot;)
+
+                yield tokens, elapsed_time
+
+                # Refresh the page instead of quitting the driver
+                driver.refresh()
+                
+                # Wait a bit before the next fetch to control the frequency of fetching
+                await asyncio.sleep(random.randint(1, 2))
+                
+            except Exception as e:
+                logging.error(&quot;Error fetching tokens: %s&quot;, e)
+                driver.refresh()
+                #await bot.send_message(CHANNEL_ID, f&quot;🚨Token Fetching Error at {current_time}: \n{str(e)}&quot;)
+
+    except Exception as e:
+        logging.error(&quot;Failed to initialize driver: %s&quot;, str(e))
+        await bot.send_message(CHANNEL_ID, f&quot;🚨 Driver Initialization Error: {str(e)}&quot;)
+        if driver:
+            driver.quit()
+</code></pre>
+"
+79164666,Mypy type complaint not tracking if-branch logic. How should I fix?,python|python-typing|mypy,1991502,DJames,https://stackoverflow.com/users/1991502/djames,2024-11-07T00:12:08+00:00,https://stackoverflow.com/questions/79164666/mypy-type-complaint-not-tracking-if-branch-logic-how-should-i-fix,CC BY-SA 4.0,"<p>I have the following code:</p>
+<pre><code>array: list[list[str | None]] = []
+# ...
+item_text: str = &quot;&quot;
+if array[0][col] is not None:
+    item_text = array[0][col]
+</code></pre>
+<p>In VSCode, mypy throws the following complaint</p>
+<pre><code>Incompatible types in assignment (expression has type &quot;str | None&quot;, variable has type &quot;str&quot;)
+</code></pre>
+<p>(see attached figure). The if branch conditioning the type of <code>array[0][col]</code> does not seem to be registered by mypy. Can I remedy this?</p>
+<p><a href=""https://i.sstatic.net/OBVytJ18.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/OBVytJ18.png"" alt=""enter image description here"" /></a></p>
+"
+79164713,"How to check if packages are as in ""micromamba list"" after pip broke it?",python|pip|mamba|micromamba,4755229,Hojin Cho,https://stackoverflow.com/users/4755229/hojin-cho,2024-11-07T00:48:53+00:00,https://stackoverflow.com/questions/79164713/how-to-check-if-packages-are-as-in-micromamba-list-after-pip-broke-it,CC BY-SA 4.0,"<p>I tried to install a package (<code>hyperfit</code>) which is only availabe via PyPI. Given that I have my whole environment set up with <code>micromamba</code>, I installed all the dependency, and tried to install the package. Well, the thing is, <code>pip</code> broke my environment, silently, without asking me. Specifically, it uninstalled the latest <code>numpy</code> I had and reverted it to old version without letting me know. (See snippet 1.)</p>
+<p>The problem is, when I ran <code>micromamba list</code>, the version didn't seem to be affected by the pip, as shown by the example below.</p>
+<pre><code>numpy                          2.0.2                py312h58c1407_0          conda-forge
+</code></pre>
+<p>When I checked with python, it did import <code>1.2.6</code>, not <code>2.0.2</code>, which I had to force-reinstall the numpy.</p>
+<p>The thing is, I had similar experience with pip before. I don't know how many packages were altered unnoticed. How do I check if all packages are as shown in <code>micromamba list</code>, or at the very least, force <code>micromamba</code> to reinstall all the packages?</p>
+<h3>Snippet 1.</h3>
+<pre><code>❯ pip install hyperfit                                                                                                                            2024-11-06 18:32:20 CST
+Collecting hyperfit
+  Using cached hyperfit-0.1.7-py3-none-any.whl.metadata (1.5 kB)
+Requirement already satisfied: numpy&gt;=1.20.0 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from hyperfit) (2.0.2)
+Requirement already satisfied: scipy&gt;=1.6.0 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from hyperfit) (1.14.1)
+Requirement already satisfied: zeus-mcmc&gt;=2.3.0 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from hyperfit) (2.5.4)
+Requirement already satisfied: pandas&gt;=1.2.0 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from hyperfit) (2.2.2)
+Requirement already satisfied: emcee&gt;=3.0.0 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from hyperfit) (3.1.6)
+Requirement already satisfied: snowline&gt;=0.5.0 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from hyperfit) (0.6.3)
+Requirement already satisfied: python-dateutil&gt;=2.8.2 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from pandas&gt;=1.2.0-&gt;hyperfit) (2.9.0)
+Requirement already satisfied: pytz&gt;=2020.1 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from pandas&gt;=1.2.0-&gt;hyperfit) (2024.2)
+Requirement already satisfied: tzdata&gt;=2022.7 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from pandas&gt;=1.2.0-&gt;hyperfit) (2024.2)
+Requirement already satisfied: pypmc in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from snowline&gt;=0.5.0-&gt;hyperfit) (1.2.2)
+Requirement already satisfied: iminuit in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from snowline&gt;=0.5.0-&gt;hyperfit) (2.30.1)
+Requirement already satisfied: tqdm in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (4.67.0)
+Requirement already satisfied: setuptools in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (75.3.0)
+Requirement already satisfied: pytest in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (8.3.3)
+Requirement already satisfied: matplotlib in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (3.9.2)
+Requirement already satisfied: seaborn in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (0.13.2)
+Requirement already satisfied: scikit-learn in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (1.5.2)
+Requirement already satisfied: six&gt;=1.5 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from python-dateutil&gt;=2.8.2-&gt;pandas&gt;=1.2.0-&gt;hyperfit) (1.16.0)
+Requirement already satisfied: contourpy&gt;=1.0.1 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from matplotlib-&gt;zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (1.3.0)
+Requirement already satisfied: cycler&gt;=0.10 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from matplotlib-&gt;zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (0.12.1)
+Requirement already satisfied: fonttools&gt;=4.22.0 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from matplotlib-&gt;zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (4.54.1)
+Requirement already satisfied: kiwisolver&gt;=1.3.1 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from matplotlib-&gt;zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (1.4.7)
+Requirement already satisfied: packaging&gt;=20.0 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from matplotlib-&gt;zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (24.1)
+Requirement already satisfied: pillow&gt;=8 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from matplotlib-&gt;zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (11.0.0)
+Requirement already satisfied: pyparsing&gt;=2.3.1 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from matplotlib-&gt;zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (3.2.0)
+Collecting numpy&gt;=1.20.0 (from hyperfit)
+  Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Requirement already satisfied: iniconfig in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from pytest-&gt;zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (2.0.0)
+Requirement already satisfied: pluggy&lt;2,&gt;=1.5 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from pytest-&gt;zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (1.5.0)
+Requirement already satisfied: joblib&gt;=1.2.0 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from scikit-learn-&gt;zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (1.4.2)
+Requirement already satisfied: threadpoolctl&gt;=3.1.0 in /home/hcho/mamba/envs/py12/lib/python3.12/site-packages (from scikit-learn-&gt;zeus-mcmc&gt;=2.3.0-&gt;hyperfit) (3.5.0)
+Using cached hyperfit-0.1.7-py3-none-any.whl (245 kB)
+Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.0/18.0 MB 93.5 MB/s eta 0:00:00
+Installing collected packages: numpy, hyperfit
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.0.2
+    Uninstalling numpy-2.0.2:
+      Successfully uninstalled numpy-2.0.2
+Successfully installed hyperfit-0.1.7 numpy-1.26.4
+</code></pre>
+"
+79164734,Scraping data from website with multiple steps to get to the data and that prevent scraping,python|web-scraping,2701024,RooseveltJr,https://stackoverflow.com/users/2701024/rooseveltjr,2024-11-07T01:06:21+00:00,https://stackoverflow.com/questions/79164734/scraping-data-from-website-with-multiple-steps-to-get-to-the-data-and-that-preve,CC BY-SA 4.0,"<p>I'm trying to scrape data from the following website:
+<a href=""https://nfeweb.sefaz.go.gov.br/nfeweb/sites/nfe/consulta-completa"" rel=""nofollow noreferrer"">https://nfeweb.sefaz.go.gov.br/nfeweb/sites/nfe/consulta-completa</a></p>
+<p><strong>STEP 1</strong></p>
+<p><a href=""https://i.sstatic.net/WirYHY2w.jpg"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/WirYHY2w.jpg"" alt=""https://nfeweb.sefaz.go.gov.br/nfeweb/sites/nfe/consulta-completa"" /></a></p>
+<p><strong>STEP 2</strong>
+When the Access Key is inserted I need to press the &quot;Pesquisar&quot; button:</p>
+<p>In this case I've used the following access key:</p>
+<pre><code>52241061585865236600650040001896941930530252
+</code></pre>
+<p>and it returns the following page:</p>
+<pre><code>https://nfeweb.sefaz.go.gov.br/nfeweb/sites/nfce/render/xml-consulta-completa?g-recaptcha-response=03AFcWeA7_oqqL4KubId8rW_TapI_NSJDOGBzrx_JB2XAtJitNaBl23zLKbjbj45m9eUZam3xp6R57BI47AI0lp_K3KS-CbtpPiTNAHqcxLV-Gnp2Vf778i3NeLMCKNoHpk7IitkwPHvHJjkg1sWRqdTZrHkhVHiMwFbTC4qFw6436ddwu9rRERxOiY532lIoijoHzDga85l7RvbHkyGUdWD7QVlTUNUU-2ztx21cQ_pDDQrxreDFEL8eCR0ijYAMrOtKEXMwqGSuHFTOSkZ83DCJ4S610YWujUukTXbOSdaAuGpeHljf4CsswFLWTKN8UoKTjlEia_I0cO17zgSnY9Z9rQDEZR1Xeq00CDmpbB73m95EOo0prSrL2RcsRnWkPytDIwJUIfsEAcEQ77vuacbNflj_yFpj2GSWVnGQnKXUrY4DsyRhNU6T6usZaYH5kTRb85qvrfm2FqOlgBfLDcvuwB_Q2JqRxyF6-oJlw64Sx2MZzUQC2gZjPtAIRwGCqOS80OkDkTmHZl9x3fM6tOr4fYM6BouHWrnjfyNz99O9bFcQv_bbdyREr1MVgJ6fujSZM6C7WoRJjwTv29kIuGc2l4nMkkilUU6rzK-apAYtgzSim_5T6N_zkvVQfOAo0mlKwjfVLVxCaWQYsGe5MfBe65ZmLVP_lIHnsJe_z0G9CMclmpaKTiynNEMtu_n8d6utw5ot6BHGp9OALHQq2_62hE_TTYMqVlrzugaPxMrTMKnGWd4W_kVPh-VqgqsKxdDW8xFXYtE8OM_WZNRg4m0ESnl4xW5NLZeZGu7onPt3jkw3vCt57YmdAgcHPpIhg0zPA7lNdBrY1zCeCM3edWoatnFng6irasc5R8fheSL2IS0lSUqCfN_cIuC6rYlPUGlU7pREqYe5ZTxHNkyI6GBvWM_pZSO4glw&amp;chaveAcesso=52241061585865236600650040001896941930530252
+</code></pre>
+<p><a href=""https://i.sstatic.net/Tp9nMOMJ.jpg"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/Tp9nMOMJ.jpg"" alt=""https://nfeweb.sefaz.go.gov.br/nfeweb/sites/nfce/render/xml-consulta-completa?g-recaptcha-response=03AFcWeA7_oqqL4KubId8rW_TapI_NSJDOGBzrx_JB2XAtJitNaBl23zLKbjbj45m9eUZam3xp6R57BI47AI0lp_K3KS-CbtpPiTNAHqcxLV-Gnp2Vf778i3NeLMCKNoHpk7IitkwPHvHJjkg1sWRqdTZrHkhVHiMwFbTC4qFw6436ddwu9rRERxOiY532lIoijoHzDga85l7RvbHkyGUdWD7QVlTUNUU-2ztx21cQ_pDDQrxreDFEL8eCR0ijYAMrOtKEXMwqGSuHFTOSkZ83DCJ4S610YWujUukTXbOSdaAuGpeHljf4CsswFLWTKN8UoKTjlEia_I0cO17zgSnY9Z9rQDEZR1Xeq00CDmpbB73m95EOo0prSrL2RcsRnWkPytDIwJUIfsEAcEQ77vuacbNflj_yFpj2GSWVnGQnKXUrY4DsyRhNU6T6usZaYH5kTRb85qvrfm2FqOlgBfLDcvuwB_Q2JqRxyF6-oJlw64Sx2MZzUQC2gZjPtAIRwGCqOS80OkDkTmHZl9x3fM6tOr4fYM6BouHWrnjfyNz99O9bFcQv_bbdyREr1MVgJ6fujSZM6C7WoRJjwTv29kIuGc2l4nMkkilUU6rzK-apAYtgzSim_5T6N_zkvVQfOAo0mlKwjfVLVxCaWQYsGe5MfBe65ZmLVP_lIHnsJe_z0G9CMclmpaKTiynNEMtu_n8d6utw5ot6BHGp9OALHQq2_62hE_TTYMqVlrzugaPxMrTMKnGWd4W_kVPh-VqgqsKxdDW8xFXYtE8OM_WZNRg4m0ESnl4xW5NLZeZGu7onPt3jkw3vCt57YmdAgcHPpIhg0zPA7lNdBrY1zCeCM3edWoatnFng6irasc5R8fheSL2IS0lSUqCfN_cIuC6rYlPUGlU7pREqYe5ZTxHNkyI6GBvWM_pZSO4glw&amp;chaveAcesso=52241061585865236600650040001896941930530252"" /></a></p>
+<p><strong>STEP 3</strong></p>
+<p>In this stage I need to click in the &quot;Visualizar NFC-e Detalhada&quot; to finally get to the page with the data I want to scrape.</p>
+<p>The new path becomes:</p>
+<pre><code>https://nfeweb.sefaz.go.gov.br/nfeweb/sites/nfce/render/NFCe?chNFe=52241061585865236600650040001896941930530252
+</code></pre>
+<p><a href=""https://i.sstatic.net/bZAkbFfU.jpg"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/bZAkbFfU.jpg"" alt=""https://nfeweb.sefaz.go.gov.br/nfeweb/sites/nfce/render/NFCe?chNFe=52241061585865236600650040001896941930530252"" /></a></p>
+<p>The final step is to click in &quot;Produtos e Serviços&quot;</p>
+<p>Which will bring me to the following screen where is the data I want to scrape:
+<a href=""https://i.sstatic.net/iVR3rLpj.jpg"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/iVR3rLpj.jpg"" alt=""https://nfeweb.sefaz.go.gov.br/nfeweb/sites/nfce/render/NFCe?chNFe=52241061585865236600650040001896941930530252"" /></a></p>
+<p><strong>Errors</strong></p>
+<p>If i try to access the webpage directly from the link: <a href=""https://nfeweb.sefaz.go.gov.br/nfeweb/sites/nfce/render/NFCe?chNFe=52241061585865236600650040001896941930530252"" rel=""nofollow noreferrer"">https://nfeweb.sefaz.go.gov.br/nfeweb/sites/nfce/render/NFCe?chNFe=52241061585865236600650040001896941930530252</a></p>
+<p>it returns session expired:
+<a href=""https://i.sstatic.net/26gDfBrM.jpg"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/26gDfBrM.jpg"" alt=""enter image description here"" /></a></p>
+<p>If I try to scrape via python, it blocks me and i can't make any more search, even if it's via web browser.</p>
+<p>I need help on trying to scrape the data in that specific page, following all the steps and bypassing the recaptcha and bot block from the web site security.</p>
+"
+79164737,How to make a Django `url` case insensitive?,python|django|django-urls,22407544,tthheemmaannii,https://stackoverflow.com/users/22407544/tthheemmaannii,2024-11-07T01:09:03+00:00,https://stackoverflow.com/questions/79164737/how-to-make-a-django-url-case-insensitive,CC BY-SA 4.0,"<p>For example, if I visit <code>http://localhost:8000/detail/PayPal</code> I get a Page not found error 404 with the following message:</p>
+<pre><code>Using the URLconf ... Django tried these URL patterns, in this order:
+
+...
+detail/&lt;slug:slug&gt; [name='processor_detail']
+The current path, detail/PayPal, matched the last one.
+</code></pre>
+<p>Here is my code:
+<code>views.py</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>class ProcessorDetailView(DetailView):
+    model = Processor
+    template_name = 'finder/processor_detail.html'
+    slug_field = 'slug'  # Tell DetailView to use the `slug` model field as the DetailView slug
+    slug_url_kwarg = 'slug'  # Match the URL parameter name
+
+</code></pre>
+<p><code>models.py</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>class Processor(models.Model): #the newly created database model and below are the fields
+
+    name = models.CharField(max_length=250, blank=True, null=True) #textField used for larger strings, CharField, smaller
+    slug = models.SlugField(max_length=250, blank=True)
+...
+    def __str__(self): #displays some of the template information instead of 'Processot object'
+        if self.name:
+            return self.name[0:20]
+        else:
+            return '--no processor name listed--'
+    def get_absolute_url(self): # new
+        return reverse(&quot;processor_detail&quot;, args=[str(self.slug)])
+
+    def save(self, *args, **kwargs): #`save` model a certain way(detailed in rest of function below)
+        if not self.slug: #if there is no value in `slug` field then...
+            self.slug = slugify(self.name) #...save a slugified `name` field value as the value in `slug` field
+        super().save(*args, **kwargs)
+
+
+</code></pre>
+<p><code>urls.py</code>:
+<code>path(&quot;detail/&lt;slug:slug&gt;&quot;, views.ProcessorDetailView.as_view(), name='processor_detail')</code></p>
+<p>I want that if I follow a link it either 1. doesn't matter what case I use or 2. the case in the browser url window changes to all lowercase.</p>
+"
+79164756,Remove specific indices in each row of a numpy ndarray,python|numpy|numpy-ndarray|numpy-slicing,8800836,Ben,https://stackoverflow.com/users/8800836/ben,2024-11-07T01:27:03+00:00,https://stackoverflow.com/questions/79164756/remove-specific-indices-in-each-row-of-a-numpy-ndarray,CC BY-SA 4.0,"<p>I have integer arrays of the type:</p>
+<pre class=""lang-py prettyprint-override""><code>import numpy as np
+
+seed_idx = np.asarray([[0, 1],
+                       [1, 2],
+                       [2, 3],
+                       [3, 4]], dtype=np.int_)
+
+target_idx = np.asarray([[2,9,4,1,8],
+                         [9,7,6,2,4],
+                         [1,0,0,4,9],
+                         [7,1,2,3,8]], dtype=np.int_)
+
+</code></pre>
+<p>For each row of <code>target_idx</code>, I want to select the elements whose indices are <em>not</em> the ones in <code>seed_idx</code>. The resulting array should thus be:</p>
+<pre><code>[[4,1,8],
+ [9,2,4],
+ [1,0,9],
+ [7,1,2]]
+</code></pre>
+<p>In other words, I want to do something similar to <code>np.take_along_axis(target_idx, seed_idx, axis=1)</code>, but excluding the indices instead of keeping them.</p>
+<p>What is the most elegant way to do this? I find it surprisingly annoying to find something neat.</p>
+"
+79164770,How to run doc-tests without printing output,python|stdout|doctest,3757559,Miguel,https://stackoverflow.com/users/3757559/miguel,2024-11-07T01:36:06+00:00,https://stackoverflow.com/questions/79164770/how-to-run-doc-tests-without-printing-output,CC BY-SA 4.0,"<p>I want to run doc-tests and get the number of failures, but not print any output. For example, I tried this:</p>
+<pre class=""lang-py prettyprint-override""><code>    with open(os.devnull, 'w') as sys.stdout:
+        tests_failed, tests_run = doctest.testmod(some_module,
+                                                  optionflags=doctest.ELLIPSIS)
+</code></pre>
+<p>but this does not play nice with the test runner suite, which requires <code>sys.stdout</code> to write to a JSON file.</p>
+<p>How can I run doc-tests without printing any output?</p>
+"
+79164771,Extract multiple sparsely packed responses to yes/no identifiers while preserving row information,python|pandas|google-sheets,901827,Linear,https://stackoverflow.com/users/901827/linear,2024-11-07T01:36:15+00:00,https://stackoverflow.com/questions/79164771/extract-multiple-sparsely-packed-responses-to-yes-no-identifiers-while-preservin,CC BY-SA 4.0,"<p>I have some data from Google Sheets that has a multi-response question, like so:</p>
+<pre><code>   Q1  Q2  ... Multi-Response
+0  ... ... ... &quot;A; B&quot; 
+1  ... ... ... &quot;B; C&quot;
+2  ... ... ... &quot;D; F&quot;
+3  ... ... ... &quot;A; B; F&quot;
+</code></pre>
+<p>(Note the whitespace, the separator is <code>'; '</code> for weird workaround reasons with the way the survey writer wrote the questions and how Google Sheets chose to output the response table)</p>
+<p>I'm trying to expand this, so I can do some k-modes clustering on it:</p>
+<pre><code>   Q1  Q2  ... A  B  C  D  F
+0  ... ... ... 1  1  0  0  0
+1  ... ... ... 0  1  1  0  0
+2  ... ... ... 0  0  0  1  1
+3  ... ... ... 1  1  0  0  1
+</code></pre>
+<p>The idea is more or less mapping each response list to a series of &quot;do you agree? yes/no&quot; questions.</p>
+<p>But I can't quite figure out how to transform the dataframe to that format. I tried to use <code>pivot_table</code> and <code>get_dummies</code>, but if it can do this, it's not clear to me exactly how it works.</p>
+<p>I can get a table of responses with</p>
+<pre class=""lang-py prettyprint-override""><code>multi_selection_question = data.keys()[-1]
+expanded = data[multi_selection_question].str.split('; ', expand=True)
+</code></pre>
+<p>which yields something like</p>
+<pre><code>  0 1 2
+0 A B None
+1 B C None
+2 D F None
+3 A B F 
+</code></pre>
+<p>And a list of questions that would be the proper column names with:</p>
+<pre class=""lang-py prettyprint-override""><code>questions = pandas.Series(expanded.values.flatten()).unique()
+</code></pre>
+<p>But the examples for <code>pivot_table</code> or <code>get_dummies</code> that I've seen seem to require data in a different format with a more consistent column structure than what this outputs. Using <code>get_dummies</code> for instance makes a separate category for each <code>(column,question)</code> pair, so for the example table above - <code>2_F</code>, <code>3_F</code>, <code>1_B</code>, <code>2_B</code> etc.</p>
+<p>Of course I could just resort to a couple loops and build up a new dataframe row-by-row and <code>concat</code> it, but <em>usually</em> there's a better way in pandas.</p>
+"

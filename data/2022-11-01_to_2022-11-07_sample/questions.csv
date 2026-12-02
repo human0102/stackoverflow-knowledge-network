@@ -1,0 +1,1357 @@
+question_id,title,tags,user_id,author,author_url,created_utc,url,content_license,body_html
+74270221,How do you append a specific row from one data frame to another Data frame?,python|pandas|dataframe,14954949,BEn,https://stackoverflow.com/users/14954949/ben,2022-11-01T00:02:39+00:00,https://stackoverflow.com/questions/74270221/how-do-you-append-a-specific-row-from-one-data-frame-to-another-data-frame,CC BY-SA 4.0,"<p>I have one data frame. I am sorting out particular values from it and want to input that row of data. In this case the time, which is the index, and the action of which is happening. I have the row number that I want to input however, when I try doing this,</p>
+<pre><code>a = a.append(data.values[i])
+</code></pre>
+<p>or</p>
+<pre><code>a = a.append(data.iloc[i])
+</code></pre>
+<p>I receive the error append() missing one required positional argument: 'other'</p>
+<p>This may be a very simple problem. However, I am knew to this library and data structure, and looking for some insight.</p>
+"
+74270252,how to get email address from web page using selenium webdriver?,javascript|python|selenium,8560158,Kelly Tang,https://stackoverflow.com/users/8560158/kelly-tang,2022-11-01T00:08:32+00:00,https://stackoverflow.com/questions/74270252/how-to-get-email-address-from-web-page-using-selenium-webdriver,CC BY-SA 4.0,"<p>I want to write a code to extract the email address from this website <a href=""https://www.tripadvisor.co.uk/Restaurant_Review-g186389-d14025284-Reviews-The_Queen_s_Head-Dorking_Surrey_England.html"" rel=""nofollow noreferrer"">https://www.tripadvisor.co.uk/Restaurant_Review-g186389-d14025284-Reviews-The_Queen_s_Head-Dorking_Surrey_England.html</a></p>
+<p>this is what the email address looks like bookings@thequeensheaddorking.com?subject=?</p>
+<p>and is inside the className &quot;IdiaP Me sNsFa&quot; and tag &quot;a href&quot;</p>
+<p>I want to do this using selenium webdriver and javascript inside the wrapper. This is my code below.</p>
+<pre><code>            email = driver.execute_script(
+                &quot;return document.getElementsByClassName('YDAvY R2 F1 e k').getElementsByTagName('a')
+)
+
+</code></pre>
+<p>i have try doing this</p>
+<pre><code>            email = driver.find_element_by_xpath('//*[@id=&quot;component_52&quot;]/div[1]/div/div[3]/div/div/div[2]/div[2]/span/a')
+
+</code></pre>
+<p>but i have got the error - ValueError: All arrays must be of the same length</p>
+<p><a href=""https://www.tripadvisor.co.uk/Restaurant_Review-g186389-d14025284-Reviews-The_Queen_s_Head-Dorking_Surrey_England.html"" rel=""nofollow noreferrer"">https://www.tripadvisor.co.uk/Restaurant_Review-g186389-d14025284-Reviews-The_Queen_s_Head-Dorking_Surrey_England.html</a></p>
+"
+74270265,Expand dict to dataframe with one value of key is list,python|list|dataframe|dictionary,19945397,Jerry Chiu,https://stackoverflow.com/users/19945397/jerry-chiu,2022-11-01T00:11:50+00:00,https://stackoverflow.com/questions/74270265/expand-dict-to-dataframe-with-one-value-of-key-is-list,CC BY-SA 4.0,"<p>I am new to python and try to figure out this one, can't find this anywhere please help!</p>
+<p>I have a dictionary like the following:
+<code>dict1 = {'id':1, 'col': 'b', 'item': [{'num': 111, 'value': 222},{'num': 333, 'value': 444}]}</code></p>
+<p>I know how to expand first list in 'item' to dataframe into one row, my code are as follow:</p>
+<pre><code>df = pd.DataFrame()
+df = df.append(dict1, ignore_index=True)
+item_detail = df.loc[0, 'item'][0]
+for k, v in item_detail.items():
+    df.loc[0, str(&quot;item_&quot; + k)] = v
+</code></pre>
+<p>note that I have to turn dict1 to df first because dict1 is from larger dict and the result will be</p>
+<pre><code>    id  col item                                                  item_num item_value
+0   1   b   [{'num': 111, 'value': 222}, {'num': 333, 'val...   111.0   222.0
+</code></pre>
+<p>but I want</p>
+<pre><code>    id  col item                                                  item_num item_value
+0   1   b   [{'num': 111, 'value': 222}, {'num': 333, 'val...   111.0   222.0
+1   1   b   [{'num': 111, 'value': 222}, {'num': 333, 'val...   333.0   444.0
+</code></pre>
+<p>and I cant simply write <code>df.locp[1, tr(&quot;item_&quot; + k)] = v</code> because my loc i is written as range and I have multiple dict.</p>
+<p>anyway I can turn the dict in same row into two or multiple row to dataframe?</p>
+<p>please let me know if my question is not clear or need any additional info!
+thank you guys so much!</p>
+<p>I had already tried to find answer and I am fresh to python. Thanks</p>
+<p>UPDATE: I have no idea how many dict will be in the list 'item', if 'item' contain 4 {} I would like to separate into 4 row with same 'id' and 'col'.</p>
+"
+74270271,How do I get these tags in hover element using Python + Selenium,python|python-3.x|selenium|selenium-webdriver|getattribute,7124155,Chuck,https://stackoverflow.com/users/7124155/chuck,2022-11-01T00:13:36+00:00,https://stackoverflow.com/questions/74270271/how-do-i-get-these-tags-in-hover-element-using-python-selenium,CC BY-SA 4.0,"<p>I'm using Python and Selenium to parse a web page. I want to get the numbers 45, 77, and 298 from this element:</p>
+<pre><code>&lt;li id=&quot;guru&quot; rel=&quot;popover-srs&quot; title=&quot;&quot; 
+data-content=&quot;&lt;ul&gt;&lt;li&gt;Radicals&lt;span&gt;45&lt;/span&gt;&lt;/li&gt;&lt;li&gt;Kanji&lt;span&gt;77&lt;/span&gt;&lt;/li&gt;&lt;li&gt;Vocabulary&lt;span&gt;298&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&quot; data-original-title=&quot;&lt;div class='srs-logo guru'&gt;
+&lt;/div&gt;&quot;&gt;
+&lt;span&gt;420&lt;/span&gt;
+Guru&lt;/li&gt;
+</code></pre>
+<p>These numbers appear only when you hover over with the mouse. Even though I found the element like so:</p>
+<pre><code>print(driver.find_element(By.ID, 'guru').text)
+</code></pre>
+<p>I get just the output:</p>
+<pre><code>420
+Guru
+</code></pre>
+<p>How do I get the numbers in the span values (45, 77, 298)?</p>
+"
+74270286,How to heapify heapq based on multiple conditions of same attribute,python|python-3.x|priority-queue|heapsort,5771359,Prashanthv,https://stackoverflow.com/users/5771359/prashanthv,2022-11-01T00:17:43+00:00,https://stackoverflow.com/questions/74270286/how-to-heapify-heapq-based-on-multiple-conditions-of-same-attribute,CC BY-SA 4.0,"<p>Let us say I have a class called Calculator, with attributes name, chocolate, cost, total = chocolate*cost .
+I want to insert objects of Calculator class in a heap based on the following factors:</p>
+<ol>
+<li>priority is given to total</li>
+<li>If total is same, then see if chocolate == cost</li>
+<li>If still a tie, break the tie based on what was in the heap first.</li>
+</ol>
+<p>My inputs:</p>
+<ul>
+<li>A 8   2</li>
+<li>B 16  1</li>
+<li>C 5   4</li>
+<li>D 4   4</li>
+<li>E 2   5</li>
+</ul>
+<p>Then pop each item from the heap.</p>
+<p>Expected output:
+C, D, A, B, E.</p>
+<p>The Code I have written:</p>
+<pre><code>class Calculator:
+    def __init__(self, name=None, chocolate=0, cost=0):
+        self.name = name
+        self.chocolate = chocolate
+        self.cost = cost
+        self.total = (self.chocolate*self.cost)
+        
+    
+    def __lt__(self, other):
+        if self.total &lt; other.total:
+            return True
+        
+        elif self.total == other.total:
+            if self.chocolate == self.cost:
+                return True
+
+</code></pre>
+<p>Output I am getting, before popping. (The order as in heapq):</p>
+<pre><code>E 2 5
+D 4 4
+C 5 4
+B 16 1
+A 8 2
+</code></pre>
+<p>Desired Output:</p>
+<pre><code>E 2 5
+B 16 1
+A 8 2
+D 4 4
+C 5 4
+</code></pre>
+<p>What am I doing wrong? How will I know what is in the heap already?
+Please explain me. Thank you.</p>
+"
+74270287,opening Python script mode on a mac,python,20104014,Stuff,https://stackoverflow.com/users/20104014/stuff,2022-11-01T00:18:25+00:00,https://stackoverflow.com/questions/74270287/opening-python-script-mode-on-a-mac,,"<p>I have a  MacBook air and have tried opening Python in terminal but when I open it, it opens Python interactive mode. Does anyone know how to open Python script mode please.</p>
+<p>I’ve tried typing in things such as Python or Python 3 like safari suggests but that didn’t work.</p>
+"
+74270302,Python fill empty cells in dataframe based on the values of other column values and conditions,python|dataframe|for-loop,8952552,Pepin Peng,https://stackoverflow.com/users/8952552/pepin-peng,2022-11-01T00:23:48+00:00,https://stackoverflow.com/questions/74270302/python-fill-empty-cells-in-dataframe-based-on-the-values-of-other-column-values,CC BY-SA 4.0,"<p>I have the following problem set which I have spent days on trying to find the optimal solution:</p>
+<p>giving a country evaluating process having 3 parameters (V1,V2,V3), which may be recorded in sperate dates (Date1,Date2,Date3) repsectively, each record of a single parameter is stored in one row, with date and value, as illustrated in the picture below.</p>
+<p>I need to fill empty cells in a row with two parameters recorded in other rows based on two rules</p>
+<ol>
+<li><p>for the country (ISO), and the recorded parameter in current row, if the other two parameters' recordings of the same country exist in the table in other rows, chose the recorded parameter value/date for the same country in other rows with the date most close to the parameter recording date in current row.</p>
+</li>
+<li><p>otherwise, if the same country doesn't have other one or two parameters recorded in other rows yet, use the recorded parameter value and date in the current row to fill the empty cells of the other two parameters in the current row.</p>
+</li>
+</ol>
+<p>for example:</p>
+<p>Record NO.1, country &quot;AND&quot; only have one parameter V1 recorded in the table (C2,D2), thus, (E2,F2) and (G2,H2) should be filled with value from  (C2,D2),as 123 and 2022/4/12</p>
+<p>Record NO.2, Country &quot;COR&quot; has only one V2 recorded (E3,F3), and two V1 recorded in Record NO.4 and NO.5, then, in Record NO.2, V1(C3,D3) should be filled with value in Record NO.5 (C6,D6), since Record NO.5's date (D6,2022.07.12) is most close to Record NO.2(D3,2022.07.13).</p>
+<p>The process has to loop through the dataframe to fill all the empty cells. <a href=""https://i.sstatic.net/LPsrE.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/LPsrE.png"" alt=""enter image description here"" /></a>Please HELP!</p>
+"
+74283012,how to separate text lines in python,python|list|text,20392316,aidan bologna,https://stackoverflow.com/users/20392316/aidan-bologna,2022-11-02T00:01:41+00:00,https://stackoverflow.com/questions/74283012/how-to-separate-text-lines-in-python,CC BY-SA 4.0,"<p>I am trying to split diffrent lines of text in python. I tried to use the split function and it dosent work for what I want. here is an example.
+`</p>
+<pre><code>list = open(file,&quot;r&quot;)
+for Password in passlist:
+       print(list)
+
+</code></pre>
+<p>`</p>
+<p>and I want it to give this output:
+<code>number 1</code>
+and
+<code>number 2</code></p>
+"
+74283013,python iterate loop and change values in dictionary,python|loops|dictionary,20026571,ChangJun Kim,https://stackoverflow.com/users/20026571/changjun-kim,2022-11-02T00:01:46+00:00,https://stackoverflow.com/questions/74283013/python-iterate-loop-and-change-values-in-dictionary,CC BY-SA 4.0,"<p><a href=""https://i.sstatic.net/VfDQv.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/VfDQv.png"" alt=""enter image description here"" /></a></p>
+<p>I'm trying to iterate over the loop to change the value of the dictionary. lines have a different baseball teams in each line . When I print the years, it prints out the keys correctly, but the value is all changed to the last element of the lines.
+For example,
+1903: 'NY Yankees', 1905: 'NY Yankees' ... 2021: 'NY Yankees'.
+How do I make it to assign the correct values into the dictionary?</p>
+<pre><code>    lines = a.readlines()
+    print(lines)
+    for i in range(1903,2022):
+        if i == 1904:
+            continue
+        elif i == 1994:
+            continue
+        else:
+            years.update({i:i})
+            for j in lines:
+                years.update({i:j})  
+</code></pre>
+<p>I expect to get when I print years,
+1903:'First line in the lines', 1905: 'Second line in the lines' ...
+What really resulted:
+1903: 'Last element in lines' 1905: 'Last element in lines' ...</p>
+"
+74283041,Convert PG file contains many images,python|image|python-imaging-library,16165474,Taha Omar,https://stackoverflow.com/users/16165474/taha-omar,2022-11-02T00:06:46+00:00,https://stackoverflow.com/questions/74283041/convert-pg-file-contains-many-images,CC BY-SA 4.0,"<p>I have a pg file when I open it in Windows 7 I notice that it contains many images in one file.</p>
+<p>Currently using python I'm trying to count the number of images inside this file or extract them but I can't find anything about pg files.</p>
+<p>When I used an online converter, all the images were extracted and uploaded to a ZIP file
+I'm trying to use the same thing but using Python but only get one image.</p>
+<p><strong>Note:</strong> I used the pillow library (there is only one file 1.pg for example)</p>
+<pre><code>from PIL import Image
+
+img = Image.open('1.pg')
+rgb_img = img.convert('RGB')
+rgb_img.save('image.jpg')
+</code></pre>
+"
+74283043,Calculate Bollinger Band using Pandas,python|pandas|technical-indicator,832230,Asclepius,https://stackoverflow.com/users/832230/asclepius,2022-11-02T00:07:02+00:00,https://stackoverflow.com/questions/74283043/calculate-bollinger-band-using-pandas,CC BY-SA 4.0,"<p>Given a series, I want to calculate its Bollinger Band using Pandas. There exists a prior question, an <a href=""https://stackoverflow.com/a/60642813/"">answer</a> to which discusses only the <code>std</code> aspect of the calculation, but not the entire calculation.</p>
+<p>Given a variable <code>series</code> of type <code>pandas.Series</code> with dtype <code>float64</code>, to compute a band having a length of 20 and a standard deviation of 2, I tried:</p>
+<pre><code>2 * (series.rolling(20).mean() + series.rolling(20).std(ddof=0))
+</code></pre>
+<p>The above formula however produces a grossly incorrect result.</p>
+"
+74283050,Overloaded function does not accept all possible arguments: what am I missing?,python|python-typing|mypy,2954547,shadowtalker,https://stackoverflow.com/users/2954547/shadowtalker,2022-11-02T00:07:54+00:00,https://stackoverflow.com/questions/74283050/overloaded-function-does-not-accept-all-possible-arguments-what-am-i-missing,CC BY-SA 4.0,"<p>I have this in <code>lazystr.py</code>:</p>
+<pre class=""lang-py prettyprint-override""><code>from collections.abc import Callable
+from typing import ParamSpec, overload
+
+
+_P = ParamSpec(&quot;_P&quot;)
+
+
+class LazyString: ...
+
+
+@overload
+def lazystr(func: Callable[_P, str], *args: _P.args, **kwargs: _P.kwargs) -&gt; LazyString:
+    ...
+
+@overload
+def lazystr(func: str, *args: object, **kwargs: object) -&gt; str:
+    ...
+
+def lazystr(func: Callable[_P, str] | str, *args: _P.args, **kwargs: _P.kwargs) -&gt; LazyString | str:
+    ...
+</code></pre>
+<p>I get this error when I run <code>mypy --strict --show-error-codes lazystr.py</code>:</p>
+<pre><code>lazystr.py:58: error: Overloaded function implementation does not accept all possible arguments of signature 2  [misc]
+</code></pre>
+<p>What am I missing in the signature of <code>lazystr</code> that Mypy is looking for?</p>
+<p>I don't get any error when I run <code>pyright lazystr.py</code>.</p>
+<p>I tested this with Mypy v0.982 and Pyright v1.1.276.</p>
+"
+74283060,"In my data frame I have Time column, I need to convert my HH:MM:SS.SS to seconds. How can I do that in python?",python|pandas|dataframe,11046701,Manish Gurung,https://stackoverflow.com/users/11046701/manish-gurung,2022-11-02T00:09:47+00:00,https://stackoverflow.com/questions/74283060/in-my-data-frame-i-have-time-column-i-need-to-convert-my-hhmmss-ss-to-seconds,,"<pre><code>            Time    volts
+0   15:15:10.951    368
+1   15:15:11.950    373
+2   15:15:12.950    368
+3   15:15:13.949    316
+4   15:15:14.949    368
+... ... ...
+2141    15:50:54.087    337
+2142    15:50:55.069    343
+2143    15:50:56.085    344
+2144    15:50:57.081    339
+2145    15:50:58.090    347
+</code></pre>
+<pre><code>def time_convert(x):
+  h,m,s = map(int,x.split(':'))
+  return int(h) * 3600 + int(m) * 60 + int(s)        
+
+</code></pre>
+<p><strong>The output I get:</strong></p>
+<pre><code>ValueError                                Traceback (most recent call last)
+&lt;ipython-input-17-68cf4416cc88&gt; in &lt;module&gt;
+----&gt; 1 df['Time'] = df['Time'].apply(time_convert)
+
+4 frames
+&lt;ipython-input-12-42bee45f8bd8&gt; in time_convert(x)
+      1 def time_convert(x):
+----&gt; 2   h,m,s = map(int,x.split(':'))
+      3   return int(h) * 3600 + int(m) * 60 + int(s)
+      4 
+      5 
+
+ValueError: invalid literal for int() with base 10: '10.951'
+</code></pre>
+<p>I was expecting it to be converted to seconds. I only find HH:MM:SS format to seconds for solutions but I have not found any cases regarding SS.SS conversion.</p>
+"
+74283097,Training a decision tree on two different feature sets python scikit,python|scikit-learn,12830311,Niki,https://stackoverflow.com/users/12830311/niki,2022-11-02T00:16:12+00:00,https://stackoverflow.com/questions/74283097/training-a-decision-tree-on-two-different-feature-sets-python-scikit,CC BY-SA 4.0,"<p>I am trying to train a decision tree using scikit. One of my feature sets looks something like this:</p>
+<pre><code>X = [[0, 0], [1, 1]]
+Y = ['a','b'] #class labels 
+The other feature set looks like this: 
+Z = [[1,2,0.5],[2,1,0.5],[0.5,2,2]
+Y = ['a','b','a'] #class labels 
+</code></pre>
+<p>I know that if I have only one feature set, I can do this:</p>
+<pre><code>clf = tree.DecisionTreeClassifier()
+clf = clf.fit(X, Y)
+</code></pre>
+<p>To consider the Z feature set too, should I do just another:</p>
+<pre><code>clf = clf.fit(Z, Y)
+</code></pre>
+<p>Or will this just overwrite my fit for X?</p>
+<p>The number of samples in X and Z are different, which is why I can't just zip them together.</p>
+"
+74296856,Install pyarrow in VS Code for Windows,python|vs-code|pyarrow,19346866,David Gordon,https://stackoverflow.com/users/19346866/david-gordon,2022-11-03T00:05:01+00:00,https://stackoverflow.com/questions/74296856/install-pyarrow-in-vs-code-for-windows,CC BY-SA 4.0,"<p>I am trying to install pyarrow v10.0.0 to a Python 3.11.0 project in both IntelliJ and VS Code. I am using v1.73.0 of VS Code on WIndows 11.</p>
+<p>We use a custom JFrog instance to pull all the libraries. To pull the libraries we use the pip manager extension.</p>
+<p>I have version 0.38.0 of wheel.</p>
+<p>At the top of the output log is the following error message.</p>
+<p>Using cached <a href=""https://xxxjrog.com/artifactory/api/pypi/ENT_WDA_python_virtual/packages/packages/bd/3d/9594c09e1e2fe2e5ed7ef5c22e4347fee2ea243bccd960442e2c97731fd2/pyarrow-10.0.0.tar.gz"" rel=""nofollow noreferrer"">https://xxxjrog.com/artifactory/api/pypi/ENT_WDA_python_virtual/packages/packages/bd/3d/9594c09e1e2fe2e5ed7ef5c22e4347fee2ea243bccd960442e2c97731fd2/pyarrow-10.0.0.tar.gz</a> (994 kB)
+Installing build dependencies: started
+Installing build dependencies: finished with status 'done'
+Getting requirements to build wheel: started
+Getting requirements to build wheel: finished with status 'done'
+Preparing metadata (pyproject.toml): started
+Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: numpy&gt;=1.16.6 in c:\users\app1dwg\appdata\local\programs\python\python311\lib\site-packages (from pyarrow) (1.23.4)
+Building wheels for collected packages: pyarrow
+Building wheel for pyarrow (pyproject.toml): started
+Building wheel for pyarrow (pyproject.toml): finished with status 'error'
+Failed to build pyarrow</p>
+<p>ERROR: Command errored out with exit status 1:</p>
+<p>At the bottom of the output is the following error. I noticed it was using Visual Studio 15 2017 Win64&quot;, but I have upgraded to the most recent version of the MS build tools as was suggested in another post.</p>
+<blockquote>
+<p>-- Running CMake for PyArrow C++   cmake -DARROW_BUILD_DIR=build -DCMAKE_BUILD_TYPE=release -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_INSTALL_PREFIX=C:\Users\app1dwg\AppData\Local\Temp\pip-install-399aazc6\pyarrow_6bd82e73181f4c8985e52c102dc8bb5e\build\dist
+-DPYTHON_EXECUTABLE=C:\Users\app1dwg\AppData\Local\Programs\Python\Python311\python.exe
+-DPython3_EXECUTABLE=C:\Users\app1dwg\AppData\Local\Programs\Python\Python311\python.exe
+-DPYARROW_CXXFLAGS= -DPYARROW_WITH_DATASET=off -DPYARROW_WITH_PARQUET_ENCRYPTION=off -DPYARROW_WITH_HDFS=off -G &quot;Visual Studio 15 2017 Win64&quot;
+C:\Users\app1dwg\AppData\Local\Temp\pip-install-399aazc6\pyarrow_6bd82e73181f4c8985e52c102dc8bb5e\pyarrow/src   error: command 'cmake' failed: None<br />
+----------------------------------------   ERROR: Failed building wheel for pyarrow</p>
+<p>ERROR: Could not build wheels for pyarrow, which is required to
+install pyproject.toml-based projects</p>
+</blockquote>
+<p>Any idea what I am doing wrong?</p>
+<p>Thanks,
+David</p>
+"
+74296874,Cannot Scrap li and put result in dict in BS,python|web-scraping,15575446,ahmed sayed,https://stackoverflow.com/users/15575446/ahmed-sayed,2022-11-03T00:07:12+00:00,https://stackoverflow.com/questions/74296874/cannot-scrap-li-and-put-result-in-dict-in-bs,CC BY-SA 4.0,"<p>I'm trying to scrape <code>li</code> elements and add results to a dictionary so that my code always get what is inside <code>li</code> and finally I'll be creating df from this dictionary.</p>
+<p>my code :</p>
+<pre><code>link = 'https://www.propertyfinder.eg/en/plp/rent/apartment-for-rent-cairo-hay-el-maadi-degla-street-207-3455087.html'
+r = requests.get(link , headers=headers)
+soup = bs(r.content,'lxml')
+data = {}
+data1 = soup.find('ul')
+s = [li.get_text(strip=True) for li in data1.select(&quot;li&quot;)]
+data.update(dict(s))
+data
+</code></pre>
+<p>I got this error :</p>
+<blockquote>
+<p>ValueError: dictionary update sequence element #0 has length 23; 2 is required</p>
+</blockquote>
+<p>To make it clear i want to have a dictionary like this :</p>
+<pre><code>{'Property type' : 'Apartment',
+ 'Property size' : '2,368 sqft  /  220 sqm',
+ 'Bedrooms' : '3',
+ 'Bathrooms':4
+}
+</code></pre>
+"
+74296892,How to enter multiple numpy arrays to a function and return multiple outputs,python|arrays|numpy|function,7086465,alpastor,https://stackoverflow.com/users/7086465/alpastor,2022-11-03T00:11:04+00:00,https://stackoverflow.com/questions/74296892/how-to-enter-multiple-numpy-arrays-to-a-function-and-return-multiple-outputs,CC BY-SA 4.0,"<p>For example, the following works fine:</p>
+<pre><code>import numpy as np
+time = np.linspace(0, 3, 4)
+func = lambda x : x
+print(func(time))
+
+&gt;&gt;&gt; [0, 1, 2, 3]
+</code></pre>
+<p>I want to do the equivalent for functions that take vectors as an input. For example, I want the following to happen:</p>
+<pre><code>inps = np.array([[1, 2], [3, 4], [5, 6]])
+sum_func = lambda x : x[0] + x[1]
+print(sum_func(inps))
+
+&gt;&gt;&gt; [3, 7, 11]
+</code></pre>
+<p>But what ends up being returned is <code>[3, 3]</code>, which is just the sum of the first two elements in each column. How can I make what I want to happen actually happen?</p>
+<p>If possible, I would like to avoid for loops. For example, the following works</p>
+<pre><code>inps = np.array([[1,2], [3,4], [5,6]])
+def func(x):
+    vals = []
+    for x in x.tolist():
+        vals.append(x[0] + x[1])
+    return np.array(vals)
+print(func(inps))
+
+&gt;&gt;&gt; [3, 7, 11]
+</code></pre>
+<p>but is there another way to do it?</p>
+"
+74296893,Test influence of one variable on another,python|r|regression|finance|analysis,20262273,Terminator6677,https://stackoverflow.com/users/20262273/terminator6677,2022-11-03T00:11:16+00:00,https://stackoverflow.com/questions/74296893/test-influence-of-one-variable-on-another,CC BY-SA 4.0,"<p>I want to test if a specific score of a company has an influence on financial returns of that company.</p>
+<p>How can I test this influence in Python or R?</p>
+<p>I tried the following in R:</p>
+<pre><code>fm &lt;-lm(X$Return ~ X$Score ,data = X) 
+summary(Return.lm)
+</code></pre>
+<p>But i get strange results, which cannot be correct.. How can I do that?</p>
+"
+74296895,Detection or display problem with YOLO / OpenCV on python,python|opencv|neural-network|yolo,20402515,Valentin Blanc,https://stackoverflow.com/users/20402515/valentin-blanc,2022-11-03T00:11:49+00:00,https://stackoverflow.com/questions/74296895/detection-or-display-problem-with-yolo-opencv-on-python,CC BY-SA 4.0,"<p>I need to use the YOLO algorithm for schoolwork.
+I have to know the center of any object detected by YOLO, that's why I don't use a YOLO GitHub, because I don't know how to have this data.</p>
+<p>I just followed a YTB video (<a href=""https://www.youtube.com/watch?v=xKK2mkJ-pHU&amp;t=161s&amp;ab_channel=Pysource"" rel=""nofollow noreferrer"">https://www.youtube.com/watch?v=xKK2mkJ-pHU&amp;t=161s&amp;ab_channel=Pysource</a>) and copy the code in Spyder (my python launcher).</p>
+<p>Here is the code: (I'm French that's why I have French quotes, and a standard English level !)</p>
+<pre class=""lang-py prettyprint-override""><code>import cv2
+import numpy as np
+import time
+
+
+#--------------------- Charger YOLOv3 ---------------------
+
+# Charger model YOLOv3
+net = cv2.dnn.readNet('yolov3.weights','yolov3.cfg')
+
+# Charger le nom des classes de la BDD COCO
+class_names = []
+with open(&quot;coco.names&quot;, &quot;r&quot;) as f:
+    class_names = [line.strip() for line in f.readlines()]
+
+# Charger les layers (??)
+layer_names = net.getLayerNames()
+output_layers = [layer_names[i - 1] for i in net.getUnconnectedOutLayers()]
+colors = np.random.uniform(0, 255, size=(len(class_names), 3))
+
+
+#--------------------- Charger l'image ---------------------
+
+# Prendre le code camera.py
+cap = cv2.VideoCapture(0)
+
+font = cv2.FONT_HERSHEY_PLAIN
+
+starting_time = time.time()
+frame_id = 0
+
+while True:
+    
+    _, frame = cap.read()
+    frame_id += 1
+    
+    
+    height, width, channels = frame.shape
+    
+    #------------------- Détecter les objets -------------------
+    
+    # On décompose la frame pour les 3 couleurs RVB 
+    blob = cv2.dnn.blobFromImage(frame, 0.004, (320, 320), (0, 0, 0), True, crop=False)
+    
+    net.setInput(blob)
+    outs = net.forward(output_layers)
+    
+    #--------------- Information sur les objets ----------------
+    
+    class_ids = []
+    confidences = []
+    boxes = []
+    
+    for out in outs:
+        
+        for detection in out:
+            
+            scores = detection[5:]
+            class_id = np.argmax(scores)
+            confidence = scores[class_id]
+            
+            if confidence &gt; 0.5:
+                
+                # L'objet est maintenant détecté
+                center_x = int(detection[0] * width)
+                center_y = int(detection[1] * height)
+                w = int(detection[2] * width)
+                h = int(detection[3] * height)
+                
+                x = int(center_x - w / 2)
+                y = int(center_y - h / 2)
+                
+                boxes.append([x, y, w, h])
+                confidences.append(float(confidence))
+                class_ids.append(class_id)
+                
+                # cv2.circle(img, (center_x, center_y), 10, (0, 255, 0), 2)
+    
+    indexes = cv2.dnn.NMSBoxes(boxes, confidences, 0.4, 0.3)
+    
+    for i in range(len(boxes)):
+        
+        if i in indexes:
+            
+            x, y, w, h = boxes[i]
+            label = str(class_names[class_ids[i]])
+            confidence = confidences[i]
+            color = colors[class_ids[i]]
+            cv2.rectangle(frame, (x,y), (x+ w, y + h), color, 2)
+            cv2.putText(frame, label + &quot; &quot; + str(round(confidence, 2)), (x, y + 30), font, 3, color, (255,255,255), 3)
+    
+    time_past = time.time() - starting_time
+    fps = frame_id / time_past
+    cv2.putText(frame, &quot;FPS: &quot; + str(round(fps, 1)), (150, 50), font, 3, (0, 255, 0), 4)
+    
+    cv2.imshow(&quot;Image&quot;, frame)
+    key = cv2.waitKey(1)
+    if key == 27:
+        break
+
+
+cap.release()
+cv2.destroyAllWindows()
+</code></pre>
+<p>When I run this script, on the 'cv2.imshow(...)' window, I can see the webcam from my phone (thanks to iVCam app, with a cable link), but the problem is the following.
+I just don't detect any object, I mean YOLO doesn't detect anything. :/</p>
+<p>I don't think it's installation issues because I already do it well (I think...), and I can see the version of cv2 on python</p>
+<pre><code>&gt;&gt;&gt; print(cv2.__version)
+4.6.0
+</code></pre>
+<p>I don't know if past with iVCam app can cause some trouble or not.</p>
+<p>If someone  can fix the problem, I would be really happy !</p>
+"
+74296898,Slick pivot and mapping in Python,python|pandas|numpy|pivot,5942100,Lynn,https://stackoverflow.com/users/5942100/lynn,2022-11-03T00:12:10+00:00,https://stackoverflow.com/questions/74296898/slick-pivot-and-mapping-in-python,CC BY-SA 4.0,"<p>I wish to create column headers from the type values.
+Then map the appropriate en value under the newly formed headers.</p>
+<p><strong>Data</strong></p>
+<pre><code>country start       type    en
+US      8/1/2022    bb      10  
+Japan   8/1/2022    aa      25  
+Japan   9/1/2022    cc      1   
+</code></pre>
+<p><strong>Desired</strong></p>
+<pre><code>country start       aa  bb  cc
+US      8/1/2022    0   10  0
+Japan   8/1/2022    25  0   0
+Japan   9/1/2022    1   0   0
+</code></pre>
+<p><strong>Doing</strong></p>
+<pre><code># pip install pyjanitor
+import pandas as pd
+import janitor
+
+df.pivot(
+    index = 'type', 
+    names_to = ('start', '.value'), 
+    names_pattern = r&quot;(Q\d+)_?(.+)&quot;,
+    sort_by_appearance = True)
+</code></pre>
+<p>Any suggestion is appreciated</p>
+"
+74296899,How to create a new root folder in SharePoint Online Document Library with Graph API in Python,python|microsoft-graph-api|sharepoint-online,1723406,Cord,https://stackoverflow.com/users/1723406/cord,2022-11-03T00:12:23+00:00,https://stackoverflow.com/questions/74296899/how-to-create-a-new-root-folder-in-sharepoint-online-document-library-with-graph,CC BY-SA 4.0,"<p>I am able to create folders in folders below the document library root and upload files everywhere, but i can't quite figure out the POST path to create a new folder in the Drive (Document Library) root.   Everything I find assumes already some default folder.  The POST examples provided in <a href=""https://learn.microsoft.com/en-us/graph/api/driveitem-post-children"" rel=""nofollow noreferrer"">MS documentation requires a parent item ID</a>.  I have tried many permutations of the POST syntax.</p>
+<p>None of these seem to work:</p>
+<ul>
+<li>'https://graph.microsoft.com/v1.0/drives/{drive_id}'</li>
+<li>'https://graph.microsoft.com/v1.0/drives/{drive_id}/root:/'</li>
+<li>'https://graph.microsoft.com/v1.0/drives/{drive_id}/root:/children'</li>
+</ul>
+<p>This is what I use to create folders below the doc lib root:</p>
+<pre><code>folder_path = 'https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{parent_item_id}/children'
+folder_path_values = folder_path.format(drive_id=driveid, parent_item_id=parentid)
+</code></pre>
+<p>Here's the code I use to submit the request that is not working:</p>
+<pre><code># Some code to get the access_token and the API permissions we have are Files.ReadWrite.All and Sites.ReadWrite.All
+
+driveid = 'b!qyL8-Uu96Uud....JR4eRG9FpH-Z5'
+name = 'Drafts'
+headers = {'Authorization': 'Bearer ' + access_token}
+
+folder_path = 'https://graph.microsoft.com/v1.0/drives/{drive_id}'
+folder_path_values = folder_path.format(drive_id=driveid)
+
+new_folder = {
+   &quot;name&quot;: name,
+   &quot;folder&quot;: {},
+   &quot;@microsoft.graph.conflictBehavior&quot;: &quot;replace&quot;
+}
+
+res = requests.post(folder_path_values, json=new_folder, headers=headers)
+
+</code></pre>
+<p>That gives me a 400 error - i cannot seem to figure out the right syntax for creating a new folder (drive) in the root of a document library.</p>
+"
+74310782,OSError: SavedModel file does not exist. What is .pb format?,python|tensorflow|tensorflow-lite,20035360,user20035360,https://stackoverflow.com/users/20035360/user20035360,2022-11-04T00:00:35+00:00,https://stackoverflow.com/questions/74310782/oserror-savedmodel-file-does-not-exist-what-is-pb-format,CC BY-SA 4.0,"<p>I'm trying to convert my TF model into TFLite.
+I found this code online</p>
+<pre><code>path = # path to the SavedModel directory
+converter = tf.lite.TFLiteConverter.from_saved_model(path) 
+tflite_model = converter.convert()
+</code></pre>
+<p>But it seems to not work.</p>
+<p>In this path I have my model.h5 and also model.data-00000-of-00001 + model.index</p>
+<p>I created the model in h5 format and also the one that was created when model.save_weights</p>
+<p>Any help will be appreciated!
+The full error is this:</p>
+<pre><code>OSError: SavedModel file does not exist at: path\model.h5\{saved_model.pbtxt|saved_model.pb}
+</code></pre>
+<p>What is a .pb format?</p>
+"
+74310784,I want Selenium python to refresh the page if a certain text is visible in an xpath and to not refresh if another text appears in the xpath,python|selenium|xpath|text|find,20412607,sickofitall,https://stackoverflow.com/users/20412607/sickofitall,2022-11-04T00:01:27+00:00,https://stackoverflow.com/questions/74310784/i-want-selenium-python-to-refresh-the-page-if-a-certain-text-is-visible-in-an-xp,CC BY-SA 4.0,"<p>Here is the HTML I'm working with:</p>
+<pre><code>&lt;div class=&quot;comProductTile__soldOut add8top&quot;&gt;Sold Out&lt;/div&gt;
+</code></pre>
+<p>I am locating the text in the xpath using the following:</p>
+<pre><code>x = wd.find_element_by_xpath('//*[@id=&quot;collectionApp&quot;]/div/div/div[10]/a/div[4]/div[3]/div').text
+</code></pre>
+<p>It returns &quot;Sold Out&quot;.  When that happens I want to refresh the page.  However, when the text in the xpath changes to &quot;In Stock&quot;, I want the refreshing to stop.  How would I accomplish that?  Any help would be appreciated.   Thanks.</p>
+<pre><code>x = wd.find_element_by_xpath('//*[@id=&quot;collectionApp&quot;]/div/div/div[10]/a/div[4]/div[3]/div').text
+if x = (&quot;Sold Out&quot;)
+        wd.refresh
+        time.sleep(2)
+        continue 
+</code></pre>
+<p>I tried many iterations similar to this.</p>
+"
+74310803,"The Grade being given is wrong for any Grade not 16+ or 1, this is for cs50 readability in python",python|cs50,20412647,Wajahat Khan,https://stackoverflow.com/users/20412647/wajahat-khan,2022-11-04T00:04:49+00:00,https://stackoverflow.com/questions/74310803/the-grade-being-given-is-wrong-for-any-grade-not-16-or-1-this-is-for-cs50-read,CC BY-SA 4.0,"<pre><code>import cs50
+
+text = cs50.get_string(&quot;Text: &quot;)
+
+letters = 0
+words = 0
+sentences = 0
+
+for char in text:
+    if char.isalpha():
+        letters += 1
+
+    if char.isspace():
+        words += 1
+
+    if char in [&quot;.&quot;, &quot;!&quot;, &quot;?&quot;]:
+         sentences += 1
+
+L = (letters * 100.0) / words
+S = (sentences * 100.0) / words
+Grade = int(0.0588 * L - 0.296 * S - 15.8)
+
+if (Grade &lt; 1):
+    print(&quot;Before Grade 1&quot;)
+
+elif (Grade &gt; 16):
+    print(&quot;Grade 16+&quot;)
+
+else:
+    print(f&quot;Grade {Grade}&quot;)
+</code></pre>
+<p><code>your text</code></p>
+<p>The grade is correct if its 16+ or 1 but anything inbetween is wrong. The solution must be simple but i have no idea, it should be something to do with the L = (letters * 100.0) / words
+S = (sentences * 100.0) / words
+Grade = int(0.0588 * L - 0.296 * S - 15.8)
+but i can't tell what it is. I'm fairly new to programming so i might just be doing it all wrong here.</p>
+"
+74310831,Can I update text in tkinter graphics?,python|tkinter,20305584,Jason Paris,https://stackoverflow.com/users/20305584/jason-paris,2022-11-04T00:10:14+00:00,https://stackoverflow.com/questions/74310831/can-i-update-text-in-tkinter-graphics,CC BY-SA 4.0,"<p>I am working on a pong game, but I have some problems with my score counter. I want it to bounce around the screen and bump into the ball. however, because I have it draw only once in the init function, when the score changes, the counter does not change. I am trying to find a way to update the score counter without changing location. Second, the text does not interact with the ball. The both the text and the ball bounce off the paddle, but the ball doesn’t bounce off the text. You can see my code here.</p>
+<pre><code>from tkinter import *
+import random
+import time
+import os
+
+score = 0
+print ('Score: ' + str(score))
+class Ball:
+  def __init__(self, canvas, paddle, text, color):
+    self.canvas = canvas
+    self.paddle = paddle
+    self.id = canvas.create_oval(10, 10, 25, 25, fill=color)
+    self.canvas.move(self.id, 245, 100)
+    starts = [-3, -2, -1, 1, 2, 3]
+    random.shuffle(starts)
+    self.x = starts[0]
+    self.y = -3
+    self.canvas_height = self.canvas.winfo_height()
+    self.canvas_width = self.canvas.winfo_width()
+    self.hit_bottom = False
+
+  def hit_paddle(self, pos):
+    global score
+    paddle_pos = self.canvas.coords(self.paddle.id)
+    if pos[2] &gt;= paddle_pos[0] and pos[0] &lt;= paddle_pos[2]:
+      if pos[3] &gt;= paddle_pos[1] and pos[3] &lt;= paddle_pos[3]:
+        score = score + 1
+    
+        os.system('clear')
+        print ('Score: ' + str(score))
+        return True
+    return False
+
+  def hit_text(self, pos):
+    text_pos = self.canvas.coords(self.text.id)
+    if pos[2] &gt;= text_pos[0] and pos[0] &lt;= text_pos[2]:
+      if pos[3] &gt;= text_pos[1] and pos[3] &lt;= text_pos[3]:
+        return True
+    return False
+  
+  def draw(self):
+    self.canvas.move(self.id, self.x, self.y)
+    pos = self.canvas.coords(self.id)
+    if pos[1] &lt;= 0:
+      self.y = 1
+    if pos[3] &gt;= self.canvas_height:
+      self.hit_bottom = True
+    #if pos[3] &gt;= self.canvas_height:
+      #self.y = -1
+    if self.hit_paddle(pos) == True:
+      self.y = -3
+    if pos[0] &lt;= 0:
+      self.x = 3
+    if pos[2] &gt;= self.canvas_width:
+      self.x = -3
+      
+class Paddle:
+  def __init__(self, canvas, color):
+    self.canvas = canvas
+    self.id = canvas.create_rectangle(0, 0, 100, 10, fill=color)
+    self.canvas.move(self.id, 200, 300)
+    self.x = 0
+    self.canvas_width = self.canvas.winfo_width()
+    self.canvas.bind_all('&lt;KeyPress-Left&gt;', self.turn_left)
+    self.canvas.bind_all('&lt;KeyPress-Right&gt;', self.turn_right)
+    self.canvas.bind_all('&lt;KeyPress-Up&gt;', self.turn_stop)
+
+  def draw(self):
+    self.canvas.move(self.id, self.x, 0)
+    pos = self.canvas.coords(self.id)
+    if pos[0] &lt;= 0:
+      self.x = 0
+    elif pos[2] &gt;= self.canvas_width:
+      self.x = 0
+      
+  def turn_left(self, evt):
+    self.x = -2
+  def turn_right(self, evt):
+    self.x = 2
+  def turn_stop(self, evt):
+    self.x = 0
+
+class Text:
+  def __init__(self, canvas, paddle, color):
+    global score
+    self.canvas = canvas
+    self.paddle = paddle
+    
+    self.id = canvas.create_text(10, 20, text=&quot;Score: &quot; + str(score), fill=color, font=(&quot;Arial&quot;, 15))
+    self.canvas.move(self, 245, 100)
+    starts = [-3, -2, -1, 1, 2, 3]
+    random.shuffle(starts)
+    self.x = starts[0]
+    self.y = -3
+    self.canvas_height = self.canvas.winfo_height()
+    self.canvas_width = self.canvas.winfo_width()
+
+  
+
+  def hit_paddle(self, pos):
+    paddle_pos = self.canvas.coords(self.paddle.id)
+    if pos[2] &gt;= paddle_pos[0] and pos[0] &lt;= paddle_pos[2]:
+      if pos[3] &gt;= paddle_pos[1] and pos[3] &lt;= paddle_pos[3]:
+        return True
+    return False
+
+  def draw(self):
+    global score
+    self.canvas.move(self.id, self.x, self.y)
+    pos = canvas.bbox(self.id)
+    if pos[1] &lt;= 0:
+      self.y = 1
+    if pos[3] &gt;= self.canvas_height:
+      self.y = -1
+    if self.hit_paddle(pos) == True:
+      score = score + 1
+      self.y = -3
+      self.x = -3
+    if pos[0] &lt;= 0:
+      self.x = 3
+    if pos[2] &gt;= self.canvas_width:
+      self.x = -3
+
+
+tk = Tk()
+tk.title(&quot;Game&quot;)
+tk.resizable(0,0)
+tk.wm_attributes(&quot;-topmost&quot;,1)
+canvas = Canvas(tk, width=500, height=400, bd=0, highlightthickness=0)
+canvas.pack()
+tk.update()
+
+paddle = Paddle(canvas, 'blue')
+text = Text(canvas, paddle, 'black')
+ball = Ball(canvas, paddle, text, 'red')
+
+while 1:
+  if ball.hit_bottom == False:
+    ball.draw()
+    paddle.draw()
+    text.draw()
+  tk.update_idletasks()
+  tk.update()
+  time.sleep(0.01)
+</code></pre>
+"
+74310843,Implementing a reoccurring subscription based logic in Django,python|django|django-views|scheduled-tasks,15298459,Buchii,https://stackoverflow.com/users/15298459/buchii,2022-11-04T00:12:19+00:00,https://stackoverflow.com/questions/74310843/implementing-a-reoccurring-subscription-based-logic-in-django,CC BY-SA 4.0,"<p>I have two models. A plan model which comprises of three Plans, and a Subscription model. A user is permitted to have only one active plan at a time. The logic is that when a user first subscribes to a plan, by default, the <code>status</code> will be <code>pending</code>. After the site admin confirms the subscription(deposit), he will toggle the <code>active</code> Boolean field, and automatically, the status will change to <code>Confirmed</code>.</p>
+<p>Now, where I have issues is with implementing what happens after the subscription has been confirmed. I will try explaining the logic as much as I can. A user is supposed to be receiving a daily profit till the plan expiries. Let me cite an example: Suppose <strong>User A</strong> subscribes to the <code>basic plan</code>. The <code>basic plan</code> has a daily percentage bonus of 10% and lasts for 7 days(<code>duration</code>). Now after the admin activates the subscription, the user is supposed to be receiving a daily profit of 10% of his investment for a duration of 7 days. Assuming he subscribes with $100.00, by the end of the first day, his balance should be $110.00, and so on. Then after the plan expiries, the status should automatically change to <code>Expired</code>, the <code>active</code> field will change to False, and the percentage should stop adding.</p>
+<p>Here comes my question, how do implement this logic of incrementing the user's balance daily automatically till his current plan expiries, and how I automatically deactivate the subscription once its expiries. I tried using loops, but it was a terrible idea. I saw some articles about Celery, RQ, threading, Cron, and so on. But I don't know how to go about any of them. Can someone please help me out with the solution to the problem. I would appreciate if the person implements the logic using whatever tool of his/her choice and explain the idea behind that to me. Instead of pointing me from one article to the other. Thanks.
+If you need more clarification, please let me know. I'm using PostgreSQL.</p>
+<p><strong>Here is my Plan model</strong></p>
+<pre><code>class Plan(models.Model):
+    SUB_PLAN = (
+        ('Basic', 'Basic Plan'),
+        ('Gold', 'Gold Plan'),
+        ('Platinum', 'Platinum Plan')
+    )
+    plan_name = models.CharField(max_length=8, choices=SUB_PLAN)
+    percent = models.PositiveIntegerField()
+    referral_bonus = models.PositiveIntegerField(default=10)
+    min = models.DecimalField(max_digits=10, decimal_places=2)
+    max = models.DecimalField(max_digits=10, decimal_places=2) 
+    duration = models.PositiveIntegerField()
+</code></pre>
+<p><strong>Here is my Subscription model</strong></p>
+<pre><code>class Subscription(models.Model):
+    SUB_STATUS =(
+        ('Pending', 'Pending'),
+        ('Confirmed', 'Confirmed'),
+        ('Expired', 'Expired')
+    ) 
+    user = models.OneToOneField(get_user_model(), on_delete=models.CASCADE, related_name=&quot;user&quot;)
+    type = models.CharField(max_length=10, default=&quot;Deposit&quot;, editable=False)
+    plan = models.ForeignKey(Plan, on_delete=models.DO_NOTHING, related_name=&quot;plan&quot;)
+    sub_method = models.CharField(max_length=24, choices=SUB_METHOD, default='Wallet')
+    sub_currency = models.CharField(max_length=12, choices=SUB_CURRENCY, default='Btc')
+    sub_amount = models.DecimalField(max_digits=1000, decimal_places=2, default=0.00)
+    expires_at = models.DateField(null=True, blank=True)
+    status = models.CharField(max_length=9, choices=SUB_STATUS, default=&quot;Pending&quot;)
+    verified_on = models.DateTimeField(blank=True, null=True)
+    active = models.BooleanField(default=False)
+    initiated_on = models.DateTimeField(auto_now_add=True)
+</code></pre>
+<p><strong>LOGIC THAT OCCURS WHEN THE ADMIN TOGGLES THE ACTIVE FIELD</strong></p>
+<pre><code>@receiver(post_save, sender=Subscription)
+def activate_subcription(sender, instance, created, *args, **kwargs):
+    if instance.active == True:
+        user=instance.user
+        status = &quot;Confirmed&quot;, verified_on = timezone.now()
+        expires_at = date.today() + timedelta(days=instance.plan.duration)
+        user.balance = F('balance') + instance.sub_amount
+        user.save()
+</code></pre>
+"
+74310844,"Using seaborn kdeplot by group. The equivalent of df.hist(by=‘col1’ ,column=‘col2’)",python|seaborn|kdeplot,20392684,pg2006,https://stackoverflow.com/users/20392684/pg2006,2022-11-04T00:12:52+00:00,https://stackoverflow.com/questions/74310844/using-seaborn-kdeplot-by-group-the-equivalent-of-df-histby-col1-column-col,,"<p>trying to plot density with kdeplot. However, I can not get it to work exactly how I would like.</p>
+<p>data = customers
+groupby gender</p>
+<p>if I code</p>
+<pre><code>
+customers.hist(by ='gender', column='total_trans_ct', figsize = [10,6]);```
+
+</code></pre>
+<p>I get a histogram divided for M and F clients in the dataset. However, I want a density plot so I created</p>
+<pre><code>sns.kdeplot(data=customers, x=&quot;total_trans_ct&quot;, hue=&quot;attrition_flag&quot;, fill=True, common_norm=False, alpha=0.4);
+</code></pre>
+<p>Which gives me the plot that I want. However, I can't figure out how to divide it into F and M. can anyone please hint how to continue?</p>
+<p>I tried the follwing and did not work either</p>
+<pre><code>plot = sns.PairGrid(customers['gender'],hue=&quot;attrition_flag&quot;)
+plot = plot.map(sns.kdeplot(data=customers, x=&quot;total_trans_ct&quot;, fill=True, common_norm=False, alpha=0.4))
+</code></pre>
+<p>when using  **kwargs returns error, kwargs not defined</p>
+"
+74310846,Updating A List Word Counter,python|python-3.x|dictionary|merge|counter,20017084,Fran_CS,https://stackoverflow.com/users/20017084/fran-cs,2022-11-04T00:12:58+00:00,https://stackoverflow.com/questions/74310846/updating-a-list-word-counter,CC BY-SA 4.0,"<p>I'm creating a program that counts letters. I created two dictionaries that both have the same word and, because they are the same exact word, both have the same counter. I want to know how to merge the two dictionaries so that it updates the counters as well, but I consistently receive the result &quot;NONE.&quot;</p>
+<pre><code>word = 'he'
+word2 = 'he'
+d1 = {}
+d2 = {}
+
+for letter in word:
+    if letter in d1:
+        d1[letter]+=1
+    else:
+        d1[letter] = 1
+print(d1)
+
+#That Outputs: {'h': 1, 'e': 1}
+
+
+for letter in word2:
+    if letter in d2:
+        d2[letter]+=1
+    else:
+        d2[letter] = 1
+print(d2)
+
+#That Outputs {'h': 1, 'e': 1}
+
+
+
+#That Outputs: None
+
+#I want the outputs {'h': 2, 'e': 2}
+</code></pre>
+"
+74324116,updating data in a file,python|file|writefile,20421952,Rayane,https://stackoverflow.com/users/20421952/rayane,2022-11-05T00:06:49+00:00,https://stackoverflow.com/questions/74324116/updating-data-in-a-file,CC BY-SA 4.0,"<p>I'm trying to write a code to do the following:
+I have a text file named students, each line(record) has: id,name,grade,number and gpa
+i'm trying to update the file and change the gpa(according to what the user enters in another function) I need first to find the id number of the student and then change his gpa.. When I'm using the write function, it's writing only the first line and the other lines get erased.. i'm not sure where is the problem.. any help is appreciated..</p>
+<pre><code>    file6=open(&quot;students.txt&quot;, 'r')
+    students=[]
+    for line3 in file6:
+        students=line3.split(&quot;,&quot;)
+        students[4]=students[4].rstrip('\n')
+        if students[0]==str(x):
+            gpa=str(gpa)
+            del students[4]
+            students.insert(4,gpa)
+            print(students)
+            for lines in file6:
+                f=open(&quot;students.txt&quot; ,'w')
+                f.write(str(students[0])+',')
+                f.write(str(students[1])+',')
+                f.write(str(students[2])+',')
+                f.write(str(students[3])+',')
+                f.write(str(students[4])+'\n')
+            break
+</code></pre>
+"
+74324117,Powershell python wrapper: how to get functions to allow arbitrary parameters when using a param block,python|powershell|arguments|wrapper,1692999,openCivilisation,https://stackoverflow.com/users/1692999/opencivilisation,2022-11-05T00:07:16+00:00,https://stackoverflow.com/questions/74324117/powershell-python-wrapper-how-to-get-functions-to-allow-arbitrary-parameters-wh,,"<p>If a powershell function is wrapping a python function, so long as no param block is specified, its possible to easily pass all arbitrary args through with $args:</p>
+<pre><code>Function scl-hython {
+    &amp; &quot;$pythonDir\python.exe&quot; myscript.py --some-arg hython $args
+}
+</code></pre>
+<p>However as soon as I specify a param block (with multiple optional non positional paramaters), extra arbitrary args are no longer allowed and you will get an error like this:</p>
+<pre><code>A positional parameter cannot be found that accepts argument
+</code></pre>
+<p>Is there a way to enable arbitrary args and explicit ones for the sake of autocompletion?</p>
+<p>I should also clarify, I am using multiple non positional parameters that are optional, and this case doesn't seem to be covered in existing similar answers.</p>
+"
+74324142,Why can pylance not resolve these imports? (python does),python|celery|django-celery|pylance,147562,boatcoder,https://stackoverflow.com/users/147562/boatcoder,2022-11-05T00:13:04+00:00,https://stackoverflow.com/questions/74324142/why-can-pylance-not-resolve-these-imports-python-does,CC BY-SA 4.0,"<p>This is in a virtual env, it is configured in vscode and tests run inside of VSCode Testing panel, and in a python shell and the import can most definitely be found by everything except pylance.</p>
+<pre><code>from celery import Celery # No error flagged by pylance
+
+from celery.contrib.testing.worker import start_worker #import could not be resolved
+from celery.contrib.testing import worker              #import could not be resolved
+from celery.contrib import testing                     #import could not be resolved
+from celery import contrib                             #import could not be resolved
+</code></pre>
+<p>How do you educate pylance about things that ARE definitely available?</p>
+"
+74324146,How to change colors of specific points in a lineplot,python|seaborn,2813114,ichbinallen,https://stackoverflow.com/users/2813114/ichbinallen,2022-11-05T00:13:59+00:00,https://stackoverflow.com/questions/74324146/how-to-change-colors-of-specific-points-in-a-lineplot,CC BY-SA 4.0,"<p>I'd like to plot a timeseries and show outliers in a different color than the rest of the points.  How can I used seaborn lineplot to show a different color for specific points?
+When I use `sns.lineplot(data=df, x='datetime', y='y', hue='outlier_label') I get separate series for each category (outlier or inlier).  I would like to plot only a single series instead.<a href=""https://i.sstatic.net/ncxE5.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/ncxE5.png"" alt=""enter image description here"" /></a></p>
+<pre><code>x = range(100)
+errors = np.random.normal(size=len(x))
+y = np.sin(x) + errors
+outlier_indices = [10, 20, 30, 40, 50]
+for oi in outlier_indices:
+    y[oi] = y[oi] + 10 * errors[50]
+
+
+data = pd.DataFrame({&quot;x&quot;: x, &quot;y&quot;: y})
+data[&quot;outlier_label&quot;] = np.where(data.index.isin(outlier_indices), 1, 0)
+import seaborn as sns
+
+sns.lineplot(data=data, x=&quot;x&quot;, y=&quot;y&quot;, hue=&quot;outlier_label&quot;)
+</code></pre>
+"
+74324158,How to import a module from a sibling directory that imports modules in its directory in Python 3.9 without modifying sys.path?,python|python-import|importerror|modulenotfounderror,3772517,michen00,https://stackoverflow.com/users/3772517/michen00,2022-11-05T00:17:31+00:00,https://stackoverflow.com/questions/74324158/how-to-import-a-module-from-a-sibling-directory-that-imports-modules-in-its-dire,,"<p>My project file structure looks something like this:</p>
+<pre><code>hyphenated-project-root/
+    __init__.py
+    src/
+        __init__.py
+        module0.py
+            &gt; from module1 import MyClass
+            &gt; import module2
+        module1.py
+            &gt; class MyClass: ...
+        module2.py
+            &gt; from module1 import MyClass
+    scripts/
+        __init__.py
+        script1.py
+            &gt; import module2
+</code></pre>
+<p>The <code>__init__.py</code> files are empty and both <code>module0.py</code> and <code>script1.py</code> have <code>__name__ == &quot;__main__&quot;:</code> blocks. Those two files are supposed to serve as entry points to the system.</p>
+<p>However, I get various forms of import error when I try <code>python src/module0.py arg1 arg2</code> or <code>python scripts/script1.py</code> (or <code>python -m scripts.script1</code>) from my terminal in the project root. I've tried several variations of <code>import module2</code>, modifying the <code>__init__.py</code> files, nesting <code>scripts/</code> under <code>src/</code> and messing with <code>import_module</code> from <a href=""https://docs.python.org/3.9/library/importlib.html"" rel=""nofollow noreferrer""><code>importlib</code></a>, but nothing seems to resolve the issue.</p>
+<p>Is it possible to make this work without modifying <code>sys.path</code>? In particular, can it also be done without using the packaging system (e.g. building a package with <code>setuptools</code> and installing it)?</p>
+<p>None of these were able to answer the question for me:</p>
+<ul>
+<li><a href=""https://stackoverflow.com/questions/48690887/"">python import from sibling folder</a></li>
+<li><a href=""https://stackoverflow.com/questions/14132789/"">Relative imports for the billionth time</a></li>
+<li><a href=""https://stackoverflow.com/questions/33743880/"">What does from __future__ import absolute_import actually do?</a></li>
+<li><a href=""https://stackoverflow.com/questions/4383571/"">Importing files from different folder</a></li>
+<li><a href=""https://stackoverflow.com/questions/54361477/"">How to import python modules from sibling directory?</a></li>
+<li><a href=""https://stackoverflow.com/questions/6323860/"">Sibling package imports</a></li>
+<li><a href=""https://stackoverflow.com/questions/70395407/"">import module from a sibling directory in python3.10</a></li>
+</ul>
+"
+74324171,How to get images with URL link into a local directory as another column in the dataframe?,python|pandas|wget|tweepy|twitterapi-python,17424407,user17424407,https://stackoverflow.com/users/17424407/user17424407,2022-11-05T00:22:23+00:00,https://stackoverflow.com/questions/74324171/how-to-get-images-with-url-link-into-a-local-directory-as-another-column-in-the,CC BY-SA 4.0,"<p>I've used tweepy to collect twitter users' info including their public image and that shows up as an url (the img_path column), just wondering how can I get an local path for the image and shows up as another column in my dataframe?</p>
+<pre><code>
+description id  lang    name    screen_name img_path
+0   Husband, Father to a son ,COOL MF in General U...   997270922976481282  en  🏁🏁🥋🏈Bishop Sycamore Starting CB🏈🥋🏁🏁 JEFF_SON_334    https://pbs.twimg.com/profile_images/158057944...
+1   BBBholic    69133413    en  Tarsis  tarsismenezes   https://pbs.twimg.com/profile_images/128051304...
+2   This life is 100% your responsibility, so know...   508551405   en  𝓙𝓮𝓼𝓾𝓼 𝓜𝓪𝓽𝓪 🌎 🇳🇪🇪🇸🇩🇴 My_business_man https://pbs.twimg.com/profile_images/152447712...
+</code></pre>
+<p>I have tried using wget to download the images in a separate folder and that worked, but not sure how can I match the downloaded image in local path to the dataframe?</p>
+"
+74324184,databricks explode dataframe with dictionary with pyspark,python|pyspark|databricks,16852890,tommyhmt,https://stackoverflow.com/users/16852890/tommyhmt,2022-11-05T00:24:38+00:00,https://stackoverflow.com/questions/74324184/databricks-explode-dataframe-with-dictionary-with-pyspark,CC BY-SA 4.0,"<p>I have a dataframe in databricks:</p>
+<pre><code>df = spark.createDataFrame(
+    [
+        (&quot;tom&quot;, &quot;cat&quot;),
+        (&quot;jerry&quot;, &quot;mouse&quot;),
+    ],
+    [&quot;characters&quot;, &quot;type&quot;]
+)
+
+df.show()
+</code></pre>
+<p><a href=""https://i.sstatic.net/2g8rK.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/2g8rK.png"" alt=""enter image description here"" /></a></p>
+<p>And also the following dictionary:</p>
+<pre><code>{'leftarm':'big','rightarm':'small'}
+</code></pre>
+<p>I want to use explode to duplicate the dataframe by the dictionary.  But I can only get it to work if the dictionary is already part of the dataframe, like this:</p>
+<pre><code>df = spark.createDataFrame(
+    [
+        (&quot;tom&quot;, &quot;cat&quot;, {'leftarm':'big','rightarm':'small'}),
+        (&quot;jerry&quot;, &quot;mouse&quot;, {'leftarm':'big','rightarm':'small'}),
+    ],
+    [&quot;characters&quot;, &quot;type&quot;, &quot;attributes&quot;]
+)
+
+from pyspark.sql.functions import explode
+df2 = df.select(df.characters,df.type,explode(df.attributes))
+df2.show()
+</code></pre>
+<p><a href=""https://i.sstatic.net/ZBeWK.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/ZBeWK.png"" alt=""enter image description here"" /></a></p>
+<p>So my question is, is there an alternative, or do I really need to attach the dictionary to the dataframe first, and if so how?</p>
+<p>Also is explode even the best option here in terms of performance?  I know I can use cross join but just not sure which will be quicker.</p>
+"
+74332338,Separating words joined by a period using regex,python|regex|nlp,20309717,user20309717,https://stackoverflow.com/users/20309717/user20309717,2022-11-06T00:00:39+00:00,https://stackoverflow.com/questions/74332338/separating-words-joined-by-a-period-using-regex,CC BY-SA 4.0,"<p>I scrapped a pdf file into text. However, sometimes two sentences are joined by the period, for example, `... are attended <strong>to.In</strong> fact ...'.<br />
+I want to write a re.sub() code that will separate the two sentences. I tried myself, but I haven't succeeded. I can find the bad periods using</p>
+<pre><code>re.'findall('\w+?\.\w+', text).
+</code></pre>
+<p>However, if i try to use something like</p>
+<pre><code>re.sub('\w+?\.\w+', '\w+?\.\s\w+', text) 
+</code></pre>
+<p>I  get the error 'bad escape /w at position 2'<br />
+Any advice on how to do this?<br />
+Thanks</p>
+"
+74332339,Why doesn't my function work as a function but the code itself does when replaced with the function? (Python),python|function,20410976,iwy,https://stackoverflow.com/users/20410976/iwy,2022-11-06T00:00:39+00:00,https://stackoverflow.com/questions/74332339/why-doesnt-my-function-work-as-a-function-but-the-code-itself-does-when-replace,CC BY-SA 4.0,"<p>I'm trying to get my number-guessing game to work and I got it but I just don't understand why it doesn't work, when I have my guess input as a function. Here is the original code where it doesn't work</p>
+<pre><code>import random
+
+targetMin = int(input(&quot;Enter your range's minimum number: &quot;))
+targetMax = int(input(&quot;Enter your range's maximum number: &quot;))
+targetNum = int(random.randint(targetMin, targetMax))
+
+def takeGuess():
+    guess = int(input(&quot;Enter your guess: &quot;))
+    return guess
+
+def startGame():
+    guess = 0
+    while guess != targetNum:
+        takeGuess()
+        if guess &gt; targetNum:
+            print(&quot;You guessed too high, guess again!&quot;)
+        elif guess &lt; targetNum:
+            print(&quot;You guessed too low, guess again!&quot;)
+        elif guess == targetNum:    
+            print(&quot;You win the game!&quot;)
+            break
+
+startGame()
+</code></pre>
+<p>The code works perfectly when I replace <code>takeGuess</code> in <code>startGame</code> function with the guess input code.</p>
+<p>Here it's working, but I am confused why my first version doesn't work. I did some research and it's probably a return problem but I just couldn't figure out the syntax. Sorry.</p>
+<pre><code>import random
+
+targetMin = int(input(&quot;Enter your range's minimum number: &quot;))
+targetMax = int(input(&quot;Enter your range's maximum number: &quot;))
+targetNum = int(random.randint(targetMin, targetMax))
+
+def startGame():
+    guess = 0
+    while guess != targetNum:
+        guess = int(input(&quot;Enter your guess: &quot;))
+        if guess &gt; targetNum:
+            print(&quot;You guessed too high, guess again!&quot;)
+        elif guess &lt; targetNum:
+            print(&quot;You guessed too low, guess again!&quot;)
+        elif guess == targetNum:    
+            print(&quot;You win the game!&quot;)
+            break
+
+startGame()
+</code></pre>
+"
+74332369,Valid json pipeline Scrapy,python|json|scrapy,18183763,X-somtheing,https://stackoverflow.com/users/18183763/x-somtheing,2022-11-06T00:07:59+00:00,https://stackoverflow.com/questions/74332369/valid-json-pipeline-scrapy,CC BY-SA 4.0,"<p>I output the scraped data in JSON format. Custom scrapy pipeline outputs a list of dictionaries in JSON format. Item type looks like this:</p>
+<pre><code>[{
+    &quot;product_id&quot;: &quot;11980174&quot;,
+    &quot;brand_id&quot;: 25354,
+    &quot;brand_name&quot;: &quot;Gucci&quot;,
+    &quot;title&quot;: &quot;beige and brown Dionysus GG Supreme mini canvas shoulder bag&quot;,
+    &quot;slug&quot;: &quot;/shopping/gucci-beige-and-brown-dionysus-gg-supreme-mini-canvas-shoulder-bag-11980174&quot;
+},
+{
+    &quot;product_id&quot;: &quot;17070807&quot;,
+    &quot;brand_id&quot;: 1168391,
+    &quot;brand_name&quot;: &quot;Jonathan Adler&quot;,
+    &quot;title&quot;: &quot;Clear acrylic chess set&quot;,
+    &quot;slug&quot;: &quot;/shopping/jonathan-adler-clear-acrylic-chess-set-17070807&quot;
+},
+{
+    &quot;product_id&quot;: &quot;17022890&quot;,
+    &quot;brand_id&quot;: 3543122,
+    &quot;brand_name&quot;: &quot;Anissa Kermiche&quot;,
+    &quot;title&quot;: &quot;pink, green and red Mini Jugs Jug earthenware vase set&quot;,
+    &quot;slug&quot;: &quot;/shopping/anissa-kermiche-pink-green-and-red-mini-jugs-jug-earthenware-vase-set-17022890&quot;
+},]
+</code></pre>
+<p>But I want to export the data in a valid json format:</p>
+<pre><code>[{
+    &quot;product_id&quot;: &quot;11980174&quot;,
+    &quot;brand_id&quot;: 25354,
+    &quot;brand_name&quot;: &quot;Gucci&quot;,
+    &quot;title&quot;: &quot;beige and brown Dionysus GG Supreme mini canvas shoulder bag&quot;,
+    &quot;slug&quot;: &quot;/shopping/gucci-beige-and-brown-dionysus-gg-supreme-mini-canvas-shoulder-bag-11980174&quot;
+},
+{
+    &quot;product_id&quot;: &quot;17070807&quot;,
+    &quot;brand_id&quot;: 1168391,
+    &quot;brand_name&quot;: &quot;Jonathan Adler&quot;,
+    &quot;title&quot;: &quot;Clear acrylic chess set&quot;,
+    &quot;slug&quot;: &quot;/shopping/jonathan-adler-clear-acrylic-chess-set-17070807&quot;
+},
+{
+    &quot;product_id&quot;: &quot;17022890&quot;,
+    &quot;brand_id&quot;: 3543122,
+    &quot;brand_name&quot;: &quot;Anissa Kermiche&quot;,
+    &quot;title&quot;: &quot;pink, green and red Mini Jugs Jug earthenware vase set&quot;,
+    &quot;slug&quot;: &quot;/shopping/anissa-kermiche-pink-green-and-red-mini-jugs-jug-earthenware-vase-set-17022890&quot;
+}]
+</code></pre>
+<p>I need to remove the comma from the last json object to make it a valid json.</p>
+<p>Here is my custom scrapy json pipeline:</p>
+<pre><code>from scrapy import signals
+import boto3
+from scrapy.utils.project import get_project_settings
+import time
+import json
+
+
+class JsonWriterPipeline(object):
+    def __init__(self):
+        self.spider_time = f'{time.strftime(&quot;%Y/%G_%m/%Y.%m.%d/%Y.%m.%d&quot;)}'
+
+    @classmethod
+    def from_crawler(cls, crawler):
+        pipeline = cls()
+        crawler.signals.connect(pipeline.spider_opened, signals.spider_opened)
+        crawler.signals.connect(pipeline.spider_closed, signals.spider_closed)
+        return pipeline
+
+    def spider_opened(self, spider):
+        self.file = open(&quot;%s_items.json&quot; % spider.name, &quot;w&quot;)
+        self.file.write(&quot;[&quot;)
+
+    def process_item(self, item, spider):
+        line = line = json.dumps(dict(item), indent=4) + &quot;,\n&quot;
+        self.file.write(line)
+        return item
+
+    def spider_closed(self, spider):
+        self.file.write(&quot;]&quot;)
+        self.file.close()
+        settings = get_project_settings()
+        my_session = boto3.session.Session()
+        s3 = my_session.resource(
+            &quot;s3&quot;,
+            endpoint_url=settings.get(&quot;AWS_ENDPOINT_URL&quot;),
+            aws_access_key_id=settings.get(&quot;AWS_ACCESS_KEY_ID&quot;),
+            aws_secret_access_key=settings.get(&quot;AWS_SECRET_ACCESS_KEY&quot;),
+        )
+        boto_test_bucket = s3.Bucket(settings.get(&quot;AWS_STORAGE_BUCKET_NAME&quot;))
+        boto_test_bucket.upload_file(
+            &quot;%s_items.json&quot; % spider.name,
+            f&quot;brownsfashion-feeds/{spider.name}_{self.spider_time}.json&quot;,
+        )
+</code></pre>
+<p>Please advise me of any solutions. Thank you.</p>
+"
+74332371,Python: adding sets in a set during a 'For loop' and do the 'For loop' only for the added sets,python|for-loop|iteration|nested-for-loop,20083894,user20083894,https://stackoverflow.com/users/20083894/user20083894,2022-11-06T00:08:57+00:00,https://stackoverflow.com/questions/74332371/python-adding-sets-in-a-set-during-a-for-loop-and-do-the-for-loop-only-for,CC BY-SA 4.0,"<p>I have one initial SET containing sets within it. And I want to do a 'For loop' for each set and if conditions are met after doing some function, create a new sets and add them to the original SET. E.g.</p>
+<pre><code>Org_Set = {frozenset({1}), frozenset({2}), frozenset({3}), frozenset({4})}
+
+for s in Org_Set:    
+     C = set(s)
+     if 'conditions are met':
+         D = set('some elements')
+         Org_Set.add(frozenset(D))
+</code></pre>
+<p>In each iteration, the newly added sets (in my specific case) have one more length (number of elements) than the old sets. E.g. the result after one iteration would be:</p>
+<pre><code>Org_Set = {frozenset({1}), frozenset({2}), frozenset({3}), frozenset({4}), frozenset({1,4}), frozenset({2,3})}
+</code></pre>
+<p>See that the Org_Set now contains both the old and newly added sets, but I want to do the 'For Loop' only for the newly added sets, just to reduce the amount of run time (for large data).</p>
+<p>Basically, I have tried this: first I have created a copy of the original variable, then create a set that would contain the diffrence of the original set and the copy set, and then do the 'For Loop' for this set, described as follows:</p>
+<pre><code>Org_Set = {frozenset({1}), frozenset({2}), frozenset({3}), frozenset({4})}
+Copied_Org_set = Org_Set.copy()
+Difference_set= Org_Set.diffrence(Copied_Org_set)
+for s in Difference_set:
+      C = set(s)
+      if 'conditions are met':
+           D = set('some elements')
+           Org_Set.add(frozenset(D))
+</code></pre>
+<p>But, it didnt work. I am now looking for your kind suggestions.</p>
+"
+74332390,How to understand snippet of Regex,python|python-3.x|regex,17170174,CobraCabbe,https://stackoverflow.com/users/17170174/cobracabbe,2022-11-06T00:11:58+00:00,https://stackoverflow.com/questions/74332390/how-to-understand-snippet-of-regex,CC BY-SA 4.0,"<p>I am attempting to understand what this snippet of code does:</p>
+<pre><code>passwd1=re.sub(r'^.*? --', ' -- ', line)
+password=passwd1[4:]
+</code></pre>
+<p>I understand that the top line uses regex to remove the &quot; -- &quot;, and the bottom line I think removes something as well? I went back to this code after a while and need to improve it but to do that I need to understand this again. I've been trying to read regex docs to no avail, what is this: <code>r'^.*? </code> at the beginning of the regex?.</p>
+"
+74332395,Handling quotes and spaces in filenames,python|shell|filenames|delimiter,5352988,Blackmyre,https://stackoverflow.com/users/5352988/blackmyre,2022-11-06T00:13:56+00:00,https://stackoverflow.com/questions/74332395/handling-quotes-and-spaces-in-filenames,CC BY-SA 4.0,"<p>I want to create a Python (3) script that passes files to a Linux shell program. Straightforward enough to do, but I'm not sure how to pass filenames that could contain single- or double-quotes and spaces to the shell. I would presumably need to delimit filenames in case they contain spaces.</p>
+<p>I might consider a command string something like <code>f&quot;wc -c '{filename}'&quot;</code>, but that would break down if I encounter a filename containing a single quote. Likewise if I delimit with double-quotes and encounter a file containing those.</p>
+<p>As something like <code>Bob's &quot;special&quot; file</code> would be a valid ext4 filename, how do I cope with all the possibilities?</p>
+"
+74332401,How to make a collision system in pygame?,python|pygame|collision-detection|pygame-surface,20429102,ogustavxs,https://stackoverflow.com/users/20429102/ogustavxs,2022-11-06T00:15:25+00:00,https://stackoverflow.com/questions/74332401/how-to-make-a-collision-system-in-pygame,CC BY-SA 4.0,"<p>How can i make a collision system in the simplest way in pygame, without using classes.
+I've been trying for a long time and none of the ways works, in my last attempt the code was like this: (Sorry if it's wrongly written, I'm a beginner in all this)</p>
+<pre><code>import pygame
+from pygame.locals import *
+from sys import exit
+
+pygame.init()
+
+G = 9.807 # GRAVITY
+
+screen = pygame.display.set_mode((400, 400))
+time = pygame.time.Clock()
+
+y_speed = 0
+playersize = [20, 20]
+playerpos = [0, 0]
+
+def move(dx):
+    playerpos[0] += dx
+
+    if player.colliderect(block):
+        if dx &gt; 0:
+            playerpos[0] -= player.right - block.left
+        if dx &lt; 0:
+            playerpos[0] -= player.left - block.right
+               
+while 1:
+    time.tick(30)
+    screen.fill((255,255,255))
+    player = pygame.draw.rect(screen, (255,0,0), (playerpos[0], playerpos[1], playersize[0], playersize[1]))
+    block = pygame.draw.rect(screen, (0,0,0), (100, 380, 20, 20))
+
+    for event in pygame.event.get():
+        if event.type == QUIT:
+            pygame.quit()
+            exit()
+        if event.type == KEYDOWN:
+            if event.key == K_SPACE or event.key == K_UP or event.key == K_w:
+                if playerpos[1] == 380:
+                    y_speed = -5
+                    time = pygame.time.Clock()
+                else:
+                    pass
+    
+    T = time.get_time() / 1000
+    F = G * T
+    y_speed += F
+    playerpos[1] += y_speed
+    
+    if playerpos[1] &gt;= 380:
+        playerpos[1] = 380
+        y_speed = 0
+        time = pygame.time.Clock()
+    else:
+        pass
+    
+    keys = pygame.key.get_pressed()
+    if keys[K_a] or keys[K_LEFT]:
+        move(-5)
+    if keys[K_d] or keys[K_RIGHT]:
+        move(5)
+        
+    pygame.display.update()
+</code></pre>
+"
+74340724,How do I remove line breaks and only return characters between two substrings in a list?,python,13621215,ARC,https://stackoverflow.com/users/13621215/arc,2022-11-07T00:03:00+00:00,https://stackoverflow.com/questions/74340724/how-do-i-remove-line-breaks-and-only-return-characters-between-two-substrings-in,CC BY-SA 4.0,"<p>If I have a string like:</p>
+<pre><code>query = &quot;&quot;&quot;
+SELECT
+   alias.column_one,
+   alias.column_two,
+   alias.column_three
+FROM
+   table_name
+&quot;&quot;&quot;
+</code></pre>
+<p>How do I just return the characters between &quot;SELECT&quot; and &quot;FROM&quot; in a list so I have a list like below which also accounts for line breaks:</p>
+<pre><code>columns = ['alias.column_one', 'alias.column_two', 'alias.column_three']
+</code></pre>
+<p>I've tried importing re but I'm still stuck</p>
+"
+74340730,Can't animate quiver plot using the Player class for animation,python|matplotlib|animation,8162211,fishbacp,https://stackoverflow.com/users/8162211/fishbacp,2022-11-07T00:04:42+00:00,https://stackoverflow.com/questions/74340730/cant-animate-quiver-plot-using-the-player-class-for-animation,CC BY-SA 4.0,"<p>I'm using the <code>Player</code> class for animation as defined <a href=""https://stackoverflow.com/questions/44985966/managing-dynamic-plotting-in-matplotlib-animation-module/44989063#44989063"">here</a>. It's pretty nice insofar as it includes a playback button console, and I've used it to accomplish a variety of settings, e.g. animating heatmaps.</p>
+<p>However, I'm having problems animating vectors created using <code>quiver</code>.</p>
+<p>I won't load all the code that defines the class itself, but here's my example, where I attempt to animate a sequence of arrows. The magnitude of the arrow at time t equals the value of the signal 2*sin(t):</p>
+<pre><code>fig,ax=plt.subplots(1)
+t = np.linspace(0,6*np.pi, num=100)
+s = 2*np.sin(t)
+radius=s
+x= np.multiply(radius,np.cos(t))
+y =np.multiply( radius, np.sin(t))
+point_vector,=ax.quiver(0,0,[],[])
+
+def update(i):
+    point_vector.set_UVC(x[i],y[i])
+
+ani = Player(fig, update, maxi=len(t)-1)
+plt.show()
+</code></pre>
+<p>The error message states</p>
+<pre><code>ValueError: Argument U has a size 0 which does not match 1, the number of arrow 
+positions
+</code></pre>
+<p>which I believe arises from the quiver command itself.</p>
+"
+74340744,Why does this print everything on one line? I want each list to print one it's own line separated by a '|',python|list|nested-lists,20435686,Jesse Kim,https://stackoverflow.com/users/20435686/jesse-kim,2022-11-07T00:08:23+00:00,https://stackoverflow.com/questions/74340744/why-does-this-print-everything-on-one-line-i-want-each-list-to-print-one-its-o,CC BY-SA 4.0,"<pre><code>lcolhead = ['ID', 'Name', 'Email']
+lrow1 = [1, 'Jane Doe', 'janedoe@doemail.com']
+lrow2 = [2, 'Jake Doe', 'jakedoe@doemail.com']
+lrow3 = [3, 'Jane Fox', 'janefox@foxmail.com']
+
+ltable1 = [lcolhead, lrow1, lrow2, lrow3]
+
+for row  in ltable1:
+    for item in row:
+        print(item, end=' | ')
+</code></pre>
+<p>output is each value on a single line separated by ' | '</p>
+<pre class=""lang-none prettyprint-override""><code>ID | Name | Email | 1 | Jane Doe | janedoe@doemail.com | 2 | John Doe | johndoe@doemail.com...
+</code></pre>
+<p>I want it to print:</p>
+<pre class=""lang-none prettyprint-override""><code>ID | Name | Email |
+1 | Jane Doe | janedoe@doemail.com |
+2 | John Doe | johndoe@doemail.com |
+</code></pre>
+<p>storing the column headers as a list as well as the row values in a list of lists but cannot figure out why it prints everything to a single line.</p>
+"
+74340757,How to use autodoc feature of sphinx in my README.rst?,python|python-sphinx,4531164,Jacob Pavlock,https://stackoverflow.com/users/4531164/jacob-pavlock,2022-11-07T00:11:22+00:00,https://stackoverflow.com/questions/74340757/how-to-use-autodoc-feature-of-sphinx-in-my-readme-rst,CC BY-SA 4.0,"<p>I have a simple python library that provides a few api functions. Rather than publishing my docs to an external website, I'd rather just have my entire documentation (not long) in my README file.</p>
+<p>Is it possible to use autodoc to document my api functions in my README file somehow to be displayed on github?</p>
+"
+74340770,How can I make a discord bot that sends input from a form to a channel?,python|discord|discord.py,18548895,AnonymouseCoder,https://stackoverflow.com/users/18548895/anonymousecoder,2022-11-07T00:14:48+00:00,https://stackoverflow.com/questions/74340770/how-can-i-make-a-discord-bot-that-sends-input-from-a-form-to-a-channel,CC BY-SA 4.0,"<p>I have a discord bot for staff applications, but I'm having trouble sending the input to discord. The way it currently works is someone fills out a form, that is then sent to my server, but I'm having trouble sending it to discord.</p>
+"
+74340781,"sqlalchemy integrity error, unique constraint failed owner.owner_id",python|flask|sqlalchemy,6861391,ethan,https://stackoverflow.com/users/6861391/ethan,2022-11-07T00:17:59+00:00,https://stackoverflow.com/questions/74340781/sqlalchemy-integrity-error-unique-constraint-failed-owner-owner-id,CC BY-SA 4.0,"<p>I am in the process of bulk adding objects to my database on the condition that it<br />
+a) doesn't already exist in my database<br />
+b) isn't already in the process of being created (because the data i'm working with could have duplicate results given to me)</p>
+<p>Previously, to handle step b, I was storing the &quot;to-be-created&quot; objects in a list, and iterating through it to check if there was a matching object, but I stumbled upon sets and figured that I could just run the `.add` method on the set and know that the collection was being deduped for me.</p>
+<p>I'm testing with a fresh database, so I know my issue exists in the process of step b.</p>
+<p>My code looks something like</p>
+<pre><code>new_owners = set()
+
+for item in items:
+    owner = Owner.find_owner_by_id(item['owner']['id'])
+
+    if owner is None:
+        owner = Owner(owner_id=item['owner']['id'], display_name=item['owner']['display_name'])
+        new_owners.add(owner)
+
+# print to check deduped set of owners
+for owner in new_owners:
+    print(f'{owner.display_name} | {owner.owner_id}')
+
+db.session.add_all(new_owners)
+db.session.commit()
+</code></pre>
+<p>Owner.py</p>
+<pre><code>@dataclass()
+class Owner(db.Model):
+    __tablename__ = 'owner'
+    id = Column(Integer, primary_key=True)
+    owner_id = Column(String(40), unique=True)
+    display_name = Column(String(128), nullable=False)
+
+    def __eq__(self, other):
+        return self.owner_id == other.owner_id
+
+    def __hash__(self):
+        return hash(self.owner_id)
+</code></pre>
+<p>I'm not sure what I am missing at this point, because my `print` check before adding the objects to the database session doesn't show any duplicate objects, but somehow I still get this unique constraint error.</p>
+<pre><code>[SQL: INSERT INTO owner (owner_id, display_name) VALUES (?, ?)]
+[parameters: ('yle42kxojqswhkwj77bb34g7x', 'RealBrhaka')]
+</code></pre>
+<p>Which would only happen if this object was in the given data more than once, but I would expect the set to handle deduping this</p>
+"
+74340785,How to reorder the matrix,python|numpy|matrix,10237270,Nobody,https://stackoverflow.com/users/10237270/nobody,2022-11-07T00:18:51+00:00,https://stackoverflow.com/questions/74340785/how-to-reorder-the-matrix,,"<p>Does anyone could tell me how to reorder the matrix:</p>
+<pre><code>[[1, 2, 3, 4, 5],
+ [6, 7, 8, 9, 10],
+ [11, 12, 13, 14, 15]]
+</code></pre>
+<p>To:</p>
+<pre><code>[[15, 10, 5],
+ [14, 9, 4],
+ [13, 8, 3],
+ [12, 7, 2],
+ [11, 6, 1]]
+</code></pre>
+"
