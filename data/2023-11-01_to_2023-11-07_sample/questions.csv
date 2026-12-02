@@ -1,0 +1,1803 @@
+question_id,title,tags,user_id,author,author_url,created_utc,url,content_license,body_html
+77399677,Scraping of fortune 500 company list for 2023 using Python,python|json|web-scraping|beautifulsoup,15873291,starlord,https://stackoverflow.com/users/15873291/starlord,2023-11-01T00:06:35+00:00,https://stackoverflow.com/questions/77399677/scraping-of-fortune-500-company-list-for-2023-using-python,,"<p>I am trying to locate the url that sends the data to a webpage.</p>
+<p>I tried scrapping <a href=""https://fortune.com/ranking/global500/2023/search/"" rel=""nofollow noreferrer"">https://fortune.com/ranking/global500/2023/search/</a> using Bs4 but found that because the table isn't populated using data in the html, Bs4 would not suffice (courtesy of this previous post (<a href=""https://stackoverflow.com/questions/67889928/scraping-of-fortune-500-company-list-for-2021-using-python"">Scraping of fortune 500 company list for 2021 using Python</a>).</p>
+<p>I tried looking for the data url using the devtools and had no luck. Instructions on how to do this would be appreciated.</p>
+"
+77399685,Weird results when subtracting a mask from a contour in OpenCV,python|arrays|opencv,9103285,etlaM,https://stackoverflow.com/users/9103285/etlam,2023-11-01T00:09:07+00:00,https://stackoverflow.com/questions/77399685/weird-results-when-subtracting-a-mask-from-a-contour-in-opencv,CC BY-SA 4.0,"<p>I would like to subtract a mask (blue) from a contour (red):</p>
+<p><a href=""https://i.sstatic.net/S5Uld.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/S5Uld.png"" alt=""mask and contour pictured"" /></a></p>
+<p>I'm using the following code, simplified here but the methods are the same:</p>
+<pre><code># Get first image and its mask
+img1_gray = cv.cvtColor(cv.imread(&quot;image1.png&quot;), cv.COLOR_BGR2GRAY)
+threshhold, theMask = cv.threshold(img1_gray, 127, 255, cv.THRESH_BINARY)
+# Get second image, its mask and contours
+img2_gray = cv.cvtColor(cv.imread(&quot;image2.png&quot;), cv.COLOR_BGR2GRAY)
+threshhold, theContourMask = cv.threshold(img2_gray, 127, 255, cv.THRESH_BINARY
+theContours, hierarchy = cv.findContours(theContourMask, cv.RETR_TREE, cv.CHAIN_APPROX_SIMPLE)
+# &quot;Subtract&quot; first mask from second contour
+nonzeroMask = cv.findNonZero(theMask)
+inner = []
+outer = []
+for contour in theContours[0]:
+    if contour in nonzeroMask:
+        inner.append(contour)
+    else:
+        outer.append(contour)
+</code></pre>
+<p>And get the following lengths for the lists:</p>
+<pre><code> len(inner): 198
+ len(outer): 2 
+</code></pre>
+<p>This doesn't make sense as it should be a lot closer to 50/50.</p>
+<p>I'm new to OpenCV and can't figure it why.</p>
+<p>Any help is appreciated. Thanks!</p>
+<p>Also, if you'd like to take a look, these are the input images used: <a href=""https://imgur.com/a/JGb9PUe"" rel=""nofollow noreferrer"">input images</a></p>
+"
+77399698,"Python ""setuptools"" build with C++ files in higher directory",python|setuptools|pybind11,688624,geometrian,https://stackoverflow.com/users/688624/geometrian,2023-11-01T00:15:16+00:00,https://stackoverflow.com/questions/77399698/python-setuptools-build-with-c-files-in-higher-directory,CC BY-SA 4.0,"<p>I am struggling to compile an extension module.</p>
+<p>My C++ files are in a higher directory than my &quot;setup.py&quot;/etc. files.  This is because the Python extension is a binding of a C++ library, and so is hierarchically subordinate<sup>[1]</sup>.  This use-case, I should think, is basic and common.</p>
+<p>I list my files using relative paths in my &quot;setup.py&quot; file.  A simplified + untested but representative example:</p>
+<pre class=""lang-py prettyprint-override""><code>from setuptools import setup
+from pybind11.setup_helpers import Pybind11Extension
+myfiles = [ &quot;../src/functionality.cpp&quot;, &quot;../src/pybind11_binding_main.cpp&quot; ]
+setup_args = dict(
+    ext_modules = [
+        Pybind11Extension( &quot;myext&quot;, myfiles )
+    ],
+)
+setup(**setup_args)
+</code></pre>
+<p>On Windows, &quot;py -m build --wheel&quot; in this directory this works just fine, producing a library that works.  However, with the equivalent command on Linux, I get:</p>
+<pre><code>Fatal error: can't create build/temp.linux-x86_64-cpython-311/../src/pybind11_binding_main.o: No such file or directory
+</code></pre>
+<p>This happens because apparently no one considered relative paths that go up, for example because of the use-case above.  The only useful reference to this problem is a <a href=""https://bugs.python.org/issue9023"" rel=""nofollow noreferrer"">decade-old bug report</a> that wasn't fixed.  The given workaround was to use absolute paths, which I interpret as the following:</p>
+<pre class=""lang-py prettyprint-override""><code>myfiles = [ &quot;../src/functionality.cpp&quot;, &quot;../src/pybind11_binding_main.cpp&quot; ]
+import os.path
+myfiles = [ os.path.abspath(path) for path in myfiles ]
+</code></pre>
+<p>However, with modern <s>technology</s> versions of the tools, this produces the following error:</p>
+<pre><code>error: Error: setup script specifies an absolute path:
+
+    /absolute/path/to/myproject/src/pybind11_binding_main.cpp
+
+setup() arguments must *always* be /-separated paths relative to the
+setup.py directory, *never* absolute paths.
+
+ERROR Backend subprocess exited when trying to invoke build_wheel
+</code></pre>
+<p>The error is descriptive, sensible, and well-taken—but also maddeningly short-sighted in that <em>there apparently is no alternative</em>.</p>
+<p>What am I <em>supposed</em> to do?  Do they just assume any project is to be configured wholly and solely as a Python project?  Can I do something like copy the C++ from the upper-level directory and the Python into some kind of temporary staging directory automatically?  This should not be so difficult or weird!</p>
+<hr />
+<p><sub><sub><sup>[1]</sup>As well as that Python will name the package whatever its folder is called, whereas I am using that folder name for something else at root namespace.  Also, as a practical issue, &quot;python3 -m build&quot; (apparently by unconfigurable <em>design</em>) spews a bunch of directories everywhere, and I'd rather not have that at my project root   :V</sub></sub></p>
+"
+77399713,Custom Slot decorator not working in PySide6 when connecting inherited event,python|python-3.x|decorator|signals-slots|pyside6,1151593,Mystic Odin,https://stackoverflow.com/users/1151593/mystic-odin,2023-11-01T00:19:08+00:00,https://stackoverflow.com/questions/77399713/custom-slot-decorator-not-working-in-pyside6-when-connecting-inherited-event,CC BY-SA 4.0,"<p>I had the following piece of code working fine in PySide2 project:</p>
+<pre class=""lang-py prettyprint-override""><code>def _my_slot(func):
+    def wrapper(*args, **kwargs):
+        func(*args, **kwargs)
+        obj = args[0]
+        obj.activateWindow()
+        obj.raise_()
+        obj.setFocus()
+
+    return Slot()(wrapper)
+</code></pre>
+<p>I could then use <code>@_my_slot</code> as a decorator around slots where I wanted to give back focus to the parent after they're executed.</p>
+<p>I'm trying to migrate this project to PySide6, and this piece of code is not working anymore with the following error</p>
+<pre><code>AttributeError: 'PySide6.QtCore.MetaFunction' object has no attribute 'im_func'
+</code></pre>
+<p>any has an idea what I'm doing wrong?</p>
+<hr />
+<p>This is a minimal example to reproduce, python 3.11, PySide6 6.6.0, windows:</p>
+<pre><code>import sys
+
+from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QMainWindow
+from PySide6.QtCore import Slot, Signal, QPoint
+
+
+def _my_slot(func):
+    &quot;&quot;&quot;
+    A decorator that adds focus and window activation functionality to slots.
+    &quot;&quot;&quot;
+
+    def wrapper(*args, **kwargs):
+        func(*args, **kwargs)
+        obj = args[0]
+        obj.activateWindow()
+        obj.raise_()
+        obj.setFocus()
+
+    return Slot()(wrapper)
+
+
+class MainWindow(QMainWindow):
+    total_number = Signal(int)
+
+    def __init__(self, parent=None):
+        super(MainWindow, self).__init__(parent)
+        # if I comment the following line it works
+        self.customContextMenuRequested.connect(self.onContextMenu)
+        self.total_number.connect(self.update_total_number)
+
+    @Slot()
+    def onContextMenu(self, point: QPoint):
+        pass
+
+    @_my_slot
+    def update_total_number(self, total_number: int):
+        self.total_number.emit(total_number)
+
+
+if __name__ == &quot;__main__&quot;:
+    app = QApplication()
+    window = MainWindow()
+    sys.exit(app.exec())
+</code></pre>
+"
+77399743,Splitting a data set for CNN,python|arrays|tensorflow|conv-neural-network,159072,user366312,https://stackoverflow.com/users/159072/user366312,2023-11-01T00:31:01+00:00,https://stackoverflow.com/questions/77399743/splitting-a-data-set-for-cnn,CC BY-SA 4.0,"<p>Suppose, I have a tensor <code>tfDataSet</code> as follows:</p>
+<pre><code>data3d = [
+[[7.042   9.118  0.      1.    1.    1.    1.    1.    0.    0.   1.   ]
+ [5.781   5.488  7.47    0.    0.    0.    0.    1.    1.    0.   0.   ]
+ [5.399   5.166  6.452   0.    0.    0.    0.    0.    1.    0.   0.   ]
+ [5.373   4.852  6.069   0.    0.    0.    0.    1.    1.    0.   0.   ]
+ [5.423   5.164  6.197   0.    0.    0.    0.    2.    1.    0.   0.   ]]
+,
+[[ 5.247  4.943  6.434   0.    0.    0.    0.    1.    1.    0.   0.   ]
+ [ 5.485  8.103  8.264   0.    0.    0.    0.    1.    0.    0.   1.   ]
+ [ 6.675  9.152  9.047   0.    0.    0.    0.    1.    0.    0.   1.   ]
+ [ 6.372  8.536 11.954   0.    0.    0.    0.    0.    0.    0.   1.   ]
+ [ 5.669  5.433  6.703   0.    0.    0.    0.    0.    1.    0.   0.   ]]
+, 
+[[5.304   4.924  6.407   0.    0.    0.    0.    0.    1.    0.   0.   ]
+ [5.461   5.007  6.088   0.    0.    0.    0.    1.    1.    0.   0.   ]
+ [5.265   5.057  6.41    0.    0.    0.    0.    3.    0.    0.   1.   ]
+ [5.379   5.026  6.206   0.    0.    0.    0.    1.    1.    0.   0.   ]
+ [5.525   5.154  6.      0.    0.    0.    0.    1.    1.    0.   0.   ]]
+,
+[[5.403   5.173  6.102   0.    0.    0.    0.    1.    1.    0.   0.   ]
+ [5.588   5.279  6.195   0.    0.    0.    0.    1.    1.    0.   0.   ]
+ [5.381   5.238  6.675   0.    0.    0.    0.    1.    0.    0.   1.   ]
+ [5.298   5.287  6.668   0.    0.    0.    0.    1.    1.    0.   0.   ]
+ [5.704   7.411  4.926   0.    0.    0.    0.    1.    1.    0.   0.   ]]
+,
+
+... ... ... ...
+... ... ... ...
+]
+
+tfDataSet = tf.convert_to_tensor(data3d)
+</code></pre>
+<p>In each 2D arry inside the tensor,  1st eight columns are features, and the rest three columns are one-hot-encoded labels.</p>
+<p>Suppose, I want to feed this tensor into a CNN. For that, I need to do two things:</p>
+<ul>
+<li>(1) split the <code>data3d</code> into <code>trainData3d</code>, <code>validData3d</code>, and <code>testData3d</code></li>
+<li>(2) split each of the above three into <code>featureData3d</code> and <code>labelData3d</code>.</li>
+</ul>
+<p>Now, my question is, which one of the above steps should I do first and which one should I do second in order for being least expensive?</p>
+<p>Explain why.</p>
+<p>If I do #2 first, how can the feature and labels data maintain their correspondence?</p>
+<p>Cross-posted: <a href=""https://softwareengineering.stackexchange.com/questions/448402/splitting-a-data-set-for-cnn"">SoftwareEngineering</a></p>
+"
+77399751,Groupby with multiple conditions and count,python|pandas|group-by|count|multiple-conditions,19064704,Ashu,https://stackoverflow.com/users/19064704/ashu,2023-11-01T00:35:21+00:00,https://stackoverflow.com/questions/77399751/groupby-with-multiple-conditions-and-count,CC BY-SA 4.0,"<p>Hi would be great to get some help on this for Python Pandas.TIA
+I have a dataframe which has 1M rows with below columns:</p>
+<div class=""s-table-container"">
+<table class=""s-table"">
+<thead>
+<tr>
+<th>PID</th>
+<th>lurn_fls</th>
+<th>locality</th>
+<th>Comparision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACT933</td>
+<td>2</td>
+<td>Kambah</td>
+<td>mbn:match both non-empty</td>
+</tr>
+<tr>
+<td>ACT934</td>
+<td>3F</td>
+<td>Charwood</td>
+<td>xne:mismatch neither empty</td>
+</tr>
+<tr>
+<td>ACT935</td>
+<td>3R</td>
+<td>Glenden</td>
+<td>mbe:match both empty</td>
+</tr>
+<tr>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+</tr>
+<tr>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+</tr>
+<tr>
+<td>ACT155</td>
+<td>4</td>
+<td>Glebe</td>
+<td>xhe:mismatch h_empty</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>I need to do a groupby &quot;lurn_fls&quot; and also count the different 'Comparision' column results per group, so that my result should look like below table. for eg:</p>
+<div class=""s-table-container"">
+<table class=""s-table"">
+<thead>
+<tr>
+<th>lurn_fls</th>
+<th>mbn:match both non-empty</th>
+<th>xhe:mismatch h_empty</th>
+<th>xne:mismatch neither empty</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>600</td>
+<td>12</td>
+<td>15</td>
+<td>XXX</td>
+</tr>
+<tr>
+<td>2</td>
+<td>700</td>
+<td>10</td>
+<td>14</td>
+<td>XXX</td>
+</tr>
+<tr>
+<td>3F</td>
+<td>800</td>
+<td>8</td>
+<td>10</td>
+<td>XXX</td>
+</tr>
+<tr>
+<td>3R</td>
+<td>900</td>
+<td>6</td>
+<td>12</td>
+<td>XXX</td>
+</tr>
+<tr>
+<td>4</td>
+<td>500</td>
+<td>4</td>
+<td>10</td>
+<td>XXX</td>
+</tr>
+<tr>
+<td>5</td>
+<td>400</td>
+<td>2</td>
+<td>14</td>
+<td>XXX</td>
+</tr>
+</tbody>
+</table>
+</div>"
+77399828,How to fix edge width not properly working,python|networkx,22054749,Talal Tariq,https://stackoverflow.com/users/22054749/talal-tariq,2023-11-01T01:15:04+00:00,https://stackoverflow.com/questions/77399828/how-to-fix-edge-width-not-properly-working,CC BY-SA 4.0,"<p>I am trying to write python code where I want to be able to change the width of each edge.</p>
+<p>This is the code I have so far:</p>
+<pre><code>import matplotlib.pyplot as plt
+import networkx as nx
+
+# create Graph
+
+g = nx.Graph()
+
+# add nodes to graph
+
+g.add_node(1)
+g.add_node(2)
+g.add_node(3)
+g.add_node(4)
+g.add_node(5)
+g.add_node(6)
+g.add_node(7)
+g.add_node(8)
+g.add_node(9)
+g.add_node(10)
+g.add_node(11)
+g.add_node(12)
+g.add_node(13)
+g.add_node(14)
+g.add_node(15)
+g.add_node(16)
+g.add_node(17)
+g.add_node(18)
+g.add_node(19)
+g.add_node(20)
+g.add_node(21)
+
+# add edges between nodes
+
+g.add_edge(1, 2,width=1)
+g.add_edge(1, 3,width=10)
+g.add_edge(2, 3,width=10)
+g.add_edge(3, 4,width=10)
+g.add_edge(4, 5,width=1)
+g.add_edge(5, 6,width=10)
+g.add_edge(5, 7,width=10)
+g.add_edge(6, 7,width=10)
+g.add_edge(5, 9,width=10)
+g.add_edge(6, 9,width=10)
+g.add_edge(7, 8,width=10)
+g.add_edge(6, 10,width=10)
+g.add_edge(10, 11,width=10)
+g.add_edge(6, 11,width=10)
+g.add_edge(11, 12,width=10)
+g.add_edge(9, 10,width=10)
+g.add_edge(9, 15,width=10)
+g.add_edge(10, 13,width=10)
+g.add_edge(12, 13,width=10)
+g.add_edge(13, 14,width=10)
+g.add_edge(14, 16,width=10)
+g.add_edge(15, 14,width=10)
+g.add_edge(9, 14,width=10)
+g.add_edge(16, 17,width=10)
+g.add_edge(13, 18,width=10)
+g.add_edge(17, 18,width=10)
+g.add_edge(17, 20,width=10)
+g.add_edge(17, 19,widht=10)
+g.add_edge(19, 20,width=10)
+g.add_edge(18, 20,width=10)
+g.add_edge(19, 21,width=10)
+g.add_edge(20, 21,width=10)
+
+widths = list(nx.get_edge_attributes(g,'width').values())
+
+
+
+# position of nodes of Graph
+pos={
+    1:(13,78),
+    2:(24,87),
+    3:(23,77),
+    4:(25,68),
+    5:(27,59),
+    6:(27,46),
+    7:(17,49),
+    8:(5,36),
+    9:(42,58),
+    10:(40,36),
+    11:(35,31),
+    12:(40,12),
+    13:(61,30),
+    14:(70,43),
+    15:(72,55),
+    16:(82,40),
+    17:(83,20),
+    18:(77,15),
+    19:(93,14),
+    20:(88,9),
+    21:(97,4),
+}
+
+# drawing graph and specifying properties(node color, edge color, line width, etc)
+nx.draw(g, pos, with_labels=True,node_color=&quot;orange&quot;, node_size=300, edge_color=&quot;black&quot;, width=list(widths))
+
+
+# The graph title and showing it
+plt.title('Gabriel Graph (102)')
+plt.xlabel('X')
+plt.ylabel('Y')
+plt.show()
+</code></pre>
+<p>The problem is that I have of all edge widths set to 10 except 2 but the output shows three edges with widths of 1.</p>
+<p>Here is the link to the output: <a href=""https://i.sstatic.net/akgwo.png"" rel=""nofollow noreferrer"">https://i.sstatic.net/akgwo.png</a></p>
+<p>Can someone help fix this?</p>
+"
+77406254,How to do a constrain in Gurobi,python|constraints|gurobi,22697889,BENJAMÍN IBÁÑEZ,https://stackoverflow.com/users/22697889/benjam%c3%8dn-ib%c3%81%c3%91ez,2023-11-02T00:06:41+00:00,https://stackoverflow.com/questions/77406254/how-to-do-a-constrain-in-gurobi,CC BY-SA 4.0,"<p>I have a constrain i dont know how to do in gurobi if someone can help me
+<a href=""https://i.sstatic.net/rAD5P.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/rAD5P.png"" alt=""enter image description here"" /></a></p>
+<p><a href=""https://i.sstatic.net/BGnWS.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/BGnWS.png"" alt=""enter image description here"" /></a></p>
+<p>This is what i try in the first but i dont know if is correct</p>
+<pre><code>T = range(25)
+TL = range(21)
+X=model.addVars(E,T,S,vtype=GRB.BINARY, name=&quot;X&quot;)
+model.addConstrs((quicksum(X[e,t,s] for t  in T) &lt;= 3 for e in E for t in TL for s in S), name=&quot;R4&quot;)
+</code></pre>
+<p>For the second i try but it send me a error</p>
+<pre><code>T = range(25)
+S = range(10)
+X=model.addVars(E,T,S,vtype=GRB.BINARY, name=&quot;X&quot;)
+model.addConstrs((quicksum(X[e,t,s] for t in T for s in S) &lt;= T* Z[e] for e in E), name=&quot;R6&quot;)
+</code></pre>
+<p>The error</p>
+<p>TypeError: unsupported operand type(s) for *: 'range' and 'Var'</p>
+"
+77406268,"Access attention score when using TransformerEncoderLayer, TransformerEncoder",python|pytorch|attention-model|multihead-attention,7665537,pte,https://stackoverflow.com/users/7665537/pte,2023-11-02T00:10:39+00:00,https://stackoverflow.com/questions/77406268/access-attention-score-when-using-transformerencoderlayer-transformerencoder,CC BY-SA 4.0,"<p>My input after the following <code> x = self.preTransformerInput(x)</code> is of shape (2,16,4) (batch size, sequence length, embedding dimension). How can we access the attention score for each head using <code>TransformerEncoderLayer</code>? I do not see a flag that can be used to return the attention scores too.</p>
+<pre><code>import torch
+import torch.nn as nn
+
+# define input tensor
+batch_size = 2
+sequence_length = 4
+input_size = 16  # set input size to match d_model
+x = torch.randn(batch_size, sequence_length, input_size)
+
+# define transformer encoder
+d_model = 16
+nhead = 4
+d_hid = 64
+dropout = 0.1
+nlayers = 2
+encoder_layers = nn.TransformerEncoderLayer(d_model=d_model, nhead=nhead, dim_feedforward=d_hid, dropout=dropout)
+transformer_encoder = nn.TransformerEncoder(encoder_layers, num_layers=nlayers)
+
+# pass input through transformer encoder
+output = transformer_encoder(x)
+
+# print output shape
+print(output.shape)
+</code></pre>
+"
+77406274,Python Pandas datafram: How to count based on a column and then reset the count based on a matching criteria of two different columns,python|pandas|dataframe|group-by,13696177,Kamel Alami,https://stackoverflow.com/users/13696177/kamel-alami,2023-11-02T00:12:02+00:00,https://stackoverflow.com/questions/77406274/python-pandas-datafram-how-to-count-based-on-a-column-and-then-reset-the-count,CC BY-SA 4.0,"<p>I have a question about how to create a new count column based on column 2 changing from previous value but then the count resets based column 1 and column 2 matching on TRUE.</p>
+<p>Below is an example of the data and the desired output.</p>
+<p>The original data is:</p>
+<pre><code>| ColA | ColB |
+| TRUE | TRUE |
+| FALSE| FALSE|
+| FALSE| FALSE| 
+| FALSE| FALSE|  
+| FALSE| FALSE| 
+| FALSE| TRUE | 
+| FALSE| FALSE| 
+| FALSE| FALSE| 
+| FALSE| FALSE| 
+| FALSE| TRUE | 
+| FALSE| FALSE|  
+| FALSE| FALSE| 
+| FALSE| FALSE|  
+| FALSE| TRUE | 
+| FALSE| FALSE| 
+| FALSE| FALSE| 
+| TRUE | TRUE |  
+| FALSE| FALSE| 
+| FALSE| FALSE|  
+| FALSE| FALSE|  
+</code></pre>
+<p>Desired output is:</p>
+<pre><code>| ColA | ColB | Count|
+| TRUE | TRUE |   1  |
+| FALSE| FALSE|   1  |
+| FALSE| FALSE|   1  |
+| FALSE| FALSE|   1  |
+| FALSE| FALSE|   1  |
+| FALSE| TRUE |   2  |
+| FALSE| FALSE|   2  |
+| FALSE| FALSE|   2  |
+| FALSE| FALSE|   2  |
+| FALSE| TRUE |   3  |
+| FALSE| FALSE|   3  |
+| FALSE| FALSE|   3  |
+| FALSE| FALSE|   3  |
+| FALSE| TRUE |   4  |
+| FALSE| FALSE|   4  |
+| FALSE| FALSE|   4  |
+| TRUE | TRUE |   1  |
+| FALSE| FALSE|   1  |
+| FALSE| FALSE|   1  |
+| FALSE| FALSE|   1  |
+</code></pre>
+"
+77406302,Why does one of these produce an error and the other does not?,python|django,22843030,pinocho2010,https://stackoverflow.com/users/22843030/pinocho2010,2023-11-02T00:22:16+00:00,https://stackoverflow.com/questions/77406302/why-does-one-of-these-produce-an-error-and-the-other-does-not,CC BY-SA 4.0,"<p>I am attempting to run a simple python script to populate my Teams database for my django project under the teams app. The script is reading a list, I have included it below under the error on things I've tried and the results I expected. I understand it has something to do with the <em>&quot;python needing to setup DJANGO_SETTINGS_MODULE&quot;.</em></p>
+<pre class=""lang-py prettyprint-override""><code>(.venv) root@firstfiverugbycloud:/home/django/firstfiverugby# python populate_teams.py 
+Traceback (most recent call last):
+  File &quot;/home/django/firstfiverugby/populate_teams.py&quot;, line 2, in &lt;module&gt;
+    from teams.models import Team, League
+  File &quot;/home/django/firstfiverugby/teams/models.py&quot;, line 3, in &lt;module&gt;
+    class League(models.Model):
+  File &quot;/home/django/firstfiverugby/.venv/lib/python3.10/site-packages/django/db/models/base.py&quot;, line 129, in __new__
+    app_config = apps.get_containing_app_config(module)
+  File &quot;/home/django/firstfiverugby/.venv/lib/python3.10/site-packages/django/apps/registry.py&quot;, line 260, in get_containing_app_config
+    self.check_apps_ready()
+  File &quot;/home/django/firstfiverugby/.venv/lib/python3.10/site-packages/django/apps/registry.py&quot;, line 137, in check_apps_ready
+    settings.INSTALLED_APPS
+  File &quot;/home/django/firstfiverugby/.venv/lib/python3.10/site-packages/django/conf/__init__.py&quot;, line 102, in __getattr__
+    self._setup(name)
+  File &quot;/home/django/firstfiverugby/.venv/lib/python3.10/site-packages/django/conf/__init__.py&quot;, line 82, in _setup
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Requested setting INSTALLED_APPS, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
+(.venv) root@firstfiverugbycloud:/home/django/firstfiverugby# python manage.py shell &lt; populate_teams.py
+(.venv) root@firstfiverugbycloud:/home/django/firstfiverugby# 
+</code></pre>
+<p>I am just trying to run a script to populate my database with test teams for a website I am building. The script just imports the models from my django app.</p>
+<pre class=""lang-py prettyprint-override""><code># Import the Team model from your Django app
+from teams.models import Team, League
+
+# Create teams for each city with historical descriptions and placeholders
+# Sample data for teams
+teams_data = [
+    {
+        'name': 'White Plains',
+        'crest': 'white_plains_crest.jpg',
+        'banner_image': 'white_plains_banner.jpg',
+        'description': 'White Plains Rugby Team',
+        'founded_in': 1971,
+        'division': 'Local',
+        'rank': 'Top 10',
+        'state': 'New York',
+        'city': 'White Plains',
+        'league': None,  # Set to the appropriate league instance if needed
+    },.....
+
+] # end of list
+
+# Create teams in the database
+    for data in teams_data:
+      Team.objects.create(**data)
+</code></pre>
+<p>Why does this work? I tried it at the end.</p>
+<pre class=""lang-py prettyprint-override""><code>(.venv) root@firstfiverugbycloud:/home/django/firstfiverugby# python manage.py shell &lt; populate_teams.py
+</code></pre>
+"
+77406316,How do you safely pass values to SQLite PRAGMA statements in Python?,python|sqlite|sql-injection|sqlcipher,11659424,Sam Zuk,https://stackoverflow.com/users/11659424/sam-zuk,2023-11-02T00:26:37+00:00,https://stackoverflow.com/questions/77406316/how-do-you-safely-pass-values-to-sqlite-pragma-statements-in-python,CC BY-SA 4.0,"<p>I'm currently writing an application in Python that stores its data in a SQLite database. I want the database file to be stored encrypted on disk, and I found the most common solution for doing this to be <a href=""https://www.zetetic.net/sqlcipher/"" rel=""noreferrer"">SQLCipher</a>. I added <a href=""https://github.com/coleifer/sqlcipher3"" rel=""noreferrer"">sqlcipher3</a> to my project to provide the DB-API, and got started. With SQLCipher, the database encryption key is provided in the form of a PRAGMA statement which must be provided before the first operation on the database is executed.</p>
+<pre class=""lang-sql prettyprint-override""><code>PRAGMA key='hunter2';  -- like this
+</code></pre>
+<p>When my program runs, it prompts the user for the database password. My concern is that since this is a source of user input, it's potentially vulnerable to SQL injection. For example, a naive way to provide the key might look something like this:</p>
+<pre class=""lang-py prettyprint-override""><code>from getpass import getpass
+import sqlcipher3
+
+con = sqlcipher3.connect(':memory:')
+cur = con.cursor()
+password = getpass('Password: ')
+cur.execute(f&quot;PRAGMA key='{password}';&quot;)
+
+### do stuff with the unencrypted database here
+</code></pre>
+<p>If someone was to enter something like &quot;<code>hunter2'; DROP TABLE secrets;--</code>&quot; into the password prompt, the resulting SQL statement would look like this after substitution:</p>
+<pre class=""lang-sql prettyprint-override""><code>PRAGMA key='hunter2'; DROP TABLE secrets;--';
+</code></pre>
+<p>Typically, the solution to this problem is to use the DB-API's parameter substitution. From the <a href=""https://docs.python.org/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries"" rel=""noreferrer"">sqlite3 documentation</a>:</p>
+<blockquote>
+<p>An SQL statement may use one of two kinds of placeholders: question marks (qmark style) or named placeholders (named style). For the qmark style, <em>parameters</em> must be a sequence whose length must match the number of placeholders, or a <code>ProgrammingError</code> is raised. For the named style, <em>parameters</em> must be an instance of a <code>dict</code> (or a subclass), which must contain keys for all named parameters; any extra items are ignored. Here’s an example of both styles:</p>
+<pre class=""lang-py prettyprint-override""><code>con = sqlite3.connect(&quot;:memory:&quot;)
+cur = con.execute(&quot;CREATE TABLE lang(name, first_appeared)&quot;)
+
+# This is the named style used with executemany():
+data = (
+    {&quot;name&quot;: &quot;C&quot;, &quot;year&quot;: 1972},
+    {&quot;name&quot;: &quot;Fortran&quot;, &quot;year&quot;: 1957},
+    {&quot;name&quot;: &quot;Python&quot;, &quot;year&quot;: 1991},
+    {&quot;name&quot;: &quot;Go&quot;, &quot;year&quot;: 2009},
+)
+cur.executemany(&quot;INSERT INTO lang VALUES(:name, :year)&quot;, data)
+
+# This is the qmark style used in a SELECT query:
+params = (1972,)
+cur.execute(&quot;SELECT * FROM lang WHERE first_appeared = ?&quot;, params)
+print(cur.fetchall())
+</code></pre>
+</blockquote>
+<p>This works as expected in the sample code from the docs, but when using placeholders in a PRAGMA statement, we get an <code>OperationalError</code> telling us there's a syntax error. This is the case for both types of parameter substitution.</p>
+<pre class=""lang-py prettyprint-override""><code># these will both fail
+
+cur.execute('PRAGMA key=?;', (password,))
+cur.execute('PRAGMA key=:pass;', {'pass': password})
+</code></pre>
+<p>I'm not sure where to go from here. If we actually enter our malicious string at the password prompt, it won't work, producing the following error:</p>
+<pre>
+Traceback (most recent call last):
+  File ""&lt;stdin&gt;"", line 1, in &lt;module&gt;
+sqlcipher3.ProgrammingError: You can only execute one statement at a time.
+</pre>
+<p>So is the &quot;naive&quot; code from earlier safe? I'm not confident saying the answer is &quot;yes&quot; just because the <em>one</em> malicious string I could come up with didn't work, but there doesn't seem to be a better way of doing this. The answers to the only other person on here asking this question that I could find suggested equivalent solutions (<a href=""https://stackoverflow.com/q/51559620/11659424"">python + sqlite insert variable into PRAGMA statement</a>). I'd also rather not use an ORM, especially if it's just for this one case. Any suggestions would be appreciated, thanks.</p>
+"
+77406393,Calculating Quartiles Python,python|math|logic,22010149,Jimmy,https://stackoverflow.com/users/22010149/jimmy,2023-11-02T01:02:29+00:00,https://stackoverflow.com/questions/77406393/calculating-quartiles-python,CC BY-SA 4.0,"<p>I'm having an issue with my code where I can't seem to calculate q1 and q3. The user inputs a list of numbers, and it's supposed to give you a data summary, however, I cannot seem to calculate the first and third quartiles. I will input <code>1,2,3,4,5,6</code>, and I will get q1 = 2 and q3 = 5, which is correct, then I'll input <code>1,2,3,4,5,6,7,8,9,10</code>, then get q1 = 2, q3 = 7, which is incorrect. Thanks for the help.</p>
+<pre><code>def quartiles(user_input):
+    user_input.sort()
+    length = len(user_input)
+
+    # Initialize Values
+    if length % 2 == 0:
+        section_one = user_input[:(length // 2)]
+        section_three = user_input[(length // 2):]
+    else:
+        section_one = user_input[:(length // 2)]
+        section_three = user_input[(length // 2) + 1:]
+    one_length = len(section_one)
+    three_length = len(section_three)
+
+    # Calculate Quartiles
+    if one_length % 2 == 0:
+        q1 = (section_one[one_length // 2 - 1] + section_one[one_length // 2]) / 2
+    else:
+        q1 = section_one[one_length // 2]
+
+    if three_length % 2 == 0:
+        q3 = (section_three[three_length // 2 - 1] + section_three[three_length // 2]) / 2
+    else:
+        q3 = section_three[three_length // 2]
+
+    return q1, q3
+
+  q1, q3 = quartiles(user_input)
+  print(&quot;First Quartile:&quot;, q1)
+  time.sleep(0.05)
+  print(&quot;Third Quartile:&quot;, q3)
+</code></pre>
+"
+77406400,How can I make kernel trainable= False and recurrent_kernel trainable = False using standard Keras LSTM,python|keras|lstm|freeze|transfer,22623019,Binata Roy,https://stackoverflow.com/users/22623019/binata-roy,2023-11-02T01:05:41+00:00,https://stackoverflow.com/questions/77406400/how-can-i-make-kernel-trainable-false-and-recurrent-kernel-trainable-false-us,CC BY-SA 4.0,"<p>I understand that using Trainable = False, I can freeze all the weights of a specific layer. But I want to work on the components (kernel, recurrent_kernel and bias) of each layer as well. I want to freeze the kernel and recurrent_kernel of a specific layer to be Trainable = False and Trainable = True. How can I do it?</p>
+<p>I tried the following code but got an error. Can anyone suggest to me how can I make kernel and recurrent_kernel Trainable = False using standard Keras?</p>
+<pre><code>#transfer model layer
+
+lstm_layer = modelTL.layers[0]
+
+#kernel non-trainable
+
+lstm_layer.cell.kernel.trainable = False
+
+#Error : lstm_layer.cell.kernel.trainable = False 
+</code></pre>
+<pre><code>AttributeError: can't set attribute
+</code></pre>
+"
+77413522,Is there a way to execute a function ONLY if the option of a tkinter optionmenu is changed?,python|tkinter|optionmenu,22849073,greasy_beard,https://stackoverflow.com/users/22849073/greasy-beard,2023-11-03T00:06:15+00:00,https://stackoverflow.com/questions/77413522/is-there-a-way-to-execute-a-function-only-if-the-option-of-a-tkinter-optionmenu,CC BY-SA 4.0,"<p>When using tkinter OptionMenu the command input lets you activate a function, but the same function activates even when you click on the already set option. Example: option &quot;A&quot; is set, you click again on option &quot;A&quot; the command activates, however I would like it to happen only if I change the selection from &quot;A&quot; to another option that isn't &quot;A&quot; like &quot;B&quot; or &quot;C&quot; and viceversa.</p>
+<p>Here's my code:</p>
+<pre><code>import tkinter 
+from tkinter import *
+
+# Create window------------------------------------------
+window = tkinter.Tk()
+window.title(&quot;Window&quot;)
+window.geometry(&quot;800x500&quot;)
+#--------------------------------------------------------
+
+# Function-----------------------------------------------
+def print_message(*args):
+    print(&quot;the option has been changed&quot;)
+#--------------------------------------------------------
+
+# Dropdown menu------------------------------------------
+# Datatype
+option_selected = StringVar()  
+# Create dropdown menu
+option_list = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]
+option_selected.set(option_list[0]) 
+option_menu = OptionMenu(window, option_selected, *option_list)
+option_menu.pack()
+option_selected.trace(&quot;w&quot;,print_message)
+#--------------------------------------------------------
+
+# Maintain window open
+window.mainloop()
+</code></pre>
+"
+77413562,How to display Markdown content in a popup dialog in a Python script using ipywidgets in a Jupyter Notebook,javascript|python|html|jupyter-notebook|ipywidgets,12750776,marv722,https://stackoverflow.com/users/12750776/marv722,2023-11-03T00:18:07+00:00,https://stackoverflow.com/questions/77413562/how-to-display-markdown-content-in-a-popup-dialog-in-a-python-script-using-ipywi,CC BY-SA 4.0,"<p>I've created a dashboard using Python, Pandas, and ipywidgets.  I wrote a user guide for my dashboard using Markdown.  I then created a button widget labeled &quot;Help&quot;.  When a user presses the button a popup modal appears, with the contents of my user guide.  However, there are several problems I am trying to fix:</p>
+<ol>
+<li>The popup modal is transparent, such that you can see all of the underlying text in my Jupyter notebook, thereby making the user guide, for the most part, unreadable.  In my code the alpha value for the background color is 1, but the popup remains transparent regardless of what I set that value to.</li>
+<li>There is a scroll bar in the modal popup, but it is inaccessible and unresponsive by my mouse.  Not everything is inaccessible, though.  The modal popup contains a Close button which I can press and does close the popup, and my user guide does contain hyperlinks that I can successfully click on, too.</li>
+<li>When I place the mouse anywhere within the boundaries of my popup and use the mouse wheel to scroll up and down, it scrolls the underlying Jupyter Notebook up and down, not the contents of my user guide.  Through trial and error, I found that if I put my mouse on the far left side of the popup, then the focus is the popup, and scrolling then works as expected, but it is a very narrow slice of the popup real estate.</li>
+<li>Bullets in markdown, show up as asterisks in my modal popup, not bullets.</li>
+<li>Images do not appear in the user guide.  All of my images are in jpg format, and are in a folder called &quot;images&quot;.  The file help_guide.md resides in the same directory as my Jupyter notebook, and images is a subfolder in that directory.  In my markdown editor, the images are rendered correctly, as are the bullets in item 4.</li>
+</ol>
+<p>This is what the popup modal looks like with the above-stated anomalies:</p>
+<p><a href=""https://i.sstatic.net/Arbna.jpg"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/Arbna.jpg"" alt=""enter image description here"" /></a></p>
+<p>Here is my complete, self-contained code:</p>
+<pre><code>import pandas as pd
+import markdown
+
+from ipywidgets import widgets, Dropdown
+from ipywidgets import interactive, Layout
+from IPython.core.display import display, HTML, Javascript
+
+# Create a button widget
+button = widgets.Button(description=&quot;Help&quot;, layout={&quot;width&quot;: &quot;100px&quot;, &quot;margin&quot;: &quot;0 0 0 20px &quot;})
+
+# Define a function to display the help page in a pop-up frame
+def display_help(button):
+    with open(&quot;help_guide.md&quot;, &quot;r&quot;) as f:
+        help_markdown = f.read()
+
+        # Convert Markdown to HTML with table of contents
+        help_html = markdown.markdown(help_markdown, extensions=['extra', 'toc'])
+
+        # Create HTML content for the modal
+        modal_content = f&quot;&quot;&quot;
+        &lt;div id=&quot;helpModal&quot; style=&quot;position: fixed; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0); display: none;&quot;&gt;
+            &lt;div style=&quot;position: relative; margin: 10% auto; padding: 20px; width: 70%; background-color: #fff; border-radius: 10px; box-shadow: 0 4px 8px 0 rgba(0,0,0,0);&quot;&gt;
+                &lt;h2&gt;Help&lt;/h2&gt;
+                &lt;div style=&quot;text-align: left; overflow-y: scroll; max-height: 400px;&quot;&gt;
+                    {help_html}
+                &lt;/div&gt;
+                &lt;button onclick=&quot;closeModal()&quot; style=&quot;background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;&quot;&gt;Close&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;script&gt;
+            function openModal() {{
+                document.getElementById('helpModal').style.display = 'block';
+            }}
+            function closeModal() {{
+                document.getElementById('helpModal').style.display = 'none';
+            }}
+            openModal();
+        &lt;/script&gt;
+        &quot;&quot;&quot;
+
+        # Display the HTML content
+        display(HTML(modal_content))
+
+# Bind the button click event to the display_help() function
+button.on_click(display_help)
+
+# Display the button widget
+display(button)
+</code></pre>
+<p>And finally, here is a small sample of my help_guide.md file:</p>
+<pre><code># Operational Metrics Dashboard
+The Operational Metrics Dashboard is your all-in-one tool for analyzing key performance metrics.
+
+# Table of Contents
+[About](#about)  
+[Staying Connected](#staying-connected)  
+[Widgets](#widgets)  
+* [Basis for All Visuals](#basis-for-all-visuals)
+* [Trailing 12-Months](#trailing-12-months)
+* [Date Range](#date-range)
+* [Model](#model)
+* [Client](#client)
+* [Metrics](#metrics)
+* [Kolmogorov-Smirnov Diagnostics](#kolmogorov-smirnov-ks-diagnostics)
+* [Checkbox Group](#checkbox-group)
+&lt;br&gt;&lt;br&gt;
+
+# About
+This dashboard corresponds to version 2.0, reflecting the current production model.
+
+# Staying Connected
+Stay connected to the dashboard via the VPN.  Should you become disconnected simply reconnect to the VPN.
+
+# Widgets
+## Basis for All Visuals
+Tailor the context of the visuals from two different perspectives:
+* **List Date:**  Observe not only what has been listed and recovered as a direct result of those listings.  
+* **Close Date:**  Whenever we discuss revenue generated, it is from the perspective of the Close Date.  
+
+## Trailing 12-Months
+Selecting this checkbox:
+* Adjusts the [Date Range](#date-range) and greys them out.
+* Displays an interactive line chart with Client-specific trendlines.
+
+## Date Range
+Set a custom timeframe for visuals using the Date Pickers, Start Date and End Date.
+
+![Alt text](images/datepicker.jpg)
+
+## Model
+Select 2.0 or 1.0. The [Date Range](#date-range) defaults accordingly. 
+
+## Client
+The visuals can be holistic or specific to individual Clients based on account listings or closings within the timeframe specified in the [Date Range](#date-range).
+
+The checkboxes in the rectangular frame are only active under the following conditions:
+* 'All Clients' is selected.
+* The 'Actual' radio button is chosen in [Metrics](#metrics).
+
+## Metrics
+Forecasted metrics are only active under the following conditions:
+* 'All Clients' is selected in the [Client dropdown](#client).\n\
+* 2.0 is selected in the [Model dropdown](#model).\n\
+* 'List Date' radio button is selected in the [Basis for All Visuals](#basis-for-all-visuals).
+
+## Kolmogorov-Smirnov (KS) Diagnostics
+KS statistics measure the discriminatory power of a model.
+
+## Checkbox Group
+When you select &quot;All Clients&quot; from the [Client dropdown](#client), the 13 analytic checkboxes within the rectagular frame become active.
+</code></pre>
+<p>I just want my popup modal to:</p>
+<ul>
+<li>be opaque</li>
+<li>allow me to scroll using the scroll bars or the mouse wheel anywhere within the boundaries of the popup</li>
+<li>And have the bullets and images appear correctly.</li>
+</ul>
+<p>So, those are my questions to all you Python experts: what do I need to do to accomplish these things?  Even if you do not know the answers to all of my questions, ANY answers/suggestions will be greatly appreciated!</p>
+"
+77413566,How to convert mins : secs into seconds in Python pandas data?,python|pandas,22570245,user22570245,https://stackoverflow.com/users/22570245/user22570245,2023-11-03T00:20:27+00:00,https://stackoverflow.com/questions/77413566/how-to-convert-mins-secs-into-seconds-in-python-pandas-data,CC BY-SA 4.0,"<p>I am working on a football game dataset using python panda data. Now I have a column which is called 'gameClock', it has 'minutes : seconds' formation, like 7:52, 13:31, etc. I am trying to convert this format into seconds left for each quarter. For example, 7:52 means there is 7:08 time left for this quarter, it is equivalent to 428 seconds left for this quarter. But I have no idea how to convert these minutes:seconds time formation into all seconds left for the 900 seconds quarter. I tried the '.split()', but it returns an error like ''Series' object has no attribute 'split''. Please help me out with it. Thanks.</p>
+"
+77413572,How do I get backslash marker in matplotlib?,python|matplotlib|scatter-plot,219153,Paul Jurczak,https://stackoverflow.com/users/219153/paul-jurczak,2023-11-03T00:21:45+00:00,https://stackoverflow.com/questions/77413572/how-do-i-get-backslash-marker-in-matplotlib,CC BY-SA 4.0,"<p>I was hoping for this Python 3.11 script to render <code>\</code> markers:</p>
+<pre><code>import numpy as np, matplotlib.pyplot as plt
+
+plt.scatter([1, 2, 3], [3, 1, 4], marker='$\textbackslash$', c='b')
+plt.show()
+</code></pre>
+<p>but it renders <code>-</code> instead. How do I get <code>\</code> or similar marker?</p>
+"
+77413587,Capital words between words - Regex,python|regex,4930914,Programmer_nltk,https://stackoverflow.com/users/4930914/programmer-nltk,2023-11-03T00:30:55+00:00,https://stackoverflow.com/questions/77413587/capital-words-between-words-regex,CC BY-SA 4.0,"<p>I am trying to find capital words occurring between words using Regex. I want to ignore capital words after.?! and starting of paragraph.</p>
+<p>Currently using the code below to find capital letters</p>
+<p>[A-Z][^\s]*</p>
+<pre><code>Example 
+
+A sentence containing Capital letters. How to Extract only capital letters?
+</code></pre>
+<p>The Regex should find only Capital and Extract ignoring How and A</p>
+"
+77413591,How to plot axline within each subplot,python|matplotlib,1552837,alexwhitworth,https://stackoverflow.com/users/1552837/alexwhitworth,2023-11-03T00:32:22+00:00,https://stackoverflow.com/questions/77413591/how-to-plot-axline-within-each-subplot,CC BY-SA 4.0,"<p><strong>I'm trying to add an <a href=""https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.axline.html"" rel=""nofollow noreferrer""><code>axline</code></a> with <code>slope=1</code> to each of a series of subplots.</strong></p>
+<ul>
+<li>I'm following <a href=""https://matplotlib.org/stable/gallery/specialty_plots/anscombe.html#sphx-glr-gallery-specialty-plots-anscombe-py"" rel=""nofollow noreferrer"">the <code>axline</code> example</a> but it does not seem to work with my modifications.</li>
+<li><a href=""https://stackoverflow.com/questions/21129007/plotting-a-horizontal-line-on-multiple-subplots-in-python-using-pyplot"">This</a> appears to be the closest question on SO, but doesn't answer my question</li>
+</ul>
+<h2>Code attempts and errors</h2>
+<h4>01. As in <code>axline</code> example:</h4>
+<pre class=""lang-py prettyprint-override""><code>import matplotlib.pyplot as plt
+import pandas as pd
+
+fig, axes = plt.subplots(4, 2, sharex=True, sharey=True, figsize=(12, 10))
+plt.xlim([-5, 10])
+plt.ylim([-5, 10])
+for ax in axes.flat:
+    ax.axline((0,0), slope=1, color='r', linewidth=2, linestyle='--')
+</code></pre>
+<blockquote>
+<p>'AxesSubplot' object has no attribute 'axline'</p>
+</blockquote>
+<h4>02. Within each subplot:</h4>
+<pre class=""lang-py prettyprint-override""><code>fig, axes = plt.subplots(4, 2, sharex=True, sharey=True, figsize=(12, 10))
+row, col = 0, 0
+for q in questions: # questions defined by my data
+    question_scatter(df, q, row, col) # UDF to create a scatter plot in axes[row, col]
+    axes[row, col].axline((0,0), slope=1, color='r', linewidth=2, linestyle='--')
+    if row &lt; 3:
+        row += 1
+    else:
+        row = 0
+        col += 1
+</code></pre>
+<blockquote>
+<p>'AxesSubplot' object has no attribute 'axline'</p>
+</blockquote>
+<h4>03. Apply globally:</h4>
+<pre class=""lang-py prettyprint-override""><code>fig, axes = plt.subplots(4, 2, sharex=True, sharey=True, figsize=(12, 10))
+axes.axline((0,0), slope=1, color='r', linewidth=2, linestyle='--')
+</code></pre>
+<blockquote>
+<p>numpy.ndarray' object has no attribute 'axline'</p>
+</blockquote>
+"
+77413598,Dynamic keys in Pydantic v2,python|python-3.x|pydantic,3891431,Rash,https://stackoverflow.com/users/3891431/rash,2023-11-03T00:35:31+00:00,https://stackoverflow.com/questions/77413598/dynamic-keys-in-pydantic-v2,CC BY-SA 4.0,"<p>Trying to use pydantic to model a json file like this:</p>
+<pre><code>{
+    &quot;people&quot;: {
+        &quot;Jack&quot;: {&quot;age&quot;: 32, &quot;postcode&quot;: 1223},
+        &quot;Robert&quot;: {&quot;age&quot;: 23, &quot;postcode&quot;:2354},
+        &quot;Sarah&quot;: {&quot;age&quot;: 55, &quot;postcode&quot;:5673}
+    }
+}
+</code></pre>
+<p>I also have a list of acceptable names I like to enforce:</p>
+<pre><code>accepted_names = [&quot;Jack&quot;, &quot;Robert&quot;, &quot;Sarah&quot;, &quot;Alex&quot;]
+</code></pre>
+<p>I have tried to use <code>__root__:[Dict[str, Dict[str, int]]</code> but this is deprecated in version 2 and the error message says I should use <code>RootModel</code> instead but the pydantic documentation is not clear on how to do this.</p>
+<p>What I have so far:</p>
+<pre><code>import json 
+from pydantic import BaseModel, RootModel, conint
+from typing import Dict
+
+class PersonModel(BaseModel):
+    age: conint(ge=0)
+    postcode: conint(ge=1000, le=9999)
+
+class MyModel(RootModel):
+    root:Dict[str, PersonModel]
+
+    def validate_root(cls, v):
+       acceptable_names =  [&quot;Jack&quot;, &quot;Robert&quot;, &quot;Sarah&quot;, &quot;Alex&quot;]
+       if v not in acceptable_names:
+            raise ValueError(f&quot;Names should be one of {', '.join(acceptable_names)}&quot;)
+       return v
+        
+class ParentModel(BaseModel):
+     people: MyModel
+
+file = &quot;scratch/test.json&quot;
+with open(file, &quot;r&quot;) as f:
+        data = json.load(f)
+
+mymodel = ParentModel(**data)
+</code></pre>
+<p>But the way it works now is <code>mymodel.people.root['Jack']</code> whereas I want <code>mymodel.people.Jack</code></p>
+"
+77420311,Under what condition will `str(float(val)) == val` NOT hold in Python?,python|floating-point|precision,856804,zyxue,https://stackoverflow.com/users/856804/zyxue,2023-11-04T00:19:33+00:00,https://stackoverflow.com/questions/77420311/under-what-condition-will-strfloatval-val-not-hold-in-python,,"<p>For a string <code>val</code> variable like <code>&quot;1.2345&quot;</code>, does <code>assert str(float(val)) == val</code> always hold?</p>
+<p>I've already found it doesn't always hold</p>
+<pre class=""lang-none prettyprint-override""><code>&gt;&gt;&gt; str(float('1.2345'))
+'1.2345'
+&gt;&gt;&gt; str(float('0.1231412314124124124124124124'))
+'0.12314123141241241'
+</code></pre>
+<p>But where is the theoretical boundary? How can we reason about under what condition the equality of the left side and right side will <em>not</em> hold?</p>
+"
+77420330,How to retain sqlalchemy model after adding `row_number()`?,python|sqlalchemy,1374078,phoxd,https://stackoverflow.com/users/1374078/phoxd,2023-11-04T00:27:03+00:00,https://stackoverflow.com/questions/77420330/how-to-retain-sqlalchemy-model-after-adding-row-number,CC BY-SA 4.0,"<p>I'm try to filter rows in some method so I need the output model to be of the same type as input model to the sqlAlchemy query.</p>
+<p>I followed this answer <a href=""https://stackoverflow.com/a/38160409/1374078"">https://stackoverflow.com/a/38160409/1374078</a> . However would it be possible to get the original model, so that I can access the model's methods by name? e.g. <code>row.foo_field</code>, otherwise getting generic row type</p>
+<pre><code>&gt; type(row)
+&lt;class 'sqlalchemy.engine.row.Row'&gt;
+</code></pre>
+"
+77420387,Using threading in Python to deposit and withdrew money from a bank account,python|multithreading|parallel-processing,10959397,user398843,https://stackoverflow.com/users/10959397/user398843,2023-11-04T01:00:43+00:00,https://stackoverflow.com/questions/77420387/using-threading-in-python-to-deposit-and-withdrew-money-from-a-bank-account,CC BY-SA 4.0,"<pre><code>import threading
+import time
+
+money_flag=threading.Lock()
+balance = 0
+nb_transaction = 999999
+counter = 0
+
+def transaction(nb_transaction, n):
+    global balance
+    global counter
+    for _ in range(nb_transaction):
+        if balance &lt; 0:
+            counter += 1
+        money_flag.acquire()
+        balance += n
+        money_flag.release()
+    
+t1 = threading.Thread(target=transaction, args=(nb_transaction,1,))
+t2 = threading.Thread(target=transaction, args=(nb_transaction,-1,))
+
+t1.start()
+t2.start()
+
+t1.join()
+t2.join()
+
+print(counter)
+print(balance)
+</code></pre>
+<p>In the above code, the balance can go below zero occasionally. To prevent it from being less than zero, I add a money_flag, but this does not help. How to make sure that the thread 2 function pauses when the balance is less than 0? At the end, the expected balance should be zero.</p>
+"
+77420395,why does python's panda return differce found when compare two csv files and the cell is empty?,python|pandas|dataframe,2647447,PChao,https://stackoverflow.com/users/2647447/pchao,2023-11-04T01:07:01+00:00,https://stackoverflow.com/questions/77420395/why-does-pythons-panda-return-differce-found-when-compare-two-csv-files-and-the,CC BY-SA 4.0,"<p><a href=""https://i.sstatic.net/oKcac.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/oKcac.png"" alt=""enter image description here"" /></a>(1) I am using Python's pandas to compare two csv files. In the both files have exact same data set and should return something like the statement &quot;two files are identical&quot;. However, there is one column with header of &quot;Error&quot; and the column are empty because there is no recorded value of error.</p>
+<p>(2) when I do a file compare, the script pick up the &quot;error&quot; column as true ( or difference found)</p>
+<p>(3) my code is below</p>
+<p>(4) Can someone help? how can I avoid a cell if it is empty? Actually I have another set of data <a href=""https://i.sstatic.net/FPonc.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/FPonc.png"" alt=""enter image description here"" /></a>and in those two files there are column with value of &quot;None&quot; and it has the same behavior. ( both file : file a and file b at the same locations with value of &quot;None&quot; and compare result said there is difference after compare.)</p>
+<p>my code:</p>
+<pre><code>import pandas as pd
+import numpy as np  # Import numpy for NaN values
+
+# List of file paths
+file_paths = ['test_file_1.csv', 'test_file_2.csv']
+
+# Create a list to store DataFrames
+dataframes = []
+
+# Load all CSV files into DataFrames
+for file_path in file_paths:
+    df = pd.read_csv(file_path)
+    dataframes.append(df)
+
+# Initialize a dictionary to store differences
+differences = {}
+
+# Compare each pair of DataFrames
+for i in range(len(dataframes)):
+    for j in range(i + 1, len(dataframes)):
+        df1 = dataframes[i]
+        df2 = dataframes[j]
+
+        # Check if either DataFrame is None or has errors
+        if df1 is None or df2 is None:
+            continue
+
+        # Fill empty cells with NaN
+        df1 = df1.fillna(np.nan)
+        df2 = df2.fillna(np.nan)
+
+        # Compare the DataFrames cell by cell
+        comparison_df = df1 != df2  # Use != to create a boolean DataFrame where differences are True
+        print(&quot;BreakPoint&quot;)
+        # Find the row and column indices where differences occur
+        diff_locations = comparison_df.stack().reset_index()
+        diff_locations.columns = ['Row', 'Column', 'Different']
+
+        # Filter rows where differences are True
+        diff_locations = diff_locations[diff_locations['Different']]
+
+        # Store differences in the dictionary
+        key = f'({file_paths[i]}) vs ({file_paths[j]})'
+        differences[key] = diff_locations
+        print(&quot;break point&quot;)
+
+# Output the differences
+for key, diff_locations in differences.items():
+    if diff_locations.empty:
+        print(f&quot;{key}: The two CSV files are identical.&quot;)
+    else:
+        print(f&quot;{key}: The two CSV files have differences at the following locations:&quot;)
+        print(diff_locations)
+</code></pre>
+"
+77420427,Unable to perform the priority-based execution in azurecosmosdb,python|azure-cosmosdb|azure-cosmosdb-sqlapi|azure-python-sdk,13295933,Raghu Monavarthi,https://stackoverflow.com/users/13295933/raghu-monavarthi,2023-11-04T01:25:31+00:00,https://stackoverflow.com/questions/77420427/unable-to-perform-the-priority-based-execution-in-azurecosmosdb,CC BY-SA 4.0,"<p>I've tried to run the query on the container (azurecosmosdb) using the parameter 'priority_level=&quot;High&quot;' it was throwing below exception while trying to run the below code.</p>
+<p>Note:- below code written in python</p>
+<p><a href=""https://i.sstatic.net/sZJUe.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/sZJUe.png"" alt=""enter image description here"" /></a></p>
+<p>Error details:-</p>
+<p><a href=""https://i.sstatic.net/Gyt28.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/Gyt28.png"" alt=""enter image description here"" /></a></p>
+"
+77420465,How find the smallest floating point number in a .txt file?,python|file|floating-point|python-3.11,22855294,RykerStrike,https://stackoverflow.com/users/22855294/rykerstrike,2023-11-04T01:51:40+00:00,https://stackoverflow.com/questions/77420465/how-find-the-smallest-floating-point-number-in-a-txt-file,CC BY-SA 4.0,"<p>Here is the question:</p>
+<blockquote>
+<p>Suppose that you have a text file that contains a list of floating-point numbers, one number per line. Write Python program that will search through the file and find and print to the console the smallest number.</p>
+</blockquote>
+<p>We can't use functions like <code>.readlines()</code>, <code>with</code>, <code>try</code>, <code>inf</code>, or <code>None</code>.</p>
+<p>This is what I have and I am stuck.</p>
+<pre><code>in_file = open(&quot;floating-point.txt&quot;, &quot;r&quot;)
+
+
+def get_smallest_float():
+    count = 0
+    for line in in_file:
+        num = float(line)
+        if count == 0:
+            if num &gt; 0:
+                smallest = num
+                count = count + 1
+        elif count == 1:
+            if num &lt; smallest:
+                num = smallest
+                count = count + 1
+    in_file.close()
+    return smallest
+
+get_smallest = get_smallest_float(in_file)
+print(get_smallest)
+</code></pre>
+"
+77420484,How to create a zip of zip of a list in python. I need it for a double for loop,python|list|python-zip,22855276,christian ortiz,https://stackoverflow.com/users/22855276/christian-ortiz,2023-11-04T02:01:27+00:00,https://stackoverflow.com/questions/77420484/how-to-create-a-zip-of-zip-of-a-list-in-python-i-need-it-for-a-double-for-loop,CC BY-SA 4.0,"<p>I have the following lists:</p>
+<pre><code>mylist1 = [&quot;peru&quot;, &quot;germany&quot;, &quot;japan&quot;]
+mylist2 = [[&quot;lima&quot;,&quot;cusco&quot;], [&quot;berlin&quot;,&quot;munich&quot;], [&quot;tokyo&quot;]]
+mylist3=[[1,2],[3,4],[5]]
+</code></pre>
+<p>and I want to print</p>
+<pre><code>peru
+lima
+1
+cusco
+2
+
+germany
+berlin
+3
+munich
+4
+
+japan
+tokyo
+5
+</code></pre>
+<p>One zip command looks like:</p>
+<pre><code>list=list(zip(mylist1,mylist2,mylist3))
+
+for country,cities,nums in list:
+    print(country)
+    for city in cities:
+         print(city)
+    for num in nums:
+         print(num)
+</code></pre>
+<p>But as you can guess, it won't output what I want. So I thought of a double zip like
+<code>list = list(zip(mylist1,zip(mylist2,mylist3)))</code>, and then</p>
+<pre><code>for country,info in list:
+    print(country)
+    for city,num in info:
+         print(city)
+         print(num)
+</code></pre>
+<p>But it doesn't work. I do need 2 for loops. One for the country and a second one to handle the other info.</p>
+"
+77424327,"Getting this ERROR: Could not build wheels for aiohttp, frozenlist, multidict, yarl, which is required to install pyproject.toml-based projects",python,22859526,Anonymous User,https://stackoverflow.com/users/22859526/anonymous-user,2023-11-05T00:38:08+00:00,https://stackoverflow.com/questions/77424327/getting-this-error-could-not-build-wheels-for-aiohttp-frozenlist-multidict-y,CC BY-SA 4.0,"<p>I am trying to install discord.py for a bot I am building but getting the following error.</p>
+<pre class=""lang-none prettyprint-override""><code>      [end of output]
+
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for yarl
+Failed to build aiohttp frozenlist multidict yarl
+ERROR: Could not build wheels for aiohttp, frozenlist, multidict, yarl, which is required to install pyproject.toml-based projects
+PS C:\Users\User&gt;
+</code></pre>
+<p>I  have tried this solution but I am still having the same error.</p>
+<p><a href=""https://stackoverflow.com/questions/74255709/error-could-not-build-wheels-for-frozenlist-multidict-yarl-which-is-required"">ERROR: Could not build wheels for frozenlist, multidict, yarl, which is required to install pyproject.toml-based projects</a></p>
+"
+77424371,Python TelegramBot running a function in job_queue.run_repeating,python|telegram|telegram-bot|python-telegram-bot|job-queue,14983118,Arda Senoglu,https://stackoverflow.com/users/14983118/arda-senoglu,2023-11-05T00:59:53+00:00,https://stackoverflow.com/questions/77424371/python-telegrambot-running-a-function-in-job-queue-run-repeating,CC BY-SA 4.0,"<p>I want to send a message to the person at certain intervals, there is no problem when the code in check_who_likes works alone, but when I make it a function and try to run it with job_queue, I get an error.</p>
+<pre><code>async def check_who_likes(update: Update, context: CallbackContext):
+    try:
+        conn = connection_pool.get_connection()
+        cursor = conn.cursor()
+        user_id = update.message.from_user.id
+        cursor.execute(&quot;SELECT LikeUserID FROM Likes WHERE LikedUserID = %s&quot;, (user_id,))
+        likes = cursor.fetchall()
+        like_ids = [like[0] for like in likes]
+        like_ids_str = ', '.join(map(str, like_ids))
+        sql_query = f&quot;SELECT UserName FROM Users WHERE PersonID IN ({like_ids_str})&quot;
+        cursor.execute(sql_query)
+        users = cursor.fetchall()
+        liked_users_text = &quot;, &quot;.join(str(user[0]) for user in users)
+        await context.bot.send_message(chat_id=user_id,
+                                       text=f&quot;{len(likes)} kişi sizi beğendi.Bakmak istermisin?\n\n\n1.Göster.\n2.Artık aramıyorum.&quot;)
+
+    except Exception as e:
+        pass
+    finally:
+        cursor.close()
+        conn.close()
+        await asyncio.sleep(1)
+        if update.message.text == &quot;1&quot;:
+            return SHOW_WHO_LIKES
+async def matching(update: Update, context: CallbackContext):
+    context.job_queue.run_repeating(check_who_likes, interval=1, first=0)
+</code></pre>
+<p><strong>Error:<br />
+No error handlers are registered, logging exception.
+Traceback (most recent call last):
+File &quot;C:\wamp64\www\bot\venv\lib\site-packages\telegram\ext_jobqueue.py&quot;, line 898, in _run
+await self.callback(context)
+TypeError: check_who_likes() missing 1 required positional argument: 'context'</strong></p>
+"
+77424417,"sqlite3 error ""ValueError: parameters are of unsupported type""",python|flask|sqlite3-python,8593689,Shane Bishop,https://stackoverflow.com/users/8593689/shane-bishop,2023-11-05T01:28:07+00:00,https://stackoverflow.com/questions/77424417/sqlite3-error-valueerror-parameters-are-of-unsupported-type,CC BY-SA 4.0,"<p>I have an sqlite3 table that I created like this:</p>
+<pre class=""lang-sql prettyprint-override""><code>CREATE TABLE packages (
+    id INTEGER PRIMARY KEY,
+    name TEXT UNIQUE NOT NULL,
+    description TEXT,
+    price DECIMAL(5,2),
+    enabled INTEGER DEFAULT 1
+);
+</code></pre>
+<p>I am trying to query the table as below:</p>
+<pre class=""lang-py prettyprint-override""><code>import sqlite3
+from flask import current_app, g
+
+
+def connection():
+    if 'db' not in g or not isinstance(g.db, sqlite3.Connection):
+        g.db = sqlite3.connect(current_app.config.get('DBPATH'),
+            detect_types=sqlite3.PARSE_DECLTYPES)
+        g.db.row_factory = sqlite3.Row
+
+    return g.db
+
+
+packageid = 6
+
+cur = connection().cursor()
+
+cur.execute(&quot;&quot;&quot;
+    SELECT id
+    FROM packages
+    WHERE id = :packageid
+    &quot;&quot;&quot;, {'packageid', packageid})
+rec = cur.fetchone()
+# Omitted logic to handle rec being None or not None
+</code></pre>
+<p>When I run the code above, it fails with <code>ValueError: parameters are of unsupported type</code> for line  16.</p>
+<p>Why do I get this error? <code>id</code> is an <code>INTEGER</code> in sqlite3, and <code>packageid</code> is an <code>int</code> in python. I don't see why these two types are incompatible.</p>
+"
+77424419,Is there a way to disable my discord bot's direct messages in discord.py?,python|discord|discord.py,22859662,RealBytex,https://stackoverflow.com/users/22859662/realbytex,2023-11-05T01:29:40+00:00,https://stackoverflow.com/questions/77424419/is-there-a-way-to-disable-my-discord-bots-direct-messages-in-discord-py,CC BY-SA 4.0,"<p>I have 2 bots and another one of them includes alot of slash commands, I don't want anyone to have access to use these commands in the bot's direct messages.</p>
+<p>I have tried to find a way to disable my bot's direct messages but couldn't find any.</p>
+"
+77424432,minimizing log likelihood to find the parameters for my heston nandi model using python,python|numpy|scipy|finance|numerical-methods,15910780,Ranit Bagchi,https://stackoverflow.com/users/15910780/ranit-bagchi,2023-11-05T01:35:57+00:00,https://stackoverflow.com/questions/77424432/minimizing-log-likelihood-to-find-the-parameters-for-my-heston-nandi-model-using,CC BY-SA 4.0,"<p>I have an objective function which I would like to use MLE to find the parameters for my model.This is my code so far.Also my returnarr is an array of log returns of the stock
+Here is the first 30 values of my returnarr just for reference:</p>
+<pre><code>returnarr = filterdata['logreturn'].to_numpy(dtype=np.longdouble)
+returnarr[0:30]
+</code></pre>
+<pre><code>array([ 0.00075018, -0.00696353, -0.00080357,  0.00287779, -0.00384807,
+       -0.00496853,  0.00608317, -0.00252242, -0.00731938,  0.01879965,
+       -0.00673696, -0.00757294, -0.02209292,  0.01152935,  0.00609485,
+        0.004072  , -0.01832714, -0.01604845,  0.0059958 ,  0.00251289,
+        0.00740885, -0.01594026,  0.0076436 , -0.00298763,  0.00460656,
+       -0.00237508,  0.0078305 ,  0.003722  ,  0.00649657])
+</code></pre>
+<pre><code>import numpy as np
+from scipy.optimize import minimize
+
+# Define the log-likelihood function
+def log_likelihood(parameters,returnarr):
+    size=len(returnarr)
+    phi = parameters[0]
+    w = parameters[1]
+    B = parameters[2]
+    alpha = parameters[3]
+    lambda1=parameters[4]
+    epsilon = np.zeros(size, dtype='longdouble')
+    variance = np.zeros(size + 1, dtype='longdouble')
+    variance[0]=0.001
+
+    for x,val in  enumerate(returnarr):
+        epsilon[x] = (val - (rate + (lambda1 * variance[x]))) / np.sqrt(variance[x])
+        variance[x+1] = w + (B * variance[x]) + (alpha * np.square(epsilon[x]-(phi*np.sqrt(variance[x]))))
+        
+    variance=variance[:-1]#remove last term
+    log_likelihood_on_return = -0.5 * np.sum(np.log(variance) +np.square(epsilon))
+    return log_likelihood_on_return  # Minimize the negative log-likelihood
+</code></pre>
+<p>Any suggestion for how I could use minimize to find the parameters here?</p>
+<p>I've tried this:</p>
+<pre class=""lang-py prettyprint-override""><code>initial_parameters=[0.01,0.01,0.01,0.01,0.01]
+bounds = [(0, 1), (0, 1), (0, 1), (0, 1), (0, 1)]
+
+result = minimize(log_likelihood, initial_parameters, args=(returnarr,),bounds=bounds)
+
+</code></pre>
+<p>I still get errors which say</p>
+<pre><code>RuntimeWarning: overflow encountered in square
+  variance[x+1] = w + (B * variance[x]) + (alpha * np.square(epsilon[x]-(phi*np.sqrt(variance[x]))))
+RuntimeWarning: invalid value encountered in double_scalars
+  epsilon[x] = (val - (rate + (lambda1 * variance[x]))) / np.sqrt(variance[x])```
+</code></pre>
+"
+77424508,drop duplicates in list within data frames python,python|dataframe|list|series|drop-duplicates,22855772,Kellie,https://stackoverflow.com/users/22855772/kellie,2023-11-05T02:24:57+00:00,https://stackoverflow.com/questions/77424508/drop-duplicates-in-list-within-data-frames-python,CC BY-SA 4.0,"<p>I have a dataframe that I have grouped with textbook ISBN and I the schools, state and grades that those books are used in. I want to remove the duplicates within the lists of the dataframe. I have tried the following steps within the screenshots for the state column as a test but Im not sure if its a list or a dataframe or a series as I tried number of code to see if any will work. Was wondering if someone can explain the structure of these &quot;list&quot; within a dataframe and any code to drop the duplicates.<a href=""https://i.sstatic.net/fZWfJ.png"" rel=""nofollow noreferrer"">step1</a><a href=""https://i.sstatic.net/3PJdu.png"" rel=""nofollow noreferrer"">step2</a><a href=""https://i.sstatic.net/1tc32.png"" rel=""nofollow noreferrer"">step3</a><a href=""https://i.sstatic.net/iUINS.png"" rel=""nofollow noreferrer"">step4</a></p>
+"
+77424510,Python package to automatically create mathematical formula for a function,python|math|latex|jupyter|formula,15286339,bwooster,https://stackoverflow.com/users/15286339/bwooster,2023-11-05T02:25:24+00:00,https://stackoverflow.com/questions/77424510/python-package-to-automatically-create-mathematical-formula-for-a-function,,"<p>I believe I learned of a Python package which can automatically convert a Python function into mathematical notation. For example, when applied to</p>
+<pre><code>def power(a, b):
+  return a**b
+</code></pre>
+<p>the package would produce</p>
+<p>power = a<sup>b</sup></p>
+<p>in a Jupyter Notebook, possibly using LaTeX.</p>
+<p>Does anyone know what that package is?</p>
+<p>Edit: I was thinking of a single-purpose package. I’m aware of SymPy and was not thinking of that, but the answer by @cards suggests it could work.</p>
+"
+77428166,Is there a python function which will separate numerical and categorical variables as separate columns?,python|pandas|dataframe|numpy,,user21920849,,2023-11-06T00:31:27+00:00,https://stackoverflow.com/questions/77428166/is-there-a-python-function-which-will-separate-numerical-and-categorical-variabl,,"<p>If a DataFrame Column has numerical and categorical variables I want to separate them into two different columns with numerical values in one column and categorical values in other column as given below.</p>
+<pre class=""lang-py prettyprint-override""><code>import pandas as pd
+df = pd.DataFrame(
+    {&quot;col&quot;:['a', '1', 'b', '2', '3', 'c', 'd' ,'e']})
+</code></pre>
+<p><a href=""https://i.sstatic.net/p6LJ3.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/p6LJ3.png"" alt=""Image showing numerical and categorical values separately."" /></a></p>
+<p>I wrote a function which will do exactly as i want for a list but i am unable to apply the function for dataframe columns like how get_dummies does.
+&quot;pd.get_dummies(df, prefix=['A', 'D'], columns=['A', 'D'])&quot;</p>
+<p><a href=""https://i.sstatic.net/HBNvC.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/HBNvC.png"" alt=""Image showing my code"" /></a>.</p>
+"
+77428177,Why do I need an __init__.py file to run pytest,python|pytest,5032387,matsuo_basho,https://stackoverflow.com/users/5032387/matsuo-basho,2023-11-06T00:35:23+00:00,https://stackoverflow.com/questions/77428177/why-do-i-need-an-init-py-file-to-run-pytest,CC BY-SA 4.0,"<p>My <code>conftest.py</code> file imports a function from a local module that's used when creating fixtures:</p>
+<pre><code>from config import dummy_func
+</code></pre>
+<p>I then use these fixtures in conjunction with a Hypothesis strategy.</p>
+<p>The code hierarchy:</p>
+<pre><code>- src
+  -config.py
+- tests
+   -conftest.py
+   other test files
+</code></pre>
+<p>When I run <code>pytest</code>, I get a <code>ModuleNotFoundError</code> for <code>config</code>.
+If I add an empty <code>__init__.py</code> file to the tests directory, the test will run fine.  Why do we need it?</p>
+<p>Note I'm not asking why we need <code>__init__.py</code> in general as in this <a href=""https://stackoverflow.com/questions/448271/what-is-init-py-for"">post</a>, rather why we need it to get the <code>pytest</code> to work.</p>
+"
+77428218,Creating a protobuf factory for a dynamically generated message?,python|protocol-buffers,116,Mark Harrison,https://stackoverflow.com/users/116/mark-harrison,2023-11-06T00:56:21+00:00,https://stackoverflow.com/questions/77428218/creating-a-protobuf-factory-for-a-dynamically-generated-message,CC BY-SA 4.0,"<p>Based on <a href=""https://stackoverflow.com/questions/27654594/dynamically-create-a-new-protobuf-message"">Dynamically create a new protobuf message</a>, I have this Python code which dynamically generates a protobuf containing two ints and a string.  (Context: a dynamic data server will transfer query results via protobuf.)</p>
+<p>I can create the descriptor properly, and I believe the code for instantiating and populating the message class is correct.</p>
+<p>But, when trying to generate the factory</p>
+<pre><code># Step 5: Create the message class                                             
+factory = message_factory.MessageFactory(pool)                                 
+DynamicMessageClass = factory.GetPrototype(message_descriptor) &lt;-- error here               
+</code></pre>
+<p>I receive this error.</p>
+<pre><code>/Users/mark/g/private/lessons/proto_dynamic/g2.py:40: UserWarning: MessageFactory class is deprecated. Please use GetMessageClass() instead of MessageFactory.GetPrototype. MessageFactory class will be removed after 2024.
+  DynamicMessageClass = factory.GetPrototype(message_descriptor)
+Traceback (most recent call last):
+  File &quot;/Users/mark/g/private/lessons/proto_dynamic/g2.py&quot;, line 40, in &lt;module&gt;
+    DynamicMessageClass = factory.GetPrototype(message_descriptor)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/Users/mark/miniconda3/lib/python3.11/site-packages/google/protobuf/message_factory.py&quot;, line 185, in GetPrototype
+    return GetMessageClass(descriptor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/Users/mark/miniconda3/lib/python3.11/site-packages/google/protobuf/message_factory.py&quot;, line 70, in GetMessageClass
+    concrete_class = getattr(descriptor, '_concrete_class', None)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: No message class registered for 'dynamic_package.DynamicMessage'
+</code></pre>
+<p>What do I need to do to generate my class from my descriptor?</p>
+<p>Full code, for reference:</p>
+<pre><code>from google.protobuf import descriptor_pb2, descriptor_pool, message_factory   
+                                                                               
+# Step 1: Create the DescriptorProto for the message                           
+message_descriptor_proto = descriptor_pb2.DescriptorProto()                    
+message_descriptor_proto.name = &quot;DynamicMessage&quot;                               
+message_descriptor_proto.field.add(                                            
+    name=&quot;first_int&quot;,                                                          
+    number=1,                                                                  
+    type=descriptor_pb2.FieldDescriptorProto.TYPE_INT32,                       
+    label=descriptor_pb2.FieldDescriptorProto.LABEL_OPTIONAL,                  
+)                                                                              
+message_descriptor_proto.field.add(                                            
+    name=&quot;second_int&quot;,                                                         
+    number=2,                                                                  
+    type=descriptor_pb2.FieldDescriptorProto.TYPE_INT32,                       
+    label=descriptor_pb2.FieldDescriptorProto.LABEL_OPTIONAL,                  
+)                                                                              
+message_descriptor_proto.field.add(                                            
+    name=&quot;a_string&quot;,                                                           
+    number=3,                                                                  
+    type=descriptor_pb2.FieldDescriptorProto.TYPE_STRING,                      
+    label=descriptor_pb2.FieldDescriptorProto.LABEL_OPTIONAL,                  
+)                                                                              
+                                                                               
+# Step 2: Create a FileDescriptorProto including the DescriptorProto           
+file_descriptor_proto = descriptor_pb2.FileDescriptorProto()                   
+file_descriptor_proto.name = &quot;dynamic_message.proto&quot;                           
+file_descriptor_proto.package = &quot;dynamic_package&quot;                              
+file_descriptor_proto.message_type.add().CopyFrom(message_descriptor_proto)    
+                                                                               
+# Step 3: Add the FileDescriptorProto to a DescriptorPool                      
+pool = descriptor_pool.DescriptorPool()                                        
+file_descriptor = pool.Add(file_descriptor_proto)                              
+                                                                               
+# Step 4: Retrieve the message descriptor by name from the DescriptorPool      
+message_descriptor = pool.FindMessageTypeByName(&quot;dynamic_package.DynamicMessage&quot;)
+                                                                               
+# Step 5: Create the message class                                             
+factory = message_factory.MessageFactory(pool)                                 
+DynamicMessageClass = factory.GetPrototype(message_descriptor)                 
+                                                                               
+# Step 6: Instantiate the message class and populate with data                 
+dynamic_message = DynamicMessageClass()                                        
+dynamic_message.first_int = 123                                                
+dynamic_message.second_int = 456                                               
+dynamic_message.a_string = &quot;Hello, World!&quot;                                     
+                                                                               
+# Serialize the message to a byte string                                       
+serialized_data = dynamic_message.SerializeToString()                          
+                                                                               
+# Show the serialized data                                                     
+print(serialized_data)                                                         
+</code></pre>
+"
+77428222,python matplotlib curve graph change line color on a specific value question,python|matplotlib,21076719,Yong Han,https://stackoverflow.com/users/21076719/yong-han,2023-11-06T00:57:26+00:00,https://stackoverflow.com/questions/77428222/python-matplotlib-curve-graph-change-line-color-on-a-specific-value-question,CC BY-SA 4.0,"<p>I want to know how to change <code>plot(a,b)</code> coordinates to <code>plot(a,b,color='red')</code> when the coordinates are above 40.0.</p>
+<pre><code>import matplotlib.pyplot as plt
+
+a = [20.5,30.2,35.4,40.2,25.2,41.5,24.3,24.1,40.2]
+b = list(range(len(a)))
+
+plt.plot(b,a,marker='x',color='blue')
+plt.show()
+</code></pre>
+<p>I don't know how to know the position value when the plot draws, and I'd like to try another way, but I don't know how to approach it.</p>
+"
+77428266,How can I release the GIL before calling an embedded C function?,python|cython|gil,4641347,Abdul,https://stackoverflow.com/users/4641347/abdul,2023-11-06T01:17:20+00:00,https://stackoverflow.com/questions/77428266/how-can-i-release-the-gil-before-calling-an-embedded-c-function,CC BY-SA 4.0,"<p>I have the following Cython code:</p>
+<pre><code>cdef public int CythonfunC():
+    with nogil:
+        embeddedCFunction()
+
+cdef extern from *:
+r&quot;&quot;&quot;
+#include &lt;wchar.h&gt;
+#include &lt;Python.h&gt;
+#include &quot;cfunctions.h&quot;;
+#include &lt;tchar.h&gt;
+#include &lt;windows.h&gt;
+
+int embeddedCFunction(){
+    //do stuff that don't require GIL
+    return 0;
+}
+PyObject *OtherFunctions(){
+
+    return PyObjectX;
+}
+&quot;&quot;&quot;
+int embeddedCFunction()
+</code></pre>
+<p>The above code throws the following error: <code>Calling gil-requiring function not allowed without gil</code>. As suggested by some answers, I tried things such as <code>with nogil except:</code>, but I was not successful.</p>
+<p>How do I release the <a href=""https://en.wikipedia.org/wiki/Global_interpreter_lock"" rel=""nofollow noreferrer"">GIL</a> before calling <code>embeddedCFunction</code>?</p>
+"
+77428290,How to specify the timezone in a python timestamp literal?,python|timestamp,1056563,WestCoastProjects,https://stackoverflow.com/users/1056563/westcoastprojects,2023-11-06T01:22:13+00:00,https://stackoverflow.com/questions/77428290/how-to-specify-the-timezone-in-a-python-timestamp-literal,CC BY-SA 4.0,"<p>The following works:</p>
+<pre><code> datetime.strptime(&quot;2023-11-15 01:02:03.123456&quot;, &quot;%Y-%m-%d %H:%M:%S.%f&quot;))
+</code></pre>
+<blockquote>
+<p>Out[11]: datetime.datetime(2023, 11, 15, 1, 2, 3, 123456)</p>
+</blockquote>
+<p>But the following fails:</p>
+<pre><code> datetime.strptime(&quot;2023-11-15 01:02:03.123456&quot;, &quot;%Y-%m-%d %H:%M:%S.%f%Z&quot;))
+</code></pre>
+<blockquote>
+<p>ValueError: time data '2023-11-15 01:02:03.123456'
+does not match format '%Y-%m-%d %H:%M:%S.%f%Z'</p>
+</blockquote>
+<p>How should that timestamp literal be set up to specify <code>UTC-8</code> ?</p>
+<p><em>Update</em>  I also tried</p>
+<pre><code>&quot;2023-11-15 01:02:03.123456 -08:00&quot;
+</code></pre>
+<p>That did not work. I'm not sure what the syntax is here.</p>
+"
+77428302,Is there any cool way to express `if x is None: x = self.x` in python class?,python|class|oop|default-value|instance-variables,18212206,Jongbin Won,https://stackoverflow.com/users/18212206/jongbin-won,2023-11-06T01:27:10+00:00,https://stackoverflow.com/questions/77428302/is-there-any-cool-way-to-express-if-x-is-none-x-self-x-in-python-class,CC BY-SA 4.0,"<p>I'm just studying python OOP, and truly confused when to use <code>self</code> and not.</p>
+<p>especially when I want to make a method that defaultly get object instance input and also wanna make it work as a normal method that can get the input of custom parameters,
+I get somewhat bothersome to type <code>if x is None: x = self.x</code> for all the parameters of the method.</p>
+<p>Example is as follows.</p>
+<pre class=""lang-py prettyprint-override""><code>from dataclasses import dataclass
+
+@dataclass
+class PlusCalculator():
+    x: int = 1
+    y: int = 2
+    result: int = None
+    
+    def plus(self, x=None, y=None):
+        if x is None: x = self.x    ## the bothersome part
+        if y is None: y = self.y
+        
+        result = x + y
+        self.result = result        ## also confusing...is it good way?
+        
+        return result
+    
+pc = PlusCalculator()
+print(pc.plus())
+print(pc.plus(4,5))
+</code></pre>
+<p>Is there any good way to use instance variables as default value of function parameter??</p>
+"
+77434847,Tensorflow Model Predict Returning NAN?,python|numpy|tensorflow|machine-learning|keras,19155726,lzzard,https://stackoverflow.com/users/19155726/lzzard,2023-11-07T00:00:20+00:00,https://stackoverflow.com/questions/77434847/tensorflow-model-predict-returning-nan,CC BY-SA 4.0,"<p>When I run <code>model.predict(##)</code>, I get the result <code>nan</code>. I also get this for calculating the loss function. This is what my code looks like:</p>
+<pre><code>import tensorflow as tf
+import numpy as np
+from tensorflow import keras
+
+print(tf.__version__)
+
+# Build a simple Sequential model
+model = tf.keras.Sequential([keras.layers.Dense(units=1, input_shape=[2])])
+
+# Compile the model
+model.compile(optimizer='sgd', loss='mean_squared_error')
+
+# Declare model inputs and outputs for training
+x_train = np.loadtxt(&quot;combined_data.txt&quot;)
+y_train = np.loadtxt(&quot;admit_data.txt&quot;)
+
+# Train the model
+model.fit(x_train, y_train, epochs=500)
+
+prediction = np.array([[160, 160]])
+print(np.shape(prediction))
+# Make a prediction
+print(model.predict(prediction))
+
+
+# Evaluate the model
+loss = model.evaluate(x_train, y_train)
+print(f'Loss: {loss}')
+</code></pre>
+<p>And this is what some of the training data looks like:
+x_train:</p>
+<pre><code>163  164
+152  161
+159  158
+164  146
+163  154
+163  131
+152  150
+141  155
+147  157
+142  168
+139  156
+151  151
+144  160
+134  157
+158  143
+167  133
+</code></pre>
+<p>And then my y_train values are either 0, 50, or 100, and cannot be anything else. I would expect a prediction somewhere from 0 to 100, but instead I get NAN (not a number)</p>
+"
+77434862,discord.py - /leaderboard completely breaks when someone leaves all servers w/ the bot in it (if they are on the leaderboard),python|discord.py,22771345,As2Bax,https://stackoverflow.com/users/22771345/as2bax,2023-11-07T00:03:26+00:00,https://stackoverflow.com/questions/77434862/discord-py-leaderboard-completely-breaks-when-someone-leaves-all-servers-w-t,CC BY-SA 4.0,"<p>I'm making a leveling system for my bot. I noticed that when someone on the leaderboard leaves the server (if they are no longer in any server with my bot in it) the /leaderboard command completely breaks. It just gives me an error saying <code>AttributeError: 'NoneType' object has no attribute 'display_name'</code>. I believe the issue is (I already said), that member has left every server with my bot in it, so when the bot attempts to get the user's name, it fails. What should I do to address this issue? I've looked on the internet for a solid 30 minutes and <strong>nothing</strong> helped me. Please and thank you. :)</p>
+<p>Full code:</p>
+<pre><code>message_cooldown = {}
+
+
+@bot.event
+async def on_message(message):
+    if not message.author.bot:
+        # Check if the user is in the cooldown dictionary
+        if message.author.id in message_cooldown:
+            current_time = time.time()
+            last_message_time = message_cooldown[message.author.id]
+
+            # Check if the user's cooldown has expired (0.5 seconds cooldown)
+            if current_time - last_message_time &lt; 1.5:
+                if log_enabled == True:
+                    with open('botlog.log', 'a') as f:
+                        t = time.localtime()
+                        current_time = time.strftime(&quot;%H:%M:%S&quot;, t)
+                        today = date.today()
+                        f.write(f'\n{today} {current_time} [INFO] {message.author.name} has sent a message within cooldown, therefore, no xp')
+                if debug_mode == True:
+                    print(f&quot;Debug: Message sent too fast, not adding XP for user {message.author.name}. Server Name: {message.guild.name}&quot;)
+                return
+
+        with open('level.json', 'r', encoding='utf-8') as f:
+            users = json.load(f)
+        await update_data(users, message.author, message.guild)
+        await add_experience(users, message.author, 4, message.guild)
+        await level_up(users, message.author, message.channel, message.guild)
+        if debug_mode == True:
+            print(f&quot;Debug: 4 XP has been successfully added to user {message.author.name}. Server Name: {message.guild.name}&quot;)
+            if log_enabled == True:
+                with open('botlog.log', 'a') as f:
+                    t = time.localtime()
+                    today = date.today()
+                    current_time = time.strftime(&quot;%H:%M:%S&quot;, t)
+                    f.write(f&quot;\n{today} {current_time} [INFO] 4 XP has been successfully added to user {message.author.name}.&quot;)
+
+
+        # Update the last message time for the user
+        message_cooldown[message.author.id] = time.time()
+
+        with open('level.json', 'w', encoding='utf-8') as f:
+            json.dump(users, f)
+    await bot.process_commands(message)
+
+
+async def update_data(users, user,server):
+    if not str(server.id) in users:
+        users[str(server.id)] = {}
+        if not str(user.id) in users[str(server.id)]:
+            users[str(server.id)][str(user.id)] = {}
+            users[str(server.id)][str(user.id)]['experience'] = 0
+            users[str(server.id)][str(user.id)]['level'] = 1
+    elif not str(user.id) in users[str(server.id)]:
+            users[str(server.id)][str(user.id)] = {}
+            users[str(server.id)][str(user.id)]['experience'] = 0
+            users[str(server.id)][str(user.id)]['level'] = 1
+async def add_experience(users, user, exp, server):
+  users[str(user.guild.id)][str(user.id)]['experience'] += exp
+
+async def level_up(users, user, channel, server):
+  experience = users[str(user.guild.id)][str(user.id)]['experience']
+  lvl_start = users[str(user.guild.id)][str(user.id)]['level']
+  lvl_end = int(experience ** (1/3.2))
+  if str(user.guild.id) != '757383943116030074':
+    if lvl_start &lt; lvl_end:
+      embed = discord.Embed(title=f&quot;🔥 Level up!&quot;, description=&quot;{} has leveled up to **Level {}!**&quot;.format(user.mention, lvl_end), color=discord.Colour.green())
+      await channel.send(embed=embed)
+      users[str(user.guild.id)][str(user.id)]['level'] = lvl_end
+      if debug_mode == True:
+        print(f&quot;Debug: {user.name} has leveled up to  Level {lvl_end}!&quot;)
+        if log_enabled == True:
+            with open('botlog.log', 'a') as f:
+                t = time.localtime()
+                today = date.today()
+                current_time = time.strftime(&quot;%H:%M:%S&quot;, t)
+                f.write(f&quot;\n{today} {current_time} [INFO] {user.name} has leveled up to Level {lvl_end}!&quot;)
+
+@bot.tree.command(name='level', description='View a users level.')
+@commands.has_permissions(ban_members = True)
+async def ban(ctx,member: discord.Member = None):
+    if not member:
+            # specify the encoding as utf-8 when opening the file
+            with open('level.json','r', encoding='utf-8') as f:
+                users = json.load(f)
+            lvl = users[str(ctx.guild.id)][str(ctx.user.id)]['level']
+            exp = users[str(ctx.guild.id)][str(ctx.user.id)]['experience']
+            current_exp = users[str(ctx.guild.id)][str(ctx.user.id)]['experience']
+            current_lvl = users[str(ctx.guild.id)][str(ctx.user.id)]['level']
+            next_exp = (current_lvl + 1) ** 3.2
+            missing_exp = int(next_exp - current_exp)
+            messages_sent = int(exp // 4)
+
+            embed = discord.Embed(title = 'Level {} 🔥'.format(lvl), description = f&quot;{exp} XP &quot; ,color = discord.Color.green())
+            embed.add_field(name=&quot;XP until Next Level&quot;, value=f&quot;{missing_exp} XP&quot;)
+            embed.add_field(name=&quot;Total Messages Sent&quot;, value=f&quot;{messages_sent} Messages&quot;, inline=False)
+            embed.set_author(name=f&quot;User: {ctx.user.name}\nServer: {ctx.guild.name}&quot;, url=ctx.user.avatar)
+            embed.set_thumbnail(url=ctx.user.avatar)
+            embed.set_footer(text=f&quot;User ID: {ctx.user.id} | Server ID: {ctx.guild.id}&quot;)
+            await ctx.response.send_message(embed = embed)
+            if debug_mode == True:
+                print(f&quot;Debug: {ctx.user.name} checked their own level&quot;)
+            if log_enabled == True:
+                with open('botlog.log', 'a') as f:
+                    t = time.localtime()
+                    current_time = time.strftime(&quot;%H:%M:%S&quot;, t)
+                    today = date.today()
+                    f.write(f&quot;\n{today} {current_time} [INFO] {ctx.user.name} checked their own level&quot;)
+    else:
+        # specify the encoding as utf-8 when opening the file
+        with open('level.json','r', encoding='utf-8') as f:
+            users = json.load(f)
+        lvl = users[str(ctx.guild.id)][str(member.id)]['level']
+        exp = users[str(ctx.guild.id)][str(member.id)]['experience']
+        current_exp = users[str(ctx.guild.id)][str(member.id)]['experience']
+        current_lvl = users[str(ctx.guild.id)][str(member.id)]['level']
+        messages_sent = int(exp // 4)
+        next_exp = (current_lvl + 1) ** 3.2
+        missing_exp = int(next_exp - current_exp)
+
+        embed = discord.Embed(title = 'Level {} 🔥'.format(lvl), description = f&quot;{exp} XP &quot; ,color = discord.Color.green())
+        embed.add_field(name=&quot;XP until Next Level&quot;, value=f&quot;{missing_exp} XP&quot;)
+        embed.set_thumbnail(url=member.avatar)
+        embed.add_field(name=&quot;Total Messages Sent&quot;, value=f&quot;{messages_sent} Messages&quot;, inline=False)
+        embed.set_author(name=f&quot;User: {member.name}\nServer: {ctx.guild.name}&quot;, url=ctx.user.avatar)
+        embed.set_footer(text=f&quot;Requested User ID: {member.id} | Sender ID: {ctx.user.id} | Server ID: {ctx.guild.id}&quot;)
+        if debug_mode == True:
+            print(f&quot;Debug: {ctx.user.name} viewed {member}'s level&quot;)
+        if log_enabled == True:
+            with open('botlog.log', 'a') as f:
+                today = date.today()
+                t = time.localtime()
+                current_time = time.strftime(&quot;%H:%M:%S&quot;, t)
+                f.write(f&quot;\n{today} {current_time} [INFO] {ctx.user.name} viewed {member}'s level&quot;)
+
+        await ctx.response.send_message(embed = embed)
+
+@bot.tree.command(name=&quot;leaderboard&quot;, description=&quot;View the servers leaderboard. (Levels)&quot;)
+async def hello(ctx: discord.Interaction):
+    embed = discord.Embed(title=f&quot;Leaderboard for {ctx.guild.name}&quot;, color=discord.Colour.blurple())
+    with open('level.json', 'r') as file:
+        data = json.load(file)
+    data = data[str(ctx.guild.id)]
+    sorted_data = sorted(data.items(), key = lambda item:item[1]['experience'], reverse=True)
+    for pos, (id, bal) in enumerate(sorted_data):
+        member = ctx.guild.get_member(int(id))
+        embed.add_field(name=f&quot;{pos+1} - {member.display_name} (@{member.name})&quot;, value=f&quot;**Level {bal['level']}**\n{bal['experience']} XP&quot;, inline=False)
+        embed.set_footer(text=&quot;Pro tip: Use /level [user] to view more specific information about that member&quot;)
+        if pos+1 &gt; 9:
+            break 
+    await ctx.response.send_message(embed=embed)
+    if debug_mode == True:
+        print(f&quot;Debug: {ctx.user.name} viewed {ctx.guild.name}'s leaderboard&quot;)
+        if log_enabled == True:
+            with open('botlog.log', 'a') as f:
+                today = date.today()
+                t = time.localtime()
+                current_time = time.strftime(&quot;%H:%M:%S&quot;, t)
+                f.write(f&quot;\n{today} {current_time} [INFO] {ctx.user.name} viewed a servers leaderboard&quot;)
+</code></pre>
+<p>Main focus:</p>
+<pre><code>@bot.tree.command(name=&quot;leaderboard&quot;, description=&quot;View the servers leaderboard. (Levels)&quot;)
+async def hello(ctx: discord.Interaction):
+    embed = discord.Embed(title=f&quot;Leaderboard for {ctx.guild.name}&quot;, color=discord.Colour.blurple())
+    with open('level.json', 'r') as file:
+        data = json.load(file)
+    data = data[str(ctx.guild.id)]
+    sorted_data = sorted(data.items(), key = lambda item:item[1]['experience'], reverse=True)
+    for pos, (id, bal) in enumerate(sorted_data):
+        member = ctx.guild.get_member(int(id))
+        embed.add_field(name=f&quot;{pos+1} - {member.display_name} (@{member.name})&quot;, value=f&quot;**Level {bal['level']}**\n{bal['experience']} XP&quot;, inline=False)
+        embed.set_footer(text=&quot;Pro tip: Use /level [user] to view more specific information about that member&quot;)
+        if pos+1 &gt; 9:
+            break 
+    await ctx.response.send_message(embed=embed)
+    if debug_mode == True:
+        print(f&quot;Debug: {ctx.user.name} viewed {ctx.guild.name}'s leaderboard&quot;)
+        if log_enabled == True:
+            with open('botlog.log', 'a') as f:
+                today = date.today()
+                t = time.localtime()
+                current_time = time.strftime(&quot;%H:%M:%S&quot;, t)
+                f.write(f&quot;\n{today} {current_time} [INFO] {ctx.user.name} viewed a servers leaderboard&quot;)
+</code></pre>
+"
+77434872,pythonic way to convert pptx to pdf,python|pdf|reportlab|python-pptx,5927701,data_person,https://stackoverflow.com/users/5927701/data-person,2023-11-07T00:09:52+00:00,https://stackoverflow.com/questions/77434872/pythonic-way-to-convert-pptx-to-pdf,CC BY-SA 4.0,"<p>I am trying to convert <code>PPTX</code> file to <code>PDF</code> file in core <code>Python</code></p>
+<p>Method 1:</p>
+<pre><code>import comtypes.client
+
+def PPTtoPDF(inputFileName, outputFileName, formatType = 32):
+    powerpoint = comtypes.client.CreateObject(&quot;Powerpoint.Application&quot;)
+    powerpoint.Visible = 1
+
+    if outputFileName[-3:] != 'pdf':
+        outputFileName = outputFileName + &quot;.pdf&quot;
+    deck = powerpoint.Presentations.Open(inputFileName)
+    deck.SaveAs(outputFileName, formatType) # formatType = 32 for ppt to pdf
+    deck.Close()
+    powerpoint.Quit()
+</code></pre>
+<p>This method works on <code>local</code>, but very difficult to get it working in a <code>docker</code> container or on a <code>non-windows PROD</code></p>
+<p>Method 2:</p>
+<pre><code>import os
+from pptx import Presentation
+from io import BytesIO
+
+def pptx_to_pdf(input_path, output_path):
+    presentation = Presentation(input_path)
+    output_stream = BytesIO()
+    presentation.save(output_stream)
+    output_stream.seek(0)
+    with open(output_path, &quot;wb&quot;) as f:
+        f.write(output_stream.read())
+</code></pre>
+<p>This method works in code, but not able to open the converted file</p>
+<p>Error:</p>
+<pre><code>&quot;Failed to load PDF document. Not decoded properly&quot;
+</code></pre>
+<p>Is there a pure pythonic way of converting <code>PPTX</code> to <code>PDF</code> file without using <code>win32</code>?</p>
+<p>Any suggestions will be useful</p>
+"
+77434878,scipy.integrate.solve_ivp: Why doesn't the number of Jacobian evaluations equal the number of function evaluations?,python|scipy|ode|integrator,20874253,Spaceman98,https://stackoverflow.com/users/20874253/spaceman98,2023-11-07T00:11:36+00:00,https://stackoverflow.com/questions/77434878/scipy-integrate-solve-ivp-why-doesnt-the-number-of-jacobian-evaluations-equal,CC BY-SA 4.0,"<p><a href=""https://i.sstatic.net/xDyP9.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/xDyP9.png"" alt=""Number of Jacobian Evaluations doesn't equal number of function evaluations"" /></a></p>
+<p>Why is it that when I run scipy.integrate.solve_ivp with the Radau method, the number of Jacobian evaluations doesn't equal the number of function evaluations? Specifically, in my code, it only evaluates the Jacobian once or twice, even though the Jacobian changes at every step.</p>
+"
+77434897,Using Poisson-Gamma Distribution in Python?,python|python-3.x|numpy|math|scipy,22824280,Drankenkin,https://stackoverflow.com/users/22824280/drankenkin,2023-11-07T00:19:58+00:00,https://stackoverflow.com/questions/77434897/using-poisson-gamma-distribution-in-python,CC BY-SA 4.0,"<p>Having a Poisson Distribution, I would like to modify it and use the <a href=""https://it.wikipedia.org/wiki/Distribuzione_Poisson-Gamma"" rel=""nofollow noreferrer"">Poisson-Gamma Distribution</a> (unfortunately it seems that the link in English does not exist on Wikipedia), a probability distribution associated with a Poissonian random variable, Poiss(λ), in which the parameter λ is not constant but varies as a Gamma random variable; a Poisson mixture in which the parameter λ has a Gamma distribution.</p>
+<p>How can I apply <code>Poisson-Gamma Distribution</code> to my <code>from_1_to_3</code>? (in scipy, numpy or other)</p>
+<pre><code>from scipy.stats import poisson
+
+mu_X = 1.7
+
+one = poisson.pmf(1, mu_X) 
+two = poisson.pmf(2, mu_X) 
+three = poisson.pmf(3, mu_X) 
+
+from_1_to_3 = one + two + three
+</code></pre>
+<p><strong>UPDATE</strong>
+In a comment, they pointed out to me that, perhaps, the Poisson-Gamma Distribution would actually be a <code>Negative binomial distribution</code> with Gamma-Poisson mixture (<a href=""https://en.wikipedia.org/wiki/Negative_binomial_distribution#Gamma%E2%80%93Poisson_mixture"" rel=""nofollow noreferrer"">Wikipedia link</a>). If this is the case (i don't know if this is the case, i'm not sure), does this mean that the number of failures and successes also come into play and that therefore the answer would be this Stackoverflow answer <a href=""https://stackoverflow.com/questions/73784876/scipy-nbinom-vs-negative-binomial-distribution-formula"">Scipy.nbinom vs Negative Binomial Distribution formula</a> ?</p>
+<p>I hope someone can help me. Thanks everyone in advance!</p>
+"
+77434974,"How can I imitate Excel's ""Delete and shift left"" feature in a python pandas data frame?",python|pandas|excel|dataframe,22869934,DreamingDeveloper,https://stackoverflow.com/users/22869934/dreamingdeveloper,2023-11-07T00:49:31+00:00,https://stackoverflow.com/questions/77434974/how-can-i-imitate-excels-delete-and-shift-left-feature-in-a-python-pandas-dat,CC BY-SA 4.0,"<p>I just had a quick question as I have been working on this for a little bit.
+I was wondering how I can imitate Excel's delete and shift left for example in a python dataframe. Say I want to delete from cells A1 to G8 in Excel: I'd highlight the cells, right click, and delete, and select the shift left option.</p>
+<p>In python, I have attempted to imitate this through the following:</p>
+<pre><code>for x in range(0,6):
+  df.iloc[0:8,x] = df.iloc[0:8,x+6]
+  df.iloc[0:8,x+6] = ''
+for x in range(6,len(df.columns) - 6):
+  df.iloc[0:8,x] = df.iloc[0:8,x+6]
+  df.iloc[0:8,x+6] = ''
+
+Where essentially I will take all the rows in the first column, and replace it with all the rows in column G, and repeat for every column after. After the first &quot;shift&quot; is done, in the second loop, I &quot;shift&quot; the entire dataframe (remaining columns) to try and mimic the delete shift left feature of excel.
+
+Results of above code:
+
+Part 1 before delete shift left:
+
+   X1  X2  X3  X4  X5  X6  X7  X8  X9  X10  X11  X12  X13  X14
+0   1   1   1   1   1   1   1   1   3    3    3    3    3    3
+1   2   2   2   2   2   2   2   2   4    4    4    4    4    4
+2   3   3   3   3   3   3   3   3   5    5    5    5    5    5
+3   4   4   4   4   4   4   4   4   6    6    6    6    6    6
+4   6   6   6   6   6   6   6   6  20   20   20   20   20   20
+5   7   7   7   7   7   7   7   7  30   30   30   30   30   30
+6   8   8   8   8   8   8   8   8  40   40   40   40   40   40
+7   9   9   9   9   9   9   9   9  50   50   50   50   50   50
+
+Part 2 after delete shift left:
+
+   X1  X2  X3  X4  X5  X6  X7  X8 X9 X10 X11 X12 X13 X14
+0   1   1   3   3   3   3   3   3                       
+1   2   2   4   4   4   4   4   4                       
+2   3   3   5   5   5   5   5   5                       
+3   4   4   6   6   6   6   6   6                       
+4   6   6  20  20  20  20  20  20                       
+5   7   7  30  30  30  30  30  30                       
+6   8   8  40  40  40  40  40  40                       
+7   9   9  50  50  50  50  50  50                      
+
+However, I'm not sure if I am doing this correctly or if I will approach any logical errors with this method. I am sort of just improvising as I go and this is what I came up with. I imagine there's a much more elegant and efficient way of doing it. Any help is much appreciated. Thanks!
+</code></pre>
+"
+77435006,Tkinter custom widget columns not filling entire width of frame (inside main window),python|user-interface|tkinter|grid,22870051,Lathem01,https://stackoverflow.com/users/22870051/lathem01,2023-11-07T00:58:51+00:00,https://stackoverflow.com/questions/77435006/tkinter-custom-widget-columns-not-filling-entire-width-of-frame-inside-main-win,CC BY-SA 4.0,"<p>Parameters from a database will be iterated into a custom widget which will be packed into a predefined frame (with certain width, height, and position). The custom widget function can be shown below:</p>
+<pre><code>class customWidget(Frame):
+    def __init__(self, master, firstName, lastName, phoneNumber, email):
+      Frame.__init__(self, master, bd=2, relief='raised', width=911, bg=&quot;#F8F9FB&quot;, borderwidth=0,highlightthickness=0)
+
+      first_name_label = Label(self, text=firstName)
+      last_name_label = Label(self, text=lastName)
+      phone_number_label = Label(self, text=phoneNumber)
+      email_label = Label(self, text=email)
+
+      self.columnconfigure(0, weight=1)
+      self.columnconfigure(1, weight=1)
+      self.columnconfigure(2, weight=1)
+      self.columnconfigure(3, weight=1)
+      
+      first_name_label.grid(row=0, column=0, padx=5, pady=5)
+      last_name_label.grid(row=0, column=1, padx=5, pady=5)
+      phone_number_label.grid(row=0, column=2, padx=5, pady=5)
+      email_label.grid(row=0, column=3, padx=5, pady=5, sticky=&quot;e&quot;)
+
+      self.pack(expand=False, fill=&quot;x&quot;, side=&quot;top&quot;, pady=(5,10))
+</code></pre>
+<p>Sample widgets:</p>
+<pre><code>PersonsFrame = Frame(window, width=911, height=476, bg=&quot;#f8f9fb&quot;)
+PersonsFrame.pack()
+PersonsFrame.place(x=228,y=175)
+
+customWidget(PersonsFrame, &quot;John&quot;, &quot;Cena&quot;, &quot;+99 99 9999 999&quot;, &quot;example@example.com&quot;)
+customWidget(PersonsFrame, &quot;Barack&quot;, &quot;Obama&quot;, &quot;+99 99 9999 999&quot;, &quot;example@example.com&quot;)
+customWidget(PersonsFrame, &quot;Borat&quot;, &quot;Sagdiyev&quot;, &quot;+99 99 9999 999&quot;, &quot;example@example.com&quot;)
+</code></pre>
+<p>The outcome is unexpected, although the column weights have been set. The Persons Frame hosting the custom widgets has a width of 911, but most of the width is not utilized, just as minimally as possible.</p>
+<p><a href=""https://i.sstatic.net/ivGDi.png"" rel=""nofollow noreferrer"">Gone wrong</a>
+The data from database is unaligned as full width is not used. What could be the issue / solution?</p>
+<p>I tried configuring the columns and weights but no luck.</p>
+<pre><code> self.columnconfigure(0, weight=1)
+ self.columnconfigure(1, weight=1)
+ self.columnconfigure(2, weight=1)
+ self.columnconfigure(3, weight=1)
+</code></pre>
+"
