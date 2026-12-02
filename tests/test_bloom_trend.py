@@ -31,5 +31,14 @@ class BloomEraTrendLabelsTest(unittest.TestCase):
     def test_2021_sample_labels_valid(self):
         self._assert_labels_match_questions("2021-11-01_to_2021-11-07_sample", "question_labels_2021.csv")
 
+    def test_2022_sample_labels_valid(self):
+        self._assert_labels_match_questions("2022-11-01_to_2022-11-07_sample", "question_labels_2022.csv")
+
     def test_2023_sample_labels_valid(self):
         self._assert_labels_match_questions("2023-11-01_to_2023-11-07_sample", "question_labels_2023.csv")
+
+    def test_2024_sample_labels_valid(self):
+        self._assert_labels_match_questions("2024-11-01_to_2024-11-07_sample", "question_labels_2024.csv")
+
+    def test_2025_sample_labels_valid(self):
+        self._assert_labels_match_questions("2025-11-01_to_2025-11-07_sample", "question_labels_2025.csv")

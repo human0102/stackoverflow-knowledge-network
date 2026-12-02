@@ -1,0 +1,1976 @@
+question_id,title,tags,user_id,author,author_url,created_utc,url,content_license,body_html
+79806333,How can I update values in a nested JSON file using Python?,python|json|dictionary|data-structures,31241826,JEFFERSON FRANCISCO ABAC LEMUS,https://stackoverflow.com/users/31241826/jefferson-francisco-abac-lemus,2025-11-01T04:44:14+00:00,https://stackoverflow.com/questions/79806333/how-can-i-update-values-in-a-nested-json-file-using-python,,"<p>I have a JSON file with nested objects, and I want to update specific values inside it using Python.
+The structure can vary, but it usually looks something like this:</p>
+<pre class=""lang-json prettyprint-override""><code>{
+  &quot;user&quot;: {
+    &quot;name&quot;: &quot;Jefferson&quot;,
+    &quot;details&quot;: {
+      &quot;age&quot;: 25,
+      &quot;city&quot;: &quot;Guatemala&quot;
+    }
+  },
+  &quot;active&quot;: true
+}
+</code></pre>
+<p>I want to change the &quot;city&quot; value to &quot;Antigua&quot; and save the updated JSON back to the same file.</p>
+<p>I tried this code:</p>
+<pre><code>import json
+
+with open('data.json', 'r') as f:
+    data = json.load(f)
+
+data['user']['details']['city'] = 'Antigua'
+
+with open('data.json', 'w') as f:
+    json.dump(data, f, indent=4)
+</code></pre>
+<p>It works, but I’d like to know if there’s a more dynamic way to update values when I don’t know exactly how deep the key is nested (for example, when &quot;city&quot; could appear in multiple places).</p>
+<p>What’s the best way in Python to search for a key in a nested JSON and update its value dynamically?</p>
+"
+79806406,How to handle aiokafka getmany() exceptions in case of stopped kafka,python|apache-kafka|aiokafka,13392257,mascai,https://stackoverflow.com/users/13392257/mascai,2025-11-01T08:14:29+00:00,https://stackoverflow.com/questions/79806406/how-to-handle-aiokafka-getmany-exceptions-in-case-of-stopped-kafka,CC BY-SA 4.0,"<p>I am runnging aiokafka consumer in fastAPI app
+In the main file I am starting the consumer</p>
+<pre><code>from aiokafka import AIOKafkaConsumer
+
+def create_application() -&gt; FastAPI:
+    ...
+    return FastAPI()
+
+app = create_application()
+consumer = create_consumer()
+
+
+@app.on_event(&quot;startup&quot;)
+async def startup_event():
+    &quot;&quot;&quot;Start up event for FastAPI application.&quot;&quot;&quot;
+    global_items[&quot;logger&quot;].info(&quot;Starting up...&quot;)
+    await consumer.start()
+
+    asyncio.gather(
+        consume(),
+        # some other tasks 
+        return_exceptions=True
+    )
+
+async def consume(db: Session = next(get_db())):
+    &quot;&quot;&quot;Consume and process messages from Kafka.&quot;&quot;&quot;
+    
+    while True:
+        try:
+            print(&quot;Try consume&quot;)
+            data = await consumer.getmany(timeout_ms=10000)
+            for tp, msgs in data.items():
+                if msgs:
+                    for msg in msgs:
+                        await process_message(msg, db)
+                    await consumer.commit({tp: msgs[-1].offset+1})
+        except Exception as e:
+            # printing ERROR LOG
+            
+        finally:
+            await asyncio.sleep(settings.common.consumer_pause_sec)
+</code></pre>
+<p>I want to print ERROR if kafka was stopped</p>
+<p>My actions</p>
+<ol>
+<li>Turn on Kafka and fastAPI application - see valid logs</li>
+<li>Trun off Kafka (via docker stop </li>
+</ol>
+<p>Current result after the actions - I see logs &quot;Try consume&quot;
+Expected result - I want to see Error log (in the exception handler)</p>
+"
+79806408,BPTK-Py: base ** variable_exponent in equation returns 1.0; np.power/np.log not supported on Converter,python|numpy|debugging|simulation|pow,31794921,Teguh Juang Sinaga,https://stackoverflow.com/users/31794921/teguh-juang-sinaga,2025-11-01T08:18:48+00:00,https://stackoverflow.com/questions/79806408/bptk-py-base-variable-exponent-in-equation-returns-1-0-np-power-np-log-not,CC BY-SA 4.0,"<p>I’m building a simulation in BPTK-Py and need a power with a variable exponent inside a node equation:</p>
+<pre><code>Resale_Value_DM1.equation = 1 - Depreciation_DM
+Resale_Value_DM2.equation = Resale_Value_DM1 ** Average_Expected_Years_Kept_DM
+Resale_Value_DM3.equation = Resale_Value_DM2 * DM_Price
+</code></pre>
+<p>In a plain notebook, 0.9292 ** 6 == 0.6436580523, but inside the model Resale_Value_DM2 becomes 1.0 and Resale_Value_DM3 == DM_Price, as if the exponent were 0.</p>
+<p>I tried:</p>
+<pre><code>Resale_Value_DM2.equation = np.power(1 - Depreciation_DM, Average_Expected_Years_Kept_DM)
+from numpy import log as ln, exp
+Resale_Value_DM2.equation = exp(ln(Resale_Value_DM1) * Average_Expected_Years_Kept_DM)
+</code></pre>
+<p>but got:</p>
+<blockquote>
+<p>TypeError: loop of ufunc does not support argument 0 of type Converter
+which has no callable log method</p>
+</blockquote>
+<p>It looks like BPTK’s Converter objects don’t support NumPy ufuncs and variable exponents fall back to 0.
+Question: Is there a supported way to compute a ** b where b is a model variable in BPTK-Py equations? If not, what’s the recommended workaround (piecewise constant exponents, or compute in pandas and feed back)? Any example would be appreciated.</p>
+<p>Minimal numbers: Depreciation_DM=0.0708, Average_Expected_Years_Kept_DM=6, DM_Price=42_000_000. Expected (1-0.0708)**6 ≈ 0.643658, not 1.0.</p>
+"
+79806527,how to check if pid has rolled over?,python|linux|pid,9072753,KamilCuk,https://stackoverflow.com/users/9072753/kamilcuk,2025-11-01T12:33:57+00:00,https://stackoverflow.com/questions/79806527/how-to-check-if-pid-has-rolled-over,CC BY-SA 4.0,"<p>I am writing a program that will periodically scan all processes on a machine. I want to cache as much as possible to avoid any system load.</p>
+<p>I can list all available pids on a machine with <code>ls /proc/[0-9]*</code> and then iterate over the list. What do I use as the key of the cache to protect against pid number re-use?</p>
+<p>In other words, consider the following python code, that opens two pid directories in some different points in time. What is needed to compare the directories to check if they refer to the same process?</p>
+<pre><code>pid_dir_fd1 = os.open(&quot;/proc/123&quot;, os.O_RDONLY)
+time.sleep(1)
+pid_dir_fd2 = os.open(&quot;/proc/123&quot;, os.O_RDONLY)
+print(are_pid_dirs_equal(pid_dir_fd1, pid_dir_fd2))
+</code></pre>
+<p>I can't use <code>pidfd</code> as I want to access <code>/proc/&lt;pid&gt;/{cmdline,exe,stat,status}</code> files to collect information about processes. Or I can? I do not know how is it possible to connect <code>pidfd</code> with the <code>/proc/&lt;pid&gt;/files</code>.</p>
+<p>My current idea is to compare the starttime field of stat file of processe:</p>
+<pre><code>def read_text(file: str, dir_fd: int):
+   with os.open(file, dir_fd=dir_fd) as f:
+       return f.read()
+def stat_field(statstr: str, idx: int):
+    return int(statstr.split(&quot;)&quot;)[-1].split()[idx - 3])
+
+pid_dir_fd1 = os.open(&quot;/proc/123&quot;, os.O_RDONLY)
+starttime1 = stat_field(read_text(&quot;stat&quot;, pid_dir_fd1), 22)
+time.sleep(1)
+pid_dir_fd2 = os.open(&quot;/proc/123&quot;, os.O_RDONLY)
+starttime2 = stat_field(read_text(&quot;stat&quot;, pid_dir_fd2), 22)
+if create_time1 == create_time2:
+  print(&quot;both directories are equal&quot;)
+else:
+  print(&quot;pid_dir_fd1 died in the meantime&quot;)
+</code></pre>
+<p>Is there something better?</p>
+"
+79806536,"""RuntimeError: PdhAddEnglishCounterW failed"" in python psutil module",python|python-3.x|windows|windows-7|psutil,4108542,Artem,https://stackoverflow.com/users/4108542/artem,2025-11-01T13:03:34+00:00,https://stackoverflow.com/questions/79806536/runtimeerror-pdhaddenglishcounterw-failed-in-python-psutil-module,CC BY-SA 4.0,"<p>I try to get free memory and swap amounts on Windows 7 64bit machine with psutil python module. Virtual memory info works normally, but getting swap information failed:</p>
+<pre><code>Python 3.8.6 (tags/v3.8.6:db45529, Sep 23 2020, 15:52:53) [MSC v.1927 64 bit (AMD64)] on win32
+Type &quot;help&quot;, &quot;copyright&quot;, &quot;credits&quot; or &quot;license()&quot; for more information.
+&gt;&gt;&gt; import psutil
+&gt;&gt;&gt; psutil.virtual_memory()
+svmem(total=8379674624, available=3433517056, percent=59.0, used=4946157568, free=3433517056)
+&gt;&gt;&gt; psutil.swap_memory()
+Traceback (most recent call last):
+  File &quot;&lt;pyshell#2&gt;&quot;, line 1, in &lt;module&gt;
+    psutil.swap_memory()
+  File &quot;C:\Users\Artem\AppData\Local\Programs\Python\Python38\lib\site-packages\psutil\__init__.py&quot;, line 2051, in swap_memory
+    return _psplatform.swap_memory()
+  File &quot;C:\Users\Artem\AppData\Local\Programs\Python\Python38\lib\site-packages\psutil\_pswindows.py&quot;, line 243, in swap_memory
+    percentswap = cext.swap_percent()
+RuntimeError: PdhAddEnglishCounterW failed. Performance counters may be disabled.
+&gt;&gt;&gt; 
+</code></pre>
+<p>Module version:</p>
+<pre><code>C:\Users\Artem\Documents&gt;pip list
+Package    Version
+---------- -------
+pip        25.0.1
+psutil     7.1.2
+setuptools 49.2.1
+</code></pre>
+"
+79806539,Identifying an event from a big Python list efficiently,python,14566295,Brian Smith,https://stackoverflow.com/users/14566295/brian-smith,2025-11-01T13:14:37+00:00,https://stackoverflow.com/questions/79806539/identifying-an-event-from-a-big-python-list-efficiently,,"<p>I have a Python list containing integers. The definition of my event:</p>
+<blockquote>
+<p>Look at each element of the list and check if that element is greater than a specified number, say S. If before that element, there is a zero, then the Event is recorded. That zero may not be immediately before, however after occurrence of similar past event.</p>
+</blockquote>
+<p>I have this list for <code>S = 6</code>:</p>
+<pre><code>List = [3, 5, 6, 0, 2, 5, 6, 8, 3, 0, 7]
+</code></pre>
+<p>There are 2 such events at indices 7 and 10. What is an efficient method to achieve this? A <code>for</code> loop for a large list may not be efficient.</p>
+"
+79806540,Error message when scraping website via selenium,python|selenium-webdriver|selenium-chromedriver,,user20308305,,2025-11-01T13:20:01+00:00,https://stackoverflow.com/questions/79806540/error-message-when-scraping-website-via-selenium,CC BY-SA 4.0,"<p>The Python code:</p>
+<pre class=""lang-py prettyprint-override""><code>from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.support.ui import Select
+import pandas as pd
+import time
+
+# define the website to scrape and path where the chromedriver is located
+website = 'https://www.adamchoi.co.uk/overs/detailed'
+path = 'C:/users/Administrator/Downloads/chromedriver-win64/chromedriver.exe'  # write your path here
+service = Service(executable_path=path)  # selenium 4
+driver = webdriver.Chrome(service=service)  # define 'driver' variable
+# open Google Chrome with chromedriver
+driver.get(website)
+
+# locate and click on a button
+all_matches_button = driver.find_element(by='xpath', value='//label[@analytics-event=&quot;All matches&quot;]')
+all_matches_button.click()
+
+# select elements in the table
+matches = driver.find_elements(by='xpath', value='//tr')
+
+# storage data in lists
+date = []
+home_team = []
+score = []
+away_team = []
+
+# looping through the matches list
+for match in matches:
+    date.append(match.find_element(by='xpath', value='./td[1]').text)
+    home = match.find_element(by='xpath', value='./td[2]').text
+    home_team.append(home)
+    print(home)
+    score.append(match.find_element(by='xpath', value='./td[3]').text)
+    away_team.append(match.find_element(by='xpath', value='./td[4]').text)
+# quit drive we opened at the beginning
+driver.quit()
+
+# Create Dataframe in Pandas and export to CSV (Excel)
+df = pd.DataFrame({'date': date, 'home_team': home_team, 'score': score, 'away_team': away_team})
+df.to_csv('football_data.csv', index=False)
+print(df)
+</code></pre>
+<p>How can I solve the following error message by modifying the above Python code?</p>
+<pre class=""lang-none prettyprint-override""><code>Traceback (most recent call last):
+  File &quot;C:\Users\Administrator\PycharmProjects\WebScraping\1.selenium4-adamchoi.py&quot;, line 31, in &lt;module&gt;
+    home = match.find_element(by='xpath', value='./td[2]').text
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\Administrator\PycharmProjects\WebScraping\.venv\Lib\site-packages\selenium\webdriver\remote\webelement.py&quot;, line 601, in find_element
+    return self._execute(Command.FIND_CHILD_ELEMENT, {&quot;using&quot;: by, &quot;value&quot;: value})[&quot;value&quot;]
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\Administrator\PycharmProjects\WebScraping\.venv\Lib\site-packages\selenium\webdriver\remote\webelement.py&quot;, line 572, in _execute
+    return self._parent.execute(command, params)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\Administrator\PycharmProjects\WebScraping\.venv\Lib\site-packages\selenium\webdriver\remote\webdriver.py&quot;, line 458, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File &quot;C:\Users\Administrator\PycharmProjects\WebScraping\.venv\Lib\site-packages\selenium\webdriver\remote\errorhandler.py&quot;, line 233, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {&quot;method&quot;:&quot;xpath&quot;,&quot;selector&quot;:&quot;./td[2]&quot;}
+  (Session info: chrome=142.0.7444.60); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+    0x7ff6a9617a35
+    0x7ff6a9617a90
+    0x7ff6a93916ad
+    0x7ff6a93ea13e
+    0x7ff6a93ea44c
+    0x7ff6a93dcc9c
+    0x7ff6a93dcb56
+    0x7ff6a943b8fb
+    0x7ff6a93db068
+    0x7ff6a93dbe93
+    0x7ff6a98d29d0
+    0x7ff6a98cce50
+    0x7ff6a98ecc45
+    0x7ff6a96330ce
+    0x7ff6a963adbf
+    0x7ff6a9620c14
+    0x7ff6a9620dcf
+    0x7ff6a9606828
+    0x7ffb0b847bd4
+    0x7ffb0c6eced1
+
+
+Process finished with exit code 1
+</code></pre>
+"
+79806886,Writing an addOrUpdate method that can update some parameters but leave others as-is,python|arguments,3577105,Tom Grundy,https://stackoverflow.com/users/3577105/tom-grundy,2025-11-02T00:14:26+00:00,https://stackoverflow.com/questions/79806886/writing-an-addorupdate-method-that-can-update-some-parameters-but-leave-others-a,CC BY-SA 4.0,"<p>I'd like to write one function that either creates a new instance of a certain feature type, or modifies only the specified parameters of an existing instance (and leaves the other parameters as-is).</p>
+<p>I also need to specify default values for the parameters of a new instance.</p>
+<p>Here's an example that illustrates the problem:</p>
+<pre><code>class Feature:
+    def __init__(self,
+            title='DefaultTitle',
+            number=-1):
+        self.title=title
+        self.number=number
+
+def addOrUpdateFeature(
+            existingFeature=None,
+            title='NewTitle',
+            number=0):
+    if existingFeature:
+        existingFeature.title=title
+        existingFeature.number=number
+        return True
+    else:
+        return Feature(title=title,number=number)
+
+# part 1: create a new feature with title='featureA' and number=1
+
+a=addOrUpdateFeature(title='featureA',number=1)
+
+print(f'part 1: title={a.title}  number={a.number}')
+
+# part 2: modify that feature's number, but leave its title as-is
+#  ** the problem: with this code, title is overwritten as well
+
+addOrUpdateFeature(existingFeature=a,number=2)
+
+print(f'part 2: title={a.title}  number={a.number}')
+</code></pre>
+<p>Running the script:</p>
+<pre><code>PS C:\Users\caver\Documents\GitHub&gt; python argsTest.py
+part 1: title=featureA  number=1
+part 2: title=NewTitle  number=2
+</code></pre>
+<p>One option is to look at what arguments are specified in the call to <code>addOrUpdateFeature</code>, as in <a href=""https://stackoverflow.com/questions/79806767"">Getting the list of arguments passed into the current function, while allowing keyword argument default values</a>.  That seems workable, and is a nice lightweight option for the calling code (to update an instance, only specify the kwargs you want to change), but is not the cleanest, in part because the function signature is reduced to using <code>**kwargs</code>.</p>
+"
+79806945,Jupyter notebook refusing to recognize matplotlib installation,python|matplotlib|installation|jupyter,14122775,therickster,https://stackoverflow.com/users/14122775/therickster,2025-11-02T05:37:49+00:00,https://stackoverflow.com/questions/79806945/jupyter-notebook-refusing-to-recognize-matplotlib-installation,CC BY-SA 4.0,"<p>I am running a Jupyter notebook and I had to manually install using pip Matplotlib 3.10.7 because it wasn't recognized on my Anaconda. Now when I try to get it in Jupyter I get this error:</p>
+<pre><code>ModuleNotFoundError: No module named '~atplotplib'
+</code></pre>
+<p>I tried following the instructions here:
+<a href=""https://stackoverflow.com/questions/56973015/pip-how-to-remove-incorrectly-installed-package-with-a-leading-dash-pkgname"">pip how to remove incorrectly installed package with a leading dash: &quot;-pkgname&quot;</a></p>
+<p>and successfully removed the ~atplotlib package, but now I get this message:</p>
+<pre><code>Requirement already satisfied: matplotlib in c:\users\User\anaconda3\lib\site-packages (3.10.7)
+Requirement already satisfied: contourpy&gt;=1.0.1 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (1.2.0)
+Requirement already satisfied: cycler&gt;=0.10 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (0.11.0)
+Requirement already satisfied: fonttools&gt;=4.22.0 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (4.51.0)
+Requirement already satisfied: kiwisolver&gt;=1.3.1 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (1.4.4)
+Requirement already satisfied: numpy&gt;=1.23 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (1.26.4)
+Requirement already satisfied: packaging&gt;=20.0 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (24.1)
+Requirement already satisfied: pillow&gt;=8 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (10.4.0)
+Requirement already satisfied: pyparsing&gt;=3 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (3.1.2)
+Requirement already satisfied: python-dateutil&gt;=2.7 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (2.9.0.post0)
+Requirement already satisfied: six&gt;=1.5 in c:\users\User\anaconda3\lib\site-packages (from python-dateutil&gt;=2.7-&gt;matplotlib) (1.16.0)
+Note: you may need to restart the kernel to use updated packages.
+
+---------------------------------------------------------------------------
+ModuleNotFoundError                       Traceback (most recent call last)
+Cell In[449], line 16
+     11 # Source: must install
+     12 # python -mpip install -U pip
+     13 # python -mpip install -U matplotlib
+     14 # https://askubuntu.com/questions/427708/matplotlib-error-no-module-named-matplotlib-even-though-it-is-installed
+     15 get_ipython().run_line_magic('pip', 'install matplotlib')
+---&gt; 16 import matplotplib.pyplot as plt
+     17 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+     18 from sklearn.model_selection import train_test_split
+
+ModuleNotFoundError: No module named 'matplotplib'
+</code></pre>
+<p>even though I explicitly installed it in the Anaconda shell:</p>
+<pre class=""lang-none prettyprint-override""><code>Requirement already satisfied: six&gt;=1.5 in c:\users\User\anaconda3\lib\site-packages (from python-dateutil&gt;=2.7-&gt;matplotlib) (1.16.0)
+Using cached matplotlib-3.10.7-cp312-cp312-win_amd64.whl (8.1 MB)
+WARNING: Ignoring invalid distribution ~atplotlib (C:\Users\User\anaconda3\Lib\site-packages)
+Installing collected packages: matplotlib
+WARNING: Ignoring invalid distribution ~atplotlib (C:\Users\User\anaconda3\Lib\site-packages)
+Successfully installed matplotlib-3.10.7
+
+(base) C:\Users\User&gt;ls
+'ls' is not recognized as an internal or external command,
+operable program or batch file.
+
+(base) C:\Users\User&gt;pip install matplotlib
+Requirement already satisfied: matplotlib in c:\users\User\anaconda3\lib\site-packages (3.10.7)
+Requirement already satisfied: contourpy&gt;=1.0.1 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (1.2.0)
+Requirement already satisfied: cycler&gt;=0.10 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (0.11.0)
+Requirement already satisfied: fonttools&gt;=4.22.0 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (4.51.0)
+Requirement already satisfied: kiwisolver&gt;=1.3.1 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (1.4.4)
+Requirement already satisfied: numpy&gt;=1.23 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (1.26.4)
+Requirement already satisfied: packaging&gt;=20.0 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (24.1)
+Requirement already satisfied: pillow&gt;=8 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (10.4.0)
+Requirement already satisfied: pyparsing&gt;=3 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (3.1.2)
+Requirement already satisfied: python-dateutil&gt;=2.7 in c:\users\User\anaconda3\lib\site-packages (from matplotlib) (2.9.0.post0)
+Requirement already satisfied: six&gt;=1.5 in c:\users\User\anaconda3\lib\site-packages (from python-dateutil&gt;=2.7-&gt;matplotlib) (1.16.0)
+
+(base) C:\Users\User&gt;
+</code></pre>
+"
+79806989,Implementing a LoRA wrapper for Conv2D in Tensorflow,python|tensorflow|keras|fine-tuning,31799231,Mateus Carmo,https://stackoverflow.com/users/31799231/mateus-carmo,2025-11-02T07:29:41+00:00,https://stackoverflow.com/questions/79806989/implementing-a-lora-wrapper-for-conv2d-in-tensorflow,CC BY-SA 4.0,"<p>I have recently been trying to port a <a href=""https://github.com/alexyyds2024/lora-C/tree/main"" rel=""nofollow noreferrer"">LoRA for CNN</a> method originally implemented in PyTorch to TensorFlow, but my implementation did not work well, and I require assistance in making it work.</p>
+<p>My code can be found <a href=""https://gist.github.com/Mateus-Carmo31/ce9096f75c728d0777af951272a35979"" rel=""nofollow noreferrer"">here</a> (it is relatively extensive so I put it in a gist). In short, the LoRA method I implemented works similarly to the one already implemented in Conv layers in TF, but I wanted to allow for the LoRA to be enabled or disabled. I implemented a LoRAConv2D layer, which wrapped around a normal Conv2D layer and added a pair of matrices, A and B, as weights to be used in the LoRA:</p>
+<pre class=""lang-py prettyprint-override""><code>def build():
+    ...
+    self.lora_A: tf.Variable = self.add_weight(
+        name=&quot;LoRA_matA&quot;,
+        shape=lora_A_shape,
+        initializer=keras.initializers.HeUniform(),
+        trainable=self.lora_enabled,
+    )
+
+    self.lora_B: tf.Variable = self.add_weight(
+        name=&quot;LoRA_matB&quot;,
+        shape=lora_B_shape,
+        initializer=keras.initializers.Zeros(),
+        trainable=self.lora_enabled,
+    )
+
+</code></pre>
+<p>Then, these matrices would be used in the forward execution of the layer, depending on whether the LoRA usage was enabled:</p>
+<pre class=""lang-py prettyprint-override""><code>def call(self, inputs):
+    if self.merged or not self.lora_enabled:
+        return self.__original_layer(inputs)
+
+    delta_W = tf.matmul(self.lora_B, self.lora_A)
+    delta_W = tf.reshape(delta_W, self.kernel_shape)
+
+    outputs = tf.nn.conv2d(
+        inputs,
+        self.__original_layer.kernel + self.scaling * delta_W,
+        strides=self.__original_layer.strides,
+        padding=self.__original_layer.padding.upper(),
+    )
+
+    if self.__original_layer.use_bias:
+        outputs = tf.nn.bias_add(outputs, self.__original_layer.bias)
+
+    if self.__original_layer.activation is not None:
+        outputs = self.__original_layer.activation(outputs)
+
+    return outputs
+
+</code></pre>
+<p>I also implemented functions to set the appropriate <code>trainable</code> attribute on the matrices and on <code>__original_layer.kernel</code>, to control what exactly should be trained depending on whether the LoRA is being used or not.</p>
+<p>Unfortunately, this implementation didn't work exactly. Everything is relatively sound, but, when performing a test run using a sample model (the <code>test_lora_conv2d</code> function in the gist), I get the following warning:</p>
+<pre><code>UserWarning: Gradients do not exist for variables ['lo_ra_conv2d/LoRA_matA', 'lo_ra_conv2d/LoRA_matB', 'lo_ra_conv2d_1/LoRA_matA', 'lo_ra_conv2d_1/LoRA_matB'] when minimizing the loss. If using `model.compile()`, did you forget to provide a `loss` argument?
+</code></pre>
+<p>Further inspection showed me that, when I create and build a model with <code>LoRAConv2D</code> layers that have <code>self.lora_enabled</code> set to False, the matrices don't receive gradients when calling <code>model.fit()</code>, even if I enabled the LoRA and compile the model prior to the function call. Shouldn't setting the variables to trainable and then recompiling the model allow them to receive gradients and be handled by the optimizer? Am I doing something incorrectly here?</p>
+"
+79806992,Is it a good practice to import libraries inside function bodies?,python|import|best-practices,827927,Erel Segal-Halevi,https://stackoverflow.com/users/827927/erel-segal-halevi,2025-11-02T07:41:08+00:00,https://stackoverflow.com/questions/79806992/is-it-a-good-practice-to-import-libraries-inside-function-bodies,CC BY-SA 4.0,"<p>In Python, it is common to import all libraries required by a certain file, in the beginning of the file. But this has a disadvantage: if my file contains several different functions, and only one of them needs a certain library, then those who do not need this function will still have to install the library. For example:</p>
+<pre><code>import numpy
+
+def func1: # does not use numpy
+   ...
+
+def func2: # does not use numpy
+   ...
+
+def func3: # uses numpy
+   ...
+</code></pre>
+<p>Only func3 uses numpy, but all users of the file will have to install it.</p>
+<p>Instead, I can import the library only within the function that uses it:</p>
+<pre><code>def func1: # does not use numpy
+   ...
+
+def func2: # does not use numpy
+   ...
+
+def func3: # uses numpy
+   import numpy
+   ...
+</code></pre>
+<p>Then, only users who need func3 will have to install numpy.</p>
+<p>Are there any drawbacks to this idea?</p>
+"
+79807201,There is a problem with the SymPy trigsimp function when it is used to simplify an expression involving sums of products of trigonometric functions,python|sympy,914641,Klaus Rohe,https://stackoverflow.com/users/914641/klaus-rohe,2025-11-02T14:46:19+00:00,https://stackoverflow.com/questions/79807201/there-is-a-problem-with-the-sympy-trigsimp-function-when-it-is-used-to-simplify,CC BY-SA 4.0,"<p>Using SymPy, I try to verify that the discriminant -a<em>c + b^2 of the quadratic a</em>x^2+ b<em>x</em>y + cy^2  form is invariant under rotations. To achieve this, I wrote the following Python script:</p>
+<pre class=""lang-py prettyprint-override""><code>import sympy as sp
+
+# Define the variables and parameters
+x, y, theta = sp.symbols('x y theta', real=True)
+a, b, c = sp.symbols('a b c', real=True)
+
+# Original quadratic form
+Q_original = a*x**2 + 2*b*x*y + c*y**2
+
+# Rotation matrix
+x_rot = x*sp.cos(theta) - y*sp.sin(theta)
+y_rot = x*sp.sin(theta) + y*sp.cos(theta)
+
+# Substitute the rotated coordinates into the original quadratic form
+Q_rotated = Q_original.subs({x: x_rot, y: y_rot})
+
+# Expand the rotated quadratic form
+Q_rotated_expanded = sp.expand(Q_rotated)
+
+# Collect terms to identify the new coefficients
+Q_rotated_collected = sp.collect(Q_rotated_expanded, [x**2, x*y, y**2])
+
+# Extract the new coefficients
+a_rot = Q_rotated_collected.coeff(x**2, 1)
+b_rot = Q_rotated_collected.coeff(x*y, 1) / 2  # because the form is 2*b*x*y
+c_rot = Q_rotated_collected.coeff(y**2, 1)
+
+# Compute the discriminant for the original and rotated forms
+discriminant_original = b**2 - a*c
+discriminant_rotated = b_rot**2 - a_rot*c_rot
+print(f&quot;discriminant_rotated: {discriminant_rotated}\n&quot;)
+
+# trigsimp the rotated discriminant
+discriminant_rotated_simplified = sp.trigsimp(discriminant_rotated)
+print(f&quot;discriminant_rotated_simplified: {discriminant_rotated_simplified}\n&quot;)
+
+# Check if the discriminants are equal
+are_equal = sp.trigsimp(discriminant_original - discriminant_rotated_simplified) == 0
+print(f&quot;are_equal: {are_equal}&quot;)
+</code></pre>
+<p>The variable <strong>discriminant_rotated_simplified</strong> is evaluated to</p>
+<pre><code>(-a*c + b**2)*cos(theta)**4 
+</code></pre>
+<p>but it
+should evaluate to</p>
+<pre><code>-a*c + b**2.
+</code></pre>
+<p>What am I doing wrong? Any help would be much appreciated!
+Kind regards,
+Klaus</p>
+"
+79807233,Python - Should VTK be mocked in unit tests?,python|unit-testing|mocking|vtk|best-practices,21620394,xblz,https://stackoverflow.com/users/21620394/xblz,2025-11-02T15:58:19+00:00,https://stackoverflow.com/questions/79807233/python-should-vtk-be-mocked-in-unit-tests,CC BY-SA 4.0,"<p>I am part of a team that is developing a general-purpose, Python-based 3D mesh viewer using the VTK (Python) library.</p>
+<p>Read about VTK here: <a href=""https://docs.vtk.org/en/latest/getting_started"" rel=""nofollow noreferrer"">https://docs.vtk.org/en/latest/getting_started</a></p>
+<p>Our Python viewer application &quot;wraps&quot; the VTK library internally. From the perspective of a user of our viewer application, they will never directly interact with VTK. For example, if the user wants to load a mesh into the viewer, they would call <code>viewer.add_dataset(file_path)</code>, which internally would call all the necessary VTK methods to visualize the mesh. The wrapper layer's primary responsibility is to orchestrate the calls to a running VTK scene, without directly exposing VTK to the user.</p>
+<p>We are currently writing unit tests for our viewer application, and there is a question of whether the VTK library should be mocked for the unit tests. Here is the thinking behind each option:</p>
+<p><strong>Option 1</strong>: The VTK library <em>should not</em> be mocked, i.e. the actual VTK library should be used in the unit tests to ensure the wrapper's public interface does not misuse VTK. If VTK is mocked, then we have no way of knowing if the implementation of our wrapper is correct in our individual unit tests. The mock we are using for VTK never throws errors, so it's essentially a blank check to do anything VTK-related in our unit tests, which isn't helpful.</p>
+<p><strong>Option 2</strong>: The VTK library <em>should</em> be mocked, since it is a 3rd-party library and could interfere with the ability to pinpoint issues with non-VTK code. If VTK is not mocked, we wouldn't be properly isolating the wrapper layer in our tests. VTK isn't mocked in the integration tests, so we can see if our wrapper implementation is correct in those tests.</p>
+<p>So my question is, should VTK be mocked in our unit tests?</p>
+"
+79807259,Implementing TTL-based in-memory cache for macOS activity tracking,python|python-3.x|caching|best-practices,1647971,Rustem K,https://stackoverflow.com/users/1647971/rustem-k,2025-11-02T16:53:43+00:00,https://stackoverflow.com/questions/79807259/implementing-ttl-based-in-memory-cache-for-macos-activity-tracking,CC BY-SA 4.0,"<p>I'm building a local-first macOS productivity tracker that reads from the system's KnowledgeC database to analyze focus time and context switches. Since querying this SQLite database can be expensive for aggregations, I implemented a simple in-memory cache with TTL.</p>
+<p><strong>Context:</strong> The application serves a web dashboard showing daily/weekly metrics, and users might refresh frequently. The data doesn't need to be real-time (1-2 minute staleness is acceptable).</p>
+<p>Here's my in-memory only cache implementation:</p>
+<pre><code>&quot;&quot;&quot;Simple in-memory cache with TTL.&quot;&quot;&quot;
+
+import time
+from dataclasses import dataclass
+from typing import Any
+
+
+@dataclass
+class CacheEntry:
+    &quot;&quot;&quot;Cache entry with expiration.&quot;&quot;&quot;
+
+    value: Any
+    expires_at: float
+
+
+class InMemoryCache:
+    &quot;&quot;&quot;Simple in-memory cache with TTL expiration.&quot;&quot;&quot;
+
+    def __init__(self, ttl_seconds: int = 60) -&gt; None:
+        self.ttl_seconds = ttl_seconds
+        self._cache: dict[str, CacheEntry] = {}
+
+    def get(self, key: str) -&gt; Any | None:
+        &quot;&quot;&quot;Get value from cache if not expired.&quot;&quot;&quot;
+        entry = self._cache.get(key)
+        if entry is None:
+            return None
+
+        if time.time() &gt; entry.expires_at:
+            del self._cache[key]
+            return None
+
+        return entry.value
+
+    def set(self, key: str, value: Any) -&gt; None:
+        &quot;&quot;&quot;Set value in cache with TTL.&quot;&quot;&quot;
+        expires_at = time.time() + self.ttl_seconds
+        self._cache[key] = CacheEntry(value=value, expires_at=expires_at)
+
+    def clear(self) -&gt; None:
+        &quot;&quot;&quot;Clear all cache entries.&quot;&quot;&quot;
+        self._cache.clear()
+</code></pre>
+<p><strong>My specific concerns:</strong></p>
+<ol>
+<li>Is using a dict with manual TTL checking too simplistic? Should I use <code>cachetools</code> or similar?</li>
+<li>Should I add L-2 cache at file dir level?</li>
+<li>Thread safety - the FastAPI app is async, but the cache operations aren't locked</li>
+<li>Memory management - there's no max size limit, just TTL-based eviction</li>
+</ol>
+<p>The full project is available <a href=""https://github.com/Rustem/sense"" rel=""nofollow noreferrer"">here</a> if more context is needed, but I'm primarily interested in feedback on this caching approach.</p>
+<p><strong>Current behavior:</strong></p>
+<ul>
+<li>Cache hits reduce query time from ~50ms to &lt;1ms</li>
+<li>TTL of 60 seconds works well for my use case</li>
+<li>No observed memory issues with daily/weekly queries only</li>
+</ul>
+"
+79807460,Rename temporary file after closing its file descriptor in Python,python|atomic|temporary-files|pathlib,17767452,os_user,https://stackoverflow.com/users/17767452/os-user,2025-11-03T00:56:58+00:00,https://stackoverflow.com/questions/79807460/rename-temporary-file-after-closing-its-file-descriptor-in-python,CC BY-SA 4.0,"<p>I want to atomically write files in Python. <a href=""https://docs.python.org/3/library/pathlib.html"" rel=""nofollow noreferrer""><code>pathlib</code></a> and <a href=""https://docs.python.org/3/library/tempfile.html"" rel=""nofollow noreferrer""><code>tempfile</code></a> should be used.</p>
+<p>I have</p>
+<pre class=""lang-py prettyprint-override""><code>import os
+from pathlib import Path
+import tempfile
+
+
+def atomic_write(f: Path, data: bytes) -&gt; None:
+    with tempfile.NamedTemporaryFile(dir=f.parent, delete=False) as fp:
+        fp.write(data)
+        fp.flush()
+        os.fsync(fp.fileno())
+    Path(fp.name).replace(f)
+</code></pre>
+<p>which works.</p>
+<p>Is <code>fp</code> reliably acessible after the <code>with</code> statement or am I getting lucky by accessing it just before it is destroyed?</p>
+"
+79807535,Awswrangler: Parquet read into multiple of expected space,python|pandas|amazon-s3|aws-lambda|parquet,18095258,AngusB,https://stackoverflow.com/users/18095258/angusb,2025-11-03T04:28:43+00:00,https://stackoverflow.com/questions/79807535/awswrangler-parquet-read-into-multiple-of-expected-space,CC BY-SA 4.0,"<p>In a Lambda, I'm using AWS Wrangler to read data out of a date partitioned set of parquets and concatenate them together. I am doing this by calling <code>wr.s3.read_parquet</code> in a loop, compiling the loaded dataframes into a list, and then joining them using <code>pandas.concat</code>. I am basically just doing the below.</p>
+<pre class=""lang-py prettyprint-override""><code># Load the data for each partition, adding date column
+df_list = []
+
+for date_str, key_set in partition_keys.items():
+    for parquet_key in key_set:
+        # Read in the parquet as chunked data.
+        dfs = wr.s3.read_parquet(path=f&quot;s3://{bucket}/{parquet_key}&quot;, chunked=True)
+
+        # Set the date column for each chunk and append to list
+        for df in dfs:
+            df[date_col] = date_str
+            df_list.append(df)
+
+# Concatenate into copy
+concat_df = pd.concat(df_list, ignore_index=True, copy=True)
+</code></pre>
+<p>However, the Lambda keeps failing with an Out-of-Memory error, despite the files only summing to about one gigabyte and the Lambda being provisioned with 10GB of memory.</p>
+<p>When I added some tracking messages into the code, I found that the parquets are taking up far more space as DataFrames than they take up as files in S3. In the screenshots below, I can see that the files are taking up about 60x as much space in memory as they are in S3.</p>
+<p><a href=""https://i.sstatic.net/7oPfb1oe.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/7oPfb1oe.png"" alt=""Parquets as shown in S3"" /></a></p>
+<p><a href=""https://i.sstatic.net/wBNfOpY8.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/wBNfOpY8.png"" alt=""Memory usage logs from Cloudwatch"" /></a></p>
+<p>Does anyone know why this would be happening? Is there a way to stop this problem?</p>
+<p>Thanks for your help.</p>
+"
+79807616,Generate NI AO signals based on value stored in multiple files,python|nidaqmx,25979574,Maxime,https://stackoverflow.com/users/25979574/maxime,2025-11-03T07:50:13+00:00,https://stackoverflow.com/questions/79807616/generate-ni-ao-signals-based-on-value-stored-in-multiple-files,CC BY-SA 4.0,"<p>I'm working on generating <strong>analog output signals</strong> from data stored in one or multiple <strong>.mat files</strong>.</p>
+<p>The current setup works just fine for a single file, but there’s a problem: whenever a new file is loaded, there’s a short pause where no new signal values are sent — basically a gap between files while the data is being read from disk and then another delay for the <code>task.write(data, auto_start=True)</code>.</p>
+<p>What I’d like to achieve is being able to send data continuously while the next chunk of values is being prepared (I read about circular buffers who could be a solution but can't find much on how to use them).</p>
+<p><em>State of things :</em>
+I can load one .mat file, generate the corresponding analog output (AO) signal, and then move on to the next one.
+I’ve read that a circular buffer could solve this by allowing simultaneous read/write access — but I can’t find any concrete examples of how to implement it with AO generation.</p>
+<p><em>My questions :</em>
+How can I add new samples to the AO buffer while it’s still being used to generate the output?
+Is there a standard way (or API function) to handle this, e.g. a streaming / continuous mode or queue mechanism for analog output?
+Any guidance or examples on implementing a circular buffer for continuous AO would be greatly appreciated.</p>
+<p>Thanks for helping</p>
+"
+79807627,TypeError when calculating loan amount in my Python script,python|typeerror,31804726,Idk,https://stackoverflow.com/users/31804726/idk,2025-11-03T07:59:10+00:00,https://stackoverflow.com/questions/79807627/typeerror-when-calculating-loan-amount-in-my-python-script,,"<p>I'm trying to write a python program that will calculate the maximum loan amount based on monthly payment, annual interest rate, and loan duration. Here is my current code :</p>
+<pre><code>
+while check == 1:
+    monthly_payment = float(input(&quot;Enter how much you can pay per month: &quot;))
+    annual_interest = float(input(&quot;Enter the bank's annual interest rate (in %): &quot;))
+    years = input(&quot;Enter how many years you want the loan for: &quot;)
+
+
+    r = annual_interest / 100 / 12
+    n = years * 12  
+    if r == 0:
+        loan_amount = monthly_payment * n
+    else:
+        loan_amount = monthly_payment * (1 - (1 + r) ** -n) / r
+
+    print(&quot;\n-----------------------------&quot;)
+    print(&quot;Maximum loan amount you can get: &quot;+str(round(loan_amount, 2)))
+    print(&quot;-----------------------------&quot;)
+    check = input(&quot;Do you want to do the calculation again? 1 - yes  0 - no:  &quot;)
+</code></pre>
+<p>When I run the code I get the following error :</p>
+<pre><code>Traceback (most recent call last):
+  File &quot;C:\Users\Alex\PyCharmMiscProject\test3.py&quot;, line 13, in &lt;module&gt;
+    loan_amount = monthly_payment * (1 - (1 + r) ** -n) / r
+                                                    ^^
+TypeError: bad operand type for unary -: 'str'
+</code></pre>
+<p>How can I fix this so that the calculation works correctly?</p>
+"
+79807638,Slice a Pandas dataframe at specific index points,python|pandas|dataframe,1867328,Bogaso,https://stackoverflow.com/users/1867328/bogaso,2025-11-03T08:08:27+00:00,https://stackoverflow.com/questions/79807638/slice-a-pandas-dataframe-at-specific-index-points,CC BY-SA 4.0,"<p>I have below Pandas dataframe</p>
+<pre><code>import pandas as pd
+
+data = pd.DataFrame({'x1':range(10, 18),    # Create pandas DataFrame
+                     'x2':['a', 'b', 'b', 'c', 'd', 'a', 'b', 'd'],
+                     'x3':range(27, 19, - 1),
+                     'x4':['x', 'z', 'y', 'y', 'x', 'y', 'z', 'x']})
+</code></pre>
+<p>Now I want to slice this dataframe at index points starting at <code>Pt = [0, 3, 5]</code>, and then put all these sliced dataframe in a list of length 3.</p>
+<p>Is there any method or function to achieve that?</p>
+"
+79807712,Why does the pivoted dataframe contain information about columns that weren't included in the pivot?,python|pandas|dataframe|pivot,16446061,VictorS,https://stackoverflow.com/users/16446061/victors,2025-11-03T09:55:14+00:00,https://stackoverflow.com/questions/79807712/why-does-the-pivoted-dataframe-contain-information-about-columns-that-werent-in,,"<p>There is a dataframe with a multiindex columns:</p>
+<pre class=""lang-py prettyprint-override""><code>import pandas as pd
+
+df = pd.DataFrame({
+    &quot;A&quot;: [&quot;foo&quot;, &quot;foo&quot;, &quot;bar&quot;, &quot;bar&quot;],
+    &quot;B&quot;: [&quot;small&quot;, &quot;large&quot;, &quot;large&quot;, &quot;small&quot;],
+    &quot;C&quot;: [1, 2, 2, 7],
+    &quot;D&quot;: [2, 4, 5, 9]
+})
+
+df.columns = pd.MultiIndex.from_product(
+    [['level_0'], df.columns],
+    names=[&quot;first&quot;, &quot;second&quot;]) 
+
+print(df)
+</code></pre>
+<pre><code>first  level_0             
+second       A      B  C  D
+0          foo  small  1  2
+1          foo  large  2  4
+2          bar  large  2  5
+3          bar  small  7  9
+</code></pre>
+<p>A pivot action is performed on the dataframe:</p>
+<pre class=""lang-py prettyprint-override""><code>table = pd.pivot_table(
+    df,
+    values=[('level_0', 'C')],
+    index=[('level_0', 'A')],
+    columns=[('level_0', 'B')]
+)
+print(table)
+</code></pre>
+<pre><code>first            level_0      
+second                 C      
+('level_0', 'B')   large small
+(level_0, A)                  
+bar                  2.0   7.0
+foo                  2.0   1.0
+</code></pre>
+<p>The output  contains information about non-existent columns:</p>
+<pre class=""lang-py prettyprint-override""><code>print(table.columns.levels)  
+# [['level_0'], ['A', 'B', 'C', 'D'], ['large', 'small']]
+</code></pre>
+<p>Column <strong>D</strong> does not exist in the dataframe, but is present in the output of <code>columns.levels</code>.</p>
+"
+79807713,Using member functions of a class as LangGraph tools,python|langchain|agent|langgraph,31734310,FLKR,https://stackoverflow.com/users/31734310/flkr,2025-11-03T09:56:12+00:00,https://stackoverflow.com/questions/79807713/using-member-functions-of-a-class-as-langgraph-tools,CC BY-SA 4.0,"<p>I'm writing an agent using the LangChain and LangGraph libraries. I want to make my agent able to interact with files but only inside of the local directory, so I am writing a family of tools that are actually member functions of a class instance for storing the location of the local directory (which can be later expanded to have tracing/rollback functionality). The structure is as such:</p>
+<pre class=""lang-py prettyprint-override""><code>class FileInterface:
+    def __init__(self):
+        self.localdir = Path.cwd() # memorize local directory
+
+    def get_tools(self):
+        return [self.read_file,...]
+    
+    @tool
+    def read_file(self, path:str) -&gt; str:
+        &quot;&quot;&quot;tool for reading file at path&quot;&quot;&quot;
+        if ... path is inside self.localdir ...:
+            return path.read()
+</code></pre>
+<p>etc.</p>
+<p>I then give the list to a <code>langchain.agents.create_agent</code> function to test the capabilities of this simple agent:</p>
+<pre class=""lang-py prettyprint-override""><code>file_interface = FileInterface()
+agent = create_agent(
+            model=init_model(...),
+            state_schema=MyState,
+            tools=file_interface.get_tools(),
+            system_prompt=&quot;You are a helpful agent [...]&quot;,
+            checkpointer=InMemorySaver()
+        )
+
+print(agent.invoke({&quot;messages&quot;:[{&quot;role&quot;:&quot;human&quot;,&quot;content&quot;:&quot;tell me the contents of file example.txt&quot;}]},context=context))
+</code></pre>
+<p>But when I invoke the agent with a query that prompts it to use one such tool I get the error:</p>
+<pre><code>TypeError: StructuredTool._run() got multiple values for argument 'self'
+</code></pre>
+<p>I would like to be able to have a family of tools that all refer to the data inside of an object. What is the intended way to achieve this?</p>
+<p>Here is the full traceback of an agent call with tool invocation:</p>
+<pre><code>Traceback (most recent call last):
+  File &quot;/home/ubuntu/dev/elster/.venv/bin/elster&quot;, line 10, in &lt;module&gt;
+    sys.exit(main())
+             ~~~~^^
+  File &quot;/home/ubuntu/dev/elster/src/elster/main.py&quot;, line 49, in main
+    resp = agent.invoke(args.command,args.request)
+  File &quot;/home/ubuntu/dev/elster/src/elster/agent.py&quot;, line 61, in invoke
+    return self.agent.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        {&quot;messages&quot;:[{&quot;role&quot;:&quot;human&quot;,&quot;content&quot;:request}]},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        config=CONFIG
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langgraph/pregel/main.py&quot;, line 3094, in invoke
+    for chunk in self.stream(
+                 ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...&lt;10 lines&gt;...
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langgraph/pregel/main.py&quot;, line 2679, in stream
+    for _ in runner.tick(
+             ~~~~~~~~~~~^
+        [t for t in loop.tasks.values() if not t.writes],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...&lt;2 lines&gt;...
+        schedule_task=loop.accept_push,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langgraph/pregel/_runner.py&quot;, line 167, in tick
+    run_with_retry(
+    ~~~~~~~~~~~~~~^
+        t,
+        ^^
+    ...&lt;10 lines&gt;...
+        },
+        ^^
+    )
+    ^
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langgraph/pregel/_retry.py&quot;, line 42, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langgraph/_internal/_runnable.py&quot;, line 656, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langgraph/_internal/_runnable.py&quot;, line 400, in invoke
+    ret = self.func(*args, **kwargs)
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langchain/tools/tool_node.py&quot;, line 702, in _func
+    outputs = list(executor.map(self._run_one, tool_calls, input_types, tool_runtimes))
+  File &quot;/home/ubuntu/.local/share/uv/python/cpython-3.13.9-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py&quot;, line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File &quot;/home/ubuntu/.local/share/uv/python/cpython-3.13.9-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py&quot;, line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File &quot;/home/ubuntu/.local/share/uv/python/cpython-3.13.9-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py&quot;, line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File &quot;/home/ubuntu/.local/share/uv/python/cpython-3.13.9-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py&quot;, line 401, in __get_result
+    raise self._exception
+  File &quot;/home/ubuntu/.local/share/uv/python/cpython-3.13.9-linux-x86_64-gnu/lib/python3.13/concurrent/futures/thread.py&quot;, line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langchain_core/runnables/config.py&quot;, line 546, in _wrapped_fn
+    return contexts.pop().run(fn, *args)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langchain/tools/tool_node.py&quot;, line 911, in _run_one
+    return self._execute_tool_sync(tool_request, input_type, config)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langchain/tools/tool_node.py&quot;, line 860, in _execute_tool_sync
+    content = _handle_tool_error(e, flag=self._handle_tool_errors)
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langchain/tools/tool_node.py&quot;, line 389, in _handle_tool_error
+    content = flag(e)  # type: ignore [assignment, call-arg]
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langchain/tools/tool_node.py&quot;, line 352, in _default_handle_tool_errors
+    raise e
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langchain/tools/tool_node.py&quot;, line 815, in _execute_tool_sync
+    response = tool.invoke(call_args, config)
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langchain_core/tools/base.py&quot;, line 591, in invoke
+    return self.run(tool_input, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langchain_core/tools/base.py&quot;, line 856, in run
+    raise error_to_raise
+  File &quot;/home/ubuntu/dev/elster/.venv/lib/python3.13/site-packages/langchain_core/tools/base.py&quot;, line 825, in run
+    response = context.run(self._run, *tool_args, **tool_kwargs)
+TypeError: StructuredTool._run() got multiple values for argument 'self'
+During task with name 'tools' and id 'da9f60b1-3238-488d-27f9-b25e894f60b0'
+</code></pre>
+"
+79808417,Fetch data from https://www.sofascore.com/?,python|web-scraping|playwright|playwright-python,23607829,RR-EB,https://stackoverflow.com/users/23607829/rr-eb,2025-11-04T00:15:08+00:00,https://stackoverflow.com/questions/79808417/fetch-data-from-https-www-sofascore-com,CC BY-SA 4.0,"<p>This is my python code using on ubuntu to try fetch and extract data from
+<a href=""https://www.sofascore.com/"" rel=""nofollow noreferrer"">https://www.sofascore.com/</a>
+I create this test code before using on E2 device in my plugin</p>
+<pre><code># python3 -m venv venv
+# source venv/bin/activate
+# pip install playwright
+# playwright install
+import json
+import codecs
+import os
+import asyncio
+from datetime import date
+
+# Import the main asynchronous Playwright API
+from playwright.async_api import async_playwright
+
+# --- Configuration ---
+# Use os.path.expanduser('~') for a portable path
+sofa_debug_path = os.path.expanduser(&quot;~/Desktop/sofascore_data.json&quot;)
+
+# --- Main Asynchronous Logic ---
+
+async def fetch_and_save_data():
+    &quot;&quot;&quot;
+    Launches a full browser (Playwright) to make the request, bypassing
+    advanced anti-bot measures that block simple 'requests' scripts.
+    &quot;&quot;&quot;
+    
+    # 1. Setup API URL
+    today_iso = date.today().isoformat()
+    # Note: We must fetch the API URL using the browser context
+    url = 'https://api.sofascore.com/api/v1/sport/football/scheduled-events/{0}'.format(today_iso)
+
+    print(f&quot;Starting browser automation to fetch data for: {today_iso}&quot;)
+    print(f&quot;Target URL: {url}&quot;)
+    
+    try:
+        async with async_playwright() as p:
+            # 2. Launch the browser (headless=True means it runs invisibly)
+            browser = await p.chromium.launch(headless=True)
+            context = await browser.new_context()
+            page = await context.new_page()
+
+            # 3. CRITICAL STEP: Warm up the session by visiting the main site first.
+            # This allows the browser to run JS and collect necessary cookies/tokens 
+            # that the API call expects.
+            print(&quot;Warming up browser context on sofascore.com...&quot;)
+            await page.goto(&quot;https://www.sofascore.com/&quot;, wait_until=&quot;networkidle&quot;, timeout=30000)
+
+            # 4. Navigate directly to the API endpoint within the authenticated context
+            print(&quot;Fetching API data using the warm context...&quot;)
+            response = await page.goto(url, wait_until=&quot;load&quot;, timeout=10000)
+
+            # 5. Check response status
+            if response.status != 200:
+                # If the status is not 200, we print the status and stop.
+                await browser.close()
+                print(f&quot;Error fetching data: Status Code {response.status} from {url}&quot;)
+                print(&quot;The browser-based request was blocked or the URL is incorrect.&quot;)
+                return
+
+            # 6. Extract the content (which is the JSON response)
+            data_str = await page.content()
+            
+            # Playwright returns the HTML body content. Since this is an API call, 
+            # the raw response text is what we need, which can be accessed via 
+            # response.text() if we fetched it differently, but page.content() might 
+            # return the text wrapped in &lt;pre&gt; tags. Let's try to parse the content
+            # after stripping HTML.
+            
+            # Since the API response is raw JSON, page.content() will likely return the JSON string 
+            # wrapped in &lt;pre&gt; tags (like &lt;pre&gt;{...}&lt;/pre&gt;). We need the raw text.
+            raw_text = await response.text()
+
+            # 7. Close browser
+            await browser.close()
+            print(&quot;Browser closed.&quot;)
+            
+            # 8. Parse the JSON string into a Python dictionary
+            data = json.loads(raw_text)
+
+            # 9. Extract and format data (same as before)
+            events = data.get('events', [])
+            print(f&quot;Found {len(events)} events.&quot;)
+            
+            formatted_data_str = json.dumps(events, indent=4, ensure_ascii=False)
+
+            # 10. Write the formatted data to the file
+            print(f&quot;Writing data to: {sofa_debug_path}&quot;)
+            with codecs.open(sofa_debug_path, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+                f.write(formatted_data_str)
+
+            print(&quot;\nSuccessfully fetched and saved data using Playwright!&quot;)
+
+    except Exception as e:
+        print(f&quot;An error occurred during Playwright execution: {e}&quot;)
+        # If the browser is open due to an error, ensure it is closed gracefully
+        try:
+            if 'browser' in locals() and browser:
+                await browser.close()
+        except Exception:
+            pass
+
+
+# Execute the asynchronous function
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(fetch_and_save_data())
+</code></pre>
+<p>The problem is the code does not download all matches.
+Just for example:
+these two matches I can not find it in json file</p>
+<pre><code>Albania
+Kategoria Superiore
+
+18:00-
+Egnatia
+Vllaznia
+
+18:00-
+Vora
+Partizani
+</code></pre>
+<p>How can I update it to download all data to json file ?!</p>
+"
+79808472,Curl completing too late for following instruction,python|python-3.x|curl,2597986,Daz Voz,https://stackoverflow.com/users/2597986/daz-voz,2025-11-04T02:31:26+00:00,https://stackoverflow.com/questions/79808472/curl-completing-too-late-for-following-instruction,CC BY-SA 4.0,"<p>I updated my Fedora OS for the first time in many years, and the python version updated as well. This necessitated some minor changes to my existing code (naked print no longer allowed, <code>&lt;&gt;</code> deprecated).</p>
+<p>One piece of code that I'd relied on for many years stopped working, however, and I struggled to fix it. Its purpose was to download a page of text from the internet using curl and grep out various keywords. (In the example below, I've cut out everythimg except the problematic part and changed the website to a fixed academic website).</p>
+<pre><code>#!/usr/bin/python
+import os
+import time
+os.popen('curl https://www.york.ac.uk/teaching/cws/wws/webpage1.html &gt; temptext.txt')
+os.popen('grep understanding temptext.txt | head -n 1 &gt; output.txt')
+</code></pre>
+<p>I found that the temptext.txt contained the expected text, but the output.txt was empty. After a bit of testing I realised that the grep was being effected BEFORE the download was complete. If I put a big sleep between the steps, it worked fine (though, obv, slower).</p>
+<p>I ultimately just rejigged the code completely to do these tasks in separate runs.</p>
+<p>Like I say, this code worked fine in Python 2.</p>
+<p>My OS is Fedora 42, Python version is 3.13.7.</p>
+<p>Any advice appreciated!</p>
+<p>Edit: per wjandrea's advice, I'm adding an explicit question. Q. How do I modify this code to avoid this problem? Although I've worked around it by running two scripts, I don't want to do this.</p>
+"
+79808489,What is the difference between a newline character and actually writing something in a newline?,python|newline,6907424,hafiz031,https://stackoverflow.com/users/6907424/hafiz031,2025-11-04T03:22:11+00:00,https://stackoverflow.com/questions/79808489/what-is-the-difference-between-a-newline-character-and-actually-writing-somethin,CC BY-SA 4.0,"<p>See the following:</p>
+<p><strong>Case 1</strong>:</p>
+<pre><code>Hi\nHello
+</code></pre>
+<p><strong>Case 2</strong>:</p>
+<pre><code>Hi
+Hello
+</code></pre>
+<p>Both of them are found in text files. So, I did some experiments on them to figure out if there are any differences between them:</p>
+<pre class=""lang-py prettyprint-override""><code>In [1]: print(&quot;&quot;&quot;Hi\nHello&quot;&quot;&quot;)
+Hi
+Hello
+
+In [2]: print(&quot;&quot;&quot;Hi
+   ...: Hello&quot;&quot;&quot;)
+Hi
+Hello
+
+In [3]: s1 = &quot;&quot;&quot;Hi\nHello&quot;&quot;&quot;
+
+In [4]: s2 = &quot;&quot;&quot;Hi
+   ...: Hello&quot;&quot;&quot;
+
+In [5]: repr(s1)
+Out[5]: &quot;'Hi\\nHello'&quot;
+
+In [6]: repr(s2)
+Out[6]: &quot;'Hi\\nHello'&quot;
+
+In [7]: s1.split()
+Out[7]: ['Hi', 'Hello']
+
+In [8]: s2.split()
+Out[8]: ['Hi', 'Hello']
+
+In [9]: list(s1.encode(&quot;utf-8&quot;))
+Out[9]: [72, 105, 10, 72, 101, 108, 108, 111]
+
+In [10]: list(s2.encode(&quot;utf-8&quot;))
+Out[10]: [72, 105, 10, 72, 101, 108, 108, 111]
+</code></pre>
+<p>I cannot absolutely find any difference between them. Now if they are the same, then how they are represented internally so that they can be shown differently on text?</p>
+<p><strong>Update</strong>:
+If you create a text file with the following content:</p>
+<pre><code>Hi\nHello
+Hi
+Hello
+</code></pre>
+<p>And read it:</p>
+<pre class=""lang-py prettyprint-override""><code>In [1]: with open(&quot;newline.txt&quot;, &quot;r&quot;) as f:
+   ...:     data = f.read()
+   ...: 
+
+In [2]: data
+Out[2]: 'Hi\\nHello\nHi\nHello'
+</code></pre>
+<p>Then you will see the difference (<code>\\n</code> vs <code>\n</code>).</p>
+<p>But when strings from that file are copied and pasted in a code, they behave the same:</p>
+<pre class=""lang-py prettyprint-override""><code>In [4]: &quot;&quot;&quot;Hi\nHello
+   ...: Hi
+   ...: Hello&quot;&quot;&quot;
+Out[4]: 'Hi\nHello\nHi\nHello'
+</code></pre>
+<p>Here, both of them are <code>\n</code>.</p>
+"
+79808597,Python Module or Library with multiple Thermal printer support,python|python-3.x|billing|thermal-printer,29622952,Knowledge thirst,https://stackoverflow.com/users/29622952/knowledge-thirst,2025-11-04T07:03:39+00:00,https://stackoverflow.com/questions/79808597/python-module-or-library-with-multiple-thermal-printer-support,CC BY-SA 4.0,"<p>I am currently printing thermal receipts with small python code prints thermal receipts for my billing application.
+What I am currently doing is
+Build the receipt to PDF using Reportlab
+then convert pdf to bmp using doppler.</p>
+<p>Is there an alternative way to directly print the thermal receipts or others (A4..) ?
+I know we need to send the bills to printer using their own support languages like ESC/P etc.. but this varies based on the printer we use. where in which we need to choose the printer language based on the printer we choose.</p>
+<p>opening the pdf using default pdf viewer and printing it from there is also an option which we can opt for. but</p>
+<p>is there a way to solve this issues?</p>
+"
+79808718,Transformers 'could not import module pipeline' to jupyter notebook,python|jupyter-notebook|pytorch|huggingface-transformers|huggingface,31811694,Alex Colville,https://stackoverflow.com/users/31811694/alex-colville,2025-11-04T09:16:26+00:00,https://stackoverflow.com/questions/79808718/transformers-could-not-import-module-pipeline-to-jupyter-notebook,CC BY-SA 4.0,"<p>I need to to run a series of pre-trained fine-tuned models from Hugging Face to Jupyter notebook. I have updated to the latest version of both PyTorch and Transformers, but when I run the code</p>
+<pre class=""lang-py prettyprint-override""><code>from transformers import pipeline
+pipe = pipeline(&quot;text-generation&quot;, model=&quot;abeja/ABEJA-QwQ32b-Reasoning-Japanese-v1.0&quot;)
+messages = [
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Who are you?&quot;},
+]
+pipe(messages) 
+</code></pre>
+<p>Instead of transformers loading the model I get a long error message ending in:</p>
+<blockquote>
+<p>&quot;ModuleNotFoundError: Could not import module 'pipeline'. Are this object's requirements defined correctly?&quot;</p>
+</blockquote>
+<p>I have tried uninstalling and re-installing PyTorch and Transformers, and running the command as <code>from transformers import AutoTokenizer, AutoModelForCausalLM</code> instead, but nothing's worked so far. The kernel path is currently <code>/Users/Library/Jupyter/kernels/python3</code>. The only other thing that I can think of as significant is it's being run off a Mac Mini M4...I can't see how the hardware would be an issue but have heard people say there can be problems running LLMs on a Mac Mini...</p>
+"
+79808761,How to set extra index with credentials for uv like pip configuration,python|pip|uv,28660759,23479h3427983249,https://stackoverflow.com/users/28660759/23479h3427983249,2025-11-04T09:54:34+00:00,https://stackoverflow.com/questions/79808761/how-to-set-extra-index-with-credentials-for-uv-like-pip-configuration,CC BY-SA 4.0,"<p>Similar to <a href=""https://stackoverflow.com/questions/79603558/how-to-set-index-url-for-uv-like-pip-configurations"">this question</a>, we want to specify an extra package index to be used by uv. However, our package index url contains private information, i.e., user name and token.</p>
+<p>Up to now, we used pip to install packages and set the extra index within a non-versioned local file <code>pip.conf</code> which reads</p>
+<pre class=""lang-ini prettyprint-override""><code>[global]
+extra-index-url = https://&lt;user&gt;:&lt;token&gt;@artifacts.path.to.commercial.index
+</code></pre>
+<p>Using the &quot;global&quot; file <code>pip.conf</code> had the benefit that the index was consumed from within several local repositories.</p>
+"
+79808776,"How to modify a Python function to handle one, several, or all parameters in a dictionary",python|python-3.x|function|jupyter-notebook,9751398,janpeter,https://stackoverflow.com/users/9751398/janpeter,2025-11-04T10:10:54+00:00,https://stackoverflow.com/questions/79808776/how-to-modify-a-python-function-to-handle-one-several-or-all-parameters-in-a-d,CC BY-SA 4.0,"<p>I want to setup an environment in a Jupyter notebook where parameters are stored in a dictionary parValue and where you can change values of one or several parameters with a function <code>par()</code>, while letting the actual dictionary <code>parValue</code> stay &quot;under the hood&quot;, i.e not directly used by the user. The following setup script` partest.py does that:</p>
+<pre><code>global parValue; parValue = {}
+
+parValue['a'] = 1
+parValue['b'] = 2
+
+def par(parValue=parValue, *x, **x_kwarg):
+   x_kwarg.update(*x)
+   x_temp = {}
+   for key in x_kwarg.keys():
+       if key in parValue.keys():
+          x_temp.update({key: x_kwarg[key]})
+       else:
+          print('Error')
+    parValue.update(x_temp)
+</code></pre>
+<p>In a Jupyter notebook I can then write:</p>
+<pre><code>run -i partest.py
+
+# Change a single parameter
+par(a=1.5)
+
+# Change two parameters
+par(a=1.1, b=2.1)
+</code></pre>
+<p>However, I also want to be able to change the entire dictionary <code>parValue</code> to, say, <code>parValue2</code> with a similar command:</p>
+<pre><code>parValue2 = {'a':1.2, 'b':2.2}
+
+par(parValue2)
+</code></pre>
+<p>But that does not work. I do not get any error message, but <code>parValue2</code> does not propagate to <code>parValue</code>.</p>
+<p>How could the function <code>par()</code> above be modified to handle this?</p>
+<p>I know that in the notebook I could have the command:</p>
+<pre><code>parValue.update(parValue2) 
+</code></pre>
+<p>but I want the dictionary <code>parValue</code> to be &quot;hidden&quot; for the person who uses the notebook.</p>
+"
+79809514,Replace value by condition across entire polars df,python|dataframe|python-polars,10339757,thefrollickingnerd,https://stackoverflow.com/users/10339757/thefrollickingnerd,2025-11-05T00:26:31+00:00,https://stackoverflow.com/questions/79809514/replace-value-by-condition-across-entire-polars-df,CC BY-SA 4.0,"<p>I'd like to replace any value greater than some condition with zero for any column except the date column in a df.
+The closest I've found it</p>
+<pre><code>df.with_columns( 
+   pl.when(pl.any_horizontal(pl.col(pl.Float32) &gt; 20))
+   .then(0)
+   .otherwise(pl.col(pl.Float32))
+)
+</code></pre>
+<p>But this will zero out the entire row.</p>
+<p>My not working code is -</p>
+<pre><code>df=df.select(
+    pl.col(&quot;date&quot;),
+    pl.when(pl.col(pl.Float32) &gt; 20).then(0))
+</code></pre>
+<p>In Pandas I would do something like</p>
+<pre><code>df.where(df&gt;2, 0)
+</code></pre>
+"
+79809520,Import error on Flask CRUD App from import Modus from and url_decode,python|flask,3234439,Nava,https://stackoverflow.com/users/3234439/nava,2025-11-05T00:40:17+00:00,https://stackoverflow.com/questions/79809520/import-error-on-flask-crud-app-from-import-modus-from-and-url-decode,CC BY-SA 4.0,"<p>I am trying to develop a CRUD app using flask.  The API is a simple REST API using add, update, delete and show.</p>
+<pre class=""lang-py prettyprint-override""><code>from flask import Flask, render_template, redirect, url_for, request
+from flask_modus import Modus
+from toy import Toy
+...
+</code></pre>
+<p>The update on the route need to use a flask_modus and import Modus since I need to use request method using b&quot;PATCH&quot;. I installed the <code>flask-modus</code> package using <code>pip install flask-modus</code> command.  <code>Error: While importing 'app', an Import Error was raised:</code></p>
+<p>When I run the app using flask run I ran into a problem on line 2 and line 3 . Line 2 is complaining about Import Error and (Line 3 in  is about import error too about url_decode. <code>ImportError: cannot import name 'url_decode' from 'werkzeug' (/usr/local/lib/python3.10/dist-packages/werkzeug/__init__.py)</code></p>
+<pre><code>__ flask run
+Usage: flask run [OPTIONS]
+Try 'flask run --help' for help.
+
+Error: While importing 'app', an ImportError was raised:
+
+Traceback (most recent call last):
+  File &quot;/usr/local/lib/python3.10/dist-packages/flask/cli.py&quot;, line 245, in locate_app
+    __import__(module_name)
+  File &quot;/root/python3-funda/flask-crud/app.py&quot;, line 2, in &lt;module&gt;
+    from flask_modus import Modus
+  File &quot;/usr/local/lib/python3.10/dist-packages/flask_modus.py&quot;, line 3, in &lt;module&gt;
+    from werkzeug import url_decode
+ImportError: cannot import name 'url_decode' from 'werkzeug' (/usr/local/lib/python3.10/dist-packages/werkzeug/__init__.py)
+</code></pre>
+<p>On Google the <code>wekzeug</code> package for functions like (<code>url_decode</code>, <code>url_quote</code> and <code>URL</code>) were deprecated in <code>Werkzeug</code> versions 2.3 and later, and subsequently removed entirely in <code>Werkzeug</code> 3.0.0.</p>
+"
+79809523,AttributeError: module 'mysql.connector' has no attribute 'CMySQLConnection',python|mysql-connector-python,31817251,MatCat,https://stackoverflow.com/users/31817251/matcat,2025-11-05T00:50:33+00:00,https://stackoverflow.com/questions/79809523/attributeerror-module-mysql-connector-has-no-attribute-cmysqlconnection,CC BY-SA 4.0,"<p>I'm trying to get MySQL connector working in VScode, have used <code>pip install mysql-connector-python</code> to install it which seems to have worked but whenever I try to use <code>from mysql.connector</code> I get</p>
+<blockquote>
+<p>AttributeError: module 'mysql.connector' has no attribute 'CMySQLConnection'.</p>
+</blockquote>
+<p>How to fix the error? I haven't been able to find anything on the MySQL website that helps</p>
+"
+79809686,How does Python differentiate between async function calls and actual I/O operations?,python|async-await|python-asyncio|advice,12169560,Varun Gawande,https://stackoverflow.com/users/12169560/varun-gawande,2025-11-05T06:30:03+00:00,https://stackoverflow.com/questions/79809686/how-does-python-differentiate-between-async-function-calls-and-actual-i-o-operat,CC BY-SA 4.0,"<p>I understand that:</p>
+<ul>
+<li><code>await some_async_function()</code> doesn't yield control - it just calls the function synchronously</li>
+<li><code>await some_io_function()</code>  DOES yield control to the event loop</li>
+</ul>
+<p>But what's the actual mechanism? When I write:</p>
+<pre class=""lang-py prettyprint-override""><code>async def foo():
+    await bar()  # Doesn't yield
+    
+async def bar():
+    await io_function()  # Yields here
+</code></pre>
+<p>How does the Python executor know that <code>bar()</code> should execute synchronously but <code>io_function()</code> should yield? What makes <code>io_function()</code> special?</p>
+<p>Is there some internal flag or object type that signals &quot;this is actual I/O, yield now&quot;?</p>
+"
+79809768,Unable to post mp4 video on x/twitter using API,python|twitter,31580763,john houses,https://stackoverflow.com/users/31580763/john-houses,2025-11-05T07:58:36+00:00,https://stackoverflow.com/questions/79809768/unable-to-post-mp4-video-on-x-twitter-using-api,CC BY-SA 4.0,"<p>The goal is to be able to post an mp4 video on X.<br />
+The flow starts with <code>upload_video</code>, where I pass the data to be uploaded.</p>
+<p>My issue appears to be, that the video is not being linked.<br />
+Do I need to have a paid account?</p>
+<p>I found these related questions, but I could not figure it out. Some people say, that I need to pay, some don't:</p>
+<ul>
+<li><a href=""https://devcommunity.x.com/t/posting-a-media-tweet-using-the-free-tier/221896"" rel=""nofollow noreferrer"">https://devcommunity.x.com/t/posting-a-media-tweet-using-the-free-tier/221896</a></li>
+<li><a href=""https://www.reddit.com/r/Twitter/comments/1ls8pn4/posting_using_xs_free_tier_api_in_2025_what_am_i/"" rel=""nofollow noreferrer"">https://www.reddit.com/r/Twitter/comments/1ls8pn4/posting_using_xs_free_tier_api_in_2025_what_am_i/</a></li>
+<li><a href=""https://stackoverflow.com/questions/79477253/tweepy-your-media-ids-are-invalid"">Tweepy - Your media IDs are invalid</a></li>
+<li><a href=""https://stackoverflow.com/questions/46122234/post-video-on-twitter-programmatically"">Post Video On Twitter Programmatically</a></li>
+</ul>
+<p>I suppose, the issue could be with the size as well, according to one of the StackOverflow posts.</p>
+<p>The file size that I am trying is 1.8647 mb</p>
+<p>code:</p>
+<pre class=""lang-py prettyprint-override""><code>import os
+import time
+import requests
+from requests_oauthlib import OAuth1
+
+
+class XApi:
+    MEDIA_UPLOAD_URL = &quot;https://upload.twitter.com/1.1/media/upload.json&quot;
+    POST_TWEET_URL = &quot;https://api.twitter.com/2/tweets&quot;
+
+    def __init__(self):
+        self.api_key = os.getenv(&quot;X_API_KEY&quot;)  
+        self.api_key_secret = os.getenv(&quot;X_API_KEY_SECRET&quot;)  
+        self.access_token = os.getenv(&quot;X_ACCESS_TOKEN&quot;)  
+        self.access_token_secret = os.getenv(&quot;X_ACCESS_TOKEN_SECRET&quot;) 
+        
+        # Validate credentials
+        missing = [
+            name for name, val in [
+                (&quot;X_API_KEY&quot;, self.api_key),
+                (&quot;X_API_KEY_SECRET&quot;, self.api_key_secret),
+                (&quot;X_ACCESS_TOKEN&quot;, self.access_token),
+                (&quot;X_ACCESS_TOKEN_SECRET&quot;, self.access_token_secret),
+            ] if not val
+        ]
+        if missing:
+            raise ValueError(f&quot;Missing environment variables: {', '.join(missing)}&quot;)
+        
+        # OAuth 1.0a setup
+        self.oauth = OAuth1(
+            self.api_key,
+            client_secret=self.api_key_secret,
+            resource_owner_key=self.access_token,
+            resource_owner_secret=self.access_token_secret,
+            signature_method=&quot;HMAC-SHA1&quot;,
+            signature_type=&quot;AUTH_HEADER&quot;
+        )
+
+    def test_credentials(self):
+        &quot;&quot;&quot;Verify credentials by hitting the v1.1 verify_credentials endpoint.&quot;&quot;&quot;
+        print(&quot;🔍 Testing credentials...&quot;)
+        verify_url = &quot;https://api.twitter.com/1.1/account/verify_credentials.json&quot;
+        resp = requests.get(verify_url, auth=self.oauth)
+        if resp.status_code == 200:
+            user_data = resp.json()
+            user_id = user_data.get('id_str')
+            screen_name = user_data.get('screen_name')
+            print(f&quot;✅ Credentials valid! Authenticated as: @{screen_name} (ID: {user_id})&quot;)
+            return user_id
+        print(f&quot;❌ Credential test failed: {resp.status_code} - {resp.text}&quot;)
+        return None
+
+    def upload_video(self, video_bytes: bytes, title: str, description: str) -&gt; dict:
+        &quot;&quot;&quot;Upload video and post tweet with attached media.&quot;&quot;&quot;
+        user_id = self.test_credentials()
+        if not user_id:
+            raise Exception(&quot;Credential verification failed. Check your API keys and permissions.&quot;)
+        
+        media_type = &quot;video/mp4&quot;
+        total_bytes = len(video_bytes)
+
+        # Step 1 — INIT
+        init_data = {
+            &quot;command&quot;: &quot;INIT&quot;,
+            &quot;media_type&quot;: media_type,
+            &quot;total_bytes&quot;: total_bytes,
+            &quot;media_category&quot;: &quot;tweet_video&quot;,
+        }
+        init_resp = requests.post(self.MEDIA_UPLOAD_URL, auth=self.oauth, data=init_data)
+        print(f&quot;   Response status: {init_resp.status_code}&quot;)
+        if not init_resp.ok:
+            raise Exception(f&quot;INIT failed: {init_resp.status_code} - {init_resp.text}&quot;)
+
+        init_json = init_resp.json()
+        media_id = init_json.get(&quot;media_id_string&quot;)
+        if not media_id:
+            raise Exception(f&quot;No media_id returned: {init_resp.text}&quot;)
+        print(f&quot;✅ INIT complete - Media ID: {media_id}&quot;)
+
+        # Step 2 — APPEND
+        chunk_size = 5 * 1024 * 1024
+        for i, start in enumerate(range(0, total_bytes, chunk_size)):
+            end = min(start + chunk_size, total_bytes)
+            chunk = video_bytes[start:end]
+            print(f&quot;   📤 Chunk {i+1} ({len(chunk):,} bytes)&quot;)
+            append_resp = requests.post(
+                self.MEDIA_UPLOAD_URL,
+                auth=self.oauth,
+                data={&quot;command&quot;: &quot;APPEND&quot;, &quot;media_id&quot;: media_id, &quot;segment_index&quot;: i},
+                files={&quot;media&quot;: chunk},
+            )
+            if not append_resp.ok:
+                raise Exception(f&quot;APPEND failed: {append_resp.status_code} - {append_resp.text}&quot;)
+        print(&quot;✅ All chunks uploaded&quot;)
+
+        # Step 3 — FINALIZE
+        finalize_resp = requests.post(
+            self.MEDIA_UPLOAD_URL,
+            auth=self.oauth,
+            data={&quot;command&quot;: &quot;FINALIZE&quot;, &quot;media_id&quot;: media_id},
+        )
+        if not finalize_resp.ok:
+            raise Exception(f&quot;FINALIZE failed: {finalize_resp.status_code} - {finalize_resp.text}&quot;)
+
+        finalize_data = finalize_resp.json()
+        processing_info = finalize_data.get(&quot;processing_info&quot;)
+
+        # Step 4 — Poll for processing
+        if processing_info:
+            self._wait_for_processing(media_id, processing_info)
+        
+        # Verify final media status before posting
+        status_resp = requests.get(
+            self.MEDIA_UPLOAD_URL,
+            auth=self.oauth,
+            params={&quot;command&quot;: &quot;STATUS&quot;, &quot;media_id&quot;: media_id},
+        )
+        
+        if status_resp.ok:
+            status_data = status_resp.json()
+            state = status_data.get('processing_info', {}).get('state', 'unknown')
+            expires = status_data.get('expires_after_secs', 0)
+            
+            if state != 'succeeded':
+                raise Exception(f&quot;Media processing did not succeed. State: {state}&quot;)
+        else:
+            print(f&quot;   ⚠️  Could not verify status: {status_resp.status_code}&quot;)
+        
+        # Extended wait for media to be indexed
+        time.sleep(30)
+
+        # Step 5 — Post tweet with v2 API using SAME OAuth credentials
+        tweet_text = title if title else &quot;Video tweet&quot;
+        
+        # IMPORTANT: Use same OAuth1 instance for both upload and tweet
+        payload = {
+            &quot;text&quot;: tweet_text,
+            &quot;media&quot;: {&quot;media_ids&quot;: [media_id]}
+        }
+        
+        print(f&quot;   📤 Payload: {payload}&quot;)
+        
+        # Post with explicit headers
+        headers = {
+            &quot;Content-Type&quot;: &quot;application/json&quot;,
+            &quot;User-Agent&quot;: &quot;XApiPythonBot/1.0&quot;
+        }
+        
+        tweet_resp = requests.post(
+            self.POST_TWEET_URL,
+            auth=self.oauth,  # CRITICAL: Use same OAuth instance
+            headers=headers,
+            json=payload
+        )
+        
+        
+        if tweet_resp.ok:
+            tweet_data = tweet_resp.json()
+            tweet_id = tweet_data.get(&quot;data&quot;, {}).get(&quot;id&quot;)
+
+            return tweet_data
+        else:
+            error_detail = tweet_resp.text
+            
+            raise Exception(f&quot;Failed to post tweet with media: {error_detail}&quot;)
+
+    def _wait_for_processing(self, media_id, processing_info):
+        &quot;&quot;&quot;Poll media status until processing completes.&quot;&quot;&quot;
+        state = processing_info.get(&quot;state&quot;)
+        attempt = 0
+        max_attempts = 60
+
+        while state in (&quot;pending&quot;, &quot;in_progress&quot;) and attempt &lt; max_attempts:
+            wait = processing_info.get(&quot;check_after_secs&quot;, 5)
+            time.sleep(wait)
+
+            status_resp = requests.get(
+                self.MEDIA_UPLOAD_URL,
+                auth=self.oauth,
+                params={&quot;command&quot;: &quot;STATUS&quot;, &quot;media_id&quot;: media_id},
+            )
+            if not status_resp.ok:
+                raise Exception(f&quot;STATUS check failed: {status_resp.status_code} - {status_resp.text}&quot;)
+
+            status_data = status_resp.json()
+            processing_info = status_data.get(&quot;processing_info&quot;, {})
+            state = processing_info.get(&quot;state&quot;)
+
+            # Check for processing errors
+            if state == &quot;failed&quot;:
+                error_info = processing_info.get(&quot;error&quot;, {})
+                error_msg = error_info.get(&quot;message&quot;, &quot;Unknown error&quot;)
+                raise Exception(f&quot;Media processing failed: {error_msg}&quot;)
+            
+            attempt += 1
+
+        if state != &quot;succeeded&quot;:
+            raise Exception(f&quot;Media processing timeout or failed: state={state}&quot;)
+</code></pre>
+<p>output:</p>
+<pre class=""lang-none prettyprint-override""><code>social media upload to X
+🔍 Testing credentials...
+✅ Credentials valid! Authenticated as: @tlsenergysavers (ID: 1800926613963481088)
+   Response status: 202
+✅ INIT complete - Media ID: 1985474750911590400
+   📤 Chunk 1 (5,242,880 bytes)
+   📤 Chunk 2 (2,590,178 bytes)
+✅ All chunks uploaded
+   📤 Payload: {'text': &quot;Transform Your Home's Comfort: Insulation Upgrade to R38!&quot;, 'media': {'media_ids': ['1985474750911590400']}}
+   ❌ X upload failed: Failed to post tweet with media: {&quot;errors&quot;:[{&quot;parameters&quot;:{&quot;media.media_ids&quot;:[&quot;1985474750911590400&quot;]},&quot;message&quot;:&quot;Your media IDs are invalid.&quot;}],&quot;title&quot;:&quot;Invalid Request&quot;,&quot;detail&quot;:&quot;One or more parameters to your request was invalid.&quot;,&quot;type&quot;:&quot;https://api.twitter.com/2/problems/invalid-request&quot;}
+</code></pre>
+"
+79809773,Finding the previous keyframe in a video using Ffmpeg,python|ffmpeg|moviepy,10998451,Treehugger,https://stackoverflow.com/users/10998451/treehugger,2025-11-05T08:00:35+00:00,https://stackoverflow.com/questions/79809773/finding-the-previous-keyframe-in-a-video-using-ffmpeg,CC BY-SA 4.0,"<p>I want to create a short clip from an existing video using ffmpeg and moviepy, which I have accomplished using this code:</p>
+<pre><code>ffmpeg_extract_subclip(inputfile, start, end, targetname=outputfile)
+</code></pre>
+<p>This worked great, but the first few miliseconds of the video are frozen. My research tells me that this is because I am starting the video after a keyframe, so I think the solution is to find the closest previous keyframe and adjust the start time to that. However, any potential solutions that I found were for slightly different problems.</p>
+<p>I've previously used encoding, which had a fantastic output, but took 10x as long.</p>
+<pre><code>clip = VideoFileClip(inputfile).subclip(start, end)
+
+clip.to_videofile(outputfile, codec=&quot;libx264&quot;, temp_audiofile='temp-audio.m4a', remove_temp=True, audio_codec='aac')
+</code></pre>
+<p>What can I do to find the nearest keyframe? Thanks.</p>
+<p>Edit: here are the imports that I'm using.</p>
+<pre><code>from moviepy.editor import VideoFileClip
+from moviepy.video.io.ffmpeg_tools import ffmpeg_extract_subclip
+</code></pre>
+"
+79809778,"What is the ideal production-grade infrastructure to deploy a Python FastAPI service for computing option Greeks (e.g., Black–Scholes)?",python|pandas|fastapi|trading|best-practices,18271352,NOOB DEV,https://stackoverflow.com/users/18271352/noob-dev,2025-11-05T08:07:02+00:00,https://stackoverflow.com/questions/79809778/what-is-the-ideal-production-grade-infrastructure-to-deploy-a-python-fastapi-ser,CC BY-SA 4.0,"<p>I am building a python service to compute Greek values using python, but I have never worked on python, and I would appreciate advice from the experienced python devs as it would help me a lot.</p>
+<p>FLOW<br />
+The service will later integrate with an existing Spring Boot backend.<br />
+Currently, I upload an Excel/CSV file (up to <strong>700k rows</strong>) from a UI, which contains option data for which I need to calculate Greeks.</p>
+<p>I’m using:</p>
+<ul>
+<li><p><strong>FastAPI</strong> → async API server (for streaming response)</p>
+</li>
+<li><p><strong>Pandas</strong> → data manipulation, reading Excel/CSV</p>
+</li>
+<li><p><strong>NumPy</strong> → vectorized math</p>
+</li>
+<li><p><strong>SciPy</strong> → Black-Scholes &amp; Greeks computations</p>
+</li>
+<li><p><strong>orjson</strong> → fast JSON serialization</p>
+</li>
+<li><p><strong>ProcessPoolExecutor</strong> → for parallel chunk-based processing</p>
+</li>
+</ul>
+<p>File reading (main process) – pandas for CSV (C engine), openpyxl for Excel</p>
+<p>Split into chunks – about 20,000 rows per chunk</p>
+<p>Parallel computation (ProcessPoolExecutor)</p>
+<p>Vectorized Black-Scholes calculations using NumPy</p>
+<p>Error checks (NaN, negatives, type mismatches)</p>
+<p>Convert results to dict and calculate aggregates</p>
+<p>Merge results – combine all chunk outputs and totals</p>
+<p>Serialize &amp; stream – use orjson and StreamingResponse</p>
+<p>Below is my performance chart, response time for 700k records through excel is 9-11 secs right now</p>
+<pre><code>### 700k Rows
+
+| Configuration        | Read File | Calculate | Build Results | JSON | Total  |
+|---------------------|-----------|-----------|---------------|------|--------|
+| **Single Process**  | 1-2s      | 5-6s      | 8-10s        | 3-4s | 17-22s |
+| **4 Workers**       | 1-2s      | 3-4s*     | 3-4s*        | 3-4s | 10-14s |
+| **8 Workers**       | 1-2s      | 2-3s*     | 2-3s*        | 3-4s | 8-12s  |
+
+*Parallel processing time (multiple chunks at once)
+
+### 60k Rows
+
+| Configuration        | Total Time | Notes                              |
+|---------------------|------------|------------------------------------|
+| **Single Process**  | 2-3s       | No overhead, pure speed            |
+| **4 Workers**       | 3-4s       | ⚠️ Overhead &gt; benefit             |
+| **8 Workers**       | 4-5s       | ⚠️ Too much overhead            
+</code></pre>
+<p>Questions (Sorry if it sounds stupid but I want to build production-based applications and learn best practises)</p>
+<p>Is it ideal to use workers in this api as they take decent amount of memory and might affect the server, do people use it in production and what things to keep in mind?</p>
+<p>Is my tech stack (FastAPI + Pandas + NumPy + SciPy + orjson) appropriate for this type of workload, or should I consider something else (e.g., Polars, Cython, or PyPy)?</p>
+<p>Apart from JSON serialization overhead, are there other bottlenecks I should be aware of (e.g., inter-process communication, GIL, or I/O blocking)?.</p>
+<p>Any help would be appreciated</p>
+"
+79810818,how can I rotate at the center of the reportlab.graphics.shapes.Drawing,python|reportlab,1492613,Wang,https://stackoverflow.com/users/1492613/wang,2025-11-06T03:36:16+00:00,https://stackoverflow.com/questions/79810818/how-can-i-rotate-at-the-center-of-the-reportlab-graphics-shapes-drawing,CC BY-SA 4.0,"<p>it seems I cannot rotate Drawing at the centre.</p>
+<p>I have a svg Drawing: <code>drawing.getBounds()=(14.173228346456694, 14.173228346456654, 581.1023622047245, 581.1023622047245), drawing.width=595.2755905511812, drawing.height=595.2755905511812, drawing.transform=(1, 0, 0, 1, 0, 0), drawing.hAlign='LEFT', drawing.vAlign='BOTTOM'</code></p>
+<p>I rotate and put several drawing in row*col array:</p>
+<pre class=""lang-py prettyprint-override""><code>            r = i // col
+            c_idx = i % col
+            x = c_idx * cell_w + padding
+            y = page_height - ((r + 1) * cell_h) + padding
+
+            drawing = svg2rlg(svg_path)
+            if drawing is None:
+                 raise ValueError(&quot;Could not convert SVG to drawing object.&quot;)
+            # Scale to fit within cell
+            print(f&quot;{drawing.getBounds()=}, {drawing.width=}, {drawing.height=}, {drawing.transform=}, {drawing.hAlign=}, {drawing.vAlign=}&quot;)
+            if rotate_x_y[0] &gt; 0:
+                drawing.rotate(rotate_x_y[0], rotate_x_y[1]*drawing.width, rotate_x_y[2]*drawing.height)
+
+            max_w = cell_w - 2 * padding
+            max_h = cell_h - 2 * padding
+            scale_x = max_w / drawing.width
+            scale_y = max_h / drawing.height
+            scale = min(scale_x, scale_y)
+            drawing.width *= scale
+            drawing.height *= scale
+            drawing.scale(scale, scale)
+            # Center in cell
+            dx = x + (max_w - drawing.width) / 2
+            dy = y + (max_h - drawing.height) / 2
+            renderPDF.draw(drawing, c, dx, dy)
+</code></pre>
+<p>but I cannot get the  drawing.rotate() to work
+I tried call <code>drawing.rotate(90)</code>, it seems the same as <code>drawing.rotate(90, 0, 0)</code>
+the rotation centre also not at w/2, h/2
+I always end up very strange results not matter what I tried.
+the original pdf looks like:</p>
+<p><a href=""https://i.sstatic.net/VaCY6Uth.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/VaCY6Uth.png"" alt=""orig"" /></a></p>
+<p>rotated results:</p>
+<p><a href=""https://i.sstatic.net/GsST2HjQ.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/GsST2HjQ.png"" alt=""90 at 0,0"" /></a>
+<a href=""https://i.sstatic.net/cWIDXqHg.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/cWIDXqHg.png"" alt=""90 at 0,h/2"" /></a>
+<a href=""https://i.sstatic.net/fz2E8fh6.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/fz2E8fh6.png"" alt=""90 at w/2, 0"" /></a>
+<a href=""https://i.sstatic.net/jtaECEOF.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/jtaECEOF.png"" alt=""90 at w/2, h/2"" /></a></p>
+"
+79810820,Machine Learning Project using Multidimensional Array Input/Outputs,python|machine-learning|scikit-learn|advice,982786,Nefariis,https://stackoverflow.com/users/982786/nefariis,2025-11-06T03:44:46+00:00,https://stackoverflow.com/questions/79810820/machine-learning-project-using-multidimensional-array-input-outputs,,"<p>I am struggling to get my ML model to accept the input and outputs that I need.</p>
+<p>My aim is to have it accept this as the input:</p>
+<pre><code>input_x = [ 
+    ((4.11, 8.58, -2.2), (-1.27, -8.76, 2.23)),
+    ((0.43, -6.53, 1.25), (7.91, -10.76, 0.06)),
+    ...
+]
+</code></pre>
+<p>and this as the output:</p>
+<pre><code>output_y = [ 
+    (34,24),
+    (13,30),
+    ...
+]
+</code></pre>
+<p>The (X1,X2,X3) and the (Y1,Y2,Y3) are different measurements, but they are needed to be considered together to produce the (X, Y) output. The issue that I am running into is that <code>LogisticRegression()</code> does not except the multidimensional input/output. <code>Found array with dim 3, while dim &lt;= 2 is required by LogisticRegression</code></p>
+<p>So, just to get my code running, I flattened everything too:</p>
+<pre><code>input_x = [
+    (4.11, 8.58, -2.2, -1.27, -8.76, 2.23)
+    (0.43, -6.53, 1.25, 7.91, -10.76, 0.06)
+    ... 
+ ]
+
+output_y = [
+    7
+    -17
+    ...
+]
+
+X_train, X_test, y_train, y_test = train_test_split(input_x, output_y, test_size=0.4, random_state=20, shuffle=False)
+
+
+logreg= LogisticRegression()
+logreg.fit(X_train, y_train)
+y_pred=logreg.predict(X_test)
+
+print(f&quot;Accuracy: {metrics.accuracy_score(y_test, y_pred)}&quot;)
+print(f&quot;Recall: {metrics.recall_score(y_test, y_pred, average='micro')}&quot;)
+print(f&quot;Precision: {metrics.precision_score(y_test, y_pred, average='micro')}&quot;)
+</code></pre>
+<p>which works, but had an accuracy of 4.5% - so here is the first round of questions:</p>
+<ol>
+<li>Is it possible to input data like <code>((X1, X2, X3), (Y1, Y2, Y3))</code> and output data like <code>(X, Y)</code></li>
+<li>Is <code>LogisticRegression()</code> the right thing to use for this project, or is there something better that I should be looking at?</li>
+<li>Are there any materials/sites/resources that I should checkout?</li>
+</ol>
+<p>Ideally this would be my end goal of the project:</p>
+<pre><code>input_x = [ 
+    [10, ((4.11, 8.58, -2.2), (-1.27, -8.76, 2.23))],
+    [15, ((0.43, -6.53, 1.25), (7.91, -10.76, 0.06))],
+    ...
+]
+</code></pre>
+<ul>
+<li><p>The added 10 &amp; 15 numbers represent the number of items used to create (X1,X2,X3)/(Y1,Y2,Y3), so 15 would be more accurate than 10 (the numbers go from 8-21), so if possible, I would like to weight the 21's more than the 8's.</p>
+</li>
+<li><p>X1/Y1 and X2/Y2 are more important than X3/Y3, if possible i would like to weight the 1's and 2's to 40% and the 3 to 20%</p>
+</li>
+</ul>
+<p>So, given my end goal</p>
+<ol start=""4"">
+<li>Is the end goal even possible?</li>
+<li>Does that change any of your above answers of what I should be using?</li>
+<li>Do you have any code samples or know of any code sites, that can get me to my end goal?</li>
+</ol>
+"
+79810856,Value count accuracy,python|pandas|roberta-language-model|best-practices,16178125,Fauzan Anggito Wicakson,https://stackoverflow.com/users/16178125/fauzan-anggito-wicakson,2025-11-06T04:47:43+00:00,https://stackoverflow.com/questions/79810856/value-count-accuracy,CC BY-SA 4.0,"<p>I was trying to calculate the accuracy of my roberta label and pre existing dataset label</p>
+<p><a href=""https://i.sstatic.net/6PXoHrBM.png"" rel=""nofollow noreferrer"">enter image description here</a></p>
+<p><a href=""https://i.sstatic.net/wimt0LUY.png"" rel=""nofollow noreferrer"">enter image description here</a></p>
+<p>i was confused on how to operate pandas's value_counts(), i dont know how to do operations on it before, the error says it needs identical series, but the label is already mapped the same</p>
+"
+79810892,Specify hue when having multiple vertical plots in same graphic,python|matplotlib|seaborn,5256563,FiReTiTi,https://stackoverflow.com/users/5256563/firetiti,2025-11-06T06:10:36+00:00,https://stackoverflow.com/questions/79810892/specify-hue-when-having-multiple-vertical-plots-in-same-graphic,CC BY-SA 4.0,"<p>I use a <code>swarmplot</code> to display vertically multiple distributions in the same graphic:</p>
+<pre><code>df = polars.read_csv(&quot;...&quot;)
+ax = seaborn.swarmplot(data=[df[&quot;ColA&quot;], df[&quot;ColB&quot;], df[&quot;ColC&quot;]])
+ax.set_xticklabels([&quot;A&quot;, &quot;B&quot;, &quot;C&quot;])
+</code></pre>
+<p>But the data points all have the same color. I wanted to change the <code>hue</code> to specify a color coming from a column of my dataset, something like <code>hue=df[&quot;ColD&quot;]</code>, but I get the following error:</p>
+<pre class=""lang-none prettyprint-override""><code>ValueError: The following variable cannot be assigned with wide-form data: `hue`
+</code></pre>
+<p>How can I use the a column of my dataset as <code>hue</code>value in my graphic?</p>
+<p>[<strong>EDIT / Solution</strong>]
+Here is the full solution to solve my problem and get the same display as shown in the first answer below.</p>
+<pre><code>df = polars.read_csv(&quot;...&quot;)
+df_long = df.melt(id_vars='ColD', var_name='Measures', value_name='Score', value_vars=[&quot;ColA&quot;, &quot;ColB&quot;, &quot;ColC&quot;])
+ax = seaborn.swarmplot(data=df_long, hue='ColD', x='Measures', y='Score')
+ax.set(xlabel='', ylabel='')
+ax.set_xticks([i for i in range(3)]) # To suppress the warning
+ax.set_xticklabels([&quot;A&quot;, &quot;B&quot;, &quot;C&quot;])
+</code></pre>
+"
+79810894,How to visualize elevation and route data from my Kedarkantha trek GPX file in Python?,python|time-travel,30449500,Himalayan Hikers,https://stackoverflow.com/users/30449500/himalayan-hikers,2025-11-06T06:12:24+00:00,https://stackoverflow.com/questions/79810894/how-to-visualize-elevation-and-route-data-from-my-kedarkantha-trek-gpx-file-in-p,CC BY-SA 4.0,"<p>I recorded my Kedarkantha trek using a GPS tracking app that exported a <code>.gpx</code> file.</p>
+<p>I want to create a line plot showing <strong>elevation vs distance</strong> to visualize the trek route profile.</p>
+<pre><code>import gpxpy
+import matplotlib.pyplot as plt
+
+with open(&quot;kedarkantha.gpx&quot;, &quot;r&quot;) as f:
+    gpx = gpxpy.parse(f)
+
+elevations = []
+distances = []
+
+for track in gpx.tracks:
+    for segment in track.segments:
+        prev_point = None
+        total_distance = 0
+        for point in segment.points:
+            if prev_point:
+                total_distance += point.distance_3d(prev_point)
+            elevations.append(point.elevation)
+            distances.append(total_distance)
+            prev_point = point
+
+plt.plot(distances, elevations)
+plt.xlabel(&quot;Distance (m)&quot;)
+plt.ylabel(&quot;Elevation (m)&quot;)
+plt.title(&quot;Kedarkantha Trek Elevation Profile&quot;)
+plt.show()
+</code></pre>
+"
+79810904,How to obtain BigQuery Dataform metadata for dependencies/dependents info?,python|google-cloud-platform|dataform|data-engineering,31825174,Korapat Thongwatthananon,https://stackoverflow.com/users/31825174/korapat-thongwatthananon,2025-11-06T06:30:18+00:00,https://stackoverflow.com/questions/79810904/how-to-obtain-bigquery-dataform-metadata-for-dependencies-dependents-info,CC BY-SA 4.0,"<p>Is there any solution to use Python to extract BigQuery Dataform metadata of something else to get dependencies/dependents of each action in repository? The purpose is that I want to collect the information of each table in my project; where are they come from, or where they are used.</p>
+"
+79811113,Upgrading Django to 5.2.7 causing error wth rest_framework_simplejwt as django.utils.timezone is depreciated,python|django|django-rest-framework-simplejwt,17249934,Charmi,https://stackoverflow.com/users/17249934/charmi,2025-11-06T10:07:50+00:00,https://stackoverflow.com/questions/79811113/upgrading-django-to-5-2-7-causing-error-wth-rest-framework-simplejwt-as-django-u,CC BY-SA 4.0,"<p>I am upgrading my Django project to v5.2.7.</p>
+<p>After installing requirements.txt with the upgraded versions of all libraries, I ran the command to validate the code</p>
+<p><code>python manage.py check</code></p>
+<p>But it is throwing error</p>
+<pre><code>ImportError: Could not import 'rest_framework_simplejwt.authentication.JWTAuthentication' for API setting 'DEFAULT_AUTHENTICATION_CLASSES'. ImportError: cannot import name 'utc' from 'django.utils.timezone' (...\envs\localenv\Lib\site-packages\django\utils\timezone.py).
+</code></pre>
+<p>Requirements.txt</p>
+<pre><code>asgiref==3.8.1
+certifi==2023.11.17
+Django==5.2.7
+django-cors-headers==4.3.1
+djangorestframework==3.14.0
+mysqlclient==2.2.0
+PyJWT==2.8.0
+pytz==2023.3
+newrelic==9.0.0
+djangorestframework_simplejwt==5.2.0
+sqlparse==0.4.4
+</code></pre>
+"
+79811987,Launching a python script in vscode with arguments I get FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USERNAME\\FolderName',python|vs-code|path|command-line-arguments,4898202,skeetastax,https://stackoverflow.com/users/4898202/skeetastax,2025-11-07T05:57:08+00:00,https://stackoverflow.com/questions/79811987/launching-a-python-script-in-vscode-with-arguments-i-get-filenotfounderror-err,CC BY-SA 4.0,"<p>I am trying to debug python code in vscode using a launch config that asks for command line arguments.</p>
+<p>My script is located here:</p>
+<pre><code>C:\Users\USERNAME\FolderName - With Spaces\_MyHome\Documents\Dev\Python\my_script.py
+</code></pre>
+<p>and my test input file is here:</p>
+<pre><code>&quot;C:\Users\USERNAME\FolderName - With Spaces\_MyHome\Documents\Dev\temp\test.txt&quot;
+</code></pre>
+<p>The vscode launch.json is:</p>
+<pre class=""lang-json prettyprint-override""><code>{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    &quot;version&quot;: &quot;0.2.0&quot;,
+    &quot;configurations&quot;: [
+        {
+            &quot;name&quot;: &quot;Python Debugger: Current File with Arguments&quot;,
+            &quot;type&quot;: &quot;debugpy&quot;,
+            &quot;request&quot;: &quot;launch&quot;,
+            &quot;program&quot;: &quot;${file}&quot;,
+            &quot;console&quot;: &quot;integratedTerminal&quot;,
+            &quot;args&quot;: &quot;${command:pickArgs}&quot;
+        }
+    ]
+}
+</code></pre>
+<p>When I press <strong>F5</strong> or click '<em>Run &gt; Start Debugging</em>', I get this popup in which I paste the fully qualified filename:
+<a href=""https://i.sstatic.net/p25qS8fg.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/p25qS8fg.png"" alt=""command line argument dialog"" /></a></p>
+<p>after which the debug terminal below spits out the following:</p>
+<pre class=""lang-py prettyprint-override""><code>PS C:\Users\USERNAME\FolderName - With Spaces\_MyHome\Documents\Dev\Python&gt;  c:; cd 'c:\Users\USERNAME\FolderName - With Spaces\_MyHome\Documents\Dev\Python'; c:\Users\USERNAME\AppData\Local\Programs\Python\Python312\python.exe c:\Users\USERNAME\.vscode\extensions\ms-python.debugpy-2025.14.1-win32-x64\bundled\libs\debugpy\launcher 50410 -- C:\Users\USERNAME\FolderName - With Spaces\_MyHome\Documents\Dev\Python\my_script.py &quot;C:\Users\USERNAME\FolderName - With Spaces\_MyHome\Documents\Dev\temp\test.txt&quot; 
+Traceback (most recent call last):
+  File &quot;c:\Users\USERNAME\AppData\Local\Programs\Python\Python312\Lib\runpy.py&quot;, line 198, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;c:\Users\USERNAME\AppData\Local\Programs\Python\Python312\Lib\runpy.py&quot;, line 88, in _run_code
+    exec(code, run_globals)
+  File &quot;c:\Users\USERNAME\.vscode\extensions\ms-python.debugpy-2025.14.1-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy\__main__.py&quot;, line 71, in &lt;module&gt;
+    cli.main()
+  File &quot;c:\Users\USERNAME\.vscode\extensions\ms-python.debugpy-2025.14.1-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py&quot;, line 508, in main
+    run()
+  File &quot;c:\Users\USERNAME\.vscode\extensions\ms-python.debugpy-2025.14.1-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py&quot;, line 358, in run_file
+    runpy.run_path(target, run_name=&quot;__main__&quot;)
+  File &quot;c:\Users\USERNAME\.vscode\extensions\ms-python.debugpy-2025.14.1-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py&quot;, line 309, in run_path
+    code, fname = _get_code_from_file(run_name, path_name)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;c:\Users\USERNAME\.vscode\extensions\ms-python.debugpy-2025.14.1-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py&quot;, line 278, in _get_code_from_file        
+    with io_open_code(decoded_path) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USERNAME\\FolderName'
+PS C:\Users\USERNAME\FolderName - With Spaces\_MyHome\Documents\Dev\Python&gt; 
+</code></pre>
+<p>I assumed it was due to the fact that my test file was in a path with spaces, so I moved it and ran the script again so the argument no longer contained spaces:
+<a href=""https://i.sstatic.net/CUk56P2r.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/CUk56P2r.png"" alt=""command line argument dialog"" /></a></p>
+<p>But I still got a similar error, as shown below:</p>
+<pre class=""lang-py prettyprint-override""><code>PS C:\Users\USERNAME\FolderName - With Spaces\_MyHome\Documents\Dev\Python&gt;  c:; cd 'c:\Users\USERNAME\FolderName - With Spaces\_MyHome\Documents\Dev\Python'; c:\Users\USERNAME\AppData\Local\Programs\Python\Python312\python.exe c:\Users\USERNAME\.vscode\extensions\ms-python.debugpy-2025.14.1-win32-x64\bundled\libs\debugpy\launcher 53983 -- C:\Users\USERNAME\FolderName - With Spaces\_MyHome\Documents\Dev\Python\my_script.py &quot;C:\Users\USERNAME\Downloads\test.txt&quot;
+Traceback (most recent call last):
+  File &quot;c:\Users\USERNAME\AppData\Local\Programs\Python\Python312\Lib\runpy.py&quot;, line 198, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;c:\Users\USERNAME\AppData\Local\Programs\Python\Python312\Lib\runpy.py&quot;, line 88, in _run_code
+    exec(code, run_globals)
+  File &quot;c:\Users\USERNAME\.vscode\extensions\ms-python.debugpy-2025.14.1-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy\__main__.py&quot;, line 71, in &lt;module&gt;
+    cli.main()
+  File &quot;c:\Users\USERNAME\.vscode\extensions\ms-python.debugpy-2025.14.1-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py&quot;, line 508, in main
+    run()
+  File &quot;c:\Users\USERNAME\.vscode\extensions\ms-python.debugpy-2025.14.1-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py&quot;, line 358, in run_file
+    runpy.run_path(target, run_name=&quot;__main__&quot;)
+  File &quot;c:\Users\USERNAME\.vscode\extensions\ms-python.debugpy-2025.14.1-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py&quot;, line 309, in run_path
+    code, fname = _get_code_from_file(run_name, path_name)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;c:\Users\USERNAME\.vscode\extensions\ms-python.debugpy-2025.14.1-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py&quot;, line 278, in _get_code_from_file        
+    with io_open_code(decoded_path) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USERNAME\\FolderName'
+PS C:\Users\USERNAME\FolderName - With Spaces\_MyHome\Documents\Dev\Python&gt; 
+</code></pre>
+<p>Looking more closely, it is now becoming apparent to me that the issue might be with the launcher, since I see in the output:
+<a href=""https://i.sstatic.net/65iSAvwB.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/65iSAvwB.png"" alt=""no double quotes around script path and name"" /></a></p>
+<p>Trying to trace execution backwards, I think it might be braking here in <code>cli.py</code>:
+<a href=""https://i.sstatic.net/bZZow7fU.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/bZZow7fU.png"" alt=""cli.py"" /></a></p>
+<p>because it does not appear to handle fully qualified paths with spaces. That is, when it executes, it has to call the script itself as an argument, and it appears to be the script argument that is not getting correctly wrapped in double quotes as it needs to be.</p>
+<p>I am not 100% sure where exactly this should be fixed...</p>
+"
+79812040,IndexError: index -1 is out of bounds for dimension 0 with size 0,python|pytorch|huggingface-transformers,14520177,Pulkit Mittal,https://stackoverflow.com/users/14520177/pulkit-mittal,2025-11-07T07:41:04+00:00,https://stackoverflow.com/questions/79812040/indexerror-index-1-is-out-of-bounds-for-dimension-0-with-size-0,CC BY-SA 4.0,"<p>I am currently experimenting with modifying the KV cache of the LLaVA model in order to perform controlled interventions during generation (similar to cache-steering methods in recent research). The goal is to alter the cached key-value tensors after the prefill phase and then continue decoding from the modified cache.</p>
+<p>However, whenever I try to resume generation using <code>model.generate()</code> with my modified <code>past_key_values</code>, I consistently encounter the following error:
+Code:</p>
+<pre class=""lang-py prettyprint-override""><code>def generate_with_steering(model, processor, image, prompt_text, steering_k_list, steering_v_list, coeff_k, coeff_v):
+    &quot;&quot;&quot;
+    Generates a caption with one-shot KV cache steering, as described in the paper.[1]
+    &quot;&quot;&quot;
+    prompt = f&quot;USER: &lt;image&gt;\n{prompt_text}\nASSISTANT:&quot;
+    inputs = processor(text=prompt, images=image, return_tensors='pt').to(&quot;cuda&quot;, torch.float16)
+    
+    # 1. Prefill the KV cache by running a forward pass
+    with torch.no_grad():
+        outputs = model(**inputs, use_cache=True)
+        past_key_values = outputs.past_key_values
+
+    # 2. Modify the KV cache object
+    for i in range(len(steering_k_list)):
+        k, v = past_key_values[i] 
+        
+        num_heads = k.shape[1]
+        head_dim = k.shape[3]
+        
+        reshaped_k = steering_k_list[i].reshape(num_heads, head_dim)
+        reshaped_v = steering_v_list[i].reshape(num_heads, head_dim)
+        
+        # Apply the steering vector IN-PLACE to the cache of the *last* token
+        # This modifies the tensors *inside* the past_key_values object
+        k[0, :, -1, :] += coeff_k * reshaped_k
+        v[0, :, -1, :] += coeff_v * reshaped_v
+        
+    # 3. Generate text using 
+    output = model.generate(
+        input_ids=inputs['input_ids'][:, -1:],  
+        past_key_values=past_key_values, # Pass the original, modified Cache object
+        max_new_tokens=100,
+        do_sample=False
+    )
+    
+    full_response_list = processor.batch_decode(output, skip_special_tokens=True)
+    # The output from generate() when using past_key_values might not include the prompt
+    return full_response_list[0].strip()
+</code></pre>
+<p>Error:</p>
+<pre class=""lang-py prettyprint-override""><code>--- 2. Generating WITH STEERING (k_coeff=0.1, v_coeff=2.0) ---
+Traceback (most recent call last):
+  File &quot;/home/gpuuser3/Pulkit/CACHE_STEERING/kv-steering-for-vlm/src/verify_steering_vector.py&quot;, line 138, in &lt;module&gt;
+    steered_caption = generate_with_steering(
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/home/gpuuser3/Pulkit/CACHE_STEERING/kv-steering-for-vlm/src/verify_steering_vector.py&quot;, line 85, in generate_with_steering
+    output = model.generate(
+             ^^^^^^^^^^^^^^^
+  File &quot;/home/gpuuser3/.pyenv/versions/kv-steering-vlm/lib/python3.11/site-packages/torch/utils/_contextlib.py&quot;, line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/home/gpuuser3/.pyenv/versions/kv-steering-vlm/lib/python3.11/site-packages/transformers/generation/utils.py&quot;, line 2564, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File &quot;/home/gpuuser3/.pyenv/versions/kv-steering-vlm/lib/python3.11/site-packages/transformers/generation/utils.py&quot;, line 2781, in _sample
+    model_inputs = self.prepare_inputs_for_generation(input_ids, **model_kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/home/gpuuser3/.pyenv/versions/kv-steering-vlm/lib/python3.11/site-packages/transformers/models/llava/modeling_llava.py&quot;, line 466, in prepare_inputs_for_generation
+    model_inputs = super().prepare_inputs_for_generation(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/home/gpuuser3/.pyenv/versions/kv-steering-vlm/lib/python3.11/site-packages/transformers/generation/utils.py&quot;, line 574, in prepare_inputs_for_generation
+    inputs_embeds, input_ids = self._cache_dependant_input_preparation(
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/home/gpuuser3/.pyenv/versions/kv-steering-vlm/lib/python3.11/site-packages/transformers/generation/utils.py&quot;, line 476, in _cache_dependant_input_preparation
+    or (cache_position[-1] &gt;= input_ids.shape[1])  # Exception 3
+        ~~~~~~~~~~~~~~^^^^
+IndexError: index -1 is out of bounds for dimension 0 with size 0
+</code></pre>
+"
+79812044,Python pyproject.toml dependency --index-url,python|pyproject.toml,9473821,Datel777,https://stackoverflow.com/users/9473821/datel777,2025-11-07T07:47:46+00:00,https://stackoverflow.com/questions/79812044/python-pyproject-toml-dependency-index-url,CC BY-SA 4.0,"<p>I have a <code>pyproject.toml</code> with list of dependencies, but I did not find clear solution to put <code>--index-url</code> for some packages.</p>
+<p>I need to put this install command into <code>pyproject.toml</code>:</p>
+<pre class=""lang-bash prettyprint-override""><code>pip3 install torch torchaudio --index-url https://download.pytorch.org/whl/cu118
+</code></pre>
+<p>Am I doing right making this? Not sure could it choose right link.</p>
+<pre class=""lang-toml prettyprint-override""><code>dependencies = [
+    &quot;numpy&gt;=1.26.4&quot;,
+    &quot;torch @ https://download.pytorch.org/whl/cu118&quot;,
+    &quot;torchaudio @ https://download.pytorch.org/whl/cu118&quot;,
+    ...
+]
+</code></pre>
+<p>Or should do something like this? (But seems it working only with uv)</p>
+<pre class=""lang-toml prettyprint-override""><code>dependencies = [
+    &quot;numpy&gt;=1.26.4&quot;,
+    &quot;torch&quot;,
+    &quot;torchaudio&quot;,
+    ...
+]
+
+[[tool.uv.index]]
+name = &quot;pytorch-cu118&quot;
+url = &quot;https://download.pytorch.org/whl/cu118&quot;
+explicit = true
+</code></pre>
+<hr />
+<p>Just tried <code>pip install -e .</code> and got error <code>cannot detect archive format</code></p>
+<pre class=""lang-bash prettyprint-override""><code>ERROR: Cannot unpack file E:\TMP\pip-unpack-d0ik4x9f\cu118.html (downloaded from E:\TMP\pip-install-rcxbtrj9\torch_47f33372416f496ba653abdf6d44028c, content-type: text/html); cannot detect archive format
+</code></pre>
+<p>Seems link should have something more to choose the right link.</p>
+"
+79812093,Keycloak Middleware Issue: Empty preferred_username in get_user Object,python|keycloak|fastapi|fastapi-middleware,2062634,Michael Meyer,https://stackoverflow.com/users/2062634/michael-meyer,2025-11-07T08:41:51+00:00,https://stackoverflow.com/questions/79812093/keycloak-middleware-issue-empty-preferred-username-in-get-user-object,CC BY-SA 4.0,"<p>Keycloak Middleware Issue:</p>
+<blockquote>
+<p>Empty preferred_username in get_user Object</p>
+</blockquote>
+<p>I'm using fastapi_keycloak_middleware to secure my FastAPI app with Keycloak. I'm having trouble mapping the <code>preferred_username</code> claim from the JWT token to the FastApiUser object.</p>
+<p>Despite explicitly setting <code>preferred_username_claim=&quot;preferred_username&quot;</code> in the configuration, the <code>user.preferred_username</code> attribute is always empty inside my secure endpoint. The claim definitely exists in the Keycloak token, and other claims like <code>sub</code> (mapped to <code>user_id</code>) work fine.</p>
+<p>How can I correctly map the <code>preferred_username</code> so it's accessible via <code>user.preferred_username</code>?</p>
+<pre class=""lang-py prettyprint-override""><code>from fastapi import FastAPI
+from fastapi_keycloak_middleware import KeycloakConfiguration, KeycloakMiddleware
+from fastapi_keycloak_middleware import get_user
+from fastapi import Depends
+
+import logging
+
+logging.basicConfig(level=logging.DEBUG)
+logging.getLogger(&quot;fastapi_keycloak_middleware&quot;).setLevel(logging.DEBUG)
+logging.getLogger(&quot;fastapi&quot;).setLevel(logging.DEBUG)
+
+# 1. Keycloak Client Configuration
+keycloak_config = KeycloakConfiguration(
+    url=&quot;http://keycloak:8080/&quot;,
+    realm=&quot;demo-realm&quot;,
+    client_id=&quot;fastapi-client&quot;,
+    client_secret=&quot;vSZr8BcWWO8TiN1IMxC12fYLgmAuZvlm&quot;,
+    authentication_scheme=&quot;Bearer&quot;,
+    # These claims MUST be present in the token (Check)
+    claims=[&quot;sub&quot;, &quot;name&quot;, &quot;email&quot;, &quot;preferred_username&quot;, &quot;given_name&quot;, &quot;family_name&quot;],
+    reject_on_missing_claim=True,
+    # 🔑 IMPORTANT: Explicit Mapping (The source of the issue?)
+    preferred_username_claim=&quot;preferred_username&quot;,  # Mapped claim
+    user_id_claim=&quot;sub&quot;,                            # This maps correctly
+    first_name_claim=&quot;given_name&quot;,
+    last_name_claim=&quot;family_name&quot;,
+)
+
+
+app = FastAPI()
+
+# 2. Add Keycloak Middleware
+app.add_middleware(
+    KeycloakMiddleware,
+    keycloak_configuration=keycloak_config
+)
+
+# Secure Endpoint
+@app.get(&quot;/secure&quot;)
+def secure(user=Depends(get_user)):
+    print(&quot;-----------------------------------------------------------------&quot;)
+    print(&quot;CONTENT OF THE 'user' OBJECT (FastApiUser):&quot;)
+
+
+try:
+    # user.preferred_username is always empty/defaulted
+    user_id = getattr(user, &quot;user_id&quot;, &quot;Unknown ID&quot;)
+    username = getattr(user, &quot;preferred_username&quot;, &quot;Unknown User&quot;)
+
+except Exception as e:
+    print(f&quot;ERROR READING THE USER OBJECT: {e}&quot;)
+    username = &quot;ERROR&quot;
+
+print(&quot;-----------------------------------------------------------------&quot;)
+
+return {&quot;message&quot;: f&quot;Hello {username} ({user_id}), this endpoint is secured!&quot;}
+</code></pre>
+"
+79812146,"Problem with VPython 7.6.5, Python 3.13.9 on Windows 11",python|vpython,914641,Klaus Rohe,https://stackoverflow.com/users/914641/klaus-rohe,2025-11-07T09:30:47+00:00,https://stackoverflow.com/questions/79812146/problem-with-vpython-7-6-5-python-3-13-9-on-windows-11,CC BY-SA 4.0,"<p>When I run the example <em>Bounce-VPython.py</em> from the command line I get the following error messages:</p>
+<pre class=""lang-none prettyprint-override""><code>#python Bounce-VPython.py
+C:\Users\KlausR\miniconda3\Lib\site-packages\vpython\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools&lt;81.
+  from pkg_resources import get_distribution, DistributionNotFound
+Exception in callback WebSocketAdapterProtocol.connection_made()
+handle: &lt;Handle WebSocketAdapterProtocol.connection_made()&gt;
+Traceback (most recent call last):
+  File &quot;C:\Users\KlausR\miniconda3\Lib\asyncio\events.py&quot;, line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\KlausR\miniconda3\Lib\site-packages\autobahn\asyncio\websocket.py&quot;, line 94, in connection_made
+    self._connectionMade()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File &quot;C:\Users\KlausR\miniconda3\Lib\site-packages\autobahn\websocket\protocol.py&quot;, line 2880, in _connectionMade
+    WebSocketProtocol._connectionMade(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File &quot;C:\Users\KlausR\miniconda3\Lib\site-packages\autobahn\websocket\protocol.py&quot;, line 1160, in _connectionMade
+    self.utf8validator = Utf8Validator()
+                         ~~~~~~~~~~~~~^^
+  File &quot;C:\Users\KlausR\miniconda3\Lib\site-packages\autobahn\nvx\_utf8validator.py&quot;, line 100, in __init__
+    from _nvx_utf8validator import lib
+ModuleNotFoundError: No module named '_nvx_utf8validator'
+Unexpected exception in onConnect [''WSserver' object has no attribute 'openHandshakeTimeoutCall'']
+Traceback (most recent call last):
+  File &quot;C:\Users\KlausR\miniconda3\Lib\site-packages\txaio\aio.py&quot;, line 499, in done
+    callback(res)
+    ~~~~~~~~^^^^^
+...
+</code></pre>
+<p>Does anyone know what is going on here and how to resolve the error?
+It seems to be a problem with the Python package <strong>autobahn</strong>.</p>
+<p>Code of the example I have used:</p>
+<pre><code>from vpython import *
+#Web VPython 3.2
+
+scene.caption = &quot;&quot;&quot;To rotate &quot;camera&quot;, drag with right button or Ctrl-drag.
+To zoom, drag with middle button or Alt/Option depressed, or use scroll wheel.
+  On a two-button mouse, middle is left + right.
+To pan left/right and up/down, Shift-drag.
+Touch screen: pinch/extend to zoom, swipe or two-finger rotate.&quot;&quot;&quot;
+
+side = 4.0
+thk = 0.3
+s2 = 2*side - thk
+s3 = 2*side + thk
+
+wallR = box (pos=vector( side, 0, 0), size=vector(thk, s2, s3),  color = color.red)
+wallL = box (pos=vector(-side, 0, 0), size=vector(thk, s2, s3),  color = color.red)
+wallB = box (pos=vector(0, -side, 0), size=vector(s3, thk, s3),  color = color.blue)
+wallT = box (pos=vector(0,  side, 0), size=vector(s3, thk, s3),  color = color.blue)
+wallBK = box(pos=vector(0, 0, -side), size=vector(s2, s2, thk), color = color.gray(0.7))
+
+ball = sphere (color = color.green, radius = 0.4, make_trail=True, retain=200)
+ball.mass = 1.0
+ball.p = vector (-0.15, -0.23, +0.27)
+
+side = side - thk*0.5 - ball.radius
+
+dt = 0.3
+while True:
+    rate(200)
+    ball.pos = ball.pos + (ball.p/ball.mass)*dt
+    if not (side &gt; ball.pos.x &gt; -side):
+        ball.p.x = -ball.p.x
+    if not (side &gt; ball.pos.y &gt; -side):
+        ball.p.y = -ball.p.y
+    if not (side &gt; ball.pos.z &gt; -side):
+        ball.p.z = -ball.p.z
+</code></pre>
+"
+79812162,What are other alternatives for python keyring?,python|encryption|microsoft-entra-id|python-keyring|advice,11293581,Jantoma21,https://stackoverflow.com/users/11293581/jantoma21,2025-11-07T09:49:23+00:00,https://stackoverflow.com/questions/79812162/what-are-other-alternatives-for-python-keyring,,"<p>I'm trying to find a secure way to store token for my cli application. In the app I take the token from ms entra id and I want to store this token in user computer so that user can use it again until it is expired. When I try keyring I got:</p>
+<pre><code>Keyring save failed: (1783, 'CredWrite', 'The stub received bad data')
+</code></pre>
+<p>When I search for the reason for this error I found out that the token is just too large for using keyring method. What are other options/libraries I can use for this purpose?</p>
+"
+79812228,Process in parallel multiple .ndjson files inside a .tar.gz file,python|multiprocessing|tarfile|ndjson,7357673,Akira,https://stackoverflow.com/users/7357673/akira,2025-11-07T10:41:30+00:00,https://stackoverflow.com/questions/79812228/process-in-parallel-multiple-ndjson-files-inside-a-tar-gz-file,CC BY-SA 4.0,"<p>I have a file <code>enwiktionary_namespace_0.tar.gz</code> that contains 86 <code>.ndjson</code> files</p>
+<pre><code>enwiktionary_namespace_0_0.ndjson
+enwiktionary_namespace_0_1.ndjson
+enwiktionary_namespace_0_2.ndjson
+...
+enwiktionary_namespace_0_85.ndjson
+</code></pre>
+<p>My goal is to process <code>.ndjson</code> files in parallel without decompressing them into disk. Each <code>.ndjson</code> file will be processed line-by-line. In this way, the out-of-memory problem will not happen.</p>
+<p>If the file <code>.tar.gz</code> contains a <em>single</em> <code>.ndjson</code> file, then a solution from <a href=""https://stackoverflow.com/a/79811790/7357673"">this</a> answer is:</p>
+<pre class=""lang-py prettyprint-override""><code># Source - https://stackoverflow.com/a/79811790
+# Posted by furas, modified by community. See post 'Timeline' for change history
+# Retrieved 2025-11-07, License - CC BY-SA 4.0
+
+import tarfile
+import json
+
+with tarfile.open(&quot;data.tar.gz&quot;, &quot;r:gz&quot;) as tar:
+
+    data_file = tar.extractfile(&quot;data.ndjson&quot;)
+
+    for json_line in data_file:
+        html = json.loads(json_line)
+        print(&quot;html:&quot;, html)
+        # html = process_htm(html)
+
+</code></pre>
+<p>Is it possible to adopt the above solution to process in parallel multiple <code>.ndjson</code> files inside the <code>.tar.gz</code> file?</p>
+"

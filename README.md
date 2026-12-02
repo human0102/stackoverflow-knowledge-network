@@ -111,24 +111,24 @@ python -B -m unittest discover -s tests -v
 
 [plot_bloom_network.py](plot_bloom_network.py) displays one panel per Bloom’s level using the same 20 users, node positions, node-area convention, and edge-width scale as [network.png](results/network.png). Question counts differ from interaction counts because a question can receive zero interpersonal answers (as with the single `Remembering` question) or answers from multiple users.
 
-## Compare Bloom’s levels across 2021, 2023, and 2026
+## Compare Bloom’s levels across 2021–2026
 
-To contextualize the November 2026 `python` sample, [collect_era_samples.py](collect_era_samples.py) collects matched November 1–7 samples from 2021 (`4,393` surviving questions) and 2023 (`1,520` surviving questions) by taking the first 7 `python` questions created on each UTC day (`n = 49` per year, matching all 49 questions in November 2026). Both historical samples were labeled with the same ACM CCECC Bloom’s rubric in [question_labels_2021.csv](results/question_labels_2021.csv) and [question_labels_2023.csv](results/question_labels_2023.csv).
+To contextualize the November 2026 `python` sample, [collect_era_samples.py](collect_era_samples.py) collects matched November 1–7 samples from 2021 through 2025 by taking the first 7 `python` questions created on each UTC day (`n = 49` per year, matching all 49 questions in November 2026; `n = 294` total). Surviving weekly `python` question counts dropped from `4,393` (Nov 2021) and `4,396` (Nov 2022) to `1,520` (Nov 2023), `601` (Nov 2024), `149` (Nov 2025), and `49` (Nov 2026). All historical samples were labeled with the same ACM CCECC Bloom’s rubric in [question_labels_2021.csv](results/question_labels_2021.csv) through [question_labels_2025.csv](results/question_labels_2025.csv).
 
-Run these commands from the repository root to regenerate [bloom_era_trend.png](results/bloom_era_trend.png) offline and validate all three label tables with [test_bloom_trend.py](tests/test_bloom_trend.py).
+Run these commands from the repository root to regenerate [bloom_era_trend.png](results/bloom_era_trend.png) offline and validate all six label tables with [test_bloom_trend.py](tests/test_bloom_trend.py).
 
 ```sh
 python plot_bloom_trend.py results/bloom_era_trend.png
 python -B -m unittest discover -s tests -v
 ```
 
-| Bloom’s level | Nov 2021 (`n = 49`) | Nov 2023 (`n = 49`) | Nov 2026 (`n = 49`) |
-| --- | ---: | ---: | ---: |
-| Remembering | 2 (4.1%) | 1 (2.0%) | 1 (2.0%) |
-| Understanding | 2 (4.1%) | 3 (6.1%) | 3 (6.1%) |
-| Applying | 23 (46.9%) | 23 (46.9%) | 16 (32.7%) |
-| Analyzing | 18 (36.7%) | 17 (34.7%) | 18 (36.7%) |
-| Evaluating | 3 (6.1%) | 3 (6.1%) | 6 (12.2%) |
-| Creating | 1 (2.0%) | 2 (4.1%) | 5 (10.2%) |
+| Bloom’s level | Nov 2021 | Nov 2022 | Nov 2023 | Nov 2024 | Nov 2025 | Nov 2026 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Remembering | 2 (4.1%) | 1 (2.0%) | 1 (2.0%) | 0 (0.0%) | 0 (0.0%) | 1 (2.0%) |
+| Understanding | 2 (4.1%) | 3 (6.1%) | 3 (6.1%) | 2 (4.1%) | 3 (6.1%) | 3 (6.1%) |
+| Applying | 23 (46.9%) | 27 (55.1%) | 23 (46.9%) | 17 (34.7%) | 11 (22.4%) | 16 (32.7%) |
+| Analyzing | 18 (36.7%) | 16 (32.7%) | 17 (34.7%) | 22 (44.9%) | 20 (40.8%) | 18 (36.7%) |
+| Evaluating | 3 (6.1%) | 1 (2.0%) | 3 (6.1%) | 5 (10.2%) | 10 (20.4%) | 6 (12.2%) |
+| Creating | 1 (2.0%) | 1 (2.0%) | 2 (4.1%) | 3 (6.1%) | 5 (10.2%) | 5 (10.2%) |
 
-Across the three November 1–7 cohorts, routine `Applying` questions declined from 46.9% in 2021 and 2023 to 32.7% in 2026, `Analyzing` remained steady near 35–37%, and combined `Evaluating + Creating` questions increased from 8.2% (2021) and 10.2% (2023) to 22.4% (2026). Weekly totals reflect non-deleted questions returned by the Stack Exchange API at collection time.
+Across the six November 1–7 cohorts, routine `Applying` questions averaged 51.0% before ChatGPT (`2021–2022`) before dropping to 22.4%–34.7% in `2024–2026`, `Analyzing` remained the steady core (32.7%–44.9%), and combined `Evaluating + Creating` rose from 4.1%–8.2% (`2021–2022`) to 16.3%–30.6% (`2024–2026`). Weekly totals reflect non-deleted questions returned by the Stack Exchange API at collection time.
