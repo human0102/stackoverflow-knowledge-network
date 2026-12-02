@@ -3,7 +3,6 @@
 import argparse
 import csv
 import json
-import math
 from collections import Counter
 from pathlib import Path
 
@@ -40,18 +39,14 @@ def load_window_total(metadata_path):
     return meta.get("window_total_surviving", meta.get("weekly_total_surviving", meta.get("questions")))
 
 
-def wilson_ci_pct(k, n, z=1.96):
-    """Return (lower_err, upper_err) in percentage points for a 95% Wilson confidence interval."""
-    if n == 0:
-        return 0.0, 0.0
-    p = k / n
-    denom = 1.0 + z * z / n
-    center = (p + z * z / (2.0 * n)) / denom
-    half = (z * math.sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n)) / denom
-    low = max(0.0, center - half) * 100.0
-    high = min(1.0, center + half) * 100.0
-    pct = p * 100.0
-    return pct - low, high - pct
+def linear_fit(xs, ys):
+    """Return (slope, intercept) of the ordinary least-squares linear fit."""
+    mean_x = sum(xs) / len(xs)
+    mean_y = sum(ys) / len(ys)
+    denom = sum((x - mean_x) ** 2 for x in xs)
+    slope = sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys)) / denom if denom else 0.0
+    intercept = mean_y - slope * mean_x
+    return slope, intercept
 
 
 def draw_bloom_trend(output_path):
@@ -178,20 +173,20 @@ def draw_bloom_trend(output_path):
         title_fontsize=9.1,
     )
 
-    # --- Right panel: Key cognitive-shift trajectories with 95% Wilson error bars ---
+    # --- Right panel: Key cognitive-shift trajectories with OLS linear trendlines ---
     applying_cnt = per_level_cnt["Applying"]
     analyzing_cnt = per_level_cnt["Analyzing"]
     top2_cnt = [e + c for e, c in zip(per_level_cnt["Evaluating"], per_level_cnt["Creating"])]
     lower2_cnt = [r + u for r, u in zip(per_level_cnt["Remembering"], per_level_cnt["Understanding"])]
 
     series = [
-        ("Analyzing (debugging / comparing)", analyzing_cnt, "#d97706", "s", 2.4),
-        ("Applying (how-to coding)", applying_cnt, "#0891b2", "o", 2.5),
-        ("Evaluating + Creating (judgment & design)", top2_cnt, "#9333ea", "D", 2.6),
+        ("Analyzing", analyzing_cnt, "#d97706", "s", 2.4),
+        ("Applying", applying_cnt, "#0891b2", "o", 2.5),
+        ("Evaluating + Creating", top2_cnt, "#9333ea", "D", 2.6),
         ("Remembering + Understanding", lower2_cnt, "#64748b", "^", 1.8),
     ]
 
-    ax_shift.axvline(1.5, color="#64748b", linestyle="--", linewidth=1.2, alpha=0.85)
+    ax_shift.axvline(1.5, color="#64748b", linestyle=":", linewidth=1.2, alpha=0.85)
     ax_shift.text(
         1.5,
         66.0,
@@ -206,32 +201,37 @@ def draw_bloom_trend(output_path):
 
     for label, cnts, color, marker, lw in series:
         vals = [100.0 * k / n for k, n in zip(cnts, sample_sizes)]
-        cis = [wilson_ci_pct(k, n) for k, n in zip(cnts, sample_sizes)]
-        yerr_low = [c[0] for c in cis]
-        yerr_high = [c[1] for c in cis]
+        slope, intercept = linear_fit(x_pos, vals)
+        fit_vals = [slope * x + intercept for x in x_pos]
 
-        ax_shift.errorbar(
+        ax_shift.plot(
+            x_pos,
+            fit_vals,
+            color=color,
+            linestyle="--",
+            linewidth=1.5,
+            alpha=0.55,
+            zorder=3,
+        )
+        ax_shift.plot(
             x_pos,
             vals,
-            yerr=[yerr_low, yerr_high],
             color=color,
             marker=marker,
             linewidth=lw,
-            markersize=6.4,
-            capsize=3.0,
-            elinewidth=1.0,
-            alpha=0.92,
-            label=label,
+            markersize=6.6,
+            alpha=0.95,
+            label=f"{label}  ({slope:+.1f} pp/yr)",
             zorder=4,
         )
         for i in (0, 1, 4, 5):
             val = vals[i]
             if label.startswith("Analyzing"):
-                y_off = -(yerr_low[i] + 2.6) if i == 1 else yerr_high[i] + 2.2
+                y_off = -3.4 if i == 1 else 2.8
             elif label.startswith("Applying"):
-                y_off = -(yerr_low[i] + 2.6) if i == 0 else yerr_high[i] + 2.2
+                y_off = -3.4 if i == 0 else 2.8
             elif label.startswith("Evaluating"):
-                y_off = -(yerr_low[i] + 2.6) if i in (0, 1, 4) else yerr_high[i] + 2.0
+                y_off = -3.4 if i in (0, 1, 4) else 2.8
             else:
                 continue
             ax_shift.text(
@@ -240,13 +240,13 @@ def draw_bloom_trend(output_path):
                 f"{val:.0f}%",
                 ha="center",
                 va="center",
-                fontsize=8.0,
+                fontsize=8.2,
                 weight="bold",
                 color=color,
                 zorder=5,
             )
 
-    ax_shift.set_title("B. Routine coding falls while debugging & design rise (95% CI)", fontsize=11.6, weight="bold", color=DARK_TEXT, loc="left", pad=22)
+    ax_shift.set_title("B. Cognitive-level trends & OLS linear fits", fontsize=12, weight="bold", color=DARK_TEXT, loc="left", pad=22)
     ax_shift.set_xticks(x_pos)
     ax_shift.set_xticklabels(short_labels, fontsize=9.2, color=DARK_TEXT)
     ax_shift.set_xlim(-0.35, n_years - 0.65)
@@ -259,13 +259,13 @@ def draw_bloom_trend(output_path):
     ax_shift.spines["bottom"].set_color("#cbd5e1")
     ax_shift.grid(axis="y", linestyle=":", alpha=0.5, color="#cbd5e1")
     ax_shift.set_axisbelow(True)
-    ax_shift.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#e2e8f0", fontsize=8.1)
+    ax_shift.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#e2e8f0", fontsize=7.9)
 
     figure.text(
         0.5,
         0.025,
         "Note: Surviving monthly totals from the Stack Exchange API on Dec 1, 2026 (19,865 → 18,628 → 6,648 → 2,498 → 624 → 152). "
-        "Error bars show 95% Wilson confidence intervals.",
+        "Dashed lines in Panel B show ordinary least-squares (OLS) linear trendlines across 2021–2026.",
         ha="center",
         fontsize=8.6,
         color=SUBTLE_TEXT,
