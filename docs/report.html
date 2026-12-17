@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Stack Overflow Knowledge Network &amp; Bloom's Taxonomy — Learning Analytics Final Report</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.54in 0.58in 0.58in 0.58in;
+      @bottom-left {
+        content: "Learning Analytics · Stack Overflow Knowledge Network";
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 7.8pt;
+        color: #64748b;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 7.8pt;
+        color: #64748b;
+      }
+    }
+
+    @page :first {
+      @bottom-left { content: none; }
+      @bottom-right { content: "Page " counter(page) " of " counter(pages); }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 9.15pt;
+      line-height: 1.38;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+
+    header.title-block {
+      border-bottom: 2.2px solid #0f172a;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+    }
+
+    .course-tag {
+      font-size: 8.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0369a1;
+      margin-bottom: 3px;
+    }
+
+    h1 {
+      font-size: 18pt;
+      line-height: 1.15;
+      color: #0f172a;
+      margin: 0 0 5px 0;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: 9.6pt;
+      color: #475569;
+      margin: 0 0 8px 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3px 14px;
+      font-size: 8.3pt;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 6px 10px;
+    }
+
+    .meta-grid .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .meta-grid strong {
+      color: #0f172a;
+    }
+
+    .meta-grid a {
+      color: #0369a1;
+      text-decoration: none;
+    }
+
+    h2 {
+      font-size: 12pt;
+      color: #0f172a;
+      border-bottom: 1.3px solid #cbd5e1;
+      padding-bottom: 2.5px;
+      margin: 12px 0 6px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 9.8pt;
+      color: #0369a1;
+      margin: 8px 0 3px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 5.5px 0;
+      text-align: left;
+    }
+
+    ul, ol {
+      margin: 2px 0 6px 0;
+      padding-left: 17px;
+    }
+
+    li {
+      margin-bottom: 2.5px;
+    }
+
+    code {
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 8.1pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 0.5px 3px;
+      border-radius: 3px;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin: 8px 0 10px 0;
+      break-inside: avoid;
+    }
+
+    .kpi-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #0284c7;
+      border-radius: 5px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .kpi-card .num {
+      font-size: 13pt;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+
+    .kpi-card .lbl {
+      font-size: 7.5pt;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .callout {
+      background: #f0f9ff;
+      border-left: 3.5px solid #0284c7;
+      padding: 6px 9px;
+      margin: 6px 0 8px 0;
+      border-radius: 0 4px 4px 0;
+      font-size: 8.65pt;
+      break-inside: avoid;
+    }
+
+    .callout.amber {
+      background: #fffbeb;
+      border-left-color: #d97706;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 9px 0;
+      font-size: 7.9pt;
+      break-inside: avoid;
+    }
+
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 4px 5.5px;
+      border: 1px solid #0f172a;
+    }
+
+    td {
+      padding: 3.1px 5.5px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tbody tr.highlight-row {
+      background: #fef3c7;
+      font-weight: 600;
+    }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .badge-pass {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      font-size: 7.4pt;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    figure {
+      margin: 9px 0 12px 0;
+      padding: 6px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      background: #ffffff;
+      break-inside: avoid;
+      text-align: center;
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figcaption {
+      font-size: 8.1pt;
+      color: #475569;
+      text-align: left;
+      margin-top: 6px;
+      line-height: 1.38;
+      padding: 0 3px;
+    }
+
+    figcaption strong {
+      color: #0f172a;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      break-inside: avoid;
+    }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 6px 10px;
+      margin: 6px 0 8px 0;
+      font-size: 8.6pt;
+      font-family: Consolas, "Cascadia Mono", monospace;
+      break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+
+<header class="title-block">
+  <div class="course-tag">Learning Analytics · Final Project Report</div>
+  <h1>Stack Overflow Knowledge Network &amp; Bloom’s Taxonomy Analysis</h1>
+  <div class="subtitle">Directed Answerer-to-Asker Interaction Structure, Cognitive-Level Stratification, 2021–2026 Longitudinal Shift, and Supervised Text Classification in the <code>python</code> Tag</div>
+  <div class="meta-grid">
+    <div><strong>Project Option:</strong> Solo (One-Person) Stack Overflow Knowledge Network</div>
+    <div><strong>Date:</strong> December 2026</div>
+    <div><strong>Core Snapshot:</strong> <code>python</code> tag, Nov 1–7, 2026 UTC (<code>n = 49</code> Q, <code>58</code> A)</div>
+    <div><strong>Extensions:</strong> 6-yr shift (<code>n = 901</code>) &amp; 9-model classifier</div>
+    <div class="full-span"><strong>Public Repository:</strong> <a href="https://github.com/human0102/stackoverflow-knowledge-network">https://github.com/human0102/stackoverflow-knowledge-network</a></div>
+  </div>
+</header>
+
+<div class="kpi-row">
+  <div class="kpi-card">
+    <div class="num">66 / 48</div>
+    <div class="lbl">Core users &amp; directed edges<br>(49 Q, 58 A, 7 self-answers excl.)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="num">51</div>
+    <div class="lbl">Bloom-split directed edges<br>(all weight 1; sum = 48 pairs)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="num">901</div>
+    <div class="lbl">Manually labeled questions<br>(Nov 2021–2026 cohorts)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="num">65.1% / 16/16</div>
+    <div class="lbl">Unseen 2026 SVM Acc &amp;<br>offline unit tests passing</div>
+  </div>
+</div>
+
+<h2>1. Project Overview &amp; Objectives</h2>
+<p>
+  Online Q&amp;A forums such as Stack Overflow record observable technical help-seeking and knowledge-sharing behavior at scale. In this solo Learning Analytics project, I construct a directed <strong>Stack Overflow interaction network</strong> for the <code>python</code> tag during the first week of November 2026, compute degree centrality and weighted HITS scores on the full graph, and stratify every interpersonal interaction by the cognitive demand of the question using <strong>Bloom’s taxonomy for computing</strong> (ACM CCECC verb table).
+</p>
+<p>
+  To connect the core network analysis with broader Learning Analytics methods covered in Learning Analytics (Module 1 SNAPP interaction analysis, Module 3 Decision Trees, Module 5 Naive Bayes text classification &amp; evaluation, and the Feature Engineering &amp; Benchmarking lecture), I completed two extensions on top of the core one-person deliverables:
+</p>
+<ol>
+  <li><strong>Six-Year Longitudinal Shift (Nov 2021–2026, <code>n = 901</code>):</strong> Collected and manually labeled full-November <code>python</code> cohorts across six years (pre- and post-ChatGPT) to contextualize the sharp drop in November 2026 question volume and measure how cognitive demand shifted over time.</li>
+  <li><strong>Automated Bloom’s Text Classifier Benchmark:</strong> Trained and evaluated nine models (Majority and ACM verb-keyword baselines, Multinomial Naive Bayes, Complement Naive Bayes, Decision Tree, and Linear SVM) with and without min-max-normalized domain linguistic cues using stratified 5-fold cross-validation (<code>2021–2025</code>, <code>n = 749</code>) and an unseen temporal holdout (<code>2026</code>, <code>n = 152</code>).</li>
+</ol>
+<div class="callout">
+  <strong>Scope &amp; Epistemic Note:</strong> Participation is treated strictly as observable posting behavior. Although Python is widely taught in introductory university programming courses, posting under the <code>python</code> tag on Stack Overflow does not establish that participants are university students.
+</div>
+
+<h2>2. End-to-End Methodology</h2>
+<p>
+  Every table, metric, model, and figure in this report is generated offline from frozen CSV snapshots saved in the repository so graders can reproduce all outputs without live API access. The workflow executes in five sequential stages:
+</p>
+
+<h3>Step 1: Reproducible API Collection (<code>collect.py</code>, <code>collect_era_samples.py</code>)</h3>
+<p>
+  Using the official Stack Exchange API v2.3 (<code>site=stackoverflow</code>), <code>collect.py</code> fetched all <code>python</code> questions created November 1–7, 2026 inclusive (UTC, sorted by ascending creation time) and then batch-fetched all available answers for those <code>question_id</code>s on December 1, 2026 (<code>04:02 UTC</code>), following pagination, honoring API backoff, and preserving HTML post bodies, timestamps, post URLs, licenses, and numeric <code>user_id</code>s (used for joins because display names can change or collide). The core snapshot contains <strong>49 questions</strong> (40 answered, 9 unanswered) and <strong>58 answers</strong> saved in <code>data/2026-11-01_to_2026-11-07/</code> alongside <code>metadata.json</code>. For the longitudinal extension, <code>collect_era_samples.py</code> sampled the first 5 surviving <code>python</code> questions per UTC day across November 1–30 in 2021–2025 (<code>n = 150</code>/year; <code>149</code> in 2025) plus all <code>152</code> surviving questions in November 2026 (<code>n = 901</code> total).
+</p>
+
+<h3>Step 2: Participant Nodes &amp; Directed Edges (<code>build_nodes.py</code>, <code>build_edges.py</code>)</h3>
+<ul>
+  <li><strong>Nodes (<code>results/nodes.csv</code>):</strong> One node per identifiable participant (<code>66</code> users). Node activity equals distinct questions asked plus distinct answers posted in the snapshot, retaining all 9 unanswered questions and self-answers. Every post is counted exactly once (<code>49 + 58 = 107</code> total activity units).</li>
+  <li><strong>Edges (<code>results/edges.csv</code>):</strong> Each edge points <strong>from answerer to asker</strong> (<code>answerer_id → asker_id</code>). Edge weight equals the number of <em>distinct questions</em> that answerer answered for that asker—so two answers by the same user on one question add two answer posts to node activity but only one question to edge weight. Self-answers (<code>7</code> in November) are omitted from interpersonal edges; <code>0</code> interactions lacked an identifiable endpoint, yielding <strong>48 directed pairs</strong> (45 weight-1, 3 weight-2).</li>
+</ul>
+
+<h3>Step 3: Full-Graph Network Measures &amp; Visualization (<code>compute_metrics.py</code>, <code>plot_network.py</code>)</h3>
+<p>
+  All four measures are computed on the <strong>full 66-node, 48-edge directed graph</strong> (<code>N = 66</code>, denominator <code>N - 1 = 65</code>) before selecting the top 20 users by activity (breaking ties by ascending numeric <code>user_id</code>) for legible visualization:
+</p>
+<div class="formula-box">
+  in_degree_centrality(u)  = in_degree(u) / (N - 1)   &nbsp;&nbsp;[share of other users who answered u's questions]<br>
+  out_degree_centrality(u) = out_degree(u) / (N - 1)  &nbsp;[share of other users whose questions u answered]<br>
+  Weighted HITS (L1-normalized): a = A^T h, h = A a   &nbsp;[A_{i,j} = distinct questions i answered for j]
+</div>
+
+<h3>Step 4: Manual Bloom’s Taxonomy Labeling &amp; Edge Splitting (<code>build_bloom_edges.py</code>, <code>plot_bloom_network.py</code>)</h3>
+<p>
+  Each of the 49 core questions (and all 901 longitudinal questions) was read in full (title + prose) and assigned exactly one level from the <strong>ACM CCECC Bloom’s for Computing</strong> verb table: <code>Remembering</code>, <code>Understanding</code>, <code>Applying</code>, <code>Analyzing</code>, <code>Evaluating</code>, or <code>Creating</code>. Labeling strictly distinguishes <em>past work narrated by the asker</em> (e.g., “I tried to implement X…”) from the <em>actual cognitive request</em> (e.g., “why does this raise an exception?”). Every row records <code>question_id</code>, <code>bloom_level</code>, <code>acm_verb</code>, verbatim <code>supporting_phrase</code>, and <code>rationale</code>, with ambiguous cases explicitly documented. Joining labels to answers by <code>question_id</code> splits the 48 ordered pairs into <strong>51 Bloom-level edges</strong> rendered as a six-panel small-multiples figure using identical user positions, node areas, and edge-width scale as the aggregate graph.
+</p>
+
+<h3>Step 5: Supervised Text Classifier Training &amp; Evaluation (<code>train_bloom_classifier.py</code>)</h3>
+<p>
+  To evaluate whether automated models can recover Bloom’s levels from question text alone, I trained and benchmarked nine models across all <code>n = 901</code> labeled posts under a strict zero-leakage protocol:
+</p>
+<ul>
+  <li><strong>Data split:</strong> <code>2021–2025</code> cohorts (<code>n = 749</code>) form the training/validation pool; <code>2026</code> (<code>n = 152</code>, including all 49 core network questions) is held out as an <strong>unseen temporal test set</strong> with zero shared <code>question_id</code>s.</li>
+  <li><strong>Zero-leakage inputs:</strong> Only <code>title</code> and <code>body_html</code> available at posting time are read—never <code>acm_verb</code>, <code>supporting_phrase</code>, <code>rationale</code>, answers, or user metadata. HTML is parsed to separate non-code prose (removing <code>&lt;pre&gt;&lt;code&gt;</code> dumps so variable names do not flood bag-of-words) from code blocks (retained for structural counts and traceback detection).</li>
+  <li><strong>Feature ablation:</strong> Each ML family is evaluated on (a) <strong>Plain Unigrams</strong> (lowercased English stop-word-filtered unigrams with <code>min_df=2</code> and title repeated 2×; raw counts for Multinomial NB, sublinear TF-IDF for Complement NB, Decision Tree, and Linear SVM) and (b) <strong>Unigrams + 21 Domain Cues</strong> (8 structural/complexity counts such as word counts, <code>?</code> count, code-block count, and code-character ratio; 3 error/traceback indicators; 6 Bloom’s cognitive-request framing cues; and 4 title interrogative/comparison flags).</li>
+  <li><strong>Fold-local normalization &amp; CV:</strong> Numeric domain cues are rescaled to <code>[0, 1]</code> via <code>MinMaxScaler(clip=True)</code> fit <em>strictly inside each training fold</em> (preventing test-range leakage and guaranteeing non-negative inputs for Naive Bayes). All models are evaluated on identical <strong>Stratified 5-Fold CV</strong> splits (<code>2021–2025</code>, <code>random_state=42</code>). The winning model is selected purely by CV Macro-F1 without peeking at <code>2026</code>, then refit once on all <code>749</code> training posts and scored once on the unseen <code>152</code> 2026 posts. Verified manual labels remain the sole ground truth for all network figures.</li>
+</ul>
+
+<div class="page-break"></div>
+
+<h2>3. Verification &amp; Test Results</h2>
+<p>
+  All pipeline components are verified by an automated 16-test offline suite (<code>python -B -m unittest discover -s tests -v</code>; full log and trace in <code>docs/verification.md</code>), complemented by a real-data end-to-end trace and a 20.4% manual Bloom’s label spot-check.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:17%;">Component / Test File</th>
+      <th style="width:31%;">Test Input / Fixture</th>
+      <th style="width:28%;">Expected vs. Observed Output</th>
+      <th style="width:16%;">Pass Criterion</th>
+      <th style="width:8%;">Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Edge direction &amp; exclusions</strong><br><code>test_build_edges.py</code> (1 test)</td>
+      <td>Synthetic CSV: 5 Q, 7 A incl. 2 answers by user <code>1</code> on Q<code>101</code>, reverse <code>2→1</code>, self-answer, 2 missing IDs, unanswered Q<code>105</code></td>
+      <td>Expected &amp; observed: <code>1→2 (w=2)</code>, <code>2→1 (w=1)</code>; <code>1</code> self-answer &amp; <code>2</code> missing-ID rows excluded</td>
+      <td>Exact CSV row match</td>
+      <td><span class="badge-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><strong>Repeated answer &amp; Bloom sum</strong><br><code>test_build_bloom_edges.py</code> (2 tests)</td>
+      <td>(a) User <code>1</code> answers 3 Q from user <code>2</code> (2 Applying, 1 Analyzing) + unanswered Q<code>104</code> (user <code>3</code>); then add 2nd answer on Q<code>101</code>. (b) Full Nov 2026 tables.</td>
+      <td>Activity <code>{1:3→4, 2:3, 3:1}</code>; edge weights unchanged (<code>3</code>, <code>2</code>, <code>1</code>). On Nov data, all <code>48/48</code> Bloom weight sums equal <code>edges.csv</code>.</td>
+      <td>Exact activity &amp; weight invariance; 0 pair drift</td>
+      <td><span class="badge-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><strong>Centrality &amp; weighted HITS</strong><br><code>test_compute_metrics.py</code> (3 tests)</td>
+      <td>2-node <code>1→2</code>; 4-node weighted <code>1→3 (w=2)</code>, <code>2→3 (w=1)</code> + isolate <code>4</code>; synthetic CSV export</td>
+      <td><code>1</code> sole hub (<code>1.0</code>), <code>2</code> sole authority (<code>1.0</code>); weighted hubs <code>2/3</code> vs <code>1/3</code>; isolate all <code>0.0</code>; exact 6-decimal CSV</td>
+      <td>Exact roles &amp; float tol <code>1e-7</code></td>
+      <td><span class="badge-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><strong>Core &amp; 6-year Bloom labels</strong><br><code>test_question_labels.py</code>, <code>test_bloom_trend.py</code> (4 tests)</td>
+      <td>Core Nov 1–7 (<code>49</code>), Nov 1–7 2021–2025 (<code>245</code>), full-Nov 2021–2026 (<code>n=901</code>)</td>
+      <td><code>49/49</code> core IDs preserved verbatim in <code>2026_nov</code>; <code>901/901</code> unique IDs, valid levels, non-empty verbs/phrases/rationales</td>
+      <td>100% ID &amp; schema coverage</td>
+      <td><span class="badge-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><strong>Classifier leakage &amp; metrics</strong><br><code>test_bloom_classifier.py</code> (6 tests)</td>
+      <td>HTML/code split fixture; error/compare cues; out-of-range test MinMax clip; baselines; <code>749/152</code> cohort disjointness; saved outputs</td>
+      <td><code>train ∩ test = ∅</code>; <code>0</code> forbidden label fields; clipped test matrix <code>≥ 0</code>; best CV model beats majority on CV &amp; 2026; CM sums match</td>
+      <td>Zero leakage &amp; above-baseline metrics</td>
+      <td><span class="badge-pass">PASS</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  <strong>End-to-End Real Data Trace &amp; Label Spot-Check:</strong> Tracing user <code>25441514 → 32863643</code> through the November 2026 CSVs confirms two distinct answered questions—<code>80014095</code> (<code>Applying</code>) and <code>80014112</code> (<code>Analyzing</code>)—producing activity <code>2</code> for <code>25441514</code>, activity <code>23</code> (<code>11 Q + 12 A</code>) for <code>32863643</code>, aggregate edge weight <code>2</code>, and Bloom-split edges <code>Applying (1) + Analyzing (1)</code>. Re-reading a stratified 10-question spot-check (<code>20.4%</code> of the core sample, spanning all six Bloom’s levels and all five flagged ambiguous posts: <code>80014255</code>, <code>80014324</code>, <code>80014764</code>, <code>80014991</code>, <code>80015408</code>) verbatim against <code>questions.csv</code> confirmed <strong>10/10 labels</strong> with <strong>0 corrections needed</strong>. Strikingly, on <strong>4 of the 5</strong> ambiguous posts, the trained Linear SVM predicted the exact secondary boundary level noted in our manual rationale (Section 5).
+</p>
+
+<h2>4. Empirical Results</h2>
+
+<h3>4.1 Aggregate Stack Overflow Answer Network &amp; Centrality Measures</h3>
+<p>
+  Across the full November 1–7, 2026 snapshot (<code>66</code> users, <code>48</code> directed edges), participation is sharply skewed: 50 users posted once, 11 posted twice, 4 posted three times, and a single user (<code>32863643</code>) posted 23 times (11 questions, 12 answers—21.5% of all posts). Roles separate strongly: 33 users asked questions, 35 answered questions, only <strong>2 users</strong> (<code>32863643</code> and <code>9602113</code>) posted both, and 8 users are interpersonal isolates (unanswered or self-answered questions only).
+</p>
+
+<figure>
+  <img src="../results/network.png" alt="Stack Overflow aggregate directed answer network" style="max-height: 5.0in;">
+  <figcaption>
+    <strong>Figure 1. Aggregate Stack Overflow answer network (Nov 1–7, 2026 UTC).</strong> Displays the 20 most active users from the full 66-user graph (activity ties broken by ascending numeric <code>user_id</code>) and the 14 of 48 directed edges whose endpoints both appear in this group, including all three weight-2 edges (<code>9407941 → 32863643</code>, <code>25441514 → 32863643</code>, and <code>32863643 → 33281577</code>). Node area is proportional to posting activity; arrows point from answerer to asker with width scaled to distinct questions answered. Five displayed users have no edges within the top-20 subgraph and appear along the bottom.
+  </figcaption>
+</figure>
+
+<p style="page-break-after: avoid; break-after: avoid;">
+  <strong>Table 1</strong> reports all four network measures computed on the <strong>full 66-user, 48-edge graph</strong> for the 20 displayed participants (sorted by decreasing activity, then ascending <code>user_id</code>):
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>User ID</th>
+      <th class="num-col">Activity</th>
+      <th class="num-col">In-Deg</th>
+      <th class="num-col">Out-Deg</th>
+      <th class="num-col">In-Deg Cent.</th>
+      <th class="num-col">Out-Deg Cent.</th>
+      <th class="num-col">Weighted Hub</th>
+      <th class="num-col">Weighted Auth.</th>
+      <th>Observed Network Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="highlight-row">
+      <td><code>32863643</code></td><td class="num-col">23</td><td class="num-col">11</td><td class="num-col">5</td><td class="num-col">0.169231</td><td class="num-col">0.076923</td><td class="num-col">0.000000</td><td class="num-col">0.673104</td><td>Dominant authority &amp; top bridge (0 hub!)</td>
+    </tr>
+    <tr>
+      <td><code>674039</code></td><td class="num-col">3</td><td class="num-col">0</td><td class="num-col">3</td><td class="num-col">0.000000</td><td class="num-col">0.046154</td><td class="num-col">0.081170</td><td class="num-col">0.000000</td><td>Broad helper (answered 3 askers)</td>
+    </tr>
+    <tr>
+      <td><code>8431111</code></td><td class="num-col">3</td><td class="num-col">0</td><td class="num-col">3</td><td class="num-col">0.000000</td><td class="num-col">0.046154</td><td class="num-col">0.081562</td><td class="num-col">0.000000</td><td>Broad helper (#3 hub, 3 askers)</td>
+    </tr>
+    <tr>
+      <td><code>32897964</code></td><td class="num-col">3</td><td class="num-col">0</td><td class="num-col">3</td><td class="num-col">0.000000</td><td class="num-col">0.046154</td><td class="num-col">0.006003</td><td class="num-col">0.000000</td><td>Peripheral answerer (non-top-20 askers)</td>
+    </tr>
+    <tr>
+      <td><code>33227984</code></td><td class="num-col">3</td><td class="num-col">4</td><td class="num-col">0</td><td class="num-col">0.061538</td><td class="num-col">0.000000</td><td class="num-col">0.000000</td><td class="num-col">0.000000</td><td>Frequent asker (4 answerers, outside main HITS cluster)</td>
+    </tr>
+    <tr>
+      <td><code>108205</code></td><td class="num-col">2</td><td class="num-col">0</td><td class="num-col">2</td><td class="num-col">0.000000</td><td class="num-col">0.030769</td><td class="num-col">0.005246</td><td class="num-col">0.000000</td><td>Peripheral answerer (2 askers)</td>
+    </tr>
+    <tr>
+      <td><code>434223</code></td><td class="num-col">2</td><td class="num-col">2</td><td class="num-col">0</td><td class="num-col">0.030769</td><td class="num-col">0.000000</td><td class="num-col">0.000000</td><td class="num-col">0.000000</td><td>Asker (2 non-top-20 answerers)</td>
+    </tr>
+    <tr>
+      <td><code>669301</code></td><td class="num-col">2</td><td class="num-col">2</td><td class="num-col">0</td><td class="num-col">0.030769</td><td class="num-col">0.000000</td><td class="num-col">0.000000</td><td class="num-col">0.000000</td><td>Asker (answered by <code>32863643</code>)</td>
+    </tr>
+    <tr>
+      <td><code>2823719</code></td><td class="num-col">2</td><td class="num-col">0</td><td class="num-col">2</td><td class="num-col">0.000000</td><td class="num-col">0.030769</td><td class="num-col">0.076204</td><td class="num-col">0.000000</td><td>Hub answering <code>32863643</code> + 1 other</td>
+    </tr>
+    <tr class="highlight-row">
+      <td><code>9407941</code></td><td class="num-col">2</td><td class="num-col">0</td><td class="num-col">1</td><td class="num-col">0.000000</td><td class="num-col">0.015385</td><td class="num-col">0.143156</td><td class="num-col">0.000000</td><td>Tied #1 hub (weight-2 edge to <code>32863643</code>)</td>
+    </tr>
+    <tr>
+      <td><code>9602113</code></td><td class="num-col">2</td><td class="num-col">1</td><td class="num-col">0</td><td class="num-col">0.015385</td><td class="num-col">0.000000</td><td class="num-col">0.000000</td><td class="num-col">0.000000</td><td>Asker (1 Q + 1 self-answer; answered by <code>32863643</code>)</td>
+    </tr>
+    <tr>
+      <td><code>10008173</code></td><td class="num-col">2</td><td class="num-col">0</td><td class="num-col">2</td><td class="num-col">0.000000</td><td class="num-col">0.030769</td><td class="num-col">0.076524</td><td class="num-col">0.000000</td><td>Hub answering <code>32863643</code> + 1 other</td>
+    </tr>
+    <tr class="highlight-row">
+      <td><code>25441514</code></td><td class="num-col">2</td><td class="num-col">0</td><td class="num-col">1</td><td class="num-col">0.000000</td><td class="num-col">0.015385</td><td class="num-col">0.143156</td><td class="num-col">0.000000</td><td>Tied #1 hub (weight-2 edge to <code>32863643</code>)</td>
+    </tr>
+    <tr>
+      <td><code>33030275</code></td><td class="num-col">2</td><td class="num-col">0</td><td class="num-col">2</td><td class="num-col">0.000000</td><td class="num-col">0.030769</td><td class="num-col">0.076204</td><td class="num-col">0.000000</td><td>Hub linking <code>32863643</code> &amp; <code>33266188</code></td>
+    </tr>
+    <tr>
+      <td><code>33266188</code></td><td class="num-col">2</td><td class="num-col">2</td><td class="num-col">0</td><td class="num-col">0.030769</td><td class="num-col">0.000000</td><td class="num-col">0.000000</td><td class="num-col">0.043505</td><td>Secondary authority (answered by hub <code>33030275</code>)</td>
+    </tr>
+    <tr>
+      <td><code>33281577</code></td><td class="num-col">2</td><td class="num-col">1</td><td class="num-col">0</td><td class="num-col">0.015385</td><td class="num-col">0.000000</td><td class="num-col">0.000000</td><td class="num-col">0.000000</td><td>Asker (weight-2 edge from <code>32863643</code>)</td>
+    </tr>
+    <tr>
+      <td><code>235698</code></td><td class="num-col">1</td><td class="num-col">0</td><td class="num-col">1</td><td class="num-col">0.000000</td><td class="num-col">0.015385</td><td class="num-col">0.004626</td><td class="num-col">0.000000</td><td>Single answer to secondary authority <code>33266188</code></td>
+    </tr>
+    <tr>
+      <td><code>328193</code></td><td class="num-col">1</td><td class="num-col">0</td><td class="num-col">1</td><td class="num-col">0.000000</td><td class="num-col">0.015385</td><td class="num-col">0.000000</td><td class="num-col">0.000000</td><td>Single answer outside main HITS component</td>
+    </tr>
+    <tr>
+      <td><code>1128593</code></td><td class="num-col">1</td><td class="num-col">0</td><td class="num-col">1</td><td class="num-col">0.000000</td><td class="num-col">0.015385</td><td class="num-col">0.000000</td><td class="num-col">0.000000</td><td>Single answer outside main HITS component</td>
+    </tr>
+    <tr>
+      <td><code>1431750</code></td><td class="num-col">1</td><td class="num-col">0</td><td class="num-col">1</td><td class="num-col">0.000000</td><td class="num-col">0.015385</td><td class="num-col">0.071578</td><td class="num-col">0.000000</td><td>Single answer directly to #1 authority <code>32863643</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>4.2 Bloom’s Taxonomy Stratification (Question Counts vs. Graph Interactions)</h3>
+<p>
+  Crucially, <strong>question-level Bloom’s counts differ from interaction counts</strong> in the network because a single question can receive multiple interpersonal answers (amplifying its level in the edge table) or zero interpersonal answers (omitting it from edges while preserving it in node activity). For example, the sole <code>Remembering</code> question (<code>80014774</code>) received zero interpersonal answers, yielding <code>0</code> directed edges, whereas <code>18</code> <code>Analyzing</code> questions generated <code>19</code> full-graph edges. Every one of the 51 Bloom-split edges has weight <code>1</code> because all three weight-2 pairs interacted across two distinct cognitive levels: <code>9407941 → 32863643</code> (<code>Understanding + Applying</code>), <code>25441514 → 32863643</code> (<code>Applying + Analyzing</code>), and <code>32863643 → 33281577</code> (<code>Applying + Creating</code>).
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:14%;">Bloom’s Level</th>
+      <th class="num-col" style="width:11%;">Questions (49)</th>
+      <th class="num-col" style="width:8%;">Share</th>
+      <th class="num-col" style="width:12%;">Full Edges (51)</th>
+      <th class="num-col" style="width:11%;">Top-20 (17)</th>
+      <th style="width:44%;">Representative Core Question Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>Remembering</code></td><td class="num-col">1</td><td class="num-col">2.0%</td><td class="num-col">0</td><td class="num-col">0</td><td><code>80014774</code>: Dynamic API equivalent to <code>__import__</code> for lazy imports?</td>
+    </tr>
+    <tr>
+      <td><code>Understanding</code></td><td class="num-col">3</td><td class="num-col">6.1%</td><td class="num-col">3</td><td class="num-col">2</td><td><code>80013954</code>: What does Python 3 "not backward compatible" mean?</td>
+    </tr>
+    <tr>
+      <td><code>Applying</code></td><td class="num-col">16</td><td class="num-col">32.7%</td><td class="num-col">16</td><td class="num-col">4</td><td><code>80014095</code>: How to use lazy imports in backwards-compatible code?</td>
+    </tr>
+    <tr>
+      <td><code>Analyzing</code></td><td class="num-col">18</td><td class="num-col">36.7%</td><td class="num-col">19</td><td class="num-col">5</td><td><code>80014112</code>: Compare three forms of instantiating a generic class</td>
+    </tr>
+    <tr>
+      <td><code>Evaluating</code></td><td class="num-col">6</td><td class="num-col">12.2%</td><td class="num-col">7</td><td class="num-col">3</td><td><code>80015170</code>: Critique nanosecond decorator benchmarking methodology</td>
+    </tr>
+    <tr>
+      <td><code>Creating</code></td><td class="num-col">5</td><td class="num-col">10.2%</td><td class="num-col">6</td><td class="num-col">3</td><td><code>80014991</code>: Design race-free async cache invalidation for in-flight tasks</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure>
+  <img src="../results/bloom_network.png" alt="Six-panel Bloom's taxonomy answer network" style="max-height: 4.15in;">
+  <figcaption>
+    <strong>Figure 2. Stack Overflow answer network stratified by Bloom’s taxonomy level (Nov 1–7, 2026 UTC).</strong> Six panels use the exact same 20 users, node coordinates, node-area convention, and edge-width scale as Figure 1, rendering 17 of 51 Bloom-labeled directed edges. Inactive users appear faded for spatial reference; active endpoints are labeled in each panel.
+  </figcaption>
+</figure>
+
+<h3>4.3 Extension 1: Six-Year Longitudinal Bloom’s Shift (Nov 2021–2026, <code>n = 901</code>)</h3>
+<p>
+  Surviving full-November <code>python</code> question volume on Stack Overflow fell <strong>99.2%</strong> across six years: from <code>19,865</code> (Nov 2021) and <code>18,628</code> (Nov 2022, just before ChatGPT’s November 30 launch) to <code>6,648</code> (Nov 2023), <code>2,498</code> (Nov 2024), <code>624</code> (Nov 2025), and <code>152</code> (Nov 2026). Labeling <code>n = 901</code> questions across all six full-November cohorts reveals a systematic upward shift in cognitive complexity: routine <code>Applying</code> tasks dropped from an average of <strong>43.0%</strong> in 2021–2022 to <strong>21.5%–34.0%</strong> in 2023–2026 (OLS slope <code>-3.8 pp/yr</code>), <code>Analyzing</code> became the persistent majority/plurality at <strong>48.0%–52.7%</strong> (<code>+1.0 pp/yr</code>), and combined higher-order <code>Evaluating + Creating</code> roughly doubled from <strong>6.7%–8.7%</strong> (2021–2022) to <strong>13.3%–19.5%</strong> (2024–2026; <code>+1.9 pp/yr</code>).
+</p>
+
+<figure>
+  <img src="../results/bloom_era_trend.png" alt="Six-year shift in Bloom's cognitive levels on Stack Overflow (Nov 2021-2026)" style="max-height: 3.15in;">
+  <figcaption>
+    <strong>Figure 3. Shift in Bloom’s cognitive levels on Stack Overflow (<code>python</code> tag, Nov 2021–2026, <code>n = 901</code>).</strong> Panel A shows the 100% stacked distribution across all six levels with surviving monthly totals in parentheses. Panel B tracks grouped cognitive levels with dashed OLS linear trendlines across the six cohorts.
+  </figcaption>
+</figure>
+
+<h3>4.4 Extension 2: Automated Bloom’s Text Classifier Benchmark</h3>
+<p>
+  Table 3 compares all nine benchmarked models on identical splits: Stratified 5-Fold CV on <code>2021–2025</code> (<code>n = 749</code>) and the unseen temporal holdout tested on <code>2026</code> (<code>n = 152</code>). Model selection uses CV Macro-F1 only.
+</p>
+
+<div class="two-col">
+  <div>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th class="num-col">CV Acc</th>
+          <th class="num-col">CV F1</th>
+          <th class="num-col">2026 Acc</th>
+          <th class="num-col">2026 F1</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Majority Baseline</td><td class="num-col">48.1%</td><td class="num-col">10.8%</td><td class="num-col">48.0%</td><td class="num-col">10.8%</td></tr>
+        <tr><td>ACM Verb-Keyword</td><td class="num-col">20.2%</td><td class="num-col">12.9%</td><td class="num-col">20.4%</td><td class="num-col">12.3%</td></tr>
+        <tr><td>Multinomial NB (Plain)</td><td class="num-col">58.3%</td><td class="num-col">31.0%</td><td class="num-col">54.6%</td><td class="num-col">30.2%</td></tr>
+        <tr><td>Multinomial NB (+Cues)</td><td class="num-col">59.8%</td><td class="num-col">31.0%</td><td class="num-col">61.2%</td><td class="num-col">35.7%</td></tr>
+        <tr><td>Complement NB (Plain)</td><td class="num-col">60.4%</td><td class="num-col">25.5%</td><td class="num-col">59.9%</td><td class="num-col">27.2%</td></tr>
+        <tr><td>Complement NB (+Cues)</td><td class="num-col">64.0%</td><td class="num-col">26.8%</td><td class="num-col">63.2%</td><td class="num-col">34.1%</td></tr>
+        <tr><td>Decision Tree (+Cues)</td><td class="num-col">36.6%</td><td class="num-col">26.4%</td><td class="num-col">25.7%</td><td class="num-col">21.5%</td></tr>
+        <tr><td>Linear SVM (Plain)</td><td class="num-col">63.4%</td><td class="num-col">29.0%</td><td class="num-col">62.5%</td><td class="num-col">35.3%</td></tr>
+        <tr class="highlight-row"><td>Linear SVM (+Cues)*</td><td class="num-col">68.6%</td><td class="num-col">35.8%</td><td class="num-col">65.1%</td><td class="num-col">38.1%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <table>
+      <thead>
+        <tr>
+          <th>2026 Level (SVM +Cues)</th>
+          <th class="num-col">Prec.</th>
+          <th class="num-col">Recall</th>
+          <th class="num-col">F1</th>
+          <th class="num-col">n</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>Remembering</code></td><td class="num-col">0.000</td><td class="num-col">0.000</td><td class="num-col">0.000</td><td class="num-col">4</td></tr>
+        <tr><td><code>Understanding</code></td><td class="num-col">0.235</td><td class="num-col">0.400</td><td class="num-col">0.296</td><td class="num-col">10</td></tr>
+        <tr><td><code>Applying</code></td><td class="num-col">0.690</td><td class="num-col">0.659</td><td class="num-col">0.674</td><td class="num-col">44</td></tr>
+        <tr class="highlight-row"><td><code>Analyzing</code></td><td class="num-col">0.747</td><td class="num-col">0.808</td><td class="num-col">0.776</td><td class="num-col">73</td></tr>
+        <tr><td><code>Evaluating</code></td><td class="num-col">0.583</td><td class="num-col">0.500</td><td class="num-col">0.538</td><td class="num-col">14</td></tr>
+        <tr><td><code>Creating</code></td><td class="num-col">0.000</td><td class="num-col">0.000</td><td class="num-col">0.000</td><td class="num-col">7</td></tr>
+        <tr><td><strong>Core Nov 1–7 subset</strong></td><td class="num-col" colspan="2">Acc = 61.2%</td><td class="num-col">37.1%</td><td class="num-col">49</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<figure>
+  <img src="../results/bloom_classifier_eval.png" alt="Automated Bloom's classification benchmark and 2026 confusion matrix" style="max-height: 3.35in;">
+  <figcaption>
+    <strong>Figure 4. Automated Bloom’s classification benchmark (<code>n = 901</code>).</strong> Panel A compares 5-fold CV (<code>2021–2025</code>) and unseen temporal holdout (<code>2026</code>) Accuracy and Macro-F1 across all nine models. Panel B shows the row-normalized confusion matrix for the CV-selected winner, <code>Linear SVM (+Domain Cues)</code>, on unseen 2026 questions (<code>n = 152</code>).
+  </figcaption>
+</figure>
+
+<h2>5. Discussion: Expected vs. Surprising Findings, Limitations &amp; Improvements</h2>
+
+<h3>5.1 Expected Findings (Connected to Learning Analytics Theory)</h3>
+<ul>
+  <li><strong>Core–periphery participation (Module 1, SNAPP):</strong> Just like the SNAPP university forum graphs studied in Module 1, the Stack Overflow network is far from uniform: <code>50/66</code> users (<code>75.8%</code>) have activity <code>1</code>, and a single active participant (<code>32863643</code>) anchors the largest connected component. Role specialization is strong—only 2 of 66 users both asked and answered in the same week.</li>
+  <li><strong>Post-ChatGPT cognitive shift:</strong> The 99.2% collapse in monthly <code>python</code> question volume (<code>19,865 → 152</code>) aligns with routine lookup and boilerplate coding tasks migrating to LLMs. The surviving Stack Overflow questions concentrate heavily in debugging/diagnosis (<code>Analyzing</code>, <code>48%–53%</code>) and judgment/design trade-offs (<code>Evaluating + Creating</code>, doubling to <code>14%–19%</code>), especially around bleeding-edge Python 3.14/3.15 features (lazy imports, t-strings, interpreter pools) where pre-cutoff LLMs have less reliable knowledge.</li>
+  <li><strong>Domain feature engineering boosts every text model (Feature Engineering Lecture):</strong> Adding fold-local min-max-normalized domain cues consistently improved <code>2026</code> accuracy and Macro-F1 across Multinomial NB (<code>+6.6 pp</code> acc), Complement NB (<code>+3.3 pp</code>), and Linear SVM (<code>+2.6 pp</code>). Inspecting learned SVM weights confirms the model relies on meaningful cognitive signals: <code>[cue] title_error_cues</code> (<code>+1.59</code>) and <code>[cue] cue_analyzing</code> (<code>+1.04</code>) lead <code>Analyzing</code>, while <code>[cue] cue_evaluating</code> (<code>+1.34</code>) and <code>better</code> (<code>+1.30</code>) lead <code>Evaluating</code>—echoing Dr. Hui’s code-review classification case study where linguistic features improved SVM precision while unigrams aided Naive Bayes.</li>
+</ul>
+
+<h3>5.2 Surprising Findings</h3>
+<div class="callout amber">
+  <strong>1. The <code>32863643</code> HITS Paradox (Top Out-Degree, Zero Hub Score):</strong> User <code>32863643</code> holds the highest activity (<code>23</code>), highest <code>in_degree_centrality</code> (<code>0.169231</code>), highest <code>out_degree_centrality</code> (<code>0.076923</code>, answering 5 distinct askers), and <code>67.3%</code> of all HITS authority mass (<code>0.673104</code>)—yet receives a <strong>hub score of <code>0.000000</code></strong>. Because HITS couples hub scores to the authority of the users being answered (the principal eigenvector of <code>A^T A</code>), and none of the five askers answered by <code>32863643</code> share inbound edges from the dominant hub cluster centered on <code>32863643</code>, those five outgoing edges carry zero authority weight in the principal component. Conversely, <code>9407941</code> and <code>25441514</code> have <code>out_degree = 1</code> yet tie for the <strong>#1 hub score (<code>0.143156</code>)</strong>—nearly doubling <code>8431111</code> (<code>0.081562</code>, <code>out_degree = 3</code>)—because each answered <em>two</em> distinct questions from the #1 authority <code>32863643</code>. This cleanly shows why degree centrality and weighted HITS measure genuinely different structural roles.
+</div>
+<ul>
+  <li><strong>2. All three repeat-interaction pairs spanned multiple Bloom’s levels:</strong> Every one of the 51 Bloom-labeled edges has weight <code>1</code>. Rather than specialists repeatedly answering only one narrow level for the same user, all three weight-2 pairs (<code>9407941 → 32863643</code>, <code>25441514 → 32863643</code>, and <code>32863643 → 33281577</code>) split <code>1 + 1</code> across two distinct cognitive levels.</li>
+  <li><strong>3. Naive ACM verb matching scored far below majority baseline (<code>20.4%</code> vs. <code>48.0%</code>):</strong> Counting ACM CCECC verbs directly in question text fails badly because askers narrate prior work using higher-order verbs (e.g., “I tried to <em>create</em> a renderer and got an error…”). Furthermore, on <strong>4 of the 5</strong> manually flagged ambiguous core questions (<code>80014255</code>, <code>80014324</code>, <code>80014991</code>, <code>80015408</code>), the Linear SVM predicted the exact secondary boundary level noted in our manual rationale—showing that many errors stem from multi-intent posts rather than pure noise.</li>
+  <li><strong>4. Decision Tree underperformed linear models (<code>25.7%</code> 2026 acc):</strong> On high-dimensional sparse text (<code>~1,500+</code> unigrams) with <code>class_weight="balanced"</code>, a depth-6 tree splits greedily on a handful of tokens and over-predicts rare classes, whereas L2-regularized Linear SVM and Naive Bayes aggregate weak lexical evidence smoothly across the full vocabulary.</li>
+</ul>
+
+<h3>5.3 Limitations &amp; What the Sampling Window Can (and Cannot) Establish</h3>
+<ul>
+  <li><strong>One-week network window:</strong> A 7-day snapshot captures an active local interaction structure cleanly and keeps manual review of 100% of questions feasible, but it cannot measure longitudinal user progression (e.g., whether askers evolve into answerers over months).</li>
+  <li><strong>Single-coder manual labeling:</strong> Although our 20.4% spot-check confirmed <code>10/10</code> labels and ambiguous rationales were transparently recorded, all 901 labels were assigned by one coder without an independent second annotator to compute Cohen’s &kappa;.</li>
+  <li><strong>API survivorship bias:</strong> Historical Stack Exchange totals (<code>19,865 → 152</code>) count surviving non-deleted questions as of December 2026; routine/off-topic posts from 2021–2025 are more likely to have been deleted over time, slightly attenuating the pre-2023 share of low-level questions.</li>
+  <li><strong>Severe class imbalance &amp; overfitting on rare classes:</strong> In the classifier training set (<code>n = 749</code>), <code>Remembering</code> (<code>20</code>) and <code>Creating</code> (<code>28</code>) represent only <code>2.7%</code> and <code>3.7%</code> of posts. Consistent with the curse-of-dimensionality warning from Lecture 17, the Linear SVM’s top weights for <code>Creating</code> latched onto topic nouns (<code>hotkey</code>, <code>decorator</code>) rather than abstract design intent, yielding <code>0.000</code> recall on unseen 2026 <code>Creating</code> and <code>Remembering</code> posts.</li>
+</ul>
+
+<h3>5.4 Future Improvements (Grounded in Learning Analytics)</h3>
+<ol>
+  <li><strong>Dual-coder reliability &amp; multi-label Bloom’s coding (Module 10, Lecture 17):</strong> Use two independent annotators with a formal codebook, measure intercoder reliability (Cohen’s &kappa;), and allow secondary Bloom’s tags for multi-part posts like <code>80015408</code>.</li>
+  <li><strong>Semantic / LLM-assisted classification for sparse classes (Feature Engineering Lecture, Slide 41):</strong> Replace or augment bag-of-words with sentence embeddings or few-shot LLM prompting (which Dr. Hui’s case study showed markedly improves recall on low-support categories), while evaluating via stratified CV and temporal holdout to avoid leakage.</li>
+  <li><strong>Process modeling over longitudinal user trajectories (Module 10):</strong> Collect a 3–6 month window across multiple tags (<code>python</code>, <code>java</code>, <code>c++</code>) and fit First-Order Markov Models (FOMMs) to test whether individual users transition upward across Bloom’s levels over time (e.g., <code>Applying → Analyzing → Evaluating</code>).</li>
+  <li><strong>Hyperparameter tuning &amp; cost-sensitive calibration:</strong> Tune SVM regularization <code>C</code>, bigram features (<code>ngram_range=(1,2)</code>), and feature selection (chi-squared / mutual information) inside nested cross-validation, and evaluate probability calibration for thresholded minority-class recall.</li>
+</ol>
+
+<h2>6. Reproducibility &amp; AI Assistance Disclosure</h2>
+<p>
+  All code, frozen CSV datasets, verification evidence (<code>docs/verification.md</code>), unit tests (<code>tests/</code>), and instructions to regenerate every table and figure offline are published at <a href="https://github.com/human0102/stackoverflow-knowledge-network">https://github.com/human0102/stackoverflow-knowledge-network</a>. No credentials, private user data, or local course archives are included in the repository. As documented in <code>AI-Usage.md</code>, AI coding assistants were used to help draft Python scripts, visualizations, unit tests, and documentation; all generated code, outputs, numbers, and Bloom’s labels were reviewed and verified directly against the saved datasets.
+</p>
+
+</body>
+</html>
