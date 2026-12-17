@@ -317,7 +317,7 @@
   </div>
   <div class="kpi-card">
     <div class="num">901</div>
-    <div class="lbl">Manually labeled questions<br>November samples, 2021–2026</div>
+    <div class="lbl">Labeled questions<br>November samples, 2021–2026</div>
   </div>
   <div class="kpi-card">
     <div class="num">65.1%</div>
@@ -334,7 +334,7 @@
 </p>
 <ol>
   <li><strong>Changes over six years.</strong> I compared 901 questions from six November samples to see how the mix of requests changed as the number of posts declined.</li>
-  <li><strong>Automatic classification.</strong> I compared two baselines and seven classifier configurations to see how often they could predict the manual Bloom’s label from the question text.</li>
+  <li><strong>Automatic classification.</strong> I compared two baselines and seven classifier configurations to see how often their predictions matched the saved Bloom’s labels.</li>
 </ol>
 <div class="callout">
   <strong>Scope.</strong> Python is common in introductory programming courses. The tag tells me what people posted about, but it cannot tell me whether they were students. I measure participation through visible posts.
@@ -379,13 +379,13 @@
 
 <h3>Step 4. Label questions and split edges (<code>build_bloom_edges.py</code>, <code>plot_bloom_network.py</code>)</h3>
 <p>
-  I read the title and prose of each question and used the <a href="https://ccecc.acm.org/assessment/blooms-for-computing">ACM CCECC computing verb table</a> to assign one of six levels. I focused on the task the asker wanted help with. For example, someone who has already written code might be asking for an explanation of why it failed. The earlier coding describes the context. The request for an explanation determines the label.
+  I used <strong>AI assistance</strong> to assign Bloom’s levels to the questions in the dataset. The labeling used each question’s title and prose together with the <a href="https://ccecc.acm.org/assessment/blooms-for-computing">ACM CCECC computing verb table</a>. The key was to identify what the asker wanted help with. For example, someone who has already written code might want an explanation of why it failed. The earlier coding describes the context. The request for an explanation determines the label.
 </p>
 <p>
   For each question I recorded <code>question_id</code>, <code>bloom_level</code>, <code>acm_verb</code>, <code>supporting_phrase</code> (sometimes shortened) and <code>rationale</code>. I also noted alternative interpretations. For example, question <code>80014255</code> asks why a variable returns its default value, then asks how to pass the current context safely. I chose <strong>Applying</strong> over <strong>Understanding</strong> because the asker wanted a working technique.
 </p>
 <p>
-  I joined labels to answers by <code>question_id</code>. For each answerer and asker, I drew one edge per observed level and counted distinct questions at that level. The 48 pairs produced 51 edges across six panels. All panels use the same users, positions and edge-width scale as the original network. The network uses manual labels throughout.
+  I joined the saved labels to answers by <code>question_id</code>. For each answerer and asker, I drew one edge per observed level and counted distinct questions at that level. The 48 pairs produced 51 edges across six panels. All panels use the same users, positions and edge-width scale as the original network. The classifiers in Step 5 used these labels as their reference for training and evaluation.
 </p>
 
 <h3>Step 5. Train and evaluate the classifiers (<code>train_bloom_classifier.py</code>)</h3>
@@ -465,7 +465,7 @@
   <strong>From two questions to two edges.</strong> User <code>25441514</code> answered two questions from <code>32863643</code>. Question <code>80014095</code> asked how to use lazy imports in older Python versions (Applying). Question <code>80014112</code> asked for a comparison of three ways to instantiate a generic class (Analyzing). The answerer posted twice. The asker posted 11 questions and 12 answers, for an activity of 23. Their edge <code>25441514 → 32863643</code> has weight 2 in Figure 1 and weight 1 in each of the two corresponding panels in Figure 2.
 </p>
 <p>
-  <strong>Manual review.</strong> I reread 10 of the 49 questions (20.4%), covering all six levels and all five ambiguous cases. I kept all 10 original labels. This checks consistency with my own decisions. Section 5.2 compares the model’s predictions with both labels I considered for each ambiguous case.
+  <strong>Manual spot-check.</strong> I compared the AI-assisted labels with the original posts for 10 of the 49 network questions (20.4%). The sample covered all six levels and all five ambiguous cases. I kept all 10 labels. Section 5.2 compares the model’s predictions with the two levels considered for each ambiguous case.
 </p>
 
 <h3>Checks on the saved data and figures</h3>
@@ -703,7 +703,7 @@
 <figure class="page-break">
   <img src="../results/bloom_classifier_eval.png" alt="Automated Bloom's classification benchmark and 2026 confusion matrix" style="max-height: 3.6in;">
   <figcaption>
-    <strong>Figure 4. Classifier performance and errors.</strong> Panel A highlights the method selected by validation macro-F1. In Panel B, each row is a manual label and each column is a prediction. The diagonal counts correct predictions. For example, the SVM classified 11 of 44 Applying questions as Analyzing.
+    <strong>Figure 4. Classifier performance and errors.</strong> Panel A highlights the method selected by validation macro-F1. Panel B compares the reference labels (rows) with the model’s predictions (columns). The diagonal counts matches. For example, the SVM classified 11 of 44 Applying questions as Analyzing.
   </figcaption>
 </figure>
 
@@ -743,7 +743,7 @@
 <h3>5.3 Limitations</h3>
 <ul>
   <li><strong>Short observation window.</strong> The network covers questions from one week and answers available by December 1. It misses activity on other questions and cannot establish how individual users’ roles changed over time.</li>
-  <li><strong>One reviewer.</strong> I assigned all 901 labels. Reviewing 10 questions helped me check my reasoning, but a second reviewer might have chosen different levels. The classifier scores measure agreement with my labels.</li>
+  <li><strong>Label uncertainty.</strong> I checked 10 questions by hand. No second reviewer independently labeled the sample. The scores measure how often the classifiers agreed with the AI-assisted labels, so any labeling errors can affect the reported scores.</li>
   <li><strong>Sampling and deletions.</strong> The API returned posts still available in December 2026. I cannot tell which questions were deleted. Sampling the first five posts each day in earlier years may favor certain hours or time zones. The 2026 sample covers the entire month, so some differences may reflect the change in sampling.</li>
   <li><strong>Rare levels.</strong> Only 20 of 749 training questions were Remembering (2.7%) and 28 were Creating (3.7%). Words such as “hotkey” and “decorator” carried high weights for Creating. They may describe a topic more closely than a design task. With so few examples, a model can learn associations that fail on new topics.</li>
 </ul>
@@ -764,7 +764,7 @@
   The <a href="https://github.com/human0102/stackoverflow-knowledge-network">project repository</a> is linked on page 1. The README maps features to files and gives setup, run and test commands. The saved inputs are in <code>data/</code>, outputs in <code>results/</code> and individual test records in <code>docs/verification.md</code>. The offline rerun reproduced all eight numerical output files and passed all 16 tests.
 </p>
 <p>
-  I used AI assistance to draft code, figures, tests and documentation, simplify the report and check the results against the saved files. The review helped correct the comparison of ambiguous labels. See <code>AI-Usage.md</code> for details.
+  I used AI assistance to label questions by Bloom’s level, draft code, figures, tests and documentation, revise the report and check the results against the saved files. Section 3 describes my manual spot-check. See <code>AI-Usage.md</code> for details.
 </p>
 
 </body>

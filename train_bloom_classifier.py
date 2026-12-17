@@ -1,7 +1,7 @@
 """Predict Bloom's levels from Stack Overflow question titles and bodies.
 
 Compare models by five-fold cross-validation on the 2021-2025 questions,
-then report results on the 2026 test set. The network uses manual labels.
+then report results on the 2026 test set. The network uses the saved reference labels.
 """
 
 from __future__ import annotations
@@ -313,7 +313,7 @@ def split_prose_and_code(body_html: str) -> tuple[str, str, int, int, int, int]:
 
 
 def load_labeled_cohorts(root: Path, years: tuple[int, ...]) -> list[dict]:
-    """Join each question to its manual Bloom's label by question ID."""
+    """Join each question to its reference Bloom's label by question ID."""
     records: list[dict] = []
     for year in years:
         questions_path = root / "data" / f"{year}-11_sample" / "questions.csv"
@@ -1008,7 +1008,7 @@ def draw_classifier_figure(summary: dict, output_path: Path) -> None:
         handlelength=1.5,
     )
 
-    # Each row shows how predictions split across one manual label.
+    # Each row shows how predictions split across one reference label.
     cm = np.asarray(models[best_id]["holdout_2026"]["confusion_matrix"], dtype=int)
     row_sums = cm.sum(axis=1, keepdims=True)
     cm_norm = np.divide(cm, np.maximum(row_sums, 1))
@@ -1024,7 +1024,7 @@ def draw_classifier_figure(summary: dict, output_path: Path) -> None:
         color=DARK_TEXT,
     )
     ax_cm.set_xlabel("Predicted Bloom’s level", fontsize=10.2, color=DARK_TEXT)
-    ax_cm.set_ylabel("Manual label (2026 count)", fontsize=10.2, color=DARK_TEXT)
+    ax_cm.set_ylabel("Reference label (2026 count)", fontsize=10.2, color=DARK_TEXT)
 
     best_ho_acc = 100.0 * models[best_id]["holdout_2026"]["accuracy"]
     best_ho_f1 = 100.0 * models[best_id]["holdout_2026"]["macro_f1"]
@@ -1062,7 +1062,7 @@ def draw_classifier_figure(summary: dict, output_path: Path) -> None:
         0.04,
         0.035,
         "The highlighted model had the highest cross-validation macro-F1 in 2021–2025. "
-        "All network figures use the manual labels.",
+        "The network uses the same reference labels.",
         fontsize=9.0,
         color=SUBTLE_TEXT,
     )
