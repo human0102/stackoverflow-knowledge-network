@@ -713,7 +713,7 @@
 <ul>
   <li><strong>Participation was uneven.</strong> The SNAPP example in Module 1 showed how a few people can account for many interactions. In this network, 50 of 66 users (75.8%) posted just once. Only two people both asked and answered questions. A longer observation period could show whether people switch roles.</li>
   <li><strong>The mix of requests changed.</strong> As question volume fell, I expected the remaining questions to include a larger share of troubleshooting. Analyzing rose from roughly 44% in 2021–2022 to about half in 2023–2026. Figure 3 marks the launch of ChatGPT for context. These posts cannot tell us whether people moved to other tools or why the volume changed.</li>
-  <li><strong>Extra cues helped in all three direct comparisons.</strong> Adding cues raised 2026 accuracy by 6.6 percentage points for Multinomial Naive Bayes, 3.3 for Complement Naive Bayes and 2.6 for the linear SVM. Macro-F1 also improved for all three. As in the course’s feature engineering example, wording mattered. Error terms in titles were strong signals for Analyzing, while the word “better” helped identify Evaluating.</li>
+  <li><strong>Extra cues helped in all three direct comparisons.</strong> Adding cues raised 2026 accuracy by 6.6 percentage points for Multinomial Naive Bayes, 3.3 for Complement Naive Bayes and 2.6 for the linear SVM. Macro-F1 also improved for all three. The feature engineering lecture gave me a way to interpret those gains. In the SVM, error terms in titles carried the most weight for Analyzing, while “better” was one of the strongest signals for Evaluating.</li>
 </ul>
 
 <h3>5.2 Surprising findings</h3>
@@ -725,7 +725,7 @@
 <ul class="findings">
   <li><strong>2. All three repeat pairs crossed levels.</strong> The two questions on <code>9407941 → 32863643</code> involved Understanding and Applying. The pair <code>25441514 → 32863643</code> combined Applying and Analyzing, and <code>32863643 → 33281577</code> combined Applying and Creating. The thicker arrows in Figure 1 therefore represent different kinds of help.</li>
   <li class="page-break"><strong>3. Matching verbs missed the asker’s intent.</strong> The verb baseline reached 20.4% accuracy, well below the 48.0% majority baseline. A verb such as “create” can describe work the asker already tried. Simply counting it can miss a request to explain a failure.
-    <p style="margin-top: 5px;">For five questions, I had recorded two plausible levels. The SVM picked the <strong>alternative on three of the five</strong>, the chosen label once and a third level once. The last case is a useful reminder that ambiguity alone cannot explain every error.</p>
+    <p style="margin-top: 5px;">I considered two labels for each of five questions. The SVM picked the <strong>alternative on three of the five</strong> and agreed with my final choice once. Question <code>80015408</code> was the exception. The asker wanted to know why a price printed as <code>$19.999</code> instead of <code>$20.00</code> and why a nested template printed as text. Those two bugs suggested Analyzing. I chose Creating because the last part asked how to design a renderer that handles both problems. The SVM predicted Understanding, a third interpretation.</p>
     <table>
       <thead><tr><th>Question ID</th><th>Chosen label</th><th>Alternative considered</th><th>SVM prediction</th><th>Match</th></tr></thead>
       <tbody>
@@ -749,12 +749,15 @@
 </ul>
 
 <h3>5.4 What I would improve</h3>
-<ol>
-  <li><strong>Check agreement.</strong> Following Lecture 17, I would give two reviewers the same labeling guide, have them label independently and measure agreement with Cohen’s &kappa;. I would record secondary requests separately for questions such as <code>80015408</code>.</li>
-  <li><strong>Test richer text features.</strong> The feature engineering lecture (slide 41) discussed recall for rare labels. I would compare sentence embeddings and few-shot prompting with the SVM on a fresh test set, reporting recall for each level.</li>
-  <li><strong>Follow users over time.</strong> I would track three to six months of activity across Python, Java and C++ and use a first-order Markov model from Module 10 to estimate how often users move between types of questions.</li>
-  <li><strong>Tune the classifier.</strong> I would test word pairs, feature selection and SVM regularization inside nested cross-validation. I would then check whether adjusted decision thresholds improve recall on rare levels without sacrificing too much precision.</li>
-</ol>
+<p>
+  <strong>I’d check the labels first.</strong> They determine both the network panels and how I score the classifiers. Following Lecture 17, I’d ask a second reviewer to label a sample independently and measure agreement with Cohen’s &kappa;. For posts like <code>80015408</code>, we could record secondary requests alongside the main label.
+</p>
+<p>
+  <strong>The SVM missed all 11 Remembering and Creating questions.</strong> I’d use nested cross-validation to test word pairs, feature selection and SVM regularization, then check whether lowering decision thresholds improves recall at the expense of precision. The feature engineering lecture (slide 41) also suggests comparing the SVM with sentence embeddings and few-shot prompting on a fresh test set, measuring recall for each level.
+</p>
+<p>
+  <strong>Do askers later become answerers?</strong> Only two users did both in this sample. Three to six months of Python, Java and C++ posts would let me track those changes. A first-order Markov model from Module 10 could also estimate how often a user’s next question falls into a different Bloom’s level.
+</p>
 
 <h2>6. Reproducibility &amp; AI Assistance Disclosure</h2>
 <p>

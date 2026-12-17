@@ -1,14 +1,7 @@
-"""Train and benchmark Learning Analytics Bloom's taxonomy text classifiers across 2021-2026 cohorts.
+"""Predict Bloom's levels from Stack Overflow question titles and bodies.
 
-Uses only title and question body text available at posting time (no data leakage),
-combining word unigrams with min-max-normalized domain linguistic/structural cues
-fit strictly inside each training fold. Evaluates all models on identical splits:
-  1. Stratified 5-fold cross-validation on 2021-2025 (n = 749)
-  2. Unseen temporal holdout: train on 2021-2025 (n = 749), test on 2026 (n = 152)
-
-Verified manual labels in results/question_labels.csv remain the ground truth for
-all network figures; this benchmark evaluates automated labeling performance and
-error patterns.
+Compare models by five-fold cross-validation on the 2021-2025 questions,
+then report results on the 2026 test set. The network uses manual labels.
 """
 
 from __future__ import annotations
@@ -320,7 +313,7 @@ def split_prose_and_code(body_html: str) -> tuple[str, str, int, int, int, int]:
 
 
 def load_labeled_cohorts(root: Path, years: tuple[int, ...]) -> list[dict]:
-    """Load question title/body paired with verified Bloom's labels (title/body only)."""
+    """Join each question to its manual Bloom's label by question ID."""
     records: list[dict] = []
     for year in years:
         questions_path = root / "data" / f"{year}-11_sample" / "questions.csv"
@@ -353,7 +346,7 @@ def load_labeled_cohorts(root: Path, years: tuple[int, ...]) -> list[dict]:
 
 
 def extract_domain_vector(record: dict) -> list[float]:
-    """Compute leak-free linguistic & structural features from title and body_html."""
+    """Compute the text and formatting features in DOMAIN_FEATURE_NAMES order."""
     title = record["title"]
     prose = record["prose"]
     code = record["code"]
@@ -412,7 +405,7 @@ def extract_domain_vector(record: dict) -> list[float]:
 
 
 class TitleProseTextExtractor(BaseEstimator, TransformerMixin):
-    """Extract combined title + non-code prose text (with title emphasized once)."""
+    """Repeat the title as configured, then append the question prose."""
 
     def __init__(self, repeat_title: int = 1):
         self.repeat_title = repeat_title
@@ -430,7 +423,7 @@ class TitleProseTextExtractor(BaseEstimator, TransformerMixin):
 
 
 class DomainFeatureExtractor(BaseEstimator, TransformerMixin):
-    """Extract numeric domain linguistic/structural features as a dense array."""
+    """Return one row of numeric features per question."""
 
     def fit(self, X, y=None):
         self.is_fitted_ = True
@@ -459,7 +452,7 @@ class MajorityBaseline(BaseEstimator, ClassifierMixin):
 
     def fit(self, X, y):
         counts = Counter(y)
-        # Deterministic tie-break by canonical BLOOM_LEVELS order
+        # The first level in BLOOM_LEVELS wins a tie.
         self.majority_class_ = max(
             BLOOM_LEVELS,
             key=lambda lvl: (counts.get(lvl, 0), -BLOOM_LEVELS.index(lvl)),
@@ -493,14 +486,14 @@ class AcmVerbKeywordBaseline(BaseEstimator, ClassifierMixin):
         prose = rec["prose"]
         scores: dict[str, int] = {}
         for level in BLOOM_LEVELS:
-            # Title matches count double since titles state the core request
+            # Give title matches twice the weight of body matches.
             title_hits = sum(len(pat.findall(title)) for pat in self._patterns[level])
             prose_hits = sum(len(pat.findall(prose)) for pat in self._patterns[level])
             scores[level] = 2 * title_hits + prose_hits
         best_score = max(scores.values())
         if best_score == 0:
             return self.fallback
-        # Break ties toward higher-order Bloom's levels (conservative computing rubric)
+        # For equal nonzero scores, prefer the higher Bloom's level.
         for level in reversed(BLOOM_LEVELS):
             if scores[level] == best_score:
                 return level
@@ -518,7 +511,7 @@ def build_feature_union(
     min_df: int = 2,
     repeat_title: int = 2,
 ) -> FeatureUnion:
-    """Build a leak-free FeatureUnion where scalers/vectorizers fit only on train folds."""
+    """Combine word features and optional cues so both are fitted on each training fold."""
     vectorizer = (
         TfidfVectorizer(
             lowercase=True,
@@ -748,7 +741,7 @@ def run_benchmark(root: Path, output_dir: Path) -> dict:
     y_train = [rec["bloom_level"] for rec in train_records]
     y_test = [rec["bloom_level"] for rec in test_records]
 
-    # Identify core Nov 1-7, 2026 questions for targeted error inspection
+    # Report the network's 49 questions separately from the full November sample.
     with (root / "results" / "question_labels.csv").open(encoding="utf-8", newline="") as f:
         core_ids = {row["question_id"] for row in csv.DictReader(f)}
 
@@ -763,7 +756,7 @@ def run_benchmark(root: Path, output_dir: Path) -> dict:
     holdout_preds = {}
 
     for model_id, display_name, estimator in suite:
-        # 1. Stratified 5-fold CV on 2021-2025 (out-of-fold predictions + fold SD)
+        # Keep each validation prediction at its original question index.
         oof_preds = [""] * len(train_records)
         fold_accs = []
         fold_macro_f1s = []
@@ -788,7 +781,7 @@ def run_benchmark(root: Path, output_dir: Path) -> dict:
         cv_metrics["fold_macro_f1_mean"] = float(np.mean(fold_macro_f1s))
         cv_metrics["fold_macro_f1_std"] = float(np.std(fold_macro_f1s, ddof=1))
 
-        # 2. Full 2021-2025 -> unseen 2026 temporal holdout
+        # Refit on all 2021-2025 questions before testing on 2026.
         final_est = clone(estimator)
         final_est.fit(train_records, y_train)
         preds_2026 = [str(p) for p in final_est.predict(test_records)]
@@ -843,7 +836,7 @@ def run_benchmark(root: Path, output_dir: Path) -> dict:
                     }
                 )
 
-    # Select best model strictly using CV macro-F1 on 2021-2025 (no peeking at 2026!)
+    # Rank by cross-validation macro-F1, breaking ties by validation accuracy.
     best_model_id = max(
         model_results,
         key=lambda mid: (
@@ -854,19 +847,17 @@ def run_benchmark(root: Path, output_dir: Path) -> dict:
 
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    # Write benchmark summary CSV
     with (output_dir / "classifier_benchmark.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(benchmark_rows[0].keys()))
         writer.writeheader()
         writer.writerows(benchmark_rows)
 
-    # Write per-class precision/recall/F1 CSV
     with (output_dir / "classifier_per_class.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(per_class_rows[0].keys()))
         writer.writeheader()
         writer.writerows(per_class_rows)
 
-    # Write 2026 holdout predictions for error analysis
+    # Save individual predictions only for the selected model.
     best_preds_2026 = holdout_preds[best_model_id]
     with (output_dir / "classifier_predictions_2026.csv").open(
         "w", encoding="utf-8", newline=""
@@ -894,7 +885,6 @@ def run_benchmark(root: Path, output_dir: Path) -> dict:
                 ]
             )
 
-    # Compute core 49-question accuracy for best model
     core_pairs = [
         (rec["bloom_level"], pred)
         for rec, pred in zip(test_records, best_preds_2026)
@@ -974,7 +964,7 @@ def draw_classifier_figure(summary: dict, output_path: Path) -> None:
         color=SUBTLE_TEXT,
     )
 
-    # --- Left panel: grouped horizontal bars for Accuracy & Macro-F1 ---
+    # Left panel compares validation and test scores.
     y_pos = np.arange(len(model_order))
     h = 0.20
 
@@ -1018,7 +1008,7 @@ def draw_classifier_figure(summary: dict, output_path: Path) -> None:
         handlelength=1.5,
     )
 
-    # --- Right panel: 2026 holdout confusion matrix for CV-selected best model ---
+    # Each row shows how predictions split across one manual label.
     cm = np.asarray(models[best_id]["holdout_2026"]["confusion_matrix"], dtype=int)
     row_sums = cm.sum(axis=1, keepdims=True)
     cm_norm = np.divide(cm, np.maximum(row_sums, 1))

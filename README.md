@@ -1,6 +1,8 @@
 # Stack Overflow knowledge network
 
-This solo Learning Analytics project uses a directed network and Bloom’s taxonomy to study Stack Overflow interactions in the `python` tag during the first week of November 2026, extended with a six-year (`2021–2026`, `n = 901`) longitudinal cognitive-shift analysis and a supervised Bloom’s text classifier benchmark.
+For this solo Learning Analytics project, I mapped who answered whom on Stack Overflow using 49 questions tagged `python` from November 1–7, 2026. I labeled each question by Bloom’s level to show what kind of help the asker wanted.
+
+I also compared Bloom’s levels across six November samples from 2021 to 2026 and tested how well text classifiers could predict the labels. Those samples contain 901 questions, including the 49 in the network.
 
 - **Final PDF report:** [docs/report.pdf](docs/report.pdf) ([HTML source](docs/report.html))
 - **Verification & test evidence:** [docs/verification.md](docs/verification.md) (`16/16` unit tests passing offline)
@@ -8,7 +10,7 @@ This solo Learning Analytics project uses a directed network and Bloom’s taxon
 
 ## Quick start (offline reproduction & tests)
 
-After installing the dependencies, run the analysis and tests offline from the repository root. The verified environment uses Python 3.12 and the versions in [requirements.txt](requirements.txt). The scripts read the saved snapshots and manual labels. They regenerate the numerical results and figures used in the report.
+Run these commands from the repository root. I used Python 3.12 and the versions in [requirements.txt](requirements.txt). Once the dependencies are installed, the scripts use the saved posts and labels to rebuild the tables and figures offline.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -27,7 +29,7 @@ python -B -m unittest discover -s tests -v
 
 ## Planned features & repository map
 
-All planned core features and extensions are **complete** and verified offline.
+All planned features are implemented and tested.
 
 | Planned feature | Code | Saved data / outputs | Tests | Status |
 | --- | --- | --- | --- | --- |
@@ -44,9 +46,9 @@ All planned core features and extensions are **complete** and verified offline.
 
 ## Project dataset
 
-The sample includes questions tagged `python` and created November 1–7, 2026, inclusive (UTC), plus answers to those questions available at collection time. Python is used in introductory programming courses, which makes the tag relevant to university students. The seven-day window keeps manual review of every question feasible. The sample represents users of the tag. Their student status is unknown.
+I chose `python` because many introductory programming courses use it. The tag tells us what people posted about, but their student status is unknown. Limiting the sample to one week made it practical to read every question.
 
-The API returned 49 questions and 58 answers from 66 identifiable participants. Of the 49 questions, 40 received at least one answer by collection time. After excluding self-answers and interactions with missing user IDs, the snapshot contains 48 distinct directed answerer-to-asker pairs. Three of those pairs interacted on multiple questions.
+The sample covers questions created November 1–7, 2026 UTC and all answers available when I collected them on December 1. The API returned 49 questions and 58 answers from 66 users. Forty questions received at least one answer. Excluding seven self-answers left 48 distinct answerer-to-asker pairs. Three pairs interacted on two questions each.
 
 | File | Contents |
 | --- | --- |
@@ -68,7 +70,7 @@ python collect.py --tag python --start 2026-11-01 --end 2026-11-07 --output data
 
 ## Build the node table
 
-Run the following command from the repository root to regenerate [nodes.csv](results/nodes.csv) offline.
+[nodes.csv](results/nodes.csv) lists one row per participant.
 
 ```sh
 python build_nodes.py data/2026-11-01_to_2026-11-07 results/nodes.csv
@@ -78,7 +80,7 @@ python build_nodes.py data/2026-11-01_to_2026-11-07 results/nodes.csv
 
 ## Build the directed edge table
 
-Run these commands from the repository root to regenerate [edges.csv](results/edges.csv) offline and run the [edge table test](tests/test_build_edges.py).
+Build [edges.csv](results/edges.csv) and run the tests, including the [edge cases](tests/test_build_edges.py).
 
 ```sh
 python build_edges.py data/2026-11-01_to_2026-11-07 results/edges.csv
@@ -91,7 +93,7 @@ The November data produces 45 edges with weight 1 and three with weight 2. Seven
 
 ## Draw the directed network
 
-Using the same Python environment as the quick start, run these commands from the repository root to regenerate the [network figure](results/network.png).
+To draw the [network figure](results/network.png), use the node and edge tables from the previous steps.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -102,7 +104,7 @@ The figure shows the 20 most active users from the full 66-user graph, breaking 
 
 ## Compute network measures
 
-Run these commands from the repository root to regenerate [metrics.csv](results/metrics.csv) offline and run the [metrics test](tests/test_compute_metrics.py).
+Calculate [metrics.csv](results/metrics.csv) and check the [centrality and HITS tests](tests/test_compute_metrics.py).
 
 ```sh
 python compute_metrics.py results/nodes.csv results/edges.csv results/metrics.csv
@@ -115,7 +117,7 @@ User `32863643` has the highest in-degree centrality (`0.169231`, 11 answerers),
 
 ## Label questions by Bloom’s taxonomy
 
-[question_labels.csv](results/question_labels.csv) assigns each of the 49 questions in [questions.csv](data/2026-11-01_to_2026-11-07/questions.csv) one level from the [ACM CCECC Bloom’s for Computing](https://ccecc.acm.org/assessment/blooms-for-computing) verb table (`Remembering`, `Understanding`, `Applying`, `Analyzing`, `Evaluating`, or `Creating`), along with the matched verb, supporting text (sometimes shortened), and decision rationale (including ambiguous cases).
+I assigned each of the [49 questions](data/2026-11-01_to_2026-11-07/questions.csv) one level using the [ACM CCECC computing verb table](https://ccecc.acm.org/assessment/blooms-for-computing). The [label file](results/question_labels.csv) records the verb, supporting text and reason for each choice. For ambiguous questions, the reason also explains which other level I considered.
 
 | Bloom’s level | Questions (out of 49) |
 | --- | --- |
@@ -130,7 +132,7 @@ Run `python -B -m unittest discover -s tests -v` to verify with [test_question_l
 
 ## Build and draw the Bloom’s network
 
-Run these commands from the repository root to regenerate [bloom_edges.csv](results/bloom_edges.csv), render [bloom_network.png](results/bloom_network.png), and run the [Bloom edge tests](tests/test_build_bloom_edges.py).
+Build [bloom_edges.csv](results/bloom_edges.csv), draw the [six panels](results/bloom_network.png) and run the [edge checks](tests/test_build_bloom_edges.py).
 
 ```sh
 python build_bloom_edges.py data/2026-11-01_to_2026-11-07 results/question_labels.csv results/bloom_edges.csv
@@ -138,7 +140,17 @@ python plot_bloom_network.py results/nodes.csv results/edges.csv results/bloom_e
 python -B -m unittest discover -s tests -v
 ```
 
-[build_bloom_edges.py](build_bloom_edges.py) joins each answer to its question’s Bloom’s level by `question_id` and counts distinct questions per `(answerer_id, asker_id, bloom_level)` triple, applying the same exclusions as [build_edges.py](build_edges.py). Across the full graph, the 48 ordered pairs split into 51 Bloom-level edges (every pair’s level weights sum to its aggregate weight in [edges.csv](results/edges.csv)). All three weight-2 pairs split across two distinct levels: `9407941 → 32863643` (`Understanding` + `Applying`), `25441514 → 32863643` (`Applying` + `Analyzing`), and `32863643 → 33281577` (`Applying` + `Creating`).
+[build_bloom_edges.py](build_bloom_edges.py) uses `question_id` to look up the level of each answered question. It counts distinct questions for each answerer, asker and level, with the same exclusions as [build_edges.py](build_edges.py). For every pair, the weights across levels add up to the weight in [edges.csv](results/edges.csv).
+
+The 48 pairs produced 51 edges because each pair with weight 2 covered two levels.
+
+| Answerer → asker | One question | Other question |
+| --- | --- | --- |
+| `9407941 → 32863643` | Understanding | Applying |
+| `25441514 → 32863643` | Applying | Analyzing |
+| `32863643 → 33281577` | Applying | Creating |
+
+One question can receive answers from several people or none. The table below counts questions and edges separately.
 
 | Bloom’s level | Questions (49) | Full-graph edges (51) | Top-20 edges (17) |
 | --- | ---: | ---: | ---: |
@@ -149,13 +161,15 @@ python -B -m unittest discover -s tests -v
 | Evaluating | 6 | 7 | 3 |
 | Creating | 5 | 6 | 3 |
 
-[plot_bloom_network.py](plot_bloom_network.py) displays one panel per Bloom’s level using the same 20 users, node positions, node-area convention, and edge-width scale as [network.png](results/network.png). Question counts differ from interaction counts because a question can receive zero interpersonal answers (as with the single `Remembering` question) or answers from multiple users.
+[plot_bloom_network.py](plot_bloom_network.py) uses the same 20 users, positions and scales for node area and arrow width as [network.png](results/network.png). The Remembering panel is empty because the only question at that level received a self-answer.
 
 ## Compare Bloom’s levels across 2021–2026
 
-[collect_era_samples.py](collect_era_samples.py) collected the first five available `python` questions per UTC day in November 2021–2025 (150 per year through 2024 and 149 in 2025) and all 152 available questions in November 2026. These 901 questions include all 49 core questions with the same Bloom’s levels. Surviving full-November `python` question counts dropped 99.2% from `19,865` (Nov 2021) and `18,628` (Nov 2022) to `6,648` (Nov 2023), `2,498` (Nov 2024), `624` (Nov 2025), and `152` (Nov 2026). All six cohorts were labeled with the same ACM CCECC Bloom’s rubric in [question_labels_2021_nov.csv](results/question_labels_2021_nov.csv) through [question_labels_2026_nov.csv](results/question_labels_2026_nov.csv).
+[collect_era_samples.py](collect_era_samples.py) took the first five available `python` questions per UTC day each November from 2021 to 2025. That gave 150 questions per year through 2024 and 149 in 2025. For November 2026, I included all 152 available questions. The [2021 labels](results/question_labels_2021_nov.csv) through the [2026 labels](results/question_labels_2026_nov.csv) use the same ACM CCECC verb table. All 49 network questions kept their original levels.
 
-Run these commands from the repository root to regenerate [bloom_era_trend.png](results/bloom_era_trend.png) offline and validate all label tables with [test_bloom_trend.py](tests/test_bloom_trend.py).
+The API returned 99.2% fewer questions for November 2026 than for November 2021. From 2021 through 2026 the November totals were 19,865, 18,628, 6,648, 2,498, 624 and 152. The table below shows the breakdown for the questions I labeled from each month.
+
+Rebuild the [trend chart](results/bloom_era_trend.png) and check the [yearly samples](tests/test_bloom_trend.py).
 
 ```sh
 python plot_bloom_trend.py results/bloom_era_trend.png
@@ -177,7 +191,7 @@ Applying averaged 43.0% in the 2021–2022 samples and ranged from 21.5% to 34.0
 
 [train_bloom_classifier.py](train_bloom_classifier.py) compares two baselines and seven trained configurations. All nine use the same stratified five-fold cross-validation splits from 2021–2025 (749 questions) and a separate 2026 test set (152 questions). The selection rule ranks models by validation macro-F1, breaking ties by validation accuracy. The saved title and body provide the inputs. Each training fold determines its own vocabulary and the scaling of the 21 extra cues, which include error messages, code length and wording. The network figures use [manual labels](results/question_labels.csv) throughout.
 
-Run these commands from the repository root to regenerate [classifier_benchmark.csv](results/classifier_benchmark.csv), [classifier_per_class.csv](results/classifier_per_class.csv), [classifier_predictions_2026.csv](results/classifier_predictions_2026.csv), [classifier_summary.json](results/classifier_summary.json), and [bloom_classifier_eval.png](results/bloom_classifier_eval.png), then run the [classifier unit tests](tests/test_bloom_classifier.py).
+Training saves the [model comparison](results/classifier_benchmark.csv), [scores by level](results/classifier_per_class.csv), [2026 predictions](results/classifier_predictions_2026.csv), [full results](results/classifier_summary.json) and [evaluation figure](results/bloom_classifier_eval.png). The [classifier tests](tests/test_bloom_classifier.py) check the inputs, data split and saved results.
 
 ```sh
 python train_bloom_classifier.py
@@ -202,14 +216,14 @@ The selected SVM classified 99 of 152 questions correctly. Its F1 scores were 0.
 
 ## Known bugs & limitations
 
-No blocking bugs remain in the offline pipeline (`16/16` unit tests pass). Known limitations and minor display quirks are documented transparently below:
+I found no blocking bugs in the offline run. The following limitations remain.
 
-- **Top-20 graph readability filter:** [plot_network.py](plot_network.py) and [plot_bloom_network.py](plot_bloom_network.py) plot the 20 most active users (`14/48` aggregate edges, `17/51` Bloom edges) to prevent visual clutter. Full-graph data and centrality/HITS metrics for all 66 users remain in [nodes.csv](results/nodes.csv), [edges.csv](results/edges.csv), [bloom_edges.csv](results/bloom_edges.csv), and [metrics.csv](results/metrics.csv).
-- **Central node label fit:** On [network.png](results/network.png), the 8-digit user ID `32863643` fits tightly inside the central node circle at low zoom levels; [network_explained.png](results/network_explained.png) provides an annotated companion view.
+- **Connections outside the top 20.** The [main graph](results/network.png) shows 14 of 48 edges. The [Bloom’s panels](results/bloom_network.png) show 17 of 51. The full [node](results/nodes.csv), [edge](results/edges.csv), [Bloom’s edge](results/bloom_edges.csv) and [metrics](results/metrics.csv) tables include all participants and connections.
+- **Small labels.** The ID `32863643` can be hard to read inside the central node. The [annotated graph](results/network_explained.png) identifies that user and explains the thicker arrows.
 - **Rare classes in automated classification.** Remembering and Creating accounted for just 2.7% and 3.7% of the 749 training questions. The selected SVM missed all four Remembering and all seven Creating questions in the 2026 test set. Predictions are used only for benchmarking and error analysis.
-- **Live API drift:** Rerunning [collect.py](collect.py) or [collect_era_samples.py](collect_era_samples.py) against the live Stack Exchange API requires network access and may reflect post-collection answers, edits, or deletions compared with the frozen snapshots in `data/`.
+- **Changes to live data.** New answers, edits or deletions can change what [collect.py](collect.py) and [collect_era_samples.py](collect_era_samples.py) return. Use the saved files in [data/](data/) to reproduce the report.
 - **Labeling and sampling.** One reviewer labeled all 901 questions and retained all 10 labels in a [spot-check](docs/verification.md). The weekly network snapshot was collected on December 1, 2026 UTC. The six November samples and monthly totals were collected on December 2 UTC. Deleted questions are missing from these counts.
 
 ## Verification & AI assistance disclosure
 
-Full test inputs, expected vs. observed outputs, pass criteria, end-to-end real-data trace (`25441514 → 32863643`), and the 10-question Bloom’s label spot-check are documented in [docs/verification.md](docs/verification.md). See [AI-Usage.md](AI-Usage.md) for the AI assistance disclosure.
+[Verification notes](docs/verification.md) list the inputs, expected and actual outputs, and pass criteria for all 16 tests. They also show how two real questions produced the edge `25441514 → 32863643` and explain how I checked 10 Bloom’s labels. See [AI-Usage.md](AI-Usage.md) for the AI assistance disclosure.
