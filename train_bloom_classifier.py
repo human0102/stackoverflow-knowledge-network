@@ -969,7 +969,7 @@ def draw_classifier_figure(summary: dict, output_path: Path) -> None:
     fig.text(
         0.04,
         0.892,
-        "Title & prose unigrams + min-max-normalized domain cues (no leakage)  ·  Stratified 5-fold CV (2021–2025, n=749) vs. unseen 2026 holdout (n=152)",
+        "Two baselines and seven classifier configurations  ·  Stratified 5-fold cross-validation (2021–2025, n = 749) and a separate 2026 test set (n = 152)",
         fontsize=10.3,
         color=SUBTLE_TEXT,
     )
@@ -1034,7 +1034,7 @@ def draw_classifier_figure(summary: dict, output_path: Path) -> None:
         color=DARK_TEXT,
     )
     ax_cm.set_xlabel("Predicted Bloom’s level", fontsize=10.2, color=DARK_TEXT)
-    ax_cm.set_ylabel("Verified manual label (2026 count)", fontsize=10.2, color=DARK_TEXT)
+    ax_cm.set_ylabel("Manual label (2026 count)", fontsize=10.2, color=DARK_TEXT)
 
     best_ho_acc = 100.0 * models[best_id]["holdout_2026"]["accuracy"]
     best_ho_f1 = 100.0 * models[best_id]["holdout_2026"]["macro_f1"]
@@ -1066,13 +1066,13 @@ def draw_classifier_figure(summary: dict, output_path: Path) -> None:
             )
 
     cbar = fig.colorbar(im, ax=ax_cm, fraction=0.045, pad=0.04)
-    cbar.set_label("Row-normalized recall", fontsize=9.2, color=SUBTLE_TEXT)
+    cbar.set_label("Share of questions in each row", fontsize=9.2, color=SUBTLE_TEXT)
 
     fig.text(
         0.04,
         0.035,
-        "Model selection uses 2021–2025 5-fold CV Macro-F1 only (highlighted row). "
-        "Verified manual labels are kept for all Stack Overflow network figures.",
+        "The highlighted model had the highest cross-validation macro-F1 in 2021–2025. "
+        "All network figures use the manual labels.",
         fontsize=9.0,
         color=SUBTLE_TEXT,
     )

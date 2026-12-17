@@ -8,7 +8,7 @@ This solo Learning Analytics project uses a directed network and Bloom’s taxon
 
 ## Quick start (offline reproduction & tests)
 
-All tables, metrics, classifier benchmarks, and figures reproduce offline from the saved CSV snapshots in `data/` with Python 3.10+. Run from the repository root:
+After installing the dependencies, run the analysis and tests offline from the repository root. The verified environment uses Python 3.12 and the versions in [requirements.txt](requirements.txt). The scripts read the saved snapshots and manual labels. They regenerate the numerical results and figures used in the report.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -31,7 +31,7 @@ All planned core features and extensions are **complete** and verified offline.
 
 | Planned feature | Code | Saved data / outputs | Tests | Status |
 | --- | --- | --- | --- | --- |
-| 1. Reproducible API data collection | [collect.py](collect.py) | [data/2026-11-01_to_2026-11-07/](data/2026-11-01_to_2026-11-07/) (`questions.csv`, `answers.csv`, `metadata.json`) | Verified in [test_question_labels.py](tests/test_question_labels.py) | Complete |
+| 1. Reproducible API data collection | [collect.py](collect.py) | [data/2026-11-01_to_2026-11-07/](data/2026-11-01_to_2026-11-07/) (`questions.csv`, `answers.csv`, `metadata.json`) | Snapshot checks below and [label coverage](tests/test_question_labels.py) | Complete |
 | 2. User activity node table | [build_nodes.py](build_nodes.py) | [results/nodes.csv](results/nodes.csv) (`66` users, `107` posts) | [test_build_bloom_edges.py](tests/test_build_bloom_edges.py) | Complete |
 | 3. Directed answerer-to-asker edges | [build_edges.py](build_edges.py) | [results/edges.csv](results/edges.csv) (`48` pairs, `7` self-answers excl.) | [test_build_edges.py](tests/test_build_edges.py) | Complete |
 | 4. Original network visualization | [plot_network.py](plot_network.py) | [results/network.png](results/network.png), [results/network_explained.png](results/network_explained.png) | Visual inspection | Complete |
@@ -91,7 +91,7 @@ The November data produces 45 edges with weight 1 and three with weight 2. Seven
 
 ## Draw the directed network
 
-With Python 3.10 or newer, run these commands from the repository root to regenerate the [network figure](results/network.png).
+Using the same Python environment as the quick start, run these commands from the repository root to regenerate the [network figure](results/network.png).
 
 ```sh
 python -m pip install -r requirements.txt
@@ -111,11 +111,11 @@ python -B -m unittest discover -s tests -v
 
 [compute_metrics.py](compute_metrics.py) computes all four measures on the full 66-user, 48-edge directed graph and marks the 20 users shown in [network.png](results/network.png) with `displayed=true`. In-degree and out-degree centrality divide each user's distinct answerers or askers by 65 (`N - 1`). HITS uses the distinct-question edge weights with L1-normalized hub and authority scores.
 
-On the November snapshot, user `32863643` has the highest in-degree centrality (`0.169231`, 11 answerers), out-degree centrality (`0.076923`, 5 askers), and authority score (`0.673104`), yet a hub score of `0.000000` because none of the five askers it answered received answers from the dominant hub cluster. Users `9407941` and `25441514` tie for the highest hub score (`0.143156`) because each answered two distinct questions from `32863643`.
+User `32863643` has the highest in-degree centrality (`0.169231`, 11 answerers), out-degree centrality (`0.076923`, 5 askers) and authority score (`0.673104`). Their hub score rounds to `0.000000` because the five people they answered all have near-zero authority scores. Users `9407941` and `25441514` tie for the highest hub score (`0.143156`). Each answered two distinct questions from `32863643`. The two HITS scores describe different roles in the network. Neither measures technical expertise.
 
 ## Label questions by Bloom’s taxonomy
 
-[question_labels.csv](results/question_labels.csv) assigns each of the 49 questions in [questions.csv](data/2026-11-01_to_2026-11-07/questions.csv) one level from the [ACM CCECC Bloom’s for Computing](https://ccecc.acm.org/assessment/blooms-for-computing) verb table (`Remembering`, `Understanding`, `Applying`, `Analyzing`, `Evaluating`, or `Creating`), along with the matched verb, supporting phrase from the question text, and decision rationale (including ambiguous cases).
+[question_labels.csv](results/question_labels.csv) assigns each of the 49 questions in [questions.csv](data/2026-11-01_to_2026-11-07/questions.csv) one level from the [ACM CCECC Bloom’s for Computing](https://ccecc.acm.org/assessment/blooms-for-computing) verb table (`Remembering`, `Understanding`, `Applying`, `Analyzing`, `Evaluating`, or `Creating`), along with the matched verb, supporting text (sometimes shortened), and decision rationale (including ambiguous cases).
 
 | Bloom’s level | Questions (out of 49) |
 | --- | --- |
@@ -153,7 +153,7 @@ python -B -m unittest discover -s tests -v
 
 ## Compare Bloom’s levels across 2021–2026
 
-To contextualize the November 2026 `python` sample with tighter confidence intervals, [collect_era_samples.py](collect_era_samples.py) collects full-November (`Nov 1–30`) cohorts across 2021–2026: the first 5 `python` questions per UTC day in 2021–2025 (`n = 150` each, `149` in 2025) and all `152` surviving questions in November 2026 (`n = 901` labeled total, preserving all 49 core Nov 1–7, 2026 labels verbatim). Surviving full-November `python` question counts dropped 99.2% from `19,865` (Nov 2021) and `18,628` (Nov 2022) to `6,648` (Nov 2023), `2,498` (Nov 2024), `624` (Nov 2025), and `152` (Nov 2026). All six cohorts were labeled with the same ACM CCECC Bloom’s rubric in [question_labels_2021_nov.csv](results/question_labels_2021_nov.csv) through [question_labels_2026_nov.csv](results/question_labels_2026_nov.csv).
+[collect_era_samples.py](collect_era_samples.py) collected the first five available `python` questions per UTC day in November 2021–2025 (150 per year through 2024 and 149 in 2025) and all 152 available questions in November 2026. These 901 questions include all 49 core questions with the same Bloom’s levels. Surviving full-November `python` question counts dropped 99.2% from `19,865` (Nov 2021) and `18,628` (Nov 2022) to `6,648` (Nov 2023), `2,498` (Nov 2024), `624` (Nov 2025), and `152` (Nov 2026). All six cohorts were labeled with the same ACM CCECC Bloom’s rubric in [question_labels_2021_nov.csv](results/question_labels_2021_nov.csv) through [question_labels_2026_nov.csv](results/question_labels_2026_nov.csv).
 
 Run these commands from the repository root to regenerate [bloom_era_trend.png](results/bloom_era_trend.png) offline and validate all label tables with [test_bloom_trend.py](tests/test_bloom_trend.py).
 
@@ -171,11 +171,11 @@ python -B -m unittest discover -s tests -v
 | Evaluating | 7 (4.7%) | 7 (4.7%) | 8 (5.3%) | 15 (10.0%) | 21 (14.1%) | 14 (9.2%) |
 | Creating | 6 (4.0%) | 3 (2.0%) | 6 (4.0%) | 5 (3.3%) | 8 (5.4%) | 7 (4.6%) |
 
-Across the six full-November cohorts (`n = 901`), routine `Applying` questions fell from an average of 43.0% before ChatGPT (`2021–2022`) to 21.5%–34.0% in `2023–2026`, `Analyzing` rose from ~44% to 48.0%–52.7% as the dominant category, and combined `Evaluating + Creating` roughly doubled from 6.7%–8.7% (`2021–2022`) to 13.3%–19.5% (`2024–2026`). Panel B overlays ordinary least-squares (OLS) linear trendlines across 2021–2026 to summarize the overall direction alongside the observed annual shares. Monthly totals reflect non-deleted questions returned by the Stack Exchange API at collection time.
+Applying averaged 43.0% in the 2021–2022 samples and ranged from 21.5% to 34.0% in 2023–2026. Analyzing was the largest group in each of the last four samples (48.0%–52.7%). Evaluating and Creating together rose from 6.7%–8.7% in 2021–2022 to 13.3%–19.5% in 2024–2026. The fitted lines in Panel B summarize the six annual shares. Earlier samples favor questions posted early in the UTC day. The monthly totals include only questions still available at collection time. These comparisons cannot identify the cause of the decline or measure the effect of ChatGPT.
 
 ## Train and benchmark a Bloom’s text classifier
 
-To test how well supervised text classifiers recover manual Bloom’s labels from question text alone (without data leakage), [train_bloom_classifier.py](train_bloom_classifier.py) benchmarks nine models on identical splits across all six full-November cohorts (`n = 901`): **stratified 5-fold cross-validation** on `2021–2025` (`n = 749`) and an **unseen temporal holdout** tested on `2026` (`n = 152`). Inputs use only `title` and `body_html` available at posting time: non-code prose is separated from `<pre><code>` blocks and combined with 21 domain linguistic/structural cues (error/traceback cues, cognitive request framing, code ratio, title interrogatives) scaled via `MinMaxScaler(clip=True)` strictly inside each training fold. Verified manual labels in [question_labels.csv](results/question_labels.csv) remain the ground truth for all network figures.
+[train_bloom_classifier.py](train_bloom_classifier.py) compares two baselines and seven trained configurations. All nine use the same stratified five-fold cross-validation splits from 2021–2025 (749 questions) and a separate 2026 test set (152 questions). The selection rule ranks models by validation macro-F1, breaking ties by validation accuracy. The saved title and body provide the inputs. Each training fold determines its own vocabulary and the scaling of the 21 extra cues, which include error messages, code length and wording. The network figures use [manual labels](results/question_labels.csv) throughout.
 
 Run these commands from the repository root to regenerate [classifier_benchmark.csv](results/classifier_benchmark.csv), [classifier_per_class.csv](results/classifier_per_class.csv), [classifier_predictions_2026.csv](results/classifier_predictions_2026.csv), [classifier_summary.json](results/classifier_summary.json), and [bloom_classifier_eval.png](results/bloom_classifier_eval.png), then run the [classifier unit tests](tests/test_bloom_classifier.py).
 
@@ -196,7 +196,9 @@ python -B -m unittest discover -s tests -v
 | Linear SVM (Unigrams) | 63.42% | 29.01% | 62.50% | 35.33% |
 | **Linear SVM (+Domain Cues)** *(CV-selected)* | **68.62%** | **35.82%** | **65.13%** | **38.09%** |
 
-Adding min-max-normalized domain cues improved every linear and Naive Bayes model on both CV and the unseen `2026` holdout (`Multinomial NB` +6.57 pp, `Complement NB` +3.29 pp, `Linear SVM` +2.63 pp on 2026 accuracy). By contrast, naive ACM verb-keyword matching scored only `20.39%` accuracy because askers routinely use higher-order verbs to describe past work rather than their actual request. On unseen `2026` questions, `Linear SVM (+Domain Cues)` achieves strong F1 on `Analyzing` (`0.776`), `Applying` (`0.674`), and `Evaluating` (`0.538`), moderate recall on `Understanding` (`0.400`), and `0.000` on rare classes (`Remembering`, `n = 4`; `Creating`, `n = 7`), illustrating why verified manual labeling remains necessary for the 49-question network.
+Extra cues improved 2026 accuracy and macro-F1 in all three paired comparisons. Accuracy increased by 6.6 percentage points for Multinomial Naive Bayes, 3.3 for Complement Naive Bayes and 2.6 for the linear SVM. The decision tree was tested only with extra cues. The verb baseline reached 20.39% accuracy. A verb can describe earlier work even when the question asks for something else.
+
+The selected SVM classified 99 of 152 questions correctly. Its F1 scores were 0.776 for Analyzing, 0.674 for Applying and 0.538 for Evaluating. Recall was 0.400 for Understanding and zero for Remembering and Creating. The [manual review](docs/verification.md) separates agreement with the chosen label from matches to an alternative interpretation.
 
 ## Known bugs & limitations
 
@@ -204,9 +206,9 @@ No blocking bugs remain in the offline pipeline (`16/16` unit tests pass). Known
 
 - **Top-20 graph readability filter:** [plot_network.py](plot_network.py) and [plot_bloom_network.py](plot_bloom_network.py) plot the 20 most active users (`14/48` aggregate edges, `17/51` Bloom edges) to prevent visual clutter. Full-graph data and centrality/HITS metrics for all 66 users remain in [nodes.csv](results/nodes.csv), [edges.csv](results/edges.csv), [bloom_edges.csv](results/bloom_edges.csv), and [metrics.csv](results/metrics.csv).
 - **Central node label fit:** On [network.png](results/network.png), the 8-digit user ID `32863643` fits tightly inside the central node circle at low zoom levels; [network_explained.png](results/network_explained.png) provides an annotated companion view.
-- **Rare-class recall in automated classification:** Due to severe class imbalance (`Remembering`: `2.7%`, `Creating`: `3.7%` of the `n = 749` training split), `Linear SVM (+Domain Cues)` achieves `0.000` recall on those two minority levels on unseen `2026` posts. Automated predictions are used only for benchmarking and error analysis; all network figures use the verified manual labels in [question_labels.csv](results/question_labels.csv).
+- **Rare classes in automated classification.** Remembering and Creating accounted for just 2.7% and 3.7% of the 749 training questions. The selected SVM missed all four Remembering and all seven Creating questions in the 2026 test set. Predictions are used only for benchmarking and error analysis.
 - **Live API drift:** Rerunning [collect.py](collect.py) or [collect_era_samples.py](collect_era_samples.py) against the live Stack Exchange API requires network access and may reflect post-collection answers, edits, or deletions compared with the frozen snapshots in `data/`.
-- **Single-coder labeling & survivorship bias:** All `901` manual Bloom’s labels were coded by one annotator (spot-checked `10/10` confirmed in [docs/verification.md](docs/verification.md)), and historical monthly counts reflect surviving non-deleted questions as of December 1, 2026.
+- **Labeling and sampling.** One reviewer labeled all 901 questions and retained all 10 labels in a [spot-check](docs/verification.md). The weekly network snapshot was collected on December 1, 2026 UTC. The six November samples and monthly totals were collected on December 2 UTC. Deleted questions are missing from these counts.
 
 ## Verification & AI assistance disclosure
 

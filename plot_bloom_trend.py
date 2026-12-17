@@ -98,7 +98,7 @@ def draw_bloom_trend(output_path):
     figure.text(
         0.055,
         0.882,
-        f"Full-November cohorts (n={total_labeled} labeled: 5/day in 2021–2025, all 152 in 2026)  ·  Total surviving monthly count in parentheses",
+        f"{total_labeled} labeled questions  ·  Up to 5 per UTC day in 2021–2025, all 152 in 2026  ·  Monthly totals in parentheses",
         fontsize=10.6,
         color=SUBTLE_TEXT,
     )
@@ -264,7 +264,7 @@ def draw_bloom_trend(output_path):
     figure.text(
         0.5,
         0.025,
-        "Note: Surviving monthly totals from the Stack Exchange API on Dec 1, 2026 (19,865 → 18,628 → 6,648 → 2,498 → 624 → 152). "
+        "The Stack Exchange API returned these monthly totals on Dec 2, 2026 UTC (19,865 → 18,628 → 6,648 → 2,498 → 624 → 152). "
         "Dashed lines in Panel B show ordinary least-squares (OLS) linear trendlines across 2021–2026.",
         ha="center",
         fontsize=8.6,
