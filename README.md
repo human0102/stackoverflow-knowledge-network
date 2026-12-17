@@ -1,6 +1,6 @@
 # Stack Overflow knowledge network
 
-For this solo Learning Analytics project, I mapped who answered whom on Stack Overflow using 49 questions tagged `python` from November 1–7, 2026. I labeled each question by Bloom’s level to show what kind of help the asker wanted.
+For this solo Learning Analytics project, I mapped who answered whom on Stack Overflow using 49 questions tagged `python` from November 1–7, 2026. I asked AI to label each question by Bloom’s level to show what kind of help the asker wanted.
 
 I also compared Bloom’s levels across six November samples from 2021 to 2026 and tested how well text classifiers could predict the labels. Those samples contain 901 questions, including the 49 in the network.
 
@@ -38,7 +38,7 @@ All planned features are implemented and tested.
 | 3. Directed answerer-to-asker edges | [build_edges.py](build_edges.py) | [results/edges.csv](results/edges.csv) (`48` pairs, `7` self-answers excl.) | [test_build_edges.py](tests/test_build_edges.py) | Complete |
 | 4. Original network visualization | [plot_network.py](plot_network.py) | [results/network.png](results/network.png), [results/network_explained.png](results/network_explained.png) | Visual inspection | Complete |
 | 5. Centrality & weighted HITS metrics | [compute_metrics.py](compute_metrics.py) | [results/metrics.csv](results/metrics.csv) (all `66` users; top `20` flagged) | [test_compute_metrics.py](tests/test_compute_metrics.py) | Complete |
-| 6. Manual Bloom’s taxonomy labeling | ACM CCECC rubric | [results/question_labels.csv](results/question_labels.csv) (`49` core questions) | [test_question_labels.py](tests/test_question_labels.py) & [docs/verification.md](docs/verification.md) | Complete |
+| 6. AI-assisted Bloom’s taxonomy labeling | ACM CCECC rubric | [results/question_labels.csv](results/question_labels.csv) (`49` core questions) | [test_question_labels.py](tests/test_question_labels.py) & [docs/verification.md](docs/verification.md) | Complete |
 | 7. Bloom-split edges & 6-panel network | [build_bloom_edges.py](build_bloom_edges.py), [plot_bloom_network.py](plot_bloom_network.py) | [results/bloom_edges.csv](results/bloom_edges.csv) (`51` edges), [results/bloom_network.png](results/bloom_network.png) | [test_build_bloom_edges.py](tests/test_build_bloom_edges.py) | Complete |
 | 8. Extension: 2021–2026 Bloom’s shift | [collect_era_samples.py](collect_era_samples.py), [plot_bloom_trend.py](plot_bloom_trend.py) | `data/2021-11_sample/`–`2026-11_sample/`, `results/question_labels_*_nov.csv`, [results/bloom_era_trend.png](results/bloom_era_trend.png) | [test_bloom_trend.py](tests/test_bloom_trend.py) | Complete |
 | 9. Extension: Bloom’s text classifier | [train_bloom_classifier.py](train_bloom_classifier.py) | `results/classifier_*.{csv,json}`, [results/bloom_classifier_eval.png](results/bloom_classifier_eval.png) | [test_bloom_classifier.py](tests/test_bloom_classifier.py) | Complete |
@@ -117,7 +117,7 @@ User `32863643` has the highest in-degree centrality (`0.169231`, 11 answerers),
 
 ## Label questions by Bloom’s taxonomy
 
-I assigned each of the [49 questions](data/2026-11-01_to_2026-11-07/questions.csv) one level using the [ACM CCECC computing verb table](https://ccecc.acm.org/assessment/blooms-for-computing). The [label file](results/question_labels.csv) records the verb, supporting text and reason for each choice. For ambiguous questions, the reason also explains which other level I considered.
+I asked AI to label each of the [49 questions](data/2026-11-01_to_2026-11-07/questions.csv) with one Bloom’s level using the [ACM CCECC computing verb table](https://ccecc.acm.org/assessment/blooms-for-computing). The [label file](results/question_labels.csv) records the verb, supporting text and reason for each choice. For ambiguous questions, the reason also explains which other level I considered.
 
 | Bloom’s level | Questions (out of 49) |
 | --- | --- |
@@ -189,7 +189,7 @@ Applying averaged 43.0% in the 2021–2022 samples and ranged from 21.5% to 34.0
 
 ## Train and benchmark a Bloom’s text classifier
 
-[train_bloom_classifier.py](train_bloom_classifier.py) compares two baselines and seven trained configurations. All nine use the same stratified five-fold cross-validation splits from 2021–2025 (749 questions) and a separate 2026 test set (152 questions). The selection rule ranks models by validation macro-F1, breaking ties by validation accuracy. The saved title and body provide the inputs. Each training fold determines its own vocabulary and the scaling of the 21 extra cues, which include error messages, code length and wording. The network figures use [manual labels](results/question_labels.csv) throughout.
+[train_bloom_classifier.py](train_bloom_classifier.py) compares two baselines and seven trained configurations. All nine use the same stratified five-fold cross-validation splits from 2021–2025 (749 questions) and a separate 2026 test set (152 questions). The selection rule ranks models by validation macro-F1, breaking ties by validation accuracy. The saved title and body provide the inputs. Each training fold determines its own vocabulary and the scaling of the 21 extra cues, which include error messages, code length and wording. The network figures use [AI-assisted reference labels](results/question_labels.csv) throughout.
 
 Training saves the [model comparison](results/classifier_benchmark.csv), [scores by level](results/classifier_per_class.csv), [2026 predictions](results/classifier_predictions_2026.csv), [full results](results/classifier_summary.json) and [evaluation figure](results/bloom_classifier_eval.png). The [classifier tests](tests/test_bloom_classifier.py) check the inputs, data split and saved results.
 
@@ -222,7 +222,7 @@ I found no blocking bugs in the offline run. The following limitations remain.
 - **Small labels.** The ID `32863643` can be hard to read inside the central node. The [annotated graph](results/network_explained.png) identifies that user and explains the thicker arrows.
 - **Rare classes in automated classification.** Remembering and Creating accounted for just 2.7% and 3.7% of the 749 training questions. The selected SVM missed all four Remembering and all seven Creating questions in the 2026 test set. Predictions are used only for benchmarking and error analysis.
 - **Changes to live data.** New answers, edits or deletions can change what [collect.py](collect.py) and [collect_era_samples.py](collect_era_samples.py) return. Use the saved files in [data/](data/) to reproduce the report.
-- **Labeling and sampling.** One reviewer labeled all 901 questions and retained all 10 labels in a [spot-check](docs/verification.md). The weekly network snapshot was collected on December 1, 2026 UTC. The six November samples and monthly totals were collected on December 2 UTC. Deleted questions are missing from these counts.
+- **Labeling and sampling.** I asked AI to label all 901 questions. I [manually checked 10 of the 49 network questions](docs/verification.md) against the original posts and kept all 10 labels. The weekly network snapshot was collected on December 1, 2026 UTC. The six November samples and monthly totals were collected on December 2 UTC. Deleted questions are missing from these counts.
 
 ## Verification & AI assistance disclosure
 

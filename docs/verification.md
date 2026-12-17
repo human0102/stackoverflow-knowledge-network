@@ -49,9 +49,9 @@ To complement the synthetic fixture (T2), the core November 1–7, 2026 snapshot
 
 ## 4. Bloom’s Taxonomy Label Spot-Check (`n = 10 / 49`, 20.4% Sample)
 
-I reread 10 of the 49 [core questions](../data/2026-11-01_to_2026-11-07/questions.csv), including all six levels, both questions in the example above and all five questions with a recorded alternative. I checked the [manual decisions](../results/question_labels.csv) against the original wording, then compared those decisions with the [linear SVM predictions](../results/classifier_predictions_2026.csv) by question ID.
+I reread 10 of the 49 [core questions](../data/2026-11-01_to_2026-11-07/questions.csv), including all six levels, both questions in the example above and all five questions with a recorded alternative. I checked the [AI-assisted reference labels](../results/question_labels.csv) against the original wording, then compared those decisions with the [linear SVM predictions](../results/classifier_predictions_2026.csv) by question ID.
 
-| Question ID | Title (abbreviated) | Manual Label (`acm_verb`) | Spot-Check Against Original Text | Decision / Correction | SVM 2026 Prediction |
+| Question ID | Title (abbreviated) | Reference Label (`acm_verb`) | Spot-Check Against Original Text | Decision / Correction | SVM 2026 Prediction |
 | --- | --- | --- | --- | --- | --- |
 | `80014774` | Is there an equivalent to `__import__` but for lazy imports? | `Remembering` (`Identify`) | Asks directly whether Python 3.15 provides a built-in/dynamic API equivalent after checking the docs. Pure factual API identification. | Confirmed (no change) | `Applying` |
 | `80013954` | Python 2 vs. Python 3: what does "not backward compatible" mean? | `Understanding` (`Explain`) | Asks what "not backward compatible" means conceptually beyond surface `print` syntax changes. | Confirmed (no change) | `Understanding` ✓ |
@@ -64,6 +64,6 @@ I reread 10 of the 49 [core questions](../data/2026-11-01_to_2026-11-07/question
 | `80014991` | Handling cache invalidation while a shared in-flight task is running | `Creating` (`Design`) *(ambiguous w/ Evaluating)* | Asker is designing a race-free async cache-invalidation architecture with competing concurrency requirements. | Confirmed `Creating` (no change) | `Evaluating` *(secondary candidate)* |
 | `80015408` | t-string HTML renderer ignores `:.2f` and escapes nested templates | `Creating` (`Design`) *(ambiguous w/ Analyzing)* | Lists two diagnostic sub-questions, then asks how to design a complete t-string HTML renderer supporting format specs, `!r`/`!s` conversions, and safe nested templates. | Confirmed `Creating` (no change) | `Understanding` *(neither candidate)* |
 
-**Manual review.** All 10 original labels were retained. No manual labels changed. This review checks one reader’s consistency. It does not establish agreement between independent reviewers.
+**Manual spot-check.** I kept all 10 labels after reviewing the original posts. This check covered only the selected questions. No second reviewer independently labeled them.
 
-**Classifier comparison.** For the five ambiguous questions, compare `predicted_level` with the chosen `bloom_level` and the other level named in the original `rationale`. The SVM matched the alternative on **3 of 5** (`80014255`, `80014324`, `80014991`), the chosen label on **1 of 5** (`80014764`) and neither on **1 of 5** (`80015408`). For that last question the manual decision was Creating, the alternative was Analyzing and the prediction was Understanding. Only matches to the chosen label count as correct in the benchmark.
+**Classifier comparison.** For the five ambiguous questions, compare `predicted_level` with the chosen `bloom_level` and the other level named in the original `rationale`. The SVM matched the alternative on **3 of 5** (`80014255`, `80014324`, `80014991`), the chosen label on **1 of 5** (`80014764`) and neither on **1 of 5** (`80015408`). For that last question the reference label was Creating, the alternative was Analyzing and the prediction was Understanding. Only matches to the chosen label count as correct in the benchmark.
