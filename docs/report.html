@@ -59,14 +59,8 @@
       font-size: 18pt;
       line-height: 1.15;
       color: #0f172a;
-      margin: 0 0 5px 0;
-      font-weight: 800;
-    }
-
-    .subtitle {
-      font-size: 9.6pt;
-      color: #475569;
       margin: 0 0 8px 0;
+      font-weight: 800;
     }
 
     .meta-grid {
@@ -135,51 +129,6 @@
       border-radius: 3px;
     }
 
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin: 8px 0 10px 0;
-      break-inside: avoid;
-    }
-
-    .kpi-card {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-top: 3px solid #0284c7;
-      border-radius: 5px;
-      padding: 6px 8px;
-      text-align: center;
-    }
-
-    .kpi-card .num {
-      font-size: 13pt;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.15;
-    }
-
-    .kpi-card .lbl {
-      font-size: 7.5pt;
-      color: #475569;
-      margin-top: 2px;
-    }
-
-    .callout {
-      background: #f0f9ff;
-      border-left: 3.5px solid #0284c7;
-      padding: 6px 9px;
-      margin: 6px 0 8px 0;
-      border-radius: 0 4px 4px 0;
-      font-size: 8.65pt;
-      break-inside: avoid;
-    }
-
-    .callout.amber {
-      background: #fffbeb;
-      border-left-color: #d97706;
-    }
-
     table {
       width: 100%;
       border-collapse: collapse;
@@ -216,16 +165,6 @@
       text-align: right;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-    }
-
-    .badge-pass {
-      display: inline-block;
-      background: #dcfce7;
-      color: #166534;
-      font-weight: 700;
-      font-size: 7.4pt;
-      padding: 1px 5px;
-      border-radius: 3px;
     }
 
     figure {
@@ -296,34 +235,12 @@
 <header class="title-block">
   <div class="course-tag">Learning Analytics · Final Project Report</div>
   <h1>Stack Overflow Knowledge Network<br>&amp; Bloom’s Taxonomy Analysis</h1>
-  <div class="subtitle">Who answered whom, what Python users asked for and how well a classifier recognized those requests</div>
   <div class="meta-grid">
-    <div><strong>Project Option:</strong> Solo (One-Person) Stack Overflow Knowledge Network</div>
+    <div><strong>Project Option:</strong> One-person project</div>
     <div><strong>Date:</strong> December 2026</div>
-    <div><strong>Core Snapshot:</strong> <code>python</code> tag, Nov 1–7, 2026 UTC (<code>n = 49</code> Q, <code>58</code> A)</div>
-    <div><strong>Extensions:</strong> Six Novembers and nine methods</div>
     <div class="full-span"><strong>Public Repository:</strong> <a href="https://github.com/human0102/stackoverflow-knowledge-network">https://github.com/human0102/stackoverflow-knowledge-network</a></div>
   </div>
 </header>
-
-<div class="kpi-row">
-  <div class="kpi-card">
-    <div class="num">66 / 48</div>
-    <div class="lbl">Users / directed pairs<br>49 questions and 58 answers</div>
-  </div>
-  <div class="kpi-card">
-    <div class="num">51</div>
-    <div class="lbl">Edges by Bloom’s level<br>Each has weight 1</div>
-  </div>
-  <div class="kpi-card">
-    <div class="num">901</div>
-    <div class="lbl">Labeled questions<br>November samples, 2021–2026</div>
-  </div>
-  <div class="kpi-card">
-    <div class="num">65.1%</div>
-    <div class="lbl">SVM test accuracy in 2026<br>16 of 16 unit tests passed</div>
-  </div>
-</div>
 
 <h2>1. Project Overview &amp; Objectives</h2>
 <p>
@@ -336,16 +253,16 @@
   <li><strong>Changes over six years.</strong> I compared 901 questions from six November samples to see how the mix of requests changed as the number of posts declined.</li>
   <li><strong>Automatic classification.</strong> I compared two baselines and seven classifier configurations to see how often their predictions matched the saved Bloom’s labels.</li>
 </ol>
-<div class="callout">
+<p>
   <strong>Scope.</strong> Python is common in introductory programming courses. The tag tells me what people posted about, but it cannot tell me whether they were students. I measure participation through visible posts.
-</div>
+</p>
 
 <h2>2. Methods</h2>
 <p>
   I saved the original posts and collection details so the analysis can be repeated offline.
 </p>
 
-<h3>Step 1. Collect the posts (<code>collect.py</code>, <code>collect_era_samples.py</code>)</h3>
+<h3>Step 1. Collect the posts</h3>
 <p>
   On December 1, 2026 at 04:02 UTC, I used the Stack Exchange API v2.3 with <code>site=stackoverflow</code> to retrieve <code>python</code> questions created November 1–7, 2026 UTC, in order of creation. I then fetched all available answers for those question IDs. The collector follows pagination and waits when the API requests a delay. It saves post bodies, dates, links, licenses and numeric user IDs, which remain useful when display names change.
 </p>
@@ -356,13 +273,13 @@
   For the six-year comparison, I sampled the first five available questions per UTC day each November from 2021 to 2025. That gave 150 per year through 2024 and 149 in 2025. I included all 152 available questions from November 2026. The <strong>901 questions</strong> include the 49 used for the network.
 </p>
 
-<h3>Step 2. Build the network (<code>build_nodes.py</code>, <code>build_edges.py</code>)</h3>
+<h3>Step 2. Build the network</h3>
 <ul>
   <li><strong>Nodes.</strong> Each of the 66 identifiable users has one row in <code>results/nodes.csv</code>. Activity counts distinct questions and answers, including unanswered questions and self-answers. Each post counts once, for a total of 107.</li>
   <li><strong>Edges.</strong> Each row of <code>results/edges.csv</code> points from <strong>answerer to asker</strong>. Its weight counts distinct questions answered for that asker. Two replies by one person to the same question add two posts to activity and one unit of edge weight. I excluded seven self-answers from the edges. Both users were identifiable for every answer. Of the 48 directed pairs, 45 had weight 1 and three had weight 2.</li>
 </ul>
 
-<h3 class="page-break">Step 3. Measure participation (<code>compute_metrics.py</code>, <code>plot_network.py</code>)</h3>
+<h3 class="page-break">Step 3. Measure participation</h3>
 <p>
   I calculated all four measures on the <strong>full graph of 66 users and 48 directed edges</strong>. Each user has 65 possible connections to other users in each direction. For the figures, I selected the 20 most active users, breaking ties by ascending numeric <code>user_id</code>.
 </p>
@@ -377,7 +294,7 @@
   HITS updates the two scores in turn until they stabilize. Answering two distinct questions from the same asker gives the connection twice the weight of answering one. Hub scores sum to 1 across all users, as do authority scores.
 </p>
 
-<h3>Step 4. Label questions and split edges (<code>build_bloom_edges.py</code>, <code>plot_bloom_network.py</code>)</h3>
+<h3>Step 4. Label questions and split edges</h3>
 <p>
   I asked <strong>AI</strong> to assign each question a Bloom’s level using its title, the text of the post and the <a href="https://ccecc.acm.org/assessment/blooms-for-computing">ACM CCECC computing verb table</a>. I focused on what the asker wanted help with, even if they had already written some code.
 </p>
@@ -388,7 +305,7 @@
   I joined the saved labels to answers by <code>question_id</code>. For each answerer and asker, I drew one edge per observed level and counted distinct questions at that level. The 48 pairs produced 51 edges across six panels. All panels use the same users, positions and edge-width scale as the original network. The classifiers in Step 5 used these labels as their reference for training and evaluation.
 </p>
 
-<h3>Step 5. Train and evaluate the classifiers (<code>train_bloom_classifier.py</code>)</h3>
+<h3>Step 5. Train and evaluate the classifiers</h3>
 <p>
   I reserved all 152 questions from November 2026 for testing, including the 49 network questions. I used the other 749 questions from 2021–2025 for training and validation. No question ID appeared in both groups.
 </p>
@@ -401,15 +318,15 @@
   <li><strong>Selection and testing.</strong> I ranked methods by macro-F1 across the combined validation predictions, using accuracy to break ties. Each method was fitted on all 749 training questions and evaluated on the 152 held-out questions. The 2026 scores played no part in the ranking.</li>
 </ul>
 
-<div class="callout">
+<p>
   <strong>Why macro-F1?</strong> For each level, precision measures how often a prediction of that level was correct. Recall measures how many questions at that level the model found. F1 combines these two rates using their harmonic mean. Macro-F1 averages the six F1 scores equally, so rare levels matter as much as common ones.
-</div>
+</p>
 
 <div class="page-break"></div>
 
 <h2>3. Verification &amp; Test Results</h2>
 <p>
-  <strong>All 16 tests passed</strong> when I ran <code>python -B -m unittest discover -s tests -v</code> offline. The table groups the results by feature. The individual cases, fixtures, expected outputs, observed results and pass criteria are in <code>docs/verification.md</code> and <code>tests/</code>.
+  <strong>All 16 tests passed</strong> when I ran <code>python -B -m unittest discover -s tests -v</code> offline. The individual cases, fixtures, expected outputs, observed results and pass criteria are in <code>docs/verification.md</code> and <code>tests/</code>.
 </p>
 
 <table>
@@ -428,35 +345,35 @@
       <td>5 questions, 7 answers. User 1 answered question 101 twice. The fixture also includes the reverse direction, a self-answer, two missing IDs and unanswered question 105.</td>
       <td>Only <code>1→2</code> (weight 2) and <code>2→1</code> (weight 1) remained. The self-answer and both missing-ID rows were excluded.</td>
       <td>Exact CSV row match</td>
-      <td><span class="badge-pass">PASS</span></td>
+      <td>PASS</td>
     </tr>
     <tr>
       <td><strong>Repeated answer &amp; Bloom sum</strong><br><code>test_build_bloom_edges.py</code> (2 tests)</td>
       <td>User 1 answered 3 questions from user 2 (2 Applying, 1 Analyzing). User 3 posted unanswered question 104. I added another answer to 101 and checked the November data separately.</td>
       <td>User 1’s activity rose from 3 to 4. Users 2 and 3 stayed at 3 and 1. Edge weights stayed at 3, 2 and 1. All 48 November pairs matched the sums across levels.</td>
       <td>Exact activity counts and weights for every pair</td>
-      <td><span class="badge-pass">PASS</span></td>
+      <td>PASS</td>
     </tr>
     <tr>
       <td><strong>Centrality &amp; weighted HITS</strong><br><code>test_compute_metrics.py</code> (3 tests)</td>
       <td>A single edge <code>1→2</code>, then a separate graph with <code>1→3</code> (weight 2), <code>2→3</code> (weight 1) and isolated user 4. Also tested CSV export.</td>
       <td>In the first graph, user 1 had hub score 1 and user 2 had authority 1. In the second, hub scores were 2/3 and 1/3. User 4 scored zero on all measures. CSV values matched to six decimals.</td>
       <td>Correct roles and scores to seven decimal places</td>
-      <td><span class="badge-pass">PASS</span></td>
+      <td>PASS</td>
     </tr>
     <tr>
       <td><strong>Core &amp; 6-year Bloom labels</strong><br><code>test_question_labels.py</code>, <code>test_bloom_trend.py</code> (4 tests)</td>
       <td>Core Nov 1–7 (<code>49</code>), Nov 1–7 2021–2025 (<code>245</code>), full-Nov 2021–2026 (<code>n=901</code>)</td>
       <td>All 49 core labels matched the November 2026 file. All 901 IDs were unique, with valid levels, verbs, supporting text and reasons recorded.</td>
       <td>100% ID &amp; schema coverage</td>
-      <td><span class="badge-pass">PASS</span></td>
+      <td>PASS</td>
     </tr>
     <tr>
       <td><strong>Classifier leakage &amp; metrics</strong><br><code>test_bloom_classifier.py</code> (6 tests)</td>
       <td>HTML and code samples, error and comparison cues, scaling beyond the training range, two baselines, 749 training and 152 test questions, saved results.</td>
       <td>No shared IDs or excluded fields in checked records. Scaled inputs stayed nonnegative. The SVM beat the majority baseline on accuracy and macro-F1 in validation and testing. Matrix totals matched.</td>
       <td>Separate datasets, correct features and totals, scores above baseline</td>
-      <td><span class="badge-pass">PASS</span></td>
+      <td>PASS</td>
     </tr>
   </tbody>
 </table>
@@ -626,7 +543,7 @@
 
 <h3>4.3 How the mix of questions changed across six Novembers</h3>
 <p>
-  The API returned <strong>99.2% fewer</strong> surviving <code>python</code> questions for November 2026 than for November 2021. The six monthly totals were 19,865, 18,628, 6,648, 2,498, 624 and 152. Figure 3 shows the shares in the 901 labeled questions.
+  The API returned <strong>99.2% fewer</strong> surviving <code>python</code> questions for November 2026 than for November 2021. Figure 3 shows the shares in the 901 labeled questions.
 </p>
 <p>
   Applying averaged 43.0% in 2021–2022 and ranged from 21.5% to 34.0% in 2023–2026. Analyzing was the largest group in each of those last four years (48.0%–52.7%). Evaluating and Creating together accounted for 6.7%–8.7% in 2021–2022 and 13.3%–19.5% in 2024–2026.
@@ -717,14 +634,12 @@
 </ul>
 
 <h3>5.2 Surprising findings</h3>
-<div class="callout amber">
-  <strong>1. The user who answered the most people had a near-zero hub score</strong>
-  <p style="margin-top: 4px;">User <code>32863643</code> answered five people. All five had near-zero authority scores, so this user’s hub score rounded to <code>0.000000</code>. As an asker, the same user received answers from 11 people and had the highest authority score (<code>0.673104</code>).</p>
-  Users <code>9407941</code> and <code>25441514</code> each answered two questions from <code>32863643</code> and tied for the highest hub score (<code>0.143156</code>). User <code>1431750</code> answered one question from the same asker and earned half that score (<code>0.071578</code>). All three had an out-degree of one. The hub scores reflect whom they answered and how many distinct questions they answered.
-</div>
 <ul class="findings">
+  <li><strong>1. The user who answered the most people had a near-zero hub score.</strong> User <code>32863643</code> answered five people. All five had near-zero authority scores, so this user’s hub score rounded to <code>0.000000</code>. As an asker, the same user received answers from 11 people and had the highest authority score (<code>0.673104</code>).
+    <p style="margin-top: 5px;">Users <code>9407941</code> and <code>25441514</code> each answered two questions from <code>32863643</code> and tied for the highest hub score (<code>0.143156</code>). User <code>1431750</code> answered one question from the same asker and earned half that score (<code>0.071578</code>). All three had an out-degree of one. The hub scores reflect whom they answered and how many distinct questions they answered.</p>
+  </li>
   <li><strong>2. All three repeat pairs crossed levels.</strong> The two questions on <code>9407941 → 32863643</code> involved Understanding and Applying. The pair <code>25441514 → 32863643</code> combined Applying and Analyzing, and <code>32863643 → 33281577</code> combined Applying and Creating. The thicker arrows in Figure 1 therefore represent different kinds of help.</li>
-  <li class="page-break"><strong>3. Matching verbs missed the asker’s intent.</strong> The verb baseline reached 20.4% accuracy, well below the 48.0% majority baseline. A verb such as “create” can describe work the asker already tried. Simply counting it can miss a request to explain a failure.
+  <li class="page-break"><strong>3. Matching verbs alone was unreliable.</strong> It correctly classified only 20.4% of questions, while always predicting Analyzing achieved 48.0%. For example, someone might say they tried to create something but actually want help understanding why it failed.
     <p style="margin-top: 5px;">I considered two labels for each of five questions. The SVM picked the <strong>alternative on three of the five</strong> and agreed with my final choice once. Question <code>80015408</code> was the exception. The asker wanted to know why a price printed as <code>$19.999</code> instead of <code>$20.00</code> and why a nested template printed as text. Those two bugs suggested Analyzing. I chose Creating because the last part asked how to design a renderer that handles both problems. The SVM predicted Understanding, a third interpretation.</p>
     <table>
       <thead><tr><th>Question ID</th><th>Chosen label</th><th>Alternative considered</th><th>SVM prediction</th><th>Match</th></tr></thead>
@@ -761,7 +676,7 @@
 
 <h2>6. Reproducibility &amp; AI Assistance Disclosure</h2>
 <p>
-  The <a href="https://github.com/human0102/stackoverflow-knowledge-network">project repository</a> is linked on page 1. The README maps features to files and gives setup, run and test commands. The saved inputs are in <code>data/</code>, outputs in <code>results/</code> and individual test records in <code>docs/verification.md</code>. The offline rerun reproduced all eight numerical output files and passed all 16 tests.
+  I reran the analysis offline using the saved data. All eight numerical output files matched the originals, and all 16 tests passed.
 </p>
 <p>
   I used AI assistance to label questions by Bloom’s level, draft code, figures, tests and documentation, revise the report and check the results against the saved files. Section 3 describes my manual spot-check. See <code>AI-Usage.md</code> for details.
