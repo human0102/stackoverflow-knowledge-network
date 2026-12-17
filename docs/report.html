@@ -658,6 +658,7 @@
 <h3>5.3 Limitations</h3>
 <ul>
   <li><strong>Short observation window.</strong> The network covers questions from one week and answers available by December 1. It misses activity on other questions and cannot establish how individual users’ roles changed over time.</li>
+  <li><strong>Filtering the network.</strong> Showing only the 20 most active users made the network look more concentrated around one person. User <code>32863643</code> appeared on 12 of 14 edges in Figure 1 (86%), compared with 16 of 48 edges in the full network (33%).</li>
   <li><strong>Label uncertainty.</strong> I checked 10 questions by hand. No second reviewer independently labeled the sample. The scores measure how often the classifiers agreed with the AI-assisted labels, so any labeling errors can affect the reported scores.</li>
   <li><strong>Sampling and deletions.</strong> The API returned posts still available in December 2026. I cannot tell which questions were deleted. Sampling the first five posts each day in earlier years may favor certain hours or time zones. The 2026 sample covers the entire month, so some differences may reflect the change in sampling.</li>
   <li><strong>Rare levels.</strong> Only 20 of 749 training questions were Remembering (2.7%) and 28 were Creating (3.7%). Words such as “hotkey” and “decorator” carried high weights for Creating. They may describe a topic more closely than a design task. With so few examples, a model can learn associations that fail on new topics.</li>
