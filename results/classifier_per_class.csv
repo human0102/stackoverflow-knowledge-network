@@ -1,0 +1,109 @@
+model_id,model,split,bloom_level,precision,recall,f1,support
+majority,Majority Baseline,cv_5fold_2021_2025,Remembering,0.0000,0.0000,0.0000,20
+majority,Majority Baseline,cv_5fold_2021_2025,Understanding,0.0000,0.0000,0.0000,27
+majority,Majority Baseline,cv_5fold_2021_2025,Applying,0.0000,0.0000,0.0000,256
+majority,Majority Baseline,cv_5fold_2021_2025,Analyzing,0.4806,1.0000,0.6492,360
+majority,Majority Baseline,cv_5fold_2021_2025,Evaluating,0.0000,0.0000,0.0000,58
+majority,Majority Baseline,cv_5fold_2021_2025,Creating,0.0000,0.0000,0.0000,28
+majority,Majority Baseline,holdout_2026,Remembering,0.0000,0.0000,0.0000,4
+majority,Majority Baseline,holdout_2026,Understanding,0.0000,0.0000,0.0000,10
+majority,Majority Baseline,holdout_2026,Applying,0.0000,0.0000,0.0000,44
+majority,Majority Baseline,holdout_2026,Analyzing,0.4803,1.0000,0.6489,73
+majority,Majority Baseline,holdout_2026,Evaluating,0.0000,0.0000,0.0000,14
+majority,Majority Baseline,holdout_2026,Creating,0.0000,0.0000,0.0000,7
+acm_keywords,ACM Verb-Keyword Baseline,cv_5fold_2021_2025,Remembering,0.0366,0.1500,0.0588,20
+acm_keywords,ACM Verb-Keyword Baseline,cv_5fold_2021_2025,Understanding,0.0000,0.0000,0.0000,27
+acm_keywords,ACM Verb-Keyword Baseline,cv_5fold_2021_2025,Applying,0.2485,0.3203,0.2799,256
+acm_keywords,ACM Verb-Keyword Baseline,cv_5fold_2021_2025,Analyzing,0.4587,0.1389,0.2132,360
+acm_keywords,ACM Verb-Keyword Baseline,cv_5fold_2021_2025,Evaluating,0.0777,0.1379,0.0994,58
+acm_keywords,ACM Verb-Keyword Baseline,cv_5fold_2021_2025,Creating,0.0762,0.2857,0.1203,28
+acm_keywords,ACM Verb-Keyword Baseline,holdout_2026,Remembering,0.0000,0.0000,0.0000,4
+acm_keywords,ACM Verb-Keyword Baseline,holdout_2026,Understanding,0.0000,0.0000,0.0000,10
+acm_keywords,ACM Verb-Keyword Baseline,holdout_2026,Applying,0.2931,0.3864,0.3333,44
+acm_keywords,ACM Verb-Keyword Baseline,holdout_2026,Analyzing,0.3846,0.1370,0.2020,73
+acm_keywords,ACM Verb-Keyword Baseline,holdout_2026,Evaluating,0.0857,0.2143,0.1224,14
+acm_keywords,ACM Verb-Keyword Baseline,holdout_2026,Creating,0.0526,0.1429,0.0769,7
+mnb_plain,Multinomial NB (Unigrams),cv_5fold_2021_2025,Remembering,0.5000,0.0500,0.0909,20
+mnb_plain,Multinomial NB (Unigrams),cv_5fold_2021_2025,Understanding,0.1429,0.0370,0.0588,27
+mnb_plain,Multinomial NB (Unigrams),cv_5fold_2021_2025,Applying,0.5097,0.6133,0.5567,256
+mnb_plain,Multinomial NB (Unigrams),cv_5fold_2021_2025,Analyzing,0.6915,0.7222,0.7065,360
+mnb_plain,Multinomial NB (Unigrams),cv_5fold_2021_2025,Evaluating,0.3333,0.2586,0.2913,58
+mnb_plain,Multinomial NB (Unigrams),cv_5fold_2021_2025,Creating,0.2727,0.1071,0.1538,28
+mnb_plain,Multinomial NB (Unigrams),holdout_2026,Remembering,0.0000,0.0000,0.0000,4
+mnb_plain,Multinomial NB (Unigrams),holdout_2026,Understanding,0.4000,0.2000,0.2667,10
+mnb_plain,Multinomial NB (Unigrams),holdout_2026,Applying,0.4894,0.5227,0.5055,44
+mnb_plain,Multinomial NB (Unigrams),holdout_2026,Analyzing,0.6506,0.7397,0.6923,73
+mnb_plain,Multinomial NB (Unigrams),holdout_2026,Evaluating,0.4444,0.2857,0.3478,14
+mnb_plain,Multinomial NB (Unigrams),holdout_2026,Creating,0.0000,0.0000,0.0000,7
+mnb_domain,Multinomial NB (+Domain Cues),cv_5fold_2021_2025,Remembering,0.5000,0.0500,0.0909,20
+mnb_domain,Multinomial NB (+Domain Cues),cv_5fold_2021_2025,Understanding,0.2000,0.0370,0.0625,27
+mnb_domain,Multinomial NB (+Domain Cues),cv_5fold_2021_2025,Applying,0.5237,0.6484,0.5794,256
+mnb_domain,Multinomial NB (+Domain Cues),cv_5fold_2021_2025,Analyzing,0.7029,0.7361,0.7191,360
+mnb_domain,Multinomial NB (+Domain Cues),cv_5fold_2021_2025,Evaluating,0.3158,0.2069,0.2500,58
+mnb_domain,Multinomial NB (+Domain Cues),cv_5fold_2021_2025,Creating,0.3000,0.1071,0.1579,28
+mnb_domain,Multinomial NB (+Domain Cues),holdout_2026,Remembering,0.0000,0.0000,0.0000,4
+mnb_domain,Multinomial NB (+Domain Cues),holdout_2026,Understanding,0.3750,0.3000,0.3333,10
+mnb_domain,Multinomial NB (+Domain Cues),holdout_2026,Applying,0.6222,0.6364,0.6292,44
+mnb_domain,Multinomial NB (+Domain Cues),holdout_2026,Analyzing,0.6786,0.7808,0.7261,73
+mnb_domain,Multinomial NB (+Domain Cues),holdout_2026,Evaluating,0.6250,0.3571,0.4545,14
+mnb_domain,Multinomial NB (+Domain Cues),holdout_2026,Creating,0.0000,0.0000,0.0000,7
+cnb_plain,Complement NB (Unigrams),cv_5fold_2021_2025,Remembering,0.0000,0.0000,0.0000,20
+cnb_plain,Complement NB (Unigrams),cv_5fold_2021_2025,Understanding,0.0000,0.0000,0.0000,27
+cnb_plain,Complement NB (Unigrams),cv_5fold_2021_2025,Applying,0.5385,0.6016,0.5683,256
+cnb_plain,Complement NB (Unigrams),cv_5fold_2021_2025,Analyzing,0.6659,0.8028,0.7280,360
+cnb_plain,Complement NB (Unigrams),cv_5fold_2021_2025,Evaluating,0.4737,0.1552,0.2338,58
+cnb_plain,Complement NB (Unigrams),cv_5fold_2021_2025,Creating,0.0000,0.0000,0.0000,28
+cnb_plain,Complement NB (Unigrams),holdout_2026,Remembering,0.0000,0.0000,0.0000,4
+cnb_plain,Complement NB (Unigrams),holdout_2026,Understanding,0.0000,0.0000,0.0000,10
+cnb_plain,Complement NB (Unigrams),holdout_2026,Applying,0.5778,0.5909,0.5843,44
+cnb_plain,Complement NB (Unigrams),holdout_2026,Analyzing,0.6458,0.8493,0.7337,73
+cnb_plain,Complement NB (Unigrams),holdout_2026,Evaluating,0.6000,0.2143,0.3158,14
+cnb_plain,Complement NB (Unigrams),holdout_2026,Creating,0.0000,0.0000,0.0000,7
+cnb_domain,Complement NB (+Domain Cues),cv_5fold_2021_2025,Remembering,0.5000,0.0500,0.0909,20
+cnb_domain,Complement NB (+Domain Cues),cv_5fold_2021_2025,Understanding,0.0000,0.0000,0.0000,27
+cnb_domain,Complement NB (+Domain Cues),cv_5fold_2021_2025,Applying,0.5753,0.6562,0.6131,256
+cnb_domain,Complement NB (+Domain Cues),cv_5fold_2021_2025,Analyzing,0.6932,0.8472,0.7625,360
+cnb_domain,Complement NB (+Domain Cues),cv_5fold_2021_2025,Evaluating,0.4167,0.0862,0.1429,58
+cnb_domain,Complement NB (+Domain Cues),cv_5fold_2021_2025,Creating,0.0000,0.0000,0.0000,28
+cnb_domain,Complement NB (+Domain Cues),holdout_2026,Remembering,0.0000,0.0000,0.0000,4
+cnb_domain,Complement NB (+Domain Cues),holdout_2026,Understanding,0.6000,0.3000,0.4000,10
+cnb_domain,Complement NB (+Domain Cues),holdout_2026,Applying,0.6154,0.5455,0.5783,44
+cnb_domain,Complement NB (+Domain Cues),holdout_2026,Analyzing,0.6471,0.9041,0.7543,73
+cnb_domain,Complement NB (+Domain Cues),holdout_2026,Evaluating,0.6000,0.2143,0.3158,14
+cnb_domain,Complement NB (+Domain Cues),holdout_2026,Creating,0.0000,0.0000,0.0000,7
+dt_domain,Decision Tree (+Domain Cues),cv_5fold_2021_2025,Remembering,0.0577,0.1500,0.0833,20
+dt_domain,Decision Tree (+Domain Cues),cv_5fold_2021_2025,Understanding,0.2245,0.4074,0.2895,27
+dt_domain,Decision Tree (+Domain Cues),cv_5fold_2021_2025,Applying,0.4494,0.2773,0.3430,256
+dt_domain,Decision Tree (+Domain Cues),cv_5fold_2021_2025,Analyzing,0.6667,0.4556,0.5413,360
+dt_domain,Decision Tree (+Domain Cues),cv_5fold_2021_2025,Evaluating,0.1974,0.2586,0.2239,58
+dt_domain,Decision Tree (+Domain Cues),cv_5fold_2021_2025,Creating,0.0595,0.3571,0.1020,28
+dt_domain,Decision Tree (+Domain Cues),holdout_2026,Remembering,0.1429,0.7500,0.2400,4
+dt_domain,Decision Tree (+Domain Cues),holdout_2026,Understanding,0.0741,0.2000,0.1081,10
+dt_domain,Decision Tree (+Domain Cues),holdout_2026,Applying,0.6250,0.1136,0.1923,44
+dt_domain,Decision Tree (+Domain Cues),holdout_2026,Analyzing,0.7826,0.2466,0.3750,73
+dt_domain,Decision Tree (+Domain Cues),holdout_2026,Evaluating,0.1923,0.7143,0.3030,14
+dt_domain,Decision Tree (+Domain Cues),holdout_2026,Creating,0.0476,0.1429,0.0714,7
+svm_plain,Linear SVM (Unigrams),cv_5fold_2021_2025,Remembering,0.0000,0.0000,0.0000,20
+svm_plain,Linear SVM (Unigrams),cv_5fold_2021_2025,Understanding,0.2000,0.0370,0.0625,27
+svm_plain,Linear SVM (Unigrams),cv_5fold_2021_2025,Applying,0.5740,0.6211,0.5966,256
+svm_plain,Linear SVM (Unigrams),cv_5fold_2021_2025,Analyzing,0.7143,0.8333,0.7692,360
+svm_plain,Linear SVM (Unigrams),cv_5fold_2021_2025,Evaluating,0.3947,0.2586,0.3125,58
+svm_plain,Linear SVM (Unigrams),cv_5fold_2021_2025,Creating,0.0000,0.0000,0.0000,28
+svm_plain,Linear SVM (Unigrams),holdout_2026,Remembering,0.5000,0.2500,0.3333,4
+svm_plain,Linear SVM (Unigrams),holdout_2026,Understanding,0.2000,0.1000,0.1333,10
+svm_plain,Linear SVM (Unigrams),holdout_2026,Applying,0.5870,0.6136,0.6000,44
+svm_plain,Linear SVM (Unigrams),holdout_2026,Analyzing,0.7326,0.8630,0.7925,73
+svm_plain,Linear SVM (Unigrams),holdout_2026,Evaluating,0.3333,0.2143,0.2609,14
+svm_plain,Linear SVM (Unigrams),holdout_2026,Creating,0.0000,0.0000,0.0000,7
+svm_domain,Linear SVM (+Domain Cues),cv_5fold_2021_2025,Remembering,0.0000,0.0000,0.0000,20
+svm_domain,Linear SVM (+Domain Cues),cv_5fold_2021_2025,Understanding,0.4375,0.2593,0.3256,27
+svm_domain,Linear SVM (+Domain Cues),cv_5fold_2021_2025,Applying,0.6361,0.7305,0.6800,256
+svm_domain,Linear SVM (+Domain Cues),cv_5fold_2021_2025,Analyzing,0.7855,0.8444,0.8139,360
+svm_domain,Linear SVM (+Domain Cues),cv_5fold_2021_2025,Evaluating,0.4103,0.2759,0.3299,58
+svm_domain,Linear SVM (+Domain Cues),cv_5fold_2021_2025,Creating,0.0000,0.0000,0.0000,28
+svm_domain,Linear SVM (+Domain Cues),holdout_2026,Remembering,0.0000,0.0000,0.0000,4
+svm_domain,Linear SVM (+Domain Cues),holdout_2026,Understanding,0.2353,0.4000,0.2963,10
+svm_domain,Linear SVM (+Domain Cues),holdout_2026,Applying,0.6905,0.6591,0.6744,44
+svm_domain,Linear SVM (+Domain Cues),holdout_2026,Analyzing,0.7468,0.8082,0.7763,73
+svm_domain,Linear SVM (+Domain Cues),holdout_2026,Evaluating,0.5833,0.5000,0.5385,14
+svm_domain,Linear SVM (+Domain Cues),holdout_2026,Creating,0.0000,0.0000,0.0000,7

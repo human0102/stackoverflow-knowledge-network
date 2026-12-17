@@ -1,0 +1,153 @@
+question_id,in_core_nov1_7,title,true_level,predicted_level,correct
+80013954,true,"Python 2 vs. Python 3: what does ""not backward compatible"" mean exactly?",Understanding,Understanding,true
+80013974,true,Do I need a try/finally clause when calling cv2.VideoCapture.release()?,Evaluating,Understanding,false
+80014004,true,Looking for a practical example where making a super call in the body of __init__ method of a metaclass makes a difference,Understanding,Understanding,true
+80014020,true,Why does attrs treat a frozen attrs class differently from a frozen attrs field,Analyzing,Analyzing,true
+80014095,true,Is there a way to use lazy imports in backwards-compatible code?,Applying,Applying,true
+80014112,true,Difference between three forms of instantiating a generic class in Python,Analyzing,Understanding,false
+80014124,true,Python API returns 8 and 22 instead of dates and symbols when selecting individual columns,Analyzing,Analyzing,true
+80014144,true,Why can a parameterized class be instantiated?,Understanding,Analyzing,false
+80014172,true,Moving from legacy docker / uWSGI / Flask to new best practice,Evaluating,Evaluating,true
+80014179,true,Making a bar chart with varying values along the y-axis,Applying,Applying,true
+80014209,true,Should module-level constants in constants.py be annotated with typing.Final,Evaluating,Applying,false
+80014221,true,Changing WSGI app makes SQLite file unable to be found,Analyzing,Analyzing,true
+80014247,true,"Compare lists in one column to the first n elements of another column in Python Polars lazyframes, where n is dynamically determined from index",Applying,Evaluating,false
+80014255,true,Why does ContextVar return its default value inside run_in_executor() in Python asyncio?,Applying,Understanding,false
+80014259,true,"How to write a generic class that accepts Ellipsis like tuple[int, ...]",Creating,Applying,false
+80014264,true,Can ast be used to parse a single line? mode='single' doesn't work on some lines,Applying,Analyzing,false
+80014319,true,Why does scikit-image skeletonization produce off-center loops and unwanted branches in thresholded handwritten strokes?,Analyzing,Analyzing,true
+80014324,true,Google OAuth token exchange gives 401 invalid_client after successful consent,Evaluating,Analyzing,false
+80014347,true,Setattr on frozen slotted dataclass raises FrozenInstanceError in py3.13 but TypeError in py3.12,Analyzing,Analyzing,true
+80014414,true,pygame OOP display,Analyzing,Analyzing,true
+80014464,true,Can I use HSV in Tkinter?,Applying,Applying,true
+80014639,true,How to make a Venn diagram where items of subsets are visible?,Applying,Applying,true
+80014652,true,Python SQLModel FastAPI get 1 row with 2 connected table datas,Applying,Analyzing,false
+80014683,true,"Do proxy credentials containing @ or : need percent-encoding in requests' proxies dict, and is quote(safe="""") correct?",Evaluating,Understanding,false
+80014691,true,MQTT over multiple threads,Analyzing,Analyzing,true
+80014740,true,Try/except failing to catch exceptions,Analyzing,Analyzing,true
+80014764,true,How to use Ellipsis as function argument default,Applying,Applying,true
+80014774,true,Is there an equivalent to __import__ but for lazy imports?,Remembering,Applying,false
+80014777,true,How can I sum elements of a tensor based on a condition of one out of two values in its index pair into a new tensor using the pytorch package?,Applying,Applying,true
+80014848,true,How to build Pip RPM from bootstrap using tarball/wheel?,Creating,Applying,false
+80014856,true,Python SQLModel FastAPI update existing data,Analyzing,Analyzing,true
+80014888,true,How to narrow down an ast selection to only assignments with a name on the RHS,Applying,Applying,true
+80014919,true,Why my API returns null into my website rather than returning the task?,Analyzing,Analyzing,true
+80014991,true,Handling cache invalidation while a shared in-flight task is still running,Creating,Evaluating,false
+80014992,true,How do I prompt for a file without uploading it in HTML,Applying,Applying,true
+80015000,true,How can I check whether a lazy import has executed in Python 3.15 without triggering it?,Applying,Applying,true
+80015022,true,Cannot auto import Django classes in VS Code despite changing package index depth,Analyzing,Analyzing,true
+80015028,true,Numba not speeding up python code looping over all pixels,Analyzing,Analyzing,true
+80015095,true,Why does Milvus query() fail with VECTOR_FLOAT when sorting by an integer ID?,Analyzing,Analyzing,true
+80015139,true,Python SQLModel FastAPI get unique values from database,Analyzing,Analyzing,true
+80015150,true,Unable to make a direction checker loop,Analyzing,Analyzing,true
+80015170,true,Benchmarking Python Decorator Overhead,Evaluating,Evaluating,true
+80015187,true,Where to add the --enable-native-access=ALL-UNNAMED?,Applying,Analyzing,false
+80015253,true,How can I serialize a Python 3.15 sentinel value to JSON and restore its identity?,Creating,Applying,false
+80015255,true,How do I write a string to a file or socket in Python?,Applying,Applying,true
+80015329,true,Adding an extra line changes the lazy import object entirely,Analyzing,Applying,false
+80015401,true,Unable to install Tkinter on CachyOS,Applying,Analyzing,false
+80015408,true,t-string HTML renderer ignores `:.2f` and escapes nested templates as raw text,Creating,Understanding,false
+80015414,true,`except` doesn’t catch my custom exception raised inside `InterpreterPoolExecutor` (Python 3.14),Analyzing,Analyzing,true
+80015428,false,"PyVista plotting running slowly, resetting box size and causing collisions",Analyzing,Analyzing,true
+80015522,false,How to force langchain model to use my language instead of English,Applying,Analyzing,false
+80015577,false,Should I use space.static_body or create my own static body?,Evaluating,Evaluating,true
+80015579,false,How to remove a body/shape/constraint from pymunk space without exceptions,Applying,Applying,true
+80015715,false,Why can't I run Python files on VS Code? It seems to add double quotes,Analyzing,Analyzing,true
+80015734,false,Difference between __import__() and importlib.__import__(),Analyzing,Understanding,false
+80015735,false,What does __lazy_import__() return?,Remembering,Creating,false
+80015769,false,Why does MilvusClient.query() fail with VECTOR_FLOAT when sorting by a scalar ID?,Analyzing,Analyzing,true
+80015811,false,Passing form data from a popup window in Flask,Applying,Analyzing,false
+80015841,false,Trigonometric computation using math library,Analyzing,Analyzing,true
+80015847,false,Asyncio Unhandled Exception in atexit,Analyzing,Analyzing,true
+80015853,false,"Visual Studio Code started adding extra ""\"" to file paths; can no longer run files",Analyzing,Analyzing,true
+80015882,false,How do I pull truly unique dictionaries from a list of dictionaries in Python?,Applying,Applying,true
+80015895,false,"How to get the lowest value from a tuple, contained within a list with other tuples as elements?",Applying,Applying,true
+80015989,false,Set custom width for tick labels,Applying,Applying,true
+80016100,false,Why is my code not adding the last character when converting Roman numerals?,Analyzing,Analyzing,true
+80016122,false,How can I programmatically create an MDList with KivyMD?,Analyzing,Analyzing,true
+80016148,false,Does sys.set_lazy_imports() accept 'none'?,Understanding,Understanding,true
+80016150,false,"Why is there a list broadcasting error when using ""+="" but not when using ""__iadd__""?",Analyzing,Analyzing,true
+80016189,false,Why does MilvusClient.query() return only 4 rows with limit=10 after inserting duplicate primary keys?,Analyzing,Analyzing,true
+80016294,false,Hierarchical Clustermap with 0 sum columns and ValueError,Analyzing,Analyzing,true
+80016348,false,How do I iterate and count vowels in a string?,Analyzing,Applying,false
+80016443,false,Converting MATLAB code to Python show different output,Analyzing,Analyzing,true
+80016481,false,How can I use a variable from file to another file using Python?,Applying,Applying,true
+80016537,false,Efficient way of adding borders with openpyxl,Evaluating,Evaluating,true
+80016548,false,"Keycloak 26 Introspection Requests all return ""active: false"" for valid tokens",Analyzing,Analyzing,true
+80016606,false,Why does Numba produce a faster binary than ISPC for this simple function?,Analyzing,Analyzing,true
+80016637,false,Problem with decorators and how to measure the execution time of a function,Analyzing,Analyzing,true
+80016693,false,"Gemini Live API closes sessions at exactly 58 minutes with 1011 ""Deadline expired"" despite session resumption",Analyzing,Analyzing,true
+80016697,false,vkbottle 4.11.0: WaiterMachine().wait() default argument is ignored/not triggering,Analyzing,Understanding,false
+80016745,false,Order of prints when deleting object references in Python,Understanding,Applying,false
+80016823,false,Tokenize/untokenize leaves unwanted lines,Analyzing,Analyzing,true
+80016825,false,How can I return a value from a function decorator and from the function itself?,Applying,Applying,true
+80017012,false,Python SQLModel get all items from different tables in 1 response,Applying,Analyzing,false
+80017098,false,Dynamic equivalent to the import statement in Python 3.15+,Remembering,Applying,false
+80017124,false,Add caching to a Python @property while preventing setting and deleting the attribute,Applying,Analyzing,false
+80017142,false,Get items that pattern matches another table's item title,Analyzing,Applying,false
+80017237,false,Problems defining derivative of a function,Analyzing,Analyzing,true
+80017284,false,How to make new key-value pairs in a list of dictionaries using a list of values?,Applying,Applying,true
+80017286,false,QR code to fill username and password fields for RFgen,Applying,Analyzing,false
+80017292,false,"Getting Combination Permutations of Several Lists, With Segments of Length N",Applying,Applying,true
+80017366,false,Why does filtering an INT64 field named iso fail in MilvusClient.query()?,Analyzing,Analyzing,true
+80017533,false,Can't clone GitHub repository for unknown reason,Analyzing,Analyzing,true
+80017539,false,Generate matrix indexed by combinations,Applying,Applying,true
+80017570,false,Why does upsert generate a new primary key when allow_insert_auto_id is enabled?,Analyzing,Analyzing,true
+80017587,false,SQLAlchemy unable to open database file,Analyzing,Analyzing,true
+80017673,false,Get reference to parents locals() from imported module,Applying,Applying,true
+80017680,false,"Python iteration challenge, help needed",Applying,Applying,true
+80017754,false,Treating vectors as entire symbolic objects using SymPy,Applying,Applying,true
+80017758,false,Segfault in libodbc.so.2,Applying,Analyzing,false
+80017779,false,CPython Compiler Flags changed in 3.15 for ARMv7,Analyzing,Analyzing,true
+80017795,false,How do I select the values in a database for the names that match a given list?,Analyzing,Applying,false
+80017840,false,Which version of spyder and spyder-kernels work with Python 3.7,Remembering,Understanding,false
+80017841,false,Trying to blit an image onto rect in pygame,Analyzing,Analyzing,true
+80017983,false,Optimizing Rain Simulation,Evaluating,Analyzing,false
+80017993,false,Trying to identify peaks with >5 points using find_peaks or other methods in python,Analyzing,Analyzing,true
+80018009,false,Python namespace packages: is it possible for the main package give information when importing a subpackage fails,Creating,Analyzing,false
+80018016,false,Merging CSV time-series with fixed-value dataframe,Applying,Applying,true
+80018046,false,How do I run a Python file from a Local HTML file,Applying,Applying,true
+80018056,false,Reliably finding and screenshotting Windows 11 XAML context menus (PopupHost) with pywinauto / UIA?,Evaluating,Analyzing,false
+80018091,false,How to access MySQL through SSH tunnel and Python script,Analyzing,Analyzing,true
+80018178,false,Is it possible to deadlock a cython.pymutex by taking the GIL?,Understanding,Analyzing,false
+80018249,false,How can I set a permanent default indentation for Python files to X spaces?,Applying,Applying,true
+80018294,false,Room Cost Calculation Total Only Reflects the Last Room,Analyzing,Analyzing,true
+80018296,false,"Preserving all Excel formatting when opening, updating and saving a (simple) xlsx file",Applying,Applying,true
+80018306,false,"I am trying to make a faux voting system, but it won’t deny non-acceptable answers",Analyzing,Applying,false
+80018359,false,winsound.Beep() chooses not to play notes below a certain length,Analyzing,Analyzing,true
+80018372,false,Why this `attr` class adds `Any` to its attributes' type annotations?,Analyzing,Analyzing,true
+80018373,false,how do i run powershell alike commands using asyncio.create_subprocess_shell()?,Analyzing,Applying,false
+80018394,false,What is `importlib.metadata.Distribution.at()` in Python?,Understanding,Creating,false
+80018466,false,Pylance possibly unbound in if statement,Analyzing,Evaluating,false
+80018475,false,"How do I invert a Python dictionary's key, value pair?",Applying,Applying,true
+80018566,false,Retrieval-Augmented Generation (RAG) and structured data,Evaluating,Evaluating,true
+80018588,false,Why does array_length() reject greater-than comparisons in Milvus 2.3.3?,Analyzing,Analyzing,true
+80018604,false,A better way to filter dataframe using key words?,Applying,Evaluating,false
+80018643,false,What is the point of reveal_type?,Understanding,Understanding,true
+80018665,false,Why does the behaviour of the in operator/__contains__ method differ from manual equality checks?,Analyzing,Understanding,false
+80018710,false,"Why is reveal_type() recognised without import, but not assert_type() or assert_never()?",Understanding,Analyzing,false
+80018711,false,How to make Pyright obey my annotated type instead of narrowing it?,Analyzing,Analyzing,true
+80018747,false,Why does Milvus 2.4.4 reject a scalar-only collection that worked in 2.4.1?,Analyzing,Analyzing,true
+80018821,false,Flask-SQLAlchemy Delete Record by ID,Analyzing,Analyzing,true
+80018863,false,pathlib.Path quite slow,Evaluating,Evaluating,true
+80018893,false,Confusion between text and number while reading Excel using xlrd,Analyzing,Analyzing,true
+80018922,false,How to get release versions and dates from PyPI without downloading each release?,Applying,Applying,true
+80018970,false,Tk window geometry functions are returning the wrong values on Linux (KDE Plasma),Analyzing,Analyzing,true
+80018980,false,How to set a default value for FastAPI's Header?,Applying,Applying,true
+80019038,false,"Why use ForeignKey(..., ondelete=""CASCADE"") if relationship(..., cascade=""all, delete-orphan"") already exists?",Analyzing,Understanding,false
+80019066,false,Vertex AI `eu` endpoint: gemini-3.5-flash-lite time to first token 30–120 s in recurring windows. Cause + how to get stable latency with EU residency?,Analyzing,Analyzing,true
+80019072,false,Difference between __class__ and self.__class__ in instance method,Analyzing,Understanding,false
+80019073,false,updating a pySide6 label with each keystroke,Applying,Analyzing,false
+80019100,false,Numpy and python list bizarre behavior,Understanding,Analyzing,false
+80019105,false,having an error on production server for a bad gateway,Analyzing,Analyzing,true
+80019232,false,Why do my training and testing DataFrames have different columns after using pd.get_dummies()?,Applying,Understanding,false
+80019241,false,Gas Molecular Dynamics Particle Annihilation Despite 1fs and 0.5fs Timesteps,Analyzing,Analyzing,true
+80019259,false,Does Google Cloud Run overwrite client-supplied X-Forwarded-Proto headers?,Evaluating,Analyzing,false
+80019268,false,Error about wheel while installing Pygame on Python 3.15,Analyzing,Analyzing,true
+80019322,false,unknown encoding: idna in socket.py,Analyzing,Analyzing,true
+80019329,false,Why does PyO3 spawn copies of itself when using Huggingface's `transformers` package?,Analyzing,Analyzing,true
+80019339,false,How to optimize memory usage when reading and merging large CSV files in Pandas on macOS (16GB RAM)?,Evaluating,Evaluating,true
+80019361,false,PTV Vissim COM: Vehicle disappears from GetParked() after assigning a path to an Abstract Parking Lot or Zone Connector using AssignPath(),Analyzing,Understanding,false
+80019407,false,"How to define hardware-independent baseline metrics for a CPU-only ML pipeline to compare MPUs, MCUs, and SoCs?",Creating,Evaluating,false
+80019478,false,Hdf5plugin is asking me to import itself before I can import it,Analyzing,Analyzing,true
+80019582,false,Creating Linear Search Functions and also wondering if I am just a newbie or if there is a problem with my device or program files,Analyzing,Analyzing,true

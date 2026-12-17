@@ -132,3 +132,28 @@ python -B -m unittest discover -s tests -v
 | Creating | 6 (4.0%) | 3 (2.0%) | 6 (4.0%) | 5 (3.3%) | 8 (5.4%) | 7 (4.6%) |
 
 Across the six full-November cohorts (`n = 901`), routine `Applying` questions fell from an average of 43.0% before ChatGPT (`2021–2022`) to 21.5%–34.0% in `2023–2026`, `Analyzing` rose from ~44% to 48.0%–52.7% as the dominant category, and combined `Evaluating + Creating` roughly doubled from 6.7%–8.7% (`2021–2022`) to 13.3%–19.5% (`2024–2026`). Panel B overlays ordinary least-squares (OLS) linear trendlines across 2021–2026 to summarize the overall direction alongside the observed annual shares. Monthly totals reflect non-deleted questions returned by the Stack Exchange API at collection time.
+
+## Train and benchmark a Bloom’s text classifier
+
+To test how well supervised text classifiers recover manual Bloom’s labels from question text alone (without data leakage), [train_bloom_classifier.py](train_bloom_classifier.py) benchmarks nine models on identical splits across all six full-November cohorts (`n = 901`): **stratified 5-fold cross-validation** on `2021–2025` (`n = 749`) and an **unseen temporal holdout** tested on `2026` (`n = 152`). Inputs use only `title` and `body_html` available at posting time: non-code prose is separated from `<pre><code>` blocks and combined with 21 domain linguistic/structural cues (error/traceback cues, cognitive request framing, code ratio, title interrogatives) scaled via `MinMaxScaler(clip=True)` strictly inside each training fold. Verified manual labels in [question_labels.csv](results/question_labels.csv) remain the ground truth for all network figures.
+
+Run these commands from the repository root to regenerate [classifier_benchmark.csv](results/classifier_benchmark.csv), [classifier_per_class.csv](results/classifier_per_class.csv), [classifier_predictions_2026.csv](results/classifier_predictions_2026.csv), [classifier_summary.json](results/classifier_summary.json), and [bloom_classifier_eval.png](results/bloom_classifier_eval.png), then run the [classifier unit tests](tests/test_bloom_classifier.py).
+
+```sh
+python train_bloom_classifier.py
+python -B -m unittest discover -s tests -v
+```
+
+| Model | 5-Fold CV Acc (`2021–2025`) | 5-Fold CV Macro-F1 | Unseen `2026` Acc | Unseen `2026` Macro-F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Majority Baseline (`Analyzing`) | 48.06% | 10.82% | 48.03% | 10.81% |
+| ACM Verb-Keyword Baseline | 20.16% | 12.86% | 20.39% | 12.25% |
+| Multinomial NB (Unigrams) | 58.34% | 30.97% | 54.61% | 30.20% |
+| Multinomial NB (+Domain Cues) | 59.81% | 31.00% | 61.18% | 35.72% |
+| Complement NB (Unigrams) | 60.35% | 25.50% | 59.87% | 27.23% |
+| Complement NB (+Domain Cues) | 63.95% | 26.82% | 63.16% | 34.14% |
+| Decision Tree (+Domain Cues) | 36.58% | 26.38% | 25.66% | 21.50% |
+| Linear SVM (Unigrams) | 63.42% | 29.01% | 62.50% | 35.33% |
+| **Linear SVM (+Domain Cues)** *(CV-selected)* | **68.62%** | **35.82%** | **65.13%** | **38.09%** |
+
+Adding min-max-normalized domain cues improved every linear and Naive Bayes model on both CV and the unseen `2026` holdout (`Multinomial NB` +6.57 pp, `Complement NB` +3.29 pp, `Linear SVM` +2.63 pp on 2026 accuracy). By contrast, naive ACM verb-keyword matching scored only `20.39%` accuracy because askers routinely use higher-order verbs to describe past work rather than their actual request. On unseen `2026` questions, `Linear SVM (+Domain Cues)` achieves strong F1 on `Analyzing` (`0.776`), `Applying` (`0.674`), and `Evaluating` (`0.538`), moderate recall on `Understanding` (`0.400`), and `0.000` on rare classes (`Remembering`, `n = 4`; `Creating`, `n = 7`), illustrating why verified manual labeling remains necessary for the 49-question network.
