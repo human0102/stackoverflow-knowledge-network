@@ -1,4 +1,4 @@
-"""Plot how Bloom's taxonomy levels shifted across full-November cohorts from 2021 to 2026."""
+"""Compare Bloom's levels in the November samples from 2021 to 2026."""
 
 import argparse
 import csv
@@ -90,7 +90,7 @@ def draw_bloom_trend(output_path):
     figure.text(
         0.055,
         0.93,
-        "Shift in Bloom’s cognitive levels on Stack Overflow (python tag, Nov 2021–2026)",
+        "Python questions on Stack Overflow by Bloom’s level, November 2021–2026",
         fontsize=18.2,
         weight="bold",
         color=DARK_TEXT,
@@ -98,12 +98,12 @@ def draw_bloom_trend(output_path):
     figure.text(
         0.055,
         0.882,
-        f"{total_labeled} labeled questions  ·  Up to 5 per UTC day in 2021–2025, all 152 in 2026  ·  Monthly totals in parentheses",
+        f"{total_labeled} labeled questions  ·  First 5 available per day (UTC) in 2021–2025  ·  All {sample_sizes[-1]} in 2026",
         fontsize=10.6,
         color=SUBTLE_TEXT,
     )
 
-    # --- Left panel: 100% stacked bar chart ---
+    # Left panel: share of questions at each Bloom’s level
     bar_width = 0.62
     bottoms = [0.0] * n_years
 
@@ -147,7 +147,7 @@ def draw_bloom_trend(output_path):
         bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.2},
     )
 
-    ax_stack.set_title("A. Full 6-level distribution (% of sampled questions)", fontsize=12, weight="bold", color=DARK_TEXT, loc="left", pad=22)
+    ax_stack.set_title("A. Share of questions at each level", fontsize=12, weight="bold", color=DARK_TEXT, loc="left", pad=22)
     ax_stack.set_xticks(x_pos)
     ax_stack.set_xticklabels(bar_labels, fontsize=8.8, color=DARK_TEXT)
     ax_stack.set_ylim(0, 108)
@@ -173,7 +173,7 @@ def draw_bloom_trend(output_path):
         title_fontsize=9.1,
     )
 
-    # --- Right panel: Key cognitive-shift trajectories with OLS linear trendlines ---
+    # Right panel: yearly trends in Bloom’s levels
     applying_cnt = per_level_cnt["Applying"]
     analyzing_cnt = per_level_cnt["Analyzing"]
     top2_cnt = [e + c for e, c in zip(per_level_cnt["Evaluating"], per_level_cnt["Creating"])]
@@ -199,6 +199,12 @@ def draw_bloom_trend(output_path):
         bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.2},
     )
 
+    # Offset the first and last two years' labels so they clear the trend lines.
+    label_offsets = {
+        "Analyzing": (3.2, -2.1, 3.2, 4.4),
+        "Applying": (-3.4, 2.8, 2.8, 2.8),
+        "Evaluating + Creating": (3.2, 3.8, -6.5, 5.2),
+    }
     for label, cnts, color, marker, lw in series:
         vals = [100.0 * k / n for k, n in zip(cnts, sample_sizes)]
         slope, intercept = linear_fit(x_pos, vals)
@@ -224,16 +230,8 @@ def draw_bloom_trend(output_path):
             label=f"{label}  ({slope:+.1f} pp/yr)",
             zorder=4,
         )
-        for i in (0, 1, 4, 5):
+        for i, y_off in zip((0, 1, 4, 5), label_offsets.get(label, ())):
             val = vals[i]
-            if label.startswith("Analyzing"):
-                y_off = -3.4 if i == 1 else 2.8
-            elif label.startswith("Applying"):
-                y_off = -3.4 if i == 0 else 2.8
-            elif label.startswith("Evaluating"):
-                y_off = -3.4 if i in (0, 1, 4) else 2.8
-            else:
-                continue
             ax_shift.text(
                 x_pos[i],
                 val + y_off,
@@ -246,7 +244,7 @@ def draw_bloom_trend(output_path):
                 zorder=5,
             )
 
-    ax_shift.set_title("B. Cognitive-level trends & OLS linear fits", fontsize=12, weight="bold", color=DARK_TEXT, loc="left", pad=22)
+    ax_shift.set_title("B. Yearly trends in Bloom’s levels", fontsize=12, weight="bold", color=DARK_TEXT, loc="left", pad=22)
     ax_shift.set_xticks(x_pos)
     ax_shift.set_xticklabels(short_labels, fontsize=9.2, color=DARK_TEXT)
     ax_shift.set_xlim(-0.35, n_years - 0.65)
@@ -264,8 +262,8 @@ def draw_bloom_trend(output_path):
     figure.text(
         0.5,
         0.025,
-        "The Stack Exchange API returned these monthly totals on Dec 2, 2026 UTC (19,865 → 18,628 → 6,648 → 2,498 → 624 → 152). "
-        "Dashed lines in Panel B show ordinary least-squares (OLS) linear trendlines across 2021–2026.",
+        "Monthly totals in parentheses come from the Stack Exchange API (Dec 2, 2026 UTC). "
+        "Dashed lines show linear trends in percentage points per year (pp/yr).",
         ha="center",
         fontsize=8.6,
         color=SUBTLE_TEXT,

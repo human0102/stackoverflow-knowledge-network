@@ -342,7 +342,7 @@
 
 <h2>2. Methods</h2>
 <p>
-  I saved the original posts and collection details so the analysis can be repeated offline. The following five steps describe how I went from the API responses to the network and classifier results.
+  I saved the original posts and collection details so the analysis can be repeated offline.
 </p>
 
 <h3>Step 1. Collect the posts (<code>collect.py</code>, <code>collect_era_samples.py</code>)</h3>
@@ -379,7 +379,7 @@
 
 <h3>Step 4. Label questions and split edges (<code>build_bloom_edges.py</code>, <code>plot_bloom_network.py</code>)</h3>
 <p>
-  I used <strong>AI assistance</strong> to assign Bloom’s levels to the questions in the dataset. The labeling used each question’s title and prose together with the <a href="https://ccecc.acm.org/assessment/blooms-for-computing">ACM CCECC computing verb table</a>. The key was to identify what the asker wanted help with. For example, someone who has already written code might want an explanation of why it failed. The earlier coding describes the context. The request for an explanation determines the label.
+  I asked <strong>AI</strong> to assign each question a Bloom’s level using its title, the text of the post and the <a href="https://ccecc.acm.org/assessment/blooms-for-computing">ACM CCECC computing verb table</a>. I focused on what the asker wanted help with, even if they had already written some code.
 </p>
 <p>
   For each question I recorded <code>question_id</code>, <code>bloom_level</code>, <code>acm_verb</code>, <code>supporting_phrase</code> (sometimes shortened) and <code>rationale</code>. I also noted alternative interpretations. For example, question <code>80014255</code> asks why a variable returns its default value, then asks how to pass the current context safely. I chose <strong>Applying</strong> over <strong>Understanding</strong> because the asker wanted a working technique.
@@ -490,7 +490,7 @@
 </figure>
 
 <p>
-  <strong>Reading the graph.</strong> User <code>32863643</code> received answers from 11 of the other 65 users (in-degree centrality 0.169231) and answered five of them (out-degree centrality 0.076923). Both values are the highest in this network. The split between these numbers shows that more people answered this user than received an answer from them.
+  <strong>Reading the graph.</strong> User <code>32863643</code> received answers from 11 of the other 65 users (in-degree centrality 0.169231) and answered five of them (out-degree centrality 0.076923). Both values are the highest in this network.
 </p>
 <p>
   The five users along the bottom have no arrows within the displayed group. They still have connections in the full network. For example, <code>32897964</code> answered three people who fell outside the top 20. This is why I measured all 66 users before selecting the ones to display.
@@ -633,7 +633,7 @@
 </p>
 
 <figure class="page-break">
-  <img src="../results/bloom_era_trend.png" alt="Six-year shift in Bloom's cognitive levels on Stack Overflow (Nov 2021-2026)" style="max-height: 3.45in;">
+  <img src="../results/bloom_era_trend.png" alt="Share of Python questions at each Bloom’s level in six November samples, 2021–2026" style="max-height: 3.45in;">
   <figcaption>
     <strong>Figure 3. November samples, 2021–2026.</strong> Panel A shows the mix of labels in each sample. The numbers in parentheses count all surviving questions that month. The dashed lines in Panel B show linear trends across the six November samples. The estimated changes were −3.8 percentage points per year for Applying, +1.0 for Analyzing and +1.9 for Evaluating and Creating combined.
   </figcaption>
@@ -713,7 +713,7 @@
 <ul>
   <li><strong>Participation was uneven.</strong> The SNAPP example showed how a few people can account for many interactions. In this network, 50 of 66 users (75.8%) posted just once. Only two people both asked and answered questions. A longer observation period could show whether people switch roles.</li>
   <li><strong>The mix of requests changed.</strong> As question volume fell, I expected the remaining questions to include a larger share of troubleshooting. Analyzing rose from roughly 44% in 2021–2022 to about half in 2023–2026. Figure 3 marks the launch of ChatGPT for context. These posts cannot tell us whether people moved to other tools or why the volume changed.</li>
-  <li><strong>Extra cues helped in all three direct comparisons.</strong> Adding cues raised 2026 accuracy by 6.6 percentage points for Multinomial Naive Bayes, 3.3 for Complement Naive Bayes and 2.6 for the linear SVM. Macro-F1 also improved for all three. The SVM’s feature weights help explain why these cues mattered. For example, error terms in titles carried the most weight for Analyzing, while “better” was one of the strongest signals for Evaluating.</li>
+  <li><strong>Extra features helped both Naive Bayes models and the SVM.</strong> On the 2026 questions, accuracy rose by 6.6 percentage points for Multinomial Naive Bayes, 3.3 for Complement Naive Bayes and 2.6 for the linear SVM. Macro-F1 also improved for all three. The SVM’s feature weights help explain why these cues mattered. For example, error terms in titles carried the most weight for Analyzing, while “better” was one of the strongest signals for Evaluating.</li>
 </ul>
 
 <h3>5.2 Surprising findings</h3>
@@ -753,7 +753,7 @@
   <strong>I’d check the labels first.</strong> They determine both the network panels and how I score the classifiers. I’d ask a second reviewer to label a sample independently, then check how often we agree and how much agreement we’d expect by chance. For posts like <code>80015408</code>, we could record secondary requests alongside the main label.
 </p>
 <p>
-  <strong>The SVM missed all 11 Remembering and Creating questions.</strong> I’d use cross-validation to try word pairs, select useful features and adjust the SVM settings. In each round, I’d keep the questions used to score the model separate from those used to choose the settings. I’d also check whether making it easier for the SVM to predict these rare levels improves recall and how much precision changes. On a new test set, I’d compare recall for each level across the SVM, a classifier that represents sentence meaning as numbers, and a language model given a few labeled examples.
+  <strong>The SVM missed all 11 Remembering and Creating questions.</strong> I’d try lowering the score needed to predict either level. I’d choose the cutoffs using cross-validation, then check precision and recall on new questions to see whether the SVM finds more of these cases without making too many false predictions.
 </p>
 <p>
   <strong>Do askers later become answerers?</strong> Only two users did both in this sample. Three to six months of Python, Java and C++ posts would let me track those changes. A first-order Markov model could also estimate how often a user’s next question falls into a different Bloom’s level.
