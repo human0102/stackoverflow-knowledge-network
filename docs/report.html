@@ -635,7 +635,7 @@
 <figure class="page-break">
   <img src="../results/bloom_era_trend.png" alt="Six-year shift in Bloom's cognitive levels on Stack Overflow (Nov 2021-2026)" style="max-height: 3.45in;">
   <figcaption>
-    <strong>Figure 3. November samples, 2021–2026.</strong> Panel A shows the mix of labels in each sample. The numbers in parentheses count all surviving questions that month. The dashed lines in Panel B summarize the six annual shares using ordinary least squares. The fitted changes were −3.8 percentage points per year for Applying, +1.0 for Analyzing and +1.9 for Evaluating and Creating combined.
+    <strong>Figure 3. November samples, 2021–2026.</strong> Panel A shows the mix of labels in each sample. The numbers in parentheses count all surviving questions that month. The dashed lines in Panel B show linear trends across the six November samples. The estimated changes were −3.8 percentage points per year for Applying, +1.0 for Analyzing and +1.9 for Evaluating and Creating combined.
   </figcaption>
 </figure>
 
@@ -711,9 +711,9 @@
 
 <h3>5.1 Expected findings</h3>
 <ul>
-  <li><strong>Participation was uneven.</strong> The SNAPP example in Module 1 showed how a few people can account for many interactions. In this network, 50 of 66 users (75.8%) posted just once. Only two people both asked and answered questions. A longer observation period could show whether people switch roles.</li>
+  <li><strong>Participation was uneven.</strong> The SNAPP example showed how a few people can account for many interactions. In this network, 50 of 66 users (75.8%) posted just once. Only two people both asked and answered questions. A longer observation period could show whether people switch roles.</li>
   <li><strong>The mix of requests changed.</strong> As question volume fell, I expected the remaining questions to include a larger share of troubleshooting. Analyzing rose from roughly 44% in 2021–2022 to about half in 2023–2026. Figure 3 marks the launch of ChatGPT for context. These posts cannot tell us whether people moved to other tools or why the volume changed.</li>
-  <li><strong>Extra cues helped in all three direct comparisons.</strong> Adding cues raised 2026 accuracy by 6.6 percentage points for Multinomial Naive Bayes, 3.3 for Complement Naive Bayes and 2.6 for the linear SVM. Macro-F1 also improved for all three. The feature engineering lecture gave me a way to interpret those gains. In the SVM, error terms in titles carried the most weight for Analyzing, while “better” was one of the strongest signals for Evaluating.</li>
+  <li><strong>Extra cues helped in all three direct comparisons.</strong> Adding cues raised 2026 accuracy by 6.6 percentage points for Multinomial Naive Bayes, 3.3 for Complement Naive Bayes and 2.6 for the linear SVM. Macro-F1 also improved for all three. The SVM’s feature weights help explain why these cues mattered. For example, error terms in titles carried the most weight for Analyzing, while “better” was one of the strongest signals for Evaluating.</li>
 </ul>
 
 <h3>5.2 Surprising findings</h3>
@@ -750,13 +750,13 @@
 
 <h3>5.4 What I would improve</h3>
 <p>
-  <strong>I’d check the labels first.</strong> They determine both the network panels and how I score the classifiers. Following Lecture 17, I’d ask a second reviewer to label a sample independently and measure agreement with Cohen’s &kappa;. For posts like <code>80015408</code>, we could record secondary requests alongside the main label.
+  <strong>I’d check the labels first.</strong> They determine both the network panels and how I score the classifiers. I’d ask a second reviewer to label a sample independently, then check how often we agree and how much agreement we’d expect by chance. For posts like <code>80015408</code>, we could record secondary requests alongside the main label.
 </p>
 <p>
-  <strong>The SVM missed all 11 Remembering and Creating questions.</strong> I’d use nested cross-validation to test word pairs, feature selection and SVM regularization, then check whether lowering decision thresholds improves recall at the expense of precision. The feature engineering lecture (slide 41) also suggests comparing the SVM with sentence embeddings and few-shot prompting on a fresh test set, measuring recall for each level.
+  <strong>The SVM missed all 11 Remembering and Creating questions.</strong> I’d use cross-validation to try word pairs, select useful features and adjust the SVM settings. In each round, I’d keep the questions used to score the model separate from those used to choose the settings. I’d also check whether making it easier for the SVM to predict these rare levels improves recall and how much precision changes. On a new test set, I’d compare recall for each level across the SVM, a classifier that represents sentence meaning as numbers, and a language model given a few labeled examples.
 </p>
 <p>
-  <strong>Do askers later become answerers?</strong> Only two users did both in this sample. Three to six months of Python, Java and C++ posts would let me track those changes. A first-order Markov model from Module 10 could also estimate how often a user’s next question falls into a different Bloom’s level.
+  <strong>Do askers later become answerers?</strong> Only two users did both in this sample. Three to six months of Python, Java and C++ posts would let me track those changes. A first-order Markov model could also estimate how often a user’s next question falls into a different Bloom’s level.
 </p>
 
 <h2>6. Reproducibility &amp; AI Assistance Disclosure</h2>
